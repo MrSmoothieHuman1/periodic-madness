@@ -186,19 +186,21 @@ local ignored_entities = {
 	["pm-circuit-megassembler-MK2"] = true,
 	["pm-coil-heater"] = true,
 	["pm-electric-coke-oven"] = true,
-    ["pm-electronic-laser-etcher"] = true,
-    ["pm-cryogenic-plant"] = true,
-    ["pm-blast-furnace"] = true,
-    ["pm-reverberatory-furnace"] = true,
-    ["pm-beamcon-platform"] = true,
+	["pm-electronic-laser-etcher"] = true,
+	["pm-cryogenic-plant"] = true,
+	["pm-blast-furnace"] = true,
+	["pm-reverberatory-furnace"] = true,
+	["pm-beamcon-platform"] = true,
 }
 
 for _, entity_type in pairs{
+	"agricultural-tower",
 	"beacon",
+	"assembling-machine",
+	-- "furnace", (Wasn't here because it causes conflict with the furnace categorifier?)
+	"rocket-silo",
 	"lab",
 	"mining-drill",
-	"assembling-machine",
-	"rocket-silo",
 } do
   for name, prototype in pairs(data.raw[entity_type] or {}) do
 		if not ignored_entities[name] then
@@ -207,10 +209,10 @@ for _, entity_type in pairs{
 				"pm-heating-coils",
 				"pm-circuit-megassembler-module",
 				"pm-circuit-megassembler-module-MK2",
-                "pm-laser-modules",
-                "pm-heat-pumps",
-                --"pm-beamcon-speed",
-                --"pm-beamcon-efficiency"
+				"pm-laser-modules",
+				"pm-heat-pumps",
+				--"pm-beamcon-speed",
+				--"pm-beamcon-efficiency"
 			})
 		end
 	end
@@ -225,8 +227,8 @@ local excluded_machines =
 	["pm-electric-furnace-2"] = true,
 	["pm-electric-boiler-1"] = true,
 	["pm-electric-boiler-2"] = true,
-    ["pm-alpha-inator"] = true,
-    ["pm-beta-inator"] = true,
+	["pm-alpha-inator"] = true,
+	["pm-beta-inator"] = true,
 }
 
 for name, machine in pairs(data.raw["furnace"]) do
