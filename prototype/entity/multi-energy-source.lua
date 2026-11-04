@@ -224,7 +224,7 @@ end
 
 ---@alias Omit<T, K extends keyof T> Pick<T, Exclude<keyof T, K>>
 ---@alias SingleEnergySourceEntity data.EntityWithOwnerPrototype & {energy_source:data.BaseEnergySource}
----@alias SingleEnergySourceEntityWithUsage data.EntityWithOwnerPrototype & {energy_source:data.BaseEnergySource, energy_usage:data.Energy}
+---@alias SingleEnergySourceEntityWithUsage data.EntityWithOwnerPrototype & {energy_source:data.BaseEnergySource, energy_usage:data.Energy, effect_receiver?:data.EffectReceiver}
 ---@alias MultiEnergySourced<T extends SingleEnergySourceEntityWithUsage> Omit<T,'energy_source'> & {energy_source:data.CompoundEnergySource[]}
 
 ---@generic T extends SingleEnergySourceEntityWithUsage
@@ -252,11 +252,11 @@ local function multi_energy_source(proto)
 	-- MARK: Energy use
 
 	local total_energy_use = util.parse_energy(proto.energy_usage)
-        if proto.effect_receiver then
-        local consumption_limit = proto.effect_receiver.consumption_limits
-        local highest_consumption = consumption_limit and consumption_limit.high or 1000
-        total_energy_use = total_energy_use * highest_consumption
-    end
+	if proto.effect_receiver then
+		local consumption_limit = proto.effect_receiver.consumption_limits
+		local highest_consumption = consumption_limit and consumption_limit.high or 1000
+		total_energy_use = total_energy_use * highest_consumption
+	end
 	local ratio_total = 0.0
 	for i = 1, #energy_sources do
 		ratio_total = ratio_total + energy_sources[i].usage_ratio
@@ -359,6 +359,7 @@ local biggest_accelerator = {
 	crafting_speed = 1,
 	crafting_categories = { "ENOUGHISNEVER" },
 	module_slots = 1,
+	effect_receiver = {},
 	allowed_effects = PM.all_effects(),
     effect_reciever = {},
 	icons_positioning =
