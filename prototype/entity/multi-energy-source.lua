@@ -404,8 +404,8 @@ local function multi_energy_source(proto)
 			collision_mask = collision_mask_util.get_mask(proto),
 			collision_box = proto.collision_box,
 			selectable_in_game = false,
-            fire_flicker_enabled = true,
-            fire_glow_flicker_enabled = true,
+			fire_flicker_enabled = true,
+			fire_glow_flicker_enabled = true,
 		}
 		add_placement(boiler, placement_info)
 		data:extend{boiler}
@@ -453,7 +453,7 @@ local biggest_accelerator = {
 			fuel_inventory_size = 1,
 			initial_fuel_percent = 1,
 			initial_fuel = "pm-particle-accelerator-section",
-            light_flicker = nil,
+			light_flicker = nil,
 			loader_position = {14.5, 0},
 			loader_direction = defines.direction.east,
 			loader_belt = "pm-high-density-transport-belt",
@@ -550,7 +550,7 @@ local bigger_accelerator = {
 			fuel_inventory_size = 1,
 			initial_fuel_percent = 1,
 			initial_fuel = "pm-particle-accelerator-section",
-            light_flicker = nil,
+			light_flicker = nil,
 			loader_position = {14.5, 0},
 			loader_direction = defines.direction.east,
 			loader_belt = "pm-high-density-transport-belt",
@@ -647,7 +647,7 @@ local big_accelerator = {
 			fuel_inventory_size = 1,
 			initial_fuel_percent = 1,
 			initial_fuel = "pm-particle-accelerator-section",
-            light_flicker = nil,
+			light_flicker = nil,
 			loader_position = {14.5, 0},
 			loader_direction = defines.direction.east,
 			loader_belt = "pm-high-density-transport-belt",
@@ -744,7 +744,7 @@ local small_accelerator = {
 			fuel_inventory_size = 1,
 			initial_fuel_percent = 1,
 			initial_fuel = "pm-particle-accelerator-section",
-            light_flicker = nil,
+			light_flicker = nil,
 			loader_position = {14.5, 0},
 			loader_direction = defines.direction.east,
 			loader_belt = "pm-high-density-transport-belt",
@@ -833,10 +833,10 @@ local betterer_lab =
 			fuel_inventory_size = 1,
 			initial_fuel_percent = 1,
 			initial_fuel = nil,
-            light_flicker =
-            {
-                color = {0, 0, 0}
-            },
+			light_flicker =
+			{
+					color = {0, 0, 0}
+			},
 			loader_position = {-3, 0},
 			loader_direction = defines.direction.west,
 			loader_belt = "pm-high-density-transport-belt",
