@@ -9409,7 +9409,7 @@ data:extend({
     icon = "__periodic-madness__/graphics/icons/placeholder-tech.png",
     effects =
     {
-
+        PM.unlock_recipe("pm-omnireactor")
     },
     prerequisites = {"pm-liquid-gasses", "pm-actinide-science-pack"},
     unit =

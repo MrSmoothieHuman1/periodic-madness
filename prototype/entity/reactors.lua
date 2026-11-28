@@ -774,4 +774,253 @@ data:extend({
           },
         },
     },
+--MARK: Omnireactor
+    {
+        type = "reactor",
+        name = "pm-omni-reactor",
+        icon = "__periodic-madness__/graphics/icons/buildings/thorium-salt-reactor.png",
+        icon_size = 64,
+        flags = { "placeable-neutral", "player-creation" },
+        minable = { mining_time = 2, result = "pm-molten-salt-thorium-reactor" },
+        max_health = 2000,
+        map_color = {0.243, 0.557, 0.639},
+        corpse = "nuclear-reactor-remnants",
+        dying_explosion  = "nuclear-reactor-explosion",
+        consumption = "80MW",
+        neighbour_bonus = 0.5,
+        default_fuel_glow_color = {0.659, 0.965, 1},
+        energy_source =
+        {
+          type = "burner",
+          burner_usage = "pm-omnireactor",
+          fuel_inventory_size = 2,
+          burnt_inventory_size = 2,
+          categories = {"pm-polonium", "pm-strontium", "pm-uranium-233", "pm-neptunium", "pm-plutonium", "pm-protactinium-231", "pm-thorium-fuel-cells"}
+        },
+        working_sound =
+        {
+          sound =
+          {
+            {
+              filename = "__base__/sound/nuclear-reactor-1.ogg",
+              volume = 0.55
+            },
+            {
+              filename = "__base__/sound/nuclear-reactor-2.ogg",
+              volume = 0.55
+            }
+          },
+          max_sounds_per_type = 3,
+          fade_in_ticks = 4,
+          fade_out_ticks = 20
+        },
+        meltdown_action =
+        {
+          type = "direct",
+          action_delivery =
+          {
+            type = "instant",
+            target_effects =
+            {
+              {
+                type = "create-entity",
+                entity_name = "atomic-rocket"
+              }
+            }
+          }
+        },
+        collision_box = { { -3.8, -3.8 }, { 3.8, 3.8 } },
+        selection_box = { { -4, -4 }, { 4, 4 } },
+        --[[lower_layer_picture =
+        {
+          filename = "__base__/graphics/entity/nuclear-reactor/reactor-pipes.png",
+          width = 320,
+          height = 316,
+          scale = 0.25,
+          shift = util.by_pixel(-1, -5)
+        },
+        heat_lower_layer_picture = apply_heat_pipe_glow{
+	    		filename = "__base__/graphics/entity/nuclear-reactor/reactor-pipes-heated.png",
+	    		width = 320,
+	    		height = 316,
+	    		scale = 0.25,
+	    		shift = util.by_pixel(-0.5, -4.5)
+	    	}--[[@as data.Sprite]]--]]
+        working_light_picture =
+        {
+          layers =
+          {
+            {
+              filename = "__periodic-madness__/graphics/entities/buildings/thorium-salt-reactor/thorium-salt-reactor-working-glow.png",
+              width = 384,
+              height = 424,
+              --line_length = 6,
+              --frame_count = 24,
+              animation_speed = 0.5,
+              scale = 0.5,
+              draw_as_glow = true,
+              shift = util.by_pixel(0, -6),
+            },
+            {
+              filename = "__periodic-madness__/graphics/entities/buildings/thorium-salt-reactor/thorium-salt-reactor-working-light.png",
+              width = 384,
+              height = 424,
+              --line_length = 6,
+              --frame_count = 24,
+              animation_speed = 0.5,
+              scale = 0.5,
+              draw_as_light = true,
+              shift = util.by_pixel(0, -6),
+            },
+          }
+        },
+        picture =
+        {
+          layers =
+          {
+            {
+              filename = "__periodic-madness__/graphics/entities/buildings/thorium-salt-reactor/thorium-salt-reactor.png",
+              width = 384,
+              height = 424,
+              frame_count = 1,
+              shift = util.by_pixel(0, -6),
+              scale = 0.5,
+            },
+            {
+              filename = "__periodic-madness__/graphics/entities/buildings/thorium-salt-reactor/thorium-salt-reactor-shadow.png",
+              width = 384,
+              height = 424,
+              frame_count = 1,
+              scale = 0.5,
+              shift = util.by_pixel(96, 0),
+              draw_as_shadow = true
+            }
+          }
+        },
+        connection_patches_connected =
+        {
+          sheet =
+          {
+            filename = "__base__/graphics/entity/nuclear-reactor/reactor-connect-patches.png",
+            width = 64,
+            height = 64,
+            variation_count = 12,
+            scale = 0.5
+          }
+        },
+
+        connection_patches_disconnected =
+        {
+          sheet =
+          {
+            filename = "__base__/graphics/entity/nuclear-reactor/reactor-connect-patches.png",
+            width = 64,
+            height = 64,
+            variation_count = 12,
+            y = 64,
+            scale = 0.5
+          }
+        },
+
+        heat_connection_patches_connected =
+        {
+          sheet = apply_heat_pipe_glow{
+            filename = "__base__/graphics/entity/nuclear-reactor/reactor-connect-patches-heated.png",
+            width = 64,
+            height = 64,
+            variation_count = 12,
+            scale = 0.5
+          }--[[@as data.SpriteSheet]]
+        },
+        heat_connection_patches_disconnected =
+        {
+          sheet = apply_heat_pipe_glow{
+            filename = "__base__/graphics/entity/nuclear-reactor/reactor-connect-patches-heated.png",
+            width = 64,
+            height = 64,
+            variation_count = 12,
+            y = 64,
+            scale = 0.5
+          }--[[@as data.SpriteSheet]]
+        },
+        neighbour_connectable =
+        {
+            connections =
+            {
+                {location = {position = {-2.5, -3}, direction = defines.direction.north}, category = "pm-molten-thorium-salt-reactor", neighbour_category = {"pm-molten-thorium-salt-reactor", "pm-uranium-233-reactor"}},
+                {location = {position = {2.5, -3}, direction = defines.direction.north}, category = "pm-molten-thorium-salt-reactor", neighbour_category = {"pm-molten-thorium-salt-reactor", "pm-uranium-233-reactor"}},
+
+                {location = {position = {3, -2.5}, direction = defines.direction.east}, category = "pm-molten-thorium-salt-reactor", neighbour_category = {"pm-molten-thorium-salt-reactor", "pm-uranium-233-reactor"}},
+                {location = {position = {3, 0.5}, direction = defines.direction.east}, category = "pm-molten-thorium-salt-reactor", neighbour_category = {"pm-uranium-233-reactor"}},
+                {location = {position = {3, -0.5}, direction = defines.direction.east}, category = "pm-molten-thorium-salt-reactor", neighbour_category = {"pm-uranium-233-reactor"}},
+                {location = {position = {3, 2.5}, direction = defines.direction.east}, category = "pm-molten-thorium-salt-reactor", neighbour_category = {"pm-molten-thorium-salt-reactor", "pm-uranium-233-reactor"}},
+                
+                {location = {position = {2.5, 3}, direction = defines.direction.south}, category = "pm-molten-thorium-salt-reactor", neighbour_category = {"pm-molten-thorium-salt-reactor", "pm-uranium-233-reactor"}},
+                {location = {position = {-2.5, 3}, direction = defines.direction.south}, category = "pm-molten-thorium-salt-reactor", neighbour_category = {"pm-molten-thorium-salt-reactor", "pm-uranium-233-reactor"}},
+                
+                {location = {position = {-3, 2.5}, direction = defines.direction.west}, category = "pm-molten-thorium-salt-reactor", neighbour_category = {"pm-molten-thorium-salt-reactor", "pm-uranium-233-reactor"}},
+                {location = {position = {-3, 0.5}, direction = defines.direction.west}, category = "pm-molten-thorium-salt-reactor", neighbour_category = {"pm-uranium-233-reactor"}},
+                {location = {position = {-3, -0.5}, direction = defines.direction.west}, category = "pm-molten-thorium-salt-reactor", neighbour_category = {"pm-uranium-233-reactor"}},
+                {location = {position = {-3, -2.5}, direction = defines.direction.west}, category = "pm-molten-thorium-salt-reactor", neighbour_category = {"pm-molten-thorium-salt-reactor", "pm-uranium-233-reactor"}},
+            }
+        },
+        heat_buffer =
+        {
+          max_temperature = 2000,
+          specific_heat = "10MJ",
+          max_transfer = "10GW",
+          minimum_glow_temperature = 1000,
+          connections =
+          {
+            {
+              position = { -2.5, -2.5 },
+              direction = defines.direction.north --[[@as int]]
+            },
+            {
+              position = { 2.5, -2.5 },
+              direction = defines.direction.north --[[@as int]]
+            },
+            {
+              position = { 2.5, -2.5 },
+              direction = defines.direction.east --[[@as int]]
+            },
+            {
+              position = { 2.5, 0.5 },
+              direction = defines.direction.east --[[@as int]]
+            },
+            {
+              position = { 2.5, -0.5 },
+              direction = defines.direction.east --[[@as int]]
+            },
+            {
+              position = { 2.5, 2.5 },
+              direction = defines.direction.east --[[@as int]]
+            },
+            {
+              position = { 2.5, 2.5 },
+              direction = defines.direction.south --[[@as int]]
+            },
+            {
+              position = { -2.5, 2.5 },
+              direction = defines.direction.south --[[@as int]]
+            },
+            {
+              position = { -2.5, 2.5 },
+              direction = defines.direction.west --[[@as int]]
+            },
+            {
+              position = { -2.5, 0.5 },
+              direction = defines.direction.west --[[@as int]]
+            },
+            {
+              position = { -2.5, -0.5 },
+              direction = defines.direction.west --[[@as int]]
+            },
+            {
+              position = { -2.5, -2.5 },
+              direction = defines.direction.west --[[@as int]]
+            }
+          },
+        },
+    },
 })

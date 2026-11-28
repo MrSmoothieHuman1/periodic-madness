@@ -2522,6 +2522,22 @@ data:extend({
     type = "fuel-category",
     name = "pm-particle-accelerator-maintenance"
   },
+  {
+    type = "fuel-category",
+    name = "pm-neptunium"
+  },
+  {
+    type = "fuel-category",
+    name = "pm-plutonium"
+  },
+  {
+    type = "fuel-category",
+    name = "pm-protactinium-231"
+  },
+  {
+    type = "fuel-category",
+    name = "pm-thorium-fuel-cells"
+  },
 })
 data.raw["item"]["iron-gear-wheel"].subgroup = "pm-gears"
 data.raw["item"]["iron-gear-wheel"].order = "a"

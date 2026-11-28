@@ -2161,6 +2161,27 @@ data:extend({
       PM.product("pm-heat-pipe-4"):amount(2):done()
     }
   },
+ {
+    type = "recipe",
+    name = "pm-omnireactor",
+    energy_required = 20,
+    enabled = false,
+    ingredients =
+    {
+        PM.ingredient("pm-polonium-reactor", 1),
+        PM.ingredient("pm-molten-salt-thorium-reactor", 1),
+        PM.ingredient("pm-RTG", 1),
+        PM.ingredient("pm-uranium-233-reactor", 1),
+        PM.ingredient("refined-concrete", 75),
+        PM.ingredient("pm-advanced-electric-engine-unit", 20),
+        PM.ingredient("low-density-structure", 16),
+        PM.ingredient("pm-high-density-structure", 16)
+    },
+    results =
+    {
+      PM.product("pm-heat-pipe-4"):amount(1):done()
+    }
+  },
 } --[[@as data.RecipePrototype[] ]])
 
 data.raw["recipe"]["pipe-to-ground"].enabled = true

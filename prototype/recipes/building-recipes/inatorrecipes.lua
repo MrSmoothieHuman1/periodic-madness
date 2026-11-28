@@ -1273,7 +1273,6 @@ data:extend({
     results =
     {
       PM.product("pm-molten-glass", "fluid"):amount(3, 5):done(),
-      PM.product("pm-glass-shards"):amount(4, 6):done()
     }
   },
   {
