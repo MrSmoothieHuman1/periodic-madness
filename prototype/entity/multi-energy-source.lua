@@ -202,6 +202,46 @@ local function add_placement(entity, placement_data)
 	}
 end
 
+---@type table<data.CompoundEnergySource["type"],fun(energy_source:data.CompoundEnergySource):data.LocalisedString>
+local energy_type_name_lookup = {
+	["electric"] = function()
+		return {"pm-tooltips.electric-energy-use"}
+	end,
+	["heat"] = function()
+		return {"pm-tooltips.heat-energy-use"}
+	end,
+	["burner"] = function(energy_source)
+		---@cast energy_source data.CompoundBurnerEnergySource
+		local burner_usage = energy_source.burner_usage or "fuel"
+		return {"pm-tooltips.burner-use-"..burner_usage}
+	end,
+	["fluid"] = function(energy_source)
+		---@cast energy_source data.CompoundFluidEnergySource
+		---@type data.LocalisedString
+		local generic
+		if energy_source.burns_fluid then
+			generic = {"pm-tooltips.burning-fluid-use"}
+		else
+			generic = {"pm-tooltips.fluid-use"}
+		end
+
+		if energy_source.fluid_box.filter then
+			return {"?", 
+				"pm-tooltips.fluid-use-"..energy_source.fluid_box.filter,
+				generic
+			}
+		else
+			return generic
+		end
+	end,
+}
+
+---@param energy_source data.CompoundEnergySource
+---@return data.LocalisedString
+local function get_energy_use_name(energy_source)
+	return energy_type_name_lookup[energy_source.type](energy_source)
+end
+
 ---@class data.CompoundElectricEnergySource : data.ElectricEnergySource
 ---@field usage_ratio number
 ---@class data.CompoundHeatEnergySource : data.HeatEnergySource
@@ -222,7 +262,6 @@ end
 ---| data.CompoundFluidEnergySource -- Not recommended
 
 
----@alias Omit<T, K extends keyof T> Pick<T, Exclude<keyof T, K>>
 ---@alias SingleEnergySourceEntity data.EntityWithOwnerPrototype & {energy_source:data.BaseEnergySource}
 ---@alias SingleEnergySourceEntityWithUsage data.EntityWithOwnerPrototype & {energy_source:data.BaseEnergySource, energy_usage:data.Energy, effect_receiver?:data.EffectReceiver}
 ---@alias MultiEnergySourced<T extends SingleEnergySourceEntityWithUsage> Omit<T,'energy_source'> & {energy_source:data.CompoundEnergySource[]}
@@ -262,6 +301,16 @@ local function multi_energy_source(proto)
 		ratio_total = ratio_total + energy_sources[i].usage_ratio
 	end
 
+	local tooltip_index
+	local tooltips = proto.custom_tooltip_fields
+	if not tooltips then
+		tooltips = {}
+		proto.custom_tooltip_fields = tooltips
+		tooltip_index = 0
+	else
+		tooltip_index = #tooltips
+	end
+
 	---@type data.Energy[]
 	local energy_use = {}
 	---@type float[]
@@ -269,6 +318,14 @@ local function multi_energy_source(proto)
 	for i = 1, #energy_sources do
 		local ratio = energy_sources[i].usage_ratio / ratio_total
 		energy_sources[i].usage_ratio = nil -- cleanup
+
+		tooltip_index = tooltip_index + 1
+		tooltips[tooltip_index] = {
+			name = get_energy_use_name(energy_sources[i]),
+			value = string.format("%.2f%%",ratio*100),
+			order = 30+i,
+		}
+
 		energy_use[i] = (ratio * total_energy_use).."J"
 		target_temperature[i] = (target_temperature[i-1] or 1) + (ratio * total_energy_use)
 	end
