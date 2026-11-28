@@ -95,6 +95,8 @@ local function make_initial_fluid(name, default_temperature)
 	new_fluid.name = name
 	new_fluid.localised_name = {"fluid-name.pm-initial-fake-compound-energy-fluid"}
 	new_fluid.default_temperature = default_temperature
+	new_fluid.hidden = true
+	new_fluid.factoriopedia_alternative = fake_energy_fluid.name
 	data:extend{new_fluid}
 	return name
 end
@@ -338,16 +340,33 @@ local function multi_energy_source(proto)
 	compount_placement_data[proto.name] = placement_info
 	local fluid = make_initial_fluid(proto.name.."-initial-energy-fluid", target_temperature[1])
 
+	--TODO: Autogenerate factoriopedia simulations to showcase multiple energy sources
+
 	--MARK: Entity generation
+
+	local associated_item
+	if proto.minable then
+		local minable_result = proto.minable.result
+		if minable_result and minable_result == proto.name then
+			associated_item = PM.get_prototype("item", minable_result)
+		end
+	end
+
+	local subgroup = proto.subgroup or associated_item and associated_item.subgroup
+	local order = proto.order or associated_item and associated_item.order
 
 	---@type data.OffshorePumpPrototype
 	local offshore_pump = {
 		type = "offshore-pump",
 		name = proto.name.."-energy-source-1",
 		localised_name = {"entity-name.pm-multi-energy-source", PM.locale_of(proto), "1"},
+		subgroup = subgroup,
+		order = order and string.format("%s-%03d", order, 1),
+		-- TODO: Do some icon manipulation to make a badge on the energy source entities
 		icon = proto.icon,
 		icon_size = proto.icon_size,
 		icons = proto.icons,
+		factoriopedia_simulation = proto.factoriopedia_simulation,
 		--hidden = true,
 		flags = hidden_entity_flags(),
 		energy_source = energy_sources[1],
@@ -370,9 +389,13 @@ local function multi_energy_source(proto)
 			type = "boiler",
 			name = proto.name.."-energy-source-"..i,
 			localised_name = {"entity-name.pm-multi-energy-source", PM.locale_of(proto), tostring(i)},
+			subgroup = subgroup,
+			order = order and string.format("%s-%03d", order, i),
+			-- TODO: Do some icon manipulation to make a badge on the energy source entities
 			icon = proto.icon,
 			icon_size = proto.icon_size,
 			icons = proto.icons,
+			factoriopedia_simulation = proto.factoriopedia_simulation,
 			--hidden = true,
 			flags = hidden_entity_flags(),
 			burning_cooldown = 0,
@@ -385,8 +408,8 @@ local function multi_energy_source(proto)
 			collision_mask = collision_mask_util.get_mask(proto),
 			collision_box = proto.collision_box,
 			selectable_in_game = false,
-            fire_flicker_enabled = true,
-            fire_glow_flicker_enabled = true,
+			fire_flicker_enabled = true,
+			fire_glow_flicker_enabled = true,
 		}
 		add_placement(boiler, placement_info)
 		data:extend{boiler}
@@ -434,7 +457,7 @@ local biggest_accelerator = {
 			fuel_inventory_size = 1,
 			initial_fuel_percent = 1,
 			initial_fuel = "pm-particle-accelerator-section",
-            light_flicker = nil,
+			light_flicker = nil,
 			loader_position = {14.5, 0},
 			loader_direction = defines.direction.east,
 			loader_belt = "pm-high-density-transport-belt",
@@ -531,7 +554,7 @@ local bigger_accelerator = {
 			fuel_inventory_size = 1,
 			initial_fuel_percent = 1,
 			initial_fuel = "pm-particle-accelerator-section",
-            light_flicker = nil,
+			light_flicker = nil,
 			loader_position = {14.5, 0},
 			loader_direction = defines.direction.east,
 			loader_belt = "pm-high-density-transport-belt",
@@ -628,7 +651,7 @@ local big_accelerator = {
 			fuel_inventory_size = 1,
 			initial_fuel_percent = 1,
 			initial_fuel = "pm-particle-accelerator-section",
-            light_flicker = nil,
+			light_flicker = nil,
 			loader_position = {14.5, 0},
 			loader_direction = defines.direction.east,
 			loader_belt = "pm-high-density-transport-belt",
@@ -725,7 +748,7 @@ local small_accelerator = {
 			fuel_inventory_size = 1,
 			initial_fuel_percent = 1,
 			initial_fuel = "pm-particle-accelerator-section",
-            light_flicker = nil,
+			light_flicker = nil,
 			loader_position = {14.5, 0},
 			loader_direction = defines.direction.east,
 			loader_belt = "pm-high-density-transport-belt",
@@ -814,10 +837,10 @@ local betterer_lab =
 			fuel_inventory_size = 1,
 			initial_fuel_percent = 1,
 			initial_fuel = nil,
-            light_flicker =
-            {
-                color = {0, 0, 0}
-            },
+			light_flicker =
+			{
+					color = {0, 0, 0}
+			},
 			loader_position = {-3, 0},
 			loader_direction = defines.direction.west,
 			loader_belt = "pm-high-density-transport-belt",
