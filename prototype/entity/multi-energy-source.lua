@@ -822,13 +822,13 @@ local betterer_lab =
 			loader_direction = defines.direction.west,
 			loader_belt = "pm-high-density-transport-belt",
 			loader_structure = nil,
-			usage_ratio = 2,
+			usage_ratio = 1,
 		},
 		---@type data.CompoundElectricEnergySource
         {
           type = "electric",
           usage_priority = "secondary-input",
-          usage_ratio = 5
+          usage_ratio = 1
         },
     },
     energy_usage = "2.16MW",
