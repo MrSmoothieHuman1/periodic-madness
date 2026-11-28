@@ -205,8 +205,9 @@ data:extend({
     default_temperature = 15,
     base_color = {r = 0.666, g = 0.666, b = 0.332},
     flow_color = {r = 0.666, g = 0.666, b = 0.332},
-    auto_void = true,
-    auto_void_emissions = 1.1,
+    auto_void = {
+      emissions = 1.1,
+    },
   },
   {
     type = "fluid",
@@ -218,8 +219,9 @@ data:extend({
     default_temperature = 15,
     base_color = {r = 0.555, g = 0.555, b = 0.555},
     flow_color = {r = 0.555, g = 0.555, b = 0.555},
-    auto_void = true,
-    auto_void_emissions = 1.25,
+    auto_void = {
+      emissions = 1.25,
+    },
   },
   {
     type = "fluid",
@@ -727,8 +729,9 @@ data:extend({
     default_temperature = 15,
     base_color = {r = 0.6, g = 0.6, b = 1 },
     flow_color = {r = 0.6, g = 0.6, b = 1 },
-    auto_void = true,
-    auto_void_emissions = 1.25,
+    auto_void = {
+      emissions = 1.25
+    },
   },
   {
     type = "fluid",
@@ -961,8 +964,9 @@ data:extend({
     default_temperature = 15,
     base_color = {r = 0.1, g = 0.1, b = 0.1 },
     flow_color = {r = 0.1, g = 0.1, b = 0.1 },
-    auto_void = true,
-    auto_void_emissions = 1.25
+    auto_void = {
+      emissions = 1.25
+    },
   },
   {
     type = "fluid",
@@ -1358,8 +1362,9 @@ data:extend({
     default_temperature = 15,
     base_color = {0.671, 0.439, 0.2},
     flow_color = {0.671, 0.439, 0.2},
-    auto_void = true,
-    auto_void_emissions = 1.5,
+    auto_void = {
+      emissions = 1.5,
+    },
   },
   {
     type = "fluid",
@@ -1418,8 +1423,9 @@ data:extend({
     default_temperature = 15,
     base_color = {r = 0.25, g = 0.25, b = 0.25},
     flow_color = {r = 0.25, g = 0.25, b = 0.25},
-    auto_void = true,
-    auto_void_emissions = 1.5,
+    auto_void = {
+      emissions = 1.5
+    },
   },
   {
     type = "fluid",
@@ -1431,8 +1437,9 @@ data:extend({
     default_temperature = 15,
     base_color = {r = 0.5, g = 0.5, b = 0.5},
     flow_color = {r = 0.5, g = 0.5, b = 0.5},
-    auto_void = true,
-    auto_void_emissions = 1.25,
+    auto_void = {
+      emissions = 1.25
+    },
   },
   {
     type = "fluid",
@@ -1571,8 +1578,9 @@ data:extend({
     default_temperature = 15,
     base_color = {r = 0.38, g = 0.49, b = 0.74},
     flow_color = {r = 0.38, g = 0.49, b = 0.74},
-    auto_void = true,
-    auto_void_emissions = 1.75,
+    auto_void = {
+      emissions = 1.75
+    },
   },
   {
     type = "fluid",
@@ -1788,8 +1796,9 @@ data:extend({
     default_temperature = 15,
     base_color = {r = 0.75, g = 0.75, b = 0.75},
     flow_color = {r = 0.75, g = 0.75, b = 0.75},
-    auto_void = true,
-    auto_void_emissions = 1.75,
+    auto_void = {
+      emissions = 1.75
+    },
   },
   {
     type = "fluid",
@@ -1801,8 +1810,9 @@ data:extend({
     default_temperature = 15,
     base_color = {r = 0.75, g = 0.75, b = 0.75},
     flow_color = {r = 0.75, g = 0.75, b = 0.75},
-    auto_void = true,
-    auto_void_emissions = 1.75,
+    auto_void = {
+      emissions = 1.75
+    },
   },
   {
     type = "fluid",
