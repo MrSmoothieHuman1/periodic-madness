@@ -342,13 +342,25 @@ local function multi_energy_source(proto)
 
 	--MARK: Entity generation
 
+	local associated_item
+	if proto.minable then
+		local minable_result = proto.minable.result
+		if minable_result and minable_result == proto.name then
+			associated_item = PM.get_prototype("item", minable_result)
+		end
+	end
+
+	local subgroup = proto.subgroup or associated_item and associated_item.subgroup
+	local order = proto.order or associated_item and associated_item.order
+
 	---@type data.OffshorePumpPrototype
 	local offshore_pump = {
 		type = "offshore-pump",
 		name = proto.name.."-energy-source-1",
 		localised_name = {"entity-name.pm-multi-energy-source", PM.locale_of(proto), "1"},
-		subgroup = proto.subgroup,
-		order = string.format("%s-%03d", proto.order, 1),
+		subgroup = subgroup,
+		order = order and string.format("%s-%03d", order, 1),
+		-- TODO: Do some icon manipulation to make a badge on the energy source entities
 		icon = proto.icon,
 		icon_size = proto.icon_size,
 		icons = proto.icons,
@@ -374,8 +386,9 @@ local function multi_energy_source(proto)
 			type = "boiler",
 			name = proto.name.."-energy-source-"..i,
 			localised_name = {"entity-name.pm-multi-energy-source", PM.locale_of(proto), tostring(i)},
-			subgroup = proto.subgroup,
-			order = string.format("%s-%03d", proto.order, i),
+			subgroup = subgroup,
+			order = order and string.format("%s-%03d", order, i),
+			-- TODO: Do some icon manipulation to make a badge on the energy source entities
 			icon = proto.icon,
 			icon_size = proto.icon_size,
 			icons = proto.icons,
