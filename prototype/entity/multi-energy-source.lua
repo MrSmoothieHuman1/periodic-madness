@@ -340,6 +340,8 @@ local function multi_energy_source(proto)
 	compount_placement_data[proto.name] = placement_info
 	local fluid = make_initial_fluid(proto.name.."-initial-energy-fluid", target_temperature[1])
 
+	--TODO: Autogenerate factoriopedia simulations to showcase multiple energy sources
+
 	--MARK: Entity generation
 
 	local associated_item
@@ -364,6 +366,7 @@ local function multi_energy_source(proto)
 		icon = proto.icon,
 		icon_size = proto.icon_size,
 		icons = proto.icons,
+		factoriopedia_simulation = proto.factoriopedia_simulation,
 		--hidden = true,
 		flags = hidden_entity_flags(),
 		energy_source = energy_sources[1],
@@ -392,6 +395,7 @@ local function multi_energy_source(proto)
 			icon = proto.icon,
 			icon_size = proto.icon_size,
 			icons = proto.icons,
+			factoriopedia_simulation = proto.factoriopedia_simulation,
 			--hidden = true,
 			flags = hidden_entity_flags(),
 			burning_cooldown = 0,
