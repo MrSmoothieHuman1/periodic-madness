@@ -95,6 +95,8 @@ local function make_initial_fluid(name, default_temperature)
 	new_fluid.name = name
 	new_fluid.localised_name = {"fluid-name.pm-initial-fake-compound-energy-fluid"}
 	new_fluid.default_temperature = default_temperature
+	new_fluid.hidden = true
+	new_fluid.factoriopedia_alternative = fake_energy_fluid.name
 	data:extend{new_fluid}
 	return name
 end
@@ -345,6 +347,8 @@ local function multi_energy_source(proto)
 		type = "offshore-pump",
 		name = proto.name.."-energy-source-1",
 		localised_name = {"entity-name.pm-multi-energy-source", PM.locale_of(proto), "1"},
+		subgroup = proto.subgroup,
+		order = string.format("%s-%03d", proto.order, 1),
 		icon = proto.icon,
 		icon_size = proto.icon_size,
 		icons = proto.icons,
@@ -370,6 +374,8 @@ local function multi_energy_source(proto)
 			type = "boiler",
 			name = proto.name.."-energy-source-"..i,
 			localised_name = {"entity-name.pm-multi-energy-source", PM.locale_of(proto), tostring(i)},
+			subgroup = proto.subgroup,
+			order = string.format("%s-%03d", proto.order, i),
 			icon = proto.icon,
 			icon_size = proto.icon_size,
 			icons = proto.icons,
