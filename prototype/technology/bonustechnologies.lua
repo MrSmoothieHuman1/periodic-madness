@@ -2197,6 +2197,46 @@ data:extend({
   },
   {
     type = "technology",
+    name = "pm-atmospheric-composition-research",
+    icon_size = 256,
+    icons = util.technology_icon_constant_productivity("__periodic-madness__/graphics/technology/atmospheric-condensation.png"),
+    effects =
+    {
+        PM.modify_recipe_productivity("pm-oxygen-gas", 0.02),
+        PM.modify_recipe_productivity("pm-advanced-oxygen-atmosphere-filtering", 0.02),
+        PM.modify_recipe_productivity("pm-chlorine", 0.02),
+        PM.modify_recipe_productivity("pm-advanced-chlorine-atmosphere-filtering", 0.02),
+        PM.modify_recipe_productivity("pm-nitrogen-gas", 0.02),
+        PM.modify_recipe_productivity("pm-advanced-nitrogen-atmosphere-filtering", 0.02),
+        PM.modify_recipe_productivity("pm-carbon-dioxide-gas", 0.02),
+        PM.modify_recipe_productivity("pm-advanced-carbon-dioxide-atmosphere-filtering", 0.02),
+        PM.modify_recipe_productivity("pm-trace-gas", 0.02),
+        PM.modify_recipe_productivity("pm-advanced-trace-gas-atmosphere-filtering", 0.02),
+    },
+    prerequisites = {"space-science-pack"},
+    max_level = "infinite",
+    unit =
+    {
+      count_formula = "500 * (1.1^L)",
+      ingredients =
+      {
+        {"automation-science-pack", 1},
+        {"logistic-science-pack", 1},
+        {"pm-advanced-advanced-transition-metal-science-pack", 1},
+        {"chemical-science-pack", 1},
+        {"pm-post-transition-metal-science-pack", 1},
+        {"pm-alkali-metal-science-pack", 1},
+        {"pm-metalloid-science-pack", 1},
+        {"pm-alkaline-earth-metal-science-pack", 1},
+        {"pm-advanced-advanced-advanced-transition-metal-science-pack", 1},
+        {"pm-noble-gas-science-pack", 1},
+        {"space-science-pack", 1}
+      },
+      time = 160
+    }
+  },
+  {
+    type = "technology",
     name = "pm-biomechanical-cortex-productivity",
     icon_size = 64,
     icons = util.technology_icon_constant_productivity("__periodic-madness__/graphics/technology/biomechanical-cortex-productivity.png"),
