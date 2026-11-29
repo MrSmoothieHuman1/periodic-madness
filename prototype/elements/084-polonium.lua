@@ -7,6 +7,13 @@ data:extend({
     icon = "__periodic-madness__/graphics/icons/ores/bismuth-210-icon.png",
     subgroup = "pm-polonium-ptm",
     order = "a",
+    custom_tooltip_fields =
+    {
+        {
+          name = {"pm-tooltips.beta-decay"},
+          value = {"", "[img=item.pm-polonium-210]", {"item-name.pm-polonium-210"}}
+        },
+    },
     stack_size = 200
   },
   {
@@ -51,7 +58,7 @@ data:extend({
     },
     subgroup = "pm-polonium-ptm",
     burnt_result = "pm-used-up-polonium-fuel-cell",
-    fuel_category = "pm-polonium",
+    fuel_categories = {"pm-polonium"},
     fuel_value = "10GJ",
     order = "e",
     stack_size = 50
@@ -71,7 +78,7 @@ data:extend({
     name = "pm-proton-beam",
     energy_required = 10,
     enabled = false,
-    category = "pm-electrolysis",
+    categories = {"pm-electrolysis"},
     subgroup = "pm-polonium-ptm",
     order = "a",
     allow_productivity = true,
@@ -81,7 +88,7 @@ data:extend({
     },
     results =
     {
-      PM.product("pm-proton-beam", 20, "fluid")
+      PM.product("pm-proton-beam", "fluid"):amount(20):done()
     }
   },
   {
@@ -89,7 +96,7 @@ data:extend({
     name = "pm-bismuth-210",
     enabled = false,
     energy_required = 10,
-    category = "pm-cyclotroning",
+    categories = {"pm-cyclotroning"},
     subgroup = "pm-polonium-ptm",
     main_product = "pm-bismuth-210",
     order = "a",
@@ -99,8 +106,8 @@ data:extend({
     },
     results =
     {
-      PM.product_range_chance("pm-bismuth-ore", 4, 15, 0.25),
-      PM.product_range_chance("pm-bismuth-210", 6, 15, 0.75)
+      PM.product("pm-bismuth-ore"):amount(4, 15):chance(0.25):done(),
+      PM.product("pm-bismuth-210"):amount(6, 15):chance(0.75):done()
     }
   },
   {
@@ -110,18 +117,19 @@ data:extend({
     icon = "__periodic-madness__/graphics/icons/recipes/bismuth-210-decay.png",
     enabled = false,
     energy_required = 15,
-    category = "pm-beta-decay",
+    categories = {"pm-beta-decay"},
     subgroup = "pm-polonium-ptm",
     order = "b",
     allow_productivity = true,
+    main_product = "pm-polonium-210",
     ingredients =
     {
       PM.ingredient("pm-bismuth-210", 5)
     },
     results =
     {
-      PM.catalyst_range("pm-polonium-210", 2, 3, 2),
-      PM.catalyst_range("pm-bismuth-210", 2, 3, 2),
+      PM.product("pm-polonium-210"):amount(2, 3):catalyst(2):done(),
+      PM.product("pm-bismuth-210"):amount(2, 3):catalyst(3):done(),
     }
   },
   {
@@ -139,7 +147,7 @@ data:extend({
     },
     results =
     {
-      PM.product("pm-polonium-fuel-cell", 2)
+      PM.product("pm-polonium-fuel-cell"):amount(2):done()
     }
   },
   {
@@ -149,7 +157,7 @@ data:extend({
     icon = "__periodic-madness__/graphics/icons/recipes/polonium-fuel-reprocessing.png",
     enabled = false,
     energy_required = 30,
-    category = "crafting-with-fluid",
+    categories = {"crafting-with-fluid"},
     subgroup = "pm-polonium-ptm",
     order = "d",
     ingredients =
@@ -158,10 +166,10 @@ data:extend({
     },
     results =
     {
-      PM.product_range("pm-empty-reactor-cell", 3, 5),
-      PM.product_range("pm-lead-ore", 1, 5),
-      PM.product_range("pm-helium-gas", 2, 5, "fluid"),
-      PM.product_chance("pm-bismuth-210", 4, 0.75)
+      PM.product("pm-empty-reactor-cell"):amount(3, 5):done(),
+      PM.product("pm-lead-ore"):amount(1, 5):done(),
+      PM.product("pm-helium-gas", "fluid"):amount(2, 5):done(),
+      PM.product("pm-bismuth-210"):amount(4):chance(0.75):done()
     }
   },
   {
@@ -169,7 +177,7 @@ data:extend({
     name = "pm-polonium-sassxolotl-enrichment",
     icon_size = 64,
     icon = "__periodic-madness__/graphics/icons/recipes/polonium-sassxolotl-enrichment.png",
-    category = "centrifuging",
+    categories = {"centrifuging"},
     subgroup = "pm-polonium-ptm",
     order = "e",
     enabled = false,
@@ -183,9 +191,9 @@ data:extend({
     },
     results =
     {
-      PM.catalyst("pm-polonium-210", 24, 20),
-      PM.catalyst("pm-bismuth-210", 1, 1),
-      PM.catalyst("pm-trace-astatine-211", 1, 1)
+      PM.product("pm-polonium-210"):amount(24):catalyst(20):done(),
+      PM.product("pm-bismuth-210"):amount(1):catalyst(1):done(),
+      PM.product("pm-trace-astatine-211"):amount(1):catalyst(1):done()
     }
   },
 
@@ -193,8 +201,6 @@ data:extend({
     type = "recipe",
     name = "pm-polonium-fuel-rod",
     enabled = false,
-    subgroup = "pm-fuel-rods",
-    order = "c",
     energy_required = 15,
     allow_productivity = true,
     ingredients = 
@@ -204,7 +210,7 @@ data:extend({
     },
     results = 
     {
-      PM.product("pm-polonium-fuel-rod", 5)
+      PM.product("pm-polonium-fuel-rod"):amount(5):done()
     }
   },
 })

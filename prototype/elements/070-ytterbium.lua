@@ -35,7 +35,13 @@ data:extend({
         type = "item",
         name = "pm-impure-ytterbium",
         icon_size = 64,
-        icon = "__periodic-madness__/graphics/icons/fluids/barium-froth.png",
+        icon = "__periodic-madness__/graphics/icons/ores/impure-ytterbium.png",
+        pictures =
+        {
+          {filename = "__periodic-madness__/graphics/icons/ores/impure-ytterbium.png", size = 64, scale = 0.5},
+          {filename = "__periodic-madness__/graphics/icons/ores/impure-ytterbium-2.png", size = 64, scale = 0.45},
+          {filename = "__periodic-madness__/graphics/icons/ores/impure-ytterbium-3.png", size = 64, scale = 0.5},
+        },
         subgroup = "pm-ytterbium-la",
         order = "e",
         stack_size = 100
@@ -56,7 +62,7 @@ data:extend({
         type = "fluid",
         name = "pm-ytterbium-solution",
         icon_size = 64,
-        icon = "__periodic-madness__/graphics/icons/fluids/barium-froth.png",
+        icon = "__periodic-madness__/graphics/icons/fluids/ytterbium-solution.png",
         subgroup = "pm-ytterbium-la",
         order = "a",
         default_temperature = 15,
@@ -80,27 +86,31 @@ data:extend({
         name = "pm-ytterbium-solution",
         enabled = false,
         energy_required = 16,
-        category = "pm-washing",
+        categories = {"pm-washing"},
         allow_productivity = true,
         main_product = "pm-ytterbium-solution",
+        crafting_machine_tint = 
+        {
+            primary = {r = 0.3, g = 0.3, b = 0.2}
+        },
         ingredients =
         {
-            PM.ingredient("pm-pure-monazite", 4),
+            PM.ingredient("pm-pure-monazite", 6),
             PM.ingredient("pm-ion-exchange-beads", 8),
             PM.ingredient("sulfuric-acid", 20, "fluid")
         },
         results =
         {
-            PM.product("pm-ytterbium-solution", 25, "fluid"),
-            PM.catalyst("pm-ion-exchange-beads", 8, 8),
+            PM.product("pm-ytterbium-solution", "fluid"):amount(25):done(),
+            PM.product("pm-ion-exchange-beads"):amount(8):catalyst(8):done(),
         }
     },
     {
         type = "recipe",
         name = "pm-ytterbium-solution-seperation",
         enabled = false,
-        energy_required = 12,
-        category = "pm-mixing",
+        energy_required = 16,
+        categories = {"pm-mixing"},
         subgroup = "pm-ytterbium-la",
         order = "b",
         allow_productivity = true,
@@ -109,20 +119,35 @@ data:extend({
         {
             PM.ingredient("pm-rubber-resin", 25, "fluid"),
             PM.ingredient("pm-pheonlic-resin", 25, "fluid"),
-            PM.ingredient("pm-ytterbium-solution", 10, "fluid")
+            PM.ingredient("pm-ytterbium-solution", 12.5, "fluid")
         },
         results =
         {
-            PM.product("pm-low-ytterbium-mixture", 6),
-            PM.product("pm-high-ytterbium-mixture", 3)
+            PM.product("pm-low-ytterbium-mixture"):amount(6):done(),
+            PM.product("pm-high-ytterbium-mixture"):amount(3):done()
         }
     },
     {
         type = "recipe",
         name = "pm-low-ytterbium-mixture-seperation",
+        icons = 
+        {
+            {
+                icon = "__periodic-madness__/graphics/icons/ores/impure-ytterbium.png",
+                icon_size = 64,
+                scale = 0.5,
+            },
+            {
+                icon = "__periodic-madness__/graphics/icons/ores/low-ytterbium-mixture.png",
+                icon_size = 64,
+                shift = {8, -8},
+                draw_background = true,
+                scale = 0.33
+            },
+        },
         enabled = false,
         energy_required = 8,
-        category = "chemistry",
+        categories = {"chemistry"},
         subgroup = "pm-ytterbium-la",
         order = "c",
         main_product = "pm-impure-ytterbium",
@@ -135,20 +160,35 @@ data:extend({
         },
         results =
         {
-            PM.product_range("pm-impure-ytterbium", 1, 3),
-            PM.product_range("pm-erbium-salts", 0, 2),
-            PM.product_range("pm-mixed-praseodymium-deposit", 0, 2),
-            PM.catalyst_chance("pm-vanadium-oxide-catalyst", 2, 0.9, 2),
-            PM.catalyst_chance("pm-catalyst-container", 2, 0.1, 2),
-            PM.catalyst("pm-cobalt-catalyst", 2, 2),
+            PM.product("pm-impure-ytterbium"):amount(1, 3):done(),
+            PM.product("pm-erbium-salts"):amount(0, 2):done(),
+            PM.product("pm-mixed-praseodymium-deposit"):amount(0, 2):done(),
+            PM.product("pm-vanadium-oxide-catalyst"):amount(2):chance(0.1, 1):catalyst(2):done(),
+            PM.product("pm-catalyst-container"):amount(2):chance(0, 0.1):catalyst(2):done(),
+            PM.product("pm-cobalt-catalyst"):amount(2):catalyst(2):done(),
         }
     },
     {
         type = "recipe",
         name = "pm-high-ytterbium-mixture-seperation",
+        icons = 
+        {
+            {
+                icon = "__periodic-madness__/graphics/icons/ores/impure-ytterbium.png",
+                icon_size = 64,
+                scale = 0.5,
+            },
+            {
+                icon = "__periodic-madness__/graphics/icons/ores/high-ytterbium-mixture.png",
+                icon_size = 64,
+                shift = {8, -8},
+                draw_background = true,
+                scale = 0.33
+            },
+        },
         enabled = false,
         energy_required = 8,
-        category = "chemistry",
+        categories = {"chemistry"},
         subgroup = "pm-ytterbium-la",
         order = "d",
         main_product = "pm-impure-ytterbium",
@@ -161,11 +201,11 @@ data:extend({
         },
         results =
         {
-            PM.product_range("pm-impure-ytterbium", 2, 6),
-            PM.product_chance("pm-europium-trioxide", 1, 0.33),
-            PM.catalyst_chance("pm-palladium-catalyst", 2, 0.9, 2),
-            PM.catalyst_chance("pm-catalyst-container", 2, 0.1, 2),
-            PM.catalyst("pm-yttrium-catalyst", 2, 2),
+            PM.product("pm-impure-ytterbium"):amount(2, 6):done(),
+            PM.product("pm-europium-trioxide"):amount(1):chance(0.33):done(),
+            PM.product("pm-palladium-catalyst"):amount(2):chance(0.1, 1):catalyst(2):done(),
+            PM.product("pm-catalyst-container"):amount(2):chance(0, 0.1):catalyst(2):done(),
+            PM.product("pm-yttrium-catalyst"):amount(2):catalyst(2):done(),
         }
     },
     {
@@ -173,20 +213,20 @@ data:extend({
         name = "pm-ytterbium-vapour",
         enabled = false,
         energy_required = 18,
-        category = "pm-moltening",
+        categories = {"pm-moltening"},
         allow_productivity = true,
         main_product = "pm-ytterbium-vapour",
         ingredients =
         {
-            PM.ingredient("pm-impure-ytterbium", 5),
+            PM.ingredient("pm-impure-ytterbium", 6),
             PM.ingredient("pm-zirconia", 4),
             PM.ingredient("pm-molten-zinc", 10, "fluid")
         },
         results =
         {
-            PM.product("pm-ytterbium-vapour", 20, "fluid"),
-            PM.catalyst("pm-zirconia", 3, 3),
-            PM.catalyst("pm-molten-zinc", 10, 10, "fluid")
+            PM.product("pm-ytterbium-vapour", "fluid"):amount(25):done(),
+            PM.product("pm-zirconia"):amount(3):catalyst(3):done(),
+            PM.product("pm-molten-zinc", "fluid"):amount(10):catalyst(10):done()
         }
     },
     {
@@ -194,7 +234,7 @@ data:extend({
         name = "pm-ytterbium-plate",
         enabled = false,
         energy_required = 9,
-        category = "pm-coldening",
+        categories = {"pm-coldening"},
         allow_productivity = true,
         main_product = "pm-ytterbium-plate",
         ingredients =
@@ -204,8 +244,8 @@ data:extend({
         },
         results =
         {
-            PM.product("pm-ytterbium-plate", 5),
-            PM.product("pm-crucible", 2)
+            PM.product("pm-ytterbium-plate"):amount(5):done(),
+            PM.product("pm-crucible"):amount(2):catalyst(2):done()
         }
     }
 })

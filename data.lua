@@ -1,7 +1,9 @@
 --THIS IS HOW YOU SPELL PERIODIC = periodic
 --since i have to write rules for myself, since im a bit of an idiot, some rules:
 --2 chunks of an ore = 1 "pure" ore
-PM = require("pennyisms.library")
+PM = require("pennyisms.library")--[[@as Pennyisms]]
+
+--require("space-age-load")
 
 require("prototype.item")
 require("prototype.fluids")
@@ -135,10 +137,21 @@ require("prototype.elements.069-thulium")
 require("prototype.elements.070-ytterbium")
 require("prototype.elements.071-lutetium")
 require("prototype.elements.001-hydrogen")
-
-require("prototype.damagetypes")
-
-require("prototype.collision-layer")
+require("prototype.elements.091-protactinium")
+require("prototype.elements.089-actinium")
+require("prototype.elements.106-seaborgium")
+require("prototype.elements.107-bohrium")
+require("prototype.elements.108-hassium")
+require("prototype.elements.109-meitnerium")
+require("prototype.elements.110-darmstadium")
+require("prototype.elements.111-roetgenium")
+require("prototype.elements.112-copernicium")
+require("prototype.elements.113-nihonium")
+require("prototype.elements.114-flevorium")
+require("prototype.elements.115-moscovium")
+require("prototype.elements.116-livermorium")
+require("prototype.elements.117-tennessine")
+require("prototype.elements.118-oganesson")
 
 require("prototype.entity")
 require("prototype.entity.reactors") -- I hope someday that the entity file will be organized into different files
@@ -155,6 +168,10 @@ require("prototype.entity.enemies")
 require("prototype.entity.pollution-limits")
 require("prototype.entity.heat-exchangers")
 require("prototype.entity.mining-drills")
+require('prototype.entity.multi-energy-source')
+require('prototype.entity.solar-collection')
+require("prototype.entity.trains")
+require("prototype.entity.accumulators")
 
 require("prototype.achievements")
 require("prototype.robots")
@@ -163,13 +180,19 @@ require("prototype.equipment")
 require("prototype.equipment-grid")
 require("prototype.virtual-signals")
 require("prototype.remnants")
+require("prototype.burnerusage")
+require("prototype.damagetypes")
+require("prototype.collision-layer")
+require("prototype.surfaceproperty")
+
 
 require("compatibility.icon-badges")
---require("compatibility.DLC.quality")
+require("compatibility.DLC.quality")
 require("compatibility.DLC.elevated-rails")
 require("compatibility.DLC.belt-stacking")
 require("compatibility.black-silicon-seas")
 require("compatibility.DiscoScience")
+
 
 local resource_autoplace = require('resource-autoplace');
 local tile_sounds = require("__base__.prototypes.tile.tile-sounds")
@@ -396,7 +419,7 @@ data:extend({
     icon = "__periodic-madness__/graphics/icons/ores/alkaline-earth-metal-icon.png",
     flags = {"placeable-neutral"},
     order = "c",
-    map_color = {r=0.753, g=0.18, b=0.1},
+    map_color = {0.925, 0.412, 0.941},
     minable =
     {
       hardness = 1,
@@ -487,7 +510,7 @@ data:extend({
     type = "autoplace-control",
     category = "resource",
     name = "pm-lanthanum-ore",
-    localised_name = {"","[entity=pm-post-transition-metals] ", {"entity-name.pm-post-transition-metals"}},
+    localised_name = {"","[entity=pm-lanthanum-ore] ", {"entity-name.pm-lanthanum-ore"}},
     richness = true,
     order = "h"
 	}--[[@as data.AutoplaceControl]],
@@ -495,10 +518,10 @@ data:extend({
     type = "resource",
     icon_size = 64,
     name = "pm-lanthanum-ore",
-    icon = "__periodic-madness__/graphics/icons/ores/post-transition-metals-icon.png",
+    icon = "__periodic-madness__/graphics/icons/ores/lanthanum-ore.png",
     flags = {"placeable-neutral"},
     order= "c",
-    map_color = {r=0.5, g=0.84, b=1},
+    map_color = {r=0.95, g=0.95, b=0.95},
     minable =
     {
       hardness = 1,
@@ -514,6 +537,61 @@ data:extend({
     autoplace = resource_autoplace.resource_autoplace_settings
     {
       name = "pm-lanthanum-ore",
+      order = "c",
+      base_density = 12,
+      base_spots_per_km2 = 1,
+      regular_rq_factor_multiplier = 1.2,
+      starting_rq_factor_multiplier = 1.7,
+      has_starting_area_placement = false,
+      additional_richness = 1500
+    },
+
+    stage_counts = {1000000, 40000, 24000, 20000, 12000, 10000, 7000, 3000},
+
+    stages =
+    {
+      sheet =
+      {
+        filename = "__periodic-madness__/graphics/entities/ores/lanthanum-ore.png",
+        priority = "extra-high",
+        size = 128,
+        frame_count = 8,
+        variation_count = 8,
+        scale = 0.5
+      }
+    },
+  }--[[@as data.ResourceEntityPrototype]],
+  {
+    type = "autoplace-control",
+    category = "resource",
+    name = "pm-actinium-ore",
+    localised_name = {"","[entity=pm-actinium-ore] ", {"entity-name.pm-actinium-ore"}},
+    richness = true,
+    order = "h"
+	}--[[@as data.AutoplaceControl]],
+	{
+    type = "resource",
+    icon_size = 64,
+    name = "pm-actinium-ore",
+    icon = "__periodic-madness__/graphics/icons/ores/lanthanum-ore.png",
+    flags = {"placeable-neutral"},
+    order= "c",
+    map_color = {r=0.15, g=0.15, b=0.15},
+    minable =
+    {
+      hardness = 1,
+      mining_particle = "copper-ore-particle",
+      mining_time = 2,
+      fluid_amount = 25,
+      required_fluid = "pm-drilling-fluid",
+      result = "pm-actinium-ore"
+    },
+    collision_box = {{-0.1, -0.1}, {0.1, 0.1}},
+    selection_box = {{-0.5, -0.5}, {0.5, 0.5}},
+
+    autoplace = resource_autoplace.resource_autoplace_settings
+    {
+      name = "pm-actinium-ore",
       order = "c",
       base_density = 12,
       base_spots_per_km2 = 1,
@@ -622,7 +700,7 @@ data:extend({
           name = "pm-mixed-noble-gas",
           amount_min = 10,
           amount_max = 10,
-          probability = 1
+          independent_probability = 1
         }
       }
     },
@@ -727,7 +805,7 @@ AcidPlant.crafting_categories = {"pm-acids"}
 AcidPlant.minable = {mining_time = 0.1, result = "pm-acid-plant"}
 AcidPlant.module_slots = 3
 AcidPlant.icon = "__periodic-madness__/graphics/icons/buildings/acid-plant.png"
-AcidPlant.graphics_set.animation = make_4way_animation_from_spritesheet({ layers =
+AcidPlant.graphics_set--[[@cast -?]].animation = make_4way_animation_from_spritesheet({ layers =
 {
   {
     filename = "__periodic-madness__/graphics/entities/buildings/acid-plant/acid-plant.png",
@@ -748,7 +826,7 @@ AcidPlant.graphics_set.animation = make_4way_animation_from_spritesheet({ layers
     draw_as_shadow = true,
     scale = 0.5
   }
-}})
+}})--[[@as data.Animation4Way]]
 
 data:extend{(AcidPlant)}
 
@@ -757,24 +835,31 @@ if data.raw["utility-constants"].default.select_slot_row_count == 10 then
   data.raw["utility-constants"].default.select_group_row_count = 7
 end
 
-data.raw.planet.nauvis.map_gen_settings.autoplace_controls["pm-nickel-chunks"] = {}
-data.raw.planet.nauvis.map_gen_settings.autoplace_settings.entity.settings["pm-nickel-chunks"] = {}
-data.raw.planet.nauvis.map_gen_settings.autoplace_controls["pm-zinc-chunks"] = {}
-data.raw.planet.nauvis.map_gen_settings.autoplace_settings.entity.settings["pm-zinc-chunks"] = {}
-data.raw.planet.nauvis.map_gen_settings.autoplace_controls["pm-transition-metals"] = {}
-data.raw.planet.nauvis.map_gen_settings.autoplace_settings.entity.settings["pm-transition-metals"] = {}
-data.raw.planet.nauvis.map_gen_settings.autoplace_controls["pm-post-transition-metals"] = {}
-data.raw.planet.nauvis.map_gen_settings.autoplace_settings.entity.settings["pm-post-transition-metals"] = {}
-data.raw.planet.nauvis.map_gen_settings.autoplace_controls["pm-metalloids"] = {}
-data.raw.planet.nauvis.map_gen_settings.autoplace_settings.entity.settings["pm-metalloids"] = {}
-data.raw.planet.nauvis.map_gen_settings.autoplace_controls["pm-alkali-metals"] = {}
-data.raw.planet.nauvis.map_gen_settings.autoplace_settings.entity.settings["pm-alkali-metals"] = {}
-data.raw.planet.nauvis.map_gen_settings.autoplace_controls["pm-alkaline-earth-metals"] = {}
-data.raw.planet.nauvis.map_gen_settings.autoplace_settings.entity.settings["pm-alkaline-earth-metals"] = {}
-data.raw.planet.nauvis.map_gen_settings.autoplace_controls["pm-mixed-noble-gas"] = {}
-data.raw.planet.nauvis.map_gen_settings.autoplace_settings.entity.settings["pm-mixed-noble-gas"] = {}
-data.raw.planet.nauvis.map_gen_settings.autoplace_controls["pm-lanthanum-ore"] = {}
-data.raw.planet.nauvis.map_gen_settings.autoplace_settings.entity.settings["pm-lanthanum-ore"] = {}
+local map_gen_setting = data.raw["planet"]["nauvis"].map_gen_settings
+---@cast map_gen_setting -?
+local nauvis_controls = map_gen_setting.autoplace_controls
+local nauvis_entity_settings = map_gen_setting.autoplace_settings--[[@cast -?]].entity.settings
+---@cast nauvis_controls -?
+---@cast nauvis_entity_settings -?
+
+nauvis_controls["pm-nickel-chunks"] = {}
+nauvis_entity_settings["pm-nickel-chunks"] = {}
+nauvis_controls["pm-zinc-chunks"] = {}
+nauvis_entity_settings["pm-zinc-chunks"] = {}
+nauvis_controls["pm-transition-metals"] = {}
+nauvis_entity_settings["pm-transition-metals"] = {}
+nauvis_controls["pm-post-transition-metals"] = {}
+nauvis_entity_settings["pm-post-transition-metals"] = {}
+nauvis_controls["pm-metalloids"] = {}
+nauvis_entity_settings["pm-metalloids"] = {}
+nauvis_controls["pm-alkali-metals"] = {}
+nauvis_entity_settings["pm-alkali-metals"] = {}
+nauvis_controls["pm-alkaline-earth-metals"] = {}
+nauvis_entity_settings["pm-alkaline-earth-metals"] = {}
+nauvis_controls["pm-mixed-noble-gas"] = {}
+nauvis_entity_settings["pm-mixed-noble-gas"] = {}
+nauvis_controls["pm-lanthanum-ore"] = {}
+nauvis_entity_settings["pm-lanthanum-ore"] = {}
 
 data.raw["resource"]["iron-ore"].icon = "__periodic-madness__/graphics/icons/ores/iron-chunks.png"
 data.raw["resource"]["copper-ore"].icon = "__periodic-madness__/graphics/icons/ores/copper-chunks.png"
@@ -807,21 +892,29 @@ local lithium_speed_setting = ({
 })[settings.startup["pm-lithium-robot-speed-multiplier"].value]
 data.raw["construction-robot"]["pm-lithium-construction-robot"].speed = lithium_speed_setting
 data.raw["logistic-robot"]["pm-lithium-logistic-robot"].speed = lithium_speed_setting
+data.raw["construction-robot"]["pm-selenium-construction-robot"].speed = 0.04 + lithium_speed_setting
+data.raw["logistic-robot"]["pm-selenium-logistic-robot"].speed = 0.04 + lithium_speed_setting
 
 --MARK: Building modules
-data.raw["assembling-machine"]["pm-circuit-megassembler"].module_slots = data.raw["assembling-machine"]["pm-circuit-megassembler"].module_slots + settings.startup["pm-building-module-extra-slots"].value
-data.raw["assembling-machine"]["pm-circuit-megassembler-MK2"].module_slots = data.raw["assembling-machine"]["pm-circuit-megassembler-MK2"].module_slots + settings.startup["pm-building-module-extra-slots"].value
+data.raw["assembling-machine"]["pm-circuit-megassembler"].module_slots = data.raw["assembling-machine"]["pm-circuit-megassembler"].module_slots--[[@cast -?]] + settings.startup["pm-building-module-extra-slots"].value
+data.raw["assembling-machine"]["pm-circuit-megassembler-MK2"].module_slots = data.raw["assembling-machine"]["pm-circuit-megassembler-MK2"].module_slots--[[@cast -?]] + settings.startup["pm-building-module-extra-slots"].value
 
-table.insert(data.raw["character"]["character"].crafting_categories, "pm-circuitry")
+table.insert(data.raw["character"]["character"].crafting_categories--[[@cast -?]], "pm-circuitry")
 
 --MARK: Colourblind circuits
 if settings.startup["pm-circuit-colourblind-friendly-icons"].value == true then
-  data.raw["item"]["electronic-circuit"].icon = "__periodic-madness__/graphics/icons/new-electronic-circuit.png"
-  data.raw["item"]["pm-fluid-circuit"].icon = "__periodic-madness__/graphics/icons/new-fluid-circuit.png"
-  data.raw["item"]["processing-unit"].icon = "__periodic-madness__/graphics/icons/new-processing-unit.png"
+  data.raw["item"]["pm-electronic-breadboard"].icon = "__periodic-madness__/graphics/icons/settings/colourblind-electronic-circuit-breadboard.png"
+  data.raw["item"]["electronic-circuit"].icon = "__periodic-madness__/graphics/icons/settings/colourblind-electronic-circuit.png"
+  data.raw["item"]["pm-fluid-breadboard"].icon = "__periodic-madness__/graphics/icons/settings/colourblind-fluid-circuit-breadboard.png"
+  data.raw["item"]["pm-fluid-circuit"].icon = "__periodic-madness__/graphics/icons/settings/colourblind-fluid-circuit.png"
+  data.raw["item"]["pm-advanced-processing-breadboard"].icon = "__periodic-madness__/graphics/icons/settings/colourblind-advanced-processing-unit-breadboard.png"
+  data.raw["item"]["pm-advanced-processing-unit"].icon = "__periodic-madness__/graphics/icons/settings/colourblind-advanced-processing-unit.png"
+  data.raw["item"]["pm-electronic-integrated-circuits"].icon = "__periodic-madness__/graphics/icons/settings/colourblind-basic-integrated-circuits.png"
+  data.raw["item"]["pm-fluid-integrated-circuits"].icon = "__periodic-madness__/graphics/icons/settings/colourblind-fluid-integrated-circuits.png"
+  data.raw["item"]["pm-advanced-processing-integrated-circuits"].icon = "__periodic-madness__/graphics/icons/settings/colourblind-advanced-processing-integrated-circuits.png"
 end
 
---changes centrifuge to be tintable - credit to NullPointerExempt's mod for this
+--[[changes centrifuge to be tintable - credit to NullPointerExempt's mod for this
 local set = data.raw["assembling-machine"]["centrifuge"].graphics_set
 set.default_recipe_tint = {primary = {0.2, 0.2, 0.2}}
 
@@ -831,4 +924,4 @@ set.working_visualisations[2].apply_recipe_tint = "primary"
 local layers = set.working_visualisations[2].animation.layers
 layers[1].filename = "__periodic-madness__/graphics/entities/buildings/centrifuge/centrifuge-C-light.png"
 layers[2].filename = "__periodic-madness__/graphics/entities/buildings/centrifuge/centrifuge-B-light.png"
-layers[3].filename = "__periodic-madness__/graphics/entities/buildings/centrifuge/centrifuge-A-light.png"
+layers[3].filename = "__periodic-madness__/graphics/entities/buildings/centrifuge/centrifuge-A-light.png"--]]

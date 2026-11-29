@@ -39,7 +39,7 @@ data:extend({
     },
     results = 
     {
-        PM.product("pm-krypton-air-filter", 2)
+        PM.product("pm-krypton-air-filter"):amount(2):done()
     }
   },
   {
@@ -47,7 +47,7 @@ data:extend({
     name = "pm-krypton-gas",
     enabled = false,
     energy_required = 2,
-    category = "pm-atmospheric-condensing",
+    categories = {"pm-atmospheric-condensing"},
     main_product = "pm-krypton-gas",
     ingredients =
     {
@@ -56,9 +56,9 @@ data:extend({
     },
     results = 
     {
-        PM.product("pm-krypton-gas", 10, "fluid"),
-        PM.product_chance("pm-trace-gas", 15, 0.5, "fluid"),
-        PM.catalyst_chance("pm-krypton-air-filter", 1, 0.5, 1)
+        PM.product("pm-krypton-gas", "fluid"):amount(10):done(),
+        PM.product("pm-trace-gas", "fluid"):amount(15):chance(0.5):done(),
+        PM.product("pm-krypton-air-filter"):amount(1):chance(0.5):catalyst(1):done()
     }
   },
 {
@@ -79,7 +79,7 @@ data:extend({
     },
     enabled = false,
     energy_required = 4,
-    category = "pm-atmospheric-condensing",
+    categories = {"pm-atmospheric-condensing"},
     subgroup = "pm-krypton-nb",
     order = "c",
     main_product = "pm-industrial-noble-gas",
@@ -90,9 +90,9 @@ data:extend({
     },
     results = 
     {
-        PM.product("pm-industrial-noble-gas", 5, "fluid"),
-        PM.product_chance("pm-nickel-tungsten-catalyst", 2, 0.85),
-        PM.product_chance("pm-catalyst-container", 2, 0.15)
+        PM.product("pm-industrial-noble-gas", "fluid"):amount(5):done(),
+        PM.product("pm-nickel-tungsten-catalyst"):amount(2):chance(0.15, 1):done(),
+        PM.product("pm-catalyst-container"):amount(2):chance(0, 0.15):done()
     }
 },
 {
@@ -111,7 +111,7 @@ data:extend({
         scale = 0.4
       },
     },
-  category = "pm-atmospheric-condensing",
+  categories = {"pm-atmospheric-condensing"},
   subgroup = "pm-krypton-nb",
   order = "x",
   enabled = false,

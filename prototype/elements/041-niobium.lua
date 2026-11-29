@@ -48,7 +48,7 @@ data:extend({
         name = "pm-niobite-oxide",
         enabled = false,
         energy_required = 6,
-        category = "chemistry",
+        categories = {"chemistry"},
         subgroup = "pm-niobium-tm",
         order = "a",
         main_product = "pm-niobite-oxide",
@@ -60,9 +60,9 @@ data:extend({
         },
         results = 
         {
-            PM.product("pm-niobite-oxide", 5),
-            PM.catalyst_chance("pm-catalyst-container", 2, 0.2, 1),
-            PM.catalyst_chance("pm-palladium-catalyst", 2, 0.8, 1)
+            PM.product("pm-niobite-oxide"):amount(5):done(),
+            PM.product("pm-catalyst-container"):amount(2):chance(0, 0.2):catalyst(1):done(),
+            PM.product("pm-palladium-catalyst"):amount(2):chance(0.2, 1):catalyst(1):done()
         }
     },
     {
@@ -70,7 +70,7 @@ data:extend({
         name = "pm-niobium-ore",
         enabled = false,
         energy_required = 18,
-        category = "pm-moltening",
+        categories = {"pm-moltening"},
         subgroup = "pm-niobium-tm",
         order = "b",
         main_product = "pm-niobium-ore",
@@ -83,8 +83,8 @@ data:extend({
         },
         results = 
         {
-            PM.product("pm-niobium-ore", 3),
-            PM.product_chance("pm-tantalum-ore", 3, 0.5)
+            PM.product("pm-niobium-ore"):amount(3):done(),
+            PM.product("pm-tantalum-ore"):amount(3):chance(0.5):done()
         }
     },
     {
@@ -92,7 +92,7 @@ data:extend({
         name = "pm-niobium-plate",
         enabled = false,
         energy_required = 6.4,
-        category = "smelting",
+        categories = {"smelting"},
         subgroup = "pm-niobium-tm",
         order = "c",
         allow_productivity = true,
@@ -102,7 +102,7 @@ data:extend({
         },
         results = 
         {
-            PM.product("pm-niobium-plate", 1)
+            PM.product("pm-niobium-plate"):amount(1):done()
         }
     },
 
@@ -115,7 +115,7 @@ data:extend({
         },
         enabled = false,
         energy_required = 5,
-        category = "pm-mixing",
+        categories = {"pm-mixing"},
         subgroup = "pm-niobium-tm",
         order = "d",
         ingredients =
@@ -127,7 +127,7 @@ data:extend({
         },
         results =
         {
-          PM.product("pm-tantalite-waste-water", 7.5, "fluid")
+          PM.product("pm-tantalite-waste-water", "fluid"):amount(7.5):done()
         }
     },
     {
@@ -139,7 +139,7 @@ data:extend({
         {
             primary = {0.345, 0.416, 0.522}
         },
-        category = "pm-mixing",
+        categories = {"pm-mixing"},
         subgroup = "pm-niobium-tm",
         order = "e",
         enabled = false,
@@ -151,8 +151,8 @@ data:extend({
         },
         results =
         {
-          PM.product_chance("pm-tantalite-waste-water", 7.5, 0.75,"fluid"),
-          PM.product_chance("water", 10, 0.25, "fluid")
+          PM.product("pm-tantalite-waste-water", "fluid"):amount(7.5):chance(0.75):done(),
+          PM.product("water", "fluid"):amount(10):chance(0.25):done()
         }
     },
 })

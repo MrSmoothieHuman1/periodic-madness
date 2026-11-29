@@ -114,7 +114,7 @@ data:extend({
         name = "pm-trace-lutetium",
         enabled = false,
         energy_required = 8,
-        category = "pm-acids",
+        categories = {"pm-acids"},
         allow_productivity = true,
         ingredients =
         {
@@ -124,14 +124,15 @@ data:extend({
         },
         results =
         {
-            PM.product_range("pm-trace-lutetium", 2, 5)
+            PM.product("pm-trace-lutetium"):amount(2, 5):done()
         }
     },
     {
         type = "recipe",
         name = "pm-lutetium-powder",
         enabled = false,
-        energy_required = 8,
+        energy_required = 12,
+        categories = {"pm-crushing"},
         allow_productivity = true,
         ingredients =
         {
@@ -139,7 +140,7 @@ data:extend({
         },
         results =
         {
-            PM.product("pm-lutetium-powder", 1)
+            PM.product("pm-lutetium-powder"):amount(1):done()
         }
     },
     {
@@ -147,16 +148,16 @@ data:extend({
         name = "pm-lutetium-salts",
         enabled = false,
         energy_required = 16,
-        category = "pm-electrolysis",
+        categories = {"pm-electrolysis"},
         ingredients =
         {
-            PM.ingredient("pm-lutetium-powder", 2),
+            PM.ingredient("pm-lutetium-powder", 3),
             PM.ingredient("pm-hydrogen-gas", 20, "fluid"),
             PM.ingredient("pm-patina", 6)
         },
         results =
         {
-            PM.product("pm-lutetium-salts", 4),
+            PM.product("pm-lutetium-salts"):amount(4):done(),
         }
     },
     {
@@ -164,7 +165,7 @@ data:extend({
         name = "pm-lutetium-salt-seperation",
         enabled = false,
         energy_required = 12,
-        category = "chemistry",
+        categories = {"chemistry"},
         subgroup = "pm-lutetium-la",
         order = "c",
         main_product = "pm-low-lutetium-mixture",
@@ -176,16 +177,31 @@ data:extend({
         },
         results =
         {
-            PM.product("pm-low-lutetium-mixture", 3),
-            PM.product_range("pm-high-lutetium-mixture", 1, 2)
+            PM.product("pm-low-lutetium-mixture"):amount(3):done(),
+            PM.product("pm-high-lutetium-mixture"):amount(1, 2):done()
         }
     },
     {
         type = "recipe",
         name = "pm-low-lutetium-mixture-seperation",
+        icons = 
+        {
+            {
+                icon = "__periodic-madness__/graphics/icons/ores/lutetium-chloride.png",
+                icon_size = 64,
+                scale = 0.5,
+            },
+            {
+                icon = "__periodic-madness__/graphics/icons/ores/low-lutetium-mixture.png",
+                icon_size = 64,
+                shift = {8, -8},
+                draw_background = true,
+                scale = 0.33
+            },
+        },
         enabled = false,
         energy_required = 12,
-        category = "pm-washing",
+        categories = {"pm-washing"},
         subgrouo = "pm-lutetium-la",
         order = "d",
         allow_productivity = true,
@@ -198,18 +214,33 @@ data:extend({
         },
         results =
         {
-            PM.catalyst("pm-beryllium-plate", 2, 2),
-            PM.product("pm-lutetium-chloride", 2),
-            PM.catalyst("pm-rubber-resin", 12.5, 12.5, "fluid"),
-            PM.catalyst("pm-pheonlic-resin", 12.5, 12.5, "fluid")
+            PM.product("pm-beryllium-plate"):amount(2):catalyst(2):done(),
+            PM.product("pm-lutetium-chloride"):amount(2):done(),
+            PM.product("pm-rubber-resin", "fluid"):amount(6):catalyst(6):done(),
+            PM.product("pm-pheonlic-resin", "fluid"):amount(6):catalyst(6):done()
         }
     },
     {
         type = "recipe",
         name = "pm-high-lutetium-mixture-seperation",
+        icons = 
+        {
+            {
+                icon = "__periodic-madness__/graphics/icons/ores/lutetium-chloride.png",
+                icon_size = 64,
+                scale = 0.5,
+            },
+            {
+                icon = "__periodic-madness__/graphics/icons/ores/high-lutetium-mixture.png",
+                icon_size = 64,
+                shift = {8, -8},
+                draw_background = true,
+                scale = 0.33
+            },
+        },
         enabled = false,
         energy_required = 12,
-        category = "pm-washing",
+        categories = {"pm-washing"},
         subgrouo = "pm-lutetium-la",
         order = "da",
         allow_productivity = true,
@@ -222,10 +253,10 @@ data:extend({
         },
         results =
         {
-            PM.catalyst("pm-magnesium-plate", 2, 2),
-            PM.product("pm-lutetium-chloride", 3),
-            PM.catalyst("pm-rubber-resin", 12.5, 12.5, "fluid"),
-            PM.catalyst("pm-pheonlic-resin", 12.5, 12.5, "fluid")
+            PM.product("pm-magnesium-plate"):amount(2):catalyst(2):done(),
+            PM.product("pm-lutetium-chloride"):amount(3):done(),
+            PM.product("pm-rubber-resin", "fluid"):amount(6):catalyst(6):done(),
+            PM.product("pm-pheonlic-resin", "fluid"):amount(6):catalyst(6):done()
         }
     },
     {
@@ -233,7 +264,7 @@ data:extend({
         name = "pm-lutetium",
         enabled = false,
         energy_required = 24,
-        category = "pm-electrolysis",
+        categories = {"pm-electrolysis"},
         allow_productivity = true,
         main_product = "pm-lutetium",
         ingredients =
@@ -243,8 +274,8 @@ data:extend({
         },
         results =
         {
-            PM.catalyst("pm-calcium-ore", 2, 2),
-            PM.product("pm-lutetium", 2)
+            PM.product("pm-calcium-ore"):amount(2):catalyst(2):done(),
+            PM.product("pm-lutetium"):amount(2):done()
         }
     }
 })

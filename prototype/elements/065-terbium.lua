@@ -99,17 +99,54 @@ data:extend({
         name = "pm-terbium-salts",
         enabled = false,
         energy_required = 12,
-        category = "pm-acids",
+        categories = {"pm-acids"},
         allow_productivity = true,
         ingredients =
         {
-            PM.ingredient("pm-pure-monazite", 4),
+            PM.ingredient("pm-pure-monazite", 6),
             PM.ingredient("pm-ammonium-chloride", 3),
-            PM.ingredient("pm-nitrogen-gas", 20, "fluid")
+            PM.ingredient("pm-nitrogen-gas", 30, "fluid")
         },
         results =
         {
-            PM.product("pm-terbium-salts", 8)
+            PM.product("pm-terbium-salts"):amount(10):done()
+        }
+    },
+    {
+        type = "recipe",
+        name = "pm-liquid-nitrogen-terbium-salts",
+        icons =
+        {
+          {
+            icon = "__periodic-madness__/graphics/icons/ores/terbium-salts.png",
+            icon_size = 64,
+          },
+          {
+            icon = "__periodic-madness__/graphics/icons/fluids/liquid-nitrogen.png",
+            icon_size = 64,
+            shift = {8, -8},
+            scale = 0.33
+          },
+        },
+        enabled = false,
+        energy_required = 8,
+        categories = {"pm-acids"},
+        subgroup = "pm-terbium-la",
+        order = "ba",
+        allow_productivity = true,
+        ingredients =
+        {
+            PM.ingredient("pm-pure-monazite", 6),
+            PM.ingredient("pm-ammonium-chloride", 3),
+            PM.ingredient("pm-liquid-nitrogen", 1, "fluid")
+        },
+        results =
+        {
+            PM.product("pm-terbium-salts"):amount(10):done(),
+            PM.product("pm-terbium-chloride"):amount(1):chance(0, 0.25):done(),
+            PM.product("pm-terbium-bromide"):amount(1):chance(0.25, 0.5):done(),
+            PM.product("pm-terbium-hydride"):amount(1):chance(0.5, 0.75):done(),
+            PM.product("pm-terbium-sulfate"):amount(1):chance(0.75, 1):done()
         }
     },
     {
@@ -117,28 +154,43 @@ data:extend({
         name = "pm-terbium-salt-seperation",
         enabled = false,
         energy_required = 8,
-        category = "centrifuging",
+        categories = {"centrifuging"},
         subgroup = "pm-terbium-la",
         order = "b",
         main_product = "pm-terbium-chloride",
         ingredients =
         {
-            PM.product("pm-terbium-salts", 8),
+            PM.product("pm-terbium-salts"):amount(8):done(),
         },
         results =
         {
-            PM.product_range("pm-terbium-chloride", 1, 3),
-            PM.product_range("pm-terbium-bromide", 1, 3),
-            PM.product_range("pm-terbium-hydride", 1, 3),
-            PM.product_range("pm-terbium-sulfate", 1, 3)
+            PM.product("pm-terbium-chloride"):amount(1, 3):done(),
+            PM.product("pm-terbium-bromide"):amount(1, 3):done(),
+            PM.product("pm-terbium-hydride"):amount(1, 3):done(),
+            PM.product("pm-terbium-sulfate"):amount(1, 3):done()
         }
     },
     {
         type = "recipe",
         name = "pm-terbium-chloride-to-impure-terbium",
+        icons = 
+        {
+            {
+                icon = "__periodic-madness__/graphics/icons/ores/impure-terbium.png",
+                icon_size = 64,
+                scale = 0.5,
+            },
+            {
+                icon = "__periodic-madness__/graphics/icons/ores/terbium-chloride.png",
+                icon_size = 64,
+                shift = {8, -8},
+                draw_background = true,
+                scale = 0.33
+            },
+        },
         enabled = false,
         energy_required = 10,
-        category = "chemistry",
+        categories = {"chemistry"},
         subgroup = "pm-terbium-la",
         order = "c",
         allow_productivity = true,
@@ -150,16 +202,31 @@ data:extend({
         },
         results =
         {
-            PM.product("pm-impure-terbium", 3),
-            PM.product_range("pm-chlorine", 2.5, 5, "fluid")
+            PM.product("pm-impure-terbium"):amount(3):done(),
+            PM.product("pm-chlorine", "fluid"):amount(2.5, 5):done()
         }
     },
     {
         type = "recipe",
         name = "pm-terbium-bromide-to-impure-terbium",
+        icons = 
+        {
+            {
+                icon = "__periodic-madness__/graphics/icons/ores/impure-terbium.png",
+                icon_size = 64,
+                scale = 0.5,
+            },
+            {
+                icon = "__periodic-madness__/graphics/icons/ores/terbium-bromide.png",
+                icon_size = 64,
+                shift = {8, -8},
+                draw_background = true,
+                scale = 0.33
+            },
+        },
         enabled = false,
         energy_required = 10,
-        category = "chemistry",
+        categories = {"chemistry"},
         subgroup = "pm-terbium-la",
         order = "d",
         allow_productivity = true,
@@ -171,16 +238,31 @@ data:extend({
         },
         results =
         {
-            PM.product("pm-impure-terbium", 3),
-            PM.product_range("pm-boron", 2.5, 5, "fluid")
+            PM.product("pm-impure-terbium"):amount(3):done(),
+            PM.product("pm-boron", "fluid"):amount(2.5, 5):done()
         }
     },
     {
         type = "recipe",
         name = "pm-terbium-hydride-to-impure-terbium",
+        icons = 
+        {
+            {
+                icon = "__periodic-madness__/graphics/icons/ores/impure-terbium.png",
+                icon_size = 64,
+                scale = 0.5,
+            },
+            {
+                icon = "__periodic-madness__/graphics/icons/ores/terbium-hydride.png",
+                icon_size = 64,
+                shift = {8, -8},
+                draw_background = true,
+                scale = 0.33
+            },
+        },
         enabled = false,
         energy_required = 10,
-        category = "chemistry",
+        categories = {"chemistry"},
         subgroup = "pm-terbium-la",
         order = "e",
         allow_productivity = true,
@@ -192,16 +274,31 @@ data:extend({
         },
         results =
         {
-            PM.product("pm-impure-terbium", 3),
-            PM.product_range("pm-hydrogen-gas", 2.5, 5, "fluid")
+            PM.product("pm-impure-terbium"):amount(3):done(),
+            PM.product("pm-hydrogen-gas", "fluid"):amount(2.5, 5):done()
         }
     },
     {
         type = "recipe",
         name = "pm-terbium-sulfate-to-impure-terbium",
+        icons = 
+        {
+            {
+                icon = "__periodic-madness__/graphics/icons/ores/impure-terbium.png",
+                icon_size = 64,
+                scale = 0.5,
+            },
+            {
+                icon = "__periodic-madness__/graphics/icons/ores/terbium-sulfate.png",
+                icon_size = 64,
+                shift = {8, -8},
+                draw_background = true,
+                scale = 0.33
+            },
+        },
         enabled = false,
         energy_required = 10,
-        category = "chemistry",
+        categories = {"chemistry"},
         subgroup = "pm-terbium-la",
         order = "d",
         allow_productivity = true,
@@ -213,8 +310,8 @@ data:extend({
         },
         results =
         {
-            PM.product("pm-impure-terbium", 3),
-            PM.product_range("pm-sulfur-dioxide", 2.5, 5, "fluid")
+            PM.product("pm-impure-terbium"):amount(3):done(),
+            PM.product("pm-sulfur-dioxide", "fluid"):amount(2.5, 5):done()
         }
     },
     {
@@ -222,16 +319,16 @@ data:extend({
         name = "pm-terbium-fluoride",
         enabled = false,
         energy_required = 7.5,
-        category = "pm-washing",
+        categories = {"pm-washing"},
         ingredients =
         {
-            PM.ingredient("pm-impure-terbium", 4),
-            PM.ingredient("pm-ion-exchange-beads", 5),
-            PM.ingredient("pm-flourine", 4)
+            PM.ingredient("pm-impure-terbium", 5),
+            PM.ingredient("pm-ion-exchange-beads", 3),
+            PM.ingredient("pm-flourine", 5)
         },
         results =
         {
-            PM.product("pm-terbium-fluoride", 6),
+            PM.product("pm-terbium-fluoride"):amount(8):done(),
         }
     },
     {
@@ -239,17 +336,17 @@ data:extend({
         name = "pm-terbium",
         enabled = false,
         energy_required = 15,
-        category = "pm-moltening",
+        categories = {"pm-moltening"},
         main_product = "pm-terbium",
         ingredients =
         {
-            PM.ingredient("pm-terbium-fluoride", 12),
+            PM.ingredient("pm-terbium-fluoride", 14),
             PM.ingredient("pm-calcium-ore", 3)
         },
         results = 
         {
-            PM.product("pm-terbium", 12),
-            PM.catalyst_range("pm-flourine", 6, 8, 7)
+            PM.product("pm-terbium"):amount(12):done(),
+            PM.product("pm-flourine"):amount(6, 8):catalyst(7):done()
         }
     }
 })

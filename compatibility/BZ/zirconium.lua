@@ -31,9 +31,9 @@ data.raw["item"]["zirconium-plate"].order = "g"
 data.raw["technology"]["pm-zirconium-processing"] = nil
 data.raw["technology"]["cermet"].unit.ingredients =
 {
-  PM.ingredient("automation-science-pack", 1),
-  PM.ingredient("logistic-science-pack", 1),
-  PM.ingredient("pm-advanced-advanced-transition-metal-science-pack", 1),
+  {"automation-science-pack", 1},
+  {"logistic-science-pack", 1},
+  {"pm-advanced-advanced-transition-metal-science-pack", 1},
 }
 data.raw["technology"]["zirconia-processing"].icon_size = 256
 data.raw["technology"]["zirconia-processing"].icon = "__periodic-madness__/graphics/technology/zirconium-processing.png"
@@ -107,12 +107,12 @@ data.raw["recipe"]["pm-electrolysis-plant-2"].ingredients =
 
 data.raw["simple-entity"]["rock-huge"].minable.results =
 {
-  PM.product_range("stone", 24, 50),
-  PM.product_range("coal",  24, 50)
+  PM.product("stone"):amount(24, 50):done(),
+  PM.product("coal"):amount(24, 50):done()
 }
 data.raw["simple-entity"]["rock-big"].minable.results =
 {
-  PM.product("stone", 20)
+  PM.product("stone"):amount(20):done()
 }
 data.raw["simple-entity"]["rock-big"].loot =
 {
@@ -120,7 +120,7 @@ data.raw["simple-entity"]["rock-big"].loot =
 }
 data.raw["simple-entity"]["sand-rock-big"].minable.results =
 {
-  PM.product_range("stone", 19, 25)
+  PM.product("stone"):amount(19, 25):done()
 }
 data.raw["simple-entity"]["sand-rock-big"].loot =
 {
@@ -130,8 +130,8 @@ data.raw["simple-entity"]["sand-rock-big"].loot =
 -- for _, entity in pairs(data.raw["simple-entity"]) do
 --   entity.minable.results =
 --   {
---     PM.product_range("stone", 24, 50),
---     PM.product_range("coal",  24, 50)
+--     PM.product("stone"):amount(24, 50):done(),
+--     PM.product("coal"):amount(24, 50):done()
 --   }
 -- end
 
@@ -142,8 +142,8 @@ end
 if mods["bzaluminum"] then
   data.raw["technology"]["aerospace-alloys"].unit.ingredients =
   {
-    PM.ingredient("automation-science-pack", 1),
-    PM.ingredient("logistic-science-pack", 1),
-    PM.ingredient("pm-advanced-advanced-transition-metal-science-pack", 1),
+    {"automation-science-pack", 1},
+    {"logistic-science-pack", 1},
+    {"pm-advanced-advanced-transition-metal-science-pack", 1},
   }
 end

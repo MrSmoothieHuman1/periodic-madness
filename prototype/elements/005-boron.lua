@@ -59,7 +59,7 @@ data:extend({
     default_temperature = 15,
     gas_temperature = 15,
     base_color = {0.871, 0.686, 0.349},
-    flow_color = {0.871, 0.686, 0.349},
+    flow_color = {0.751, 0.556, 0.249},
   },
   {
     type = "fluid",
@@ -79,7 +79,7 @@ data:extend({
     name = "pm-sassolite",
     enabled = false,
     energy_required = 10,
-    category = "pm-evaporation",
+    categories = {"pm-evaporation"},
     subgroup = "pm-boron-mt",
     order = "a",
     main_product = "pm-sassolite",
@@ -91,8 +91,8 @@ data:extend({
     },
     results =
     {
-      PM.product_range("pm-sassolite", 2, 5),
-      PM.product_range("pm-calcite", 1, 6),
+      PM.product("pm-sassolite"):amount(2, 5):done(),
+      PM.product("pm-calcite"):amount(1, 6):done(),
     }
   } --[[@as data.RecipePrototype]],
   {
@@ -107,7 +107,7 @@ data:extend({
     },
     enabled = false,
     energy_required = 5,
-    category = "chemistry",
+    categories = {"chemistry"},
     subgroup = "pm-boron-mt",
     order = "b",
     main_product = "pm-diluted-boric-acid",
@@ -119,9 +119,9 @@ data:extend({
     },
     results =
     {
-      PM.product("pm-diluted-boric-acid", 20, "fluid"),
-      PM.product("sulfur", 4),
-      PM.product_range("pm-patina", 2, 6)
+      PM.product("pm-diluted-boric-acid", "fluid"):amount(20):done(),
+      PM.product("sulfur"):amount(4):done(),
+      PM.product("pm-patina"):amount(2, 6):done()
     }
   } --[[@as data.RecipePrototype]],
   {
@@ -136,7 +136,7 @@ data:extend({
     },
     enabled = false,
     energy_required = 2,
-    category = "chemistry",
+    categories = {"chemistry"},
     subgroup = "pm-boron-mt",
     order = "c",
     main_product = "pm-ethylolamine",
@@ -150,9 +150,9 @@ data:extend({
     },
     results =
     {
-      PM.product("pm-ethylolamine", 10, "fluid"),
-      PM.catalyst_chance("pm-vanadium-oxide-catalyst", 2, 0.75, 2),
-      PM.catalyst_chance("pm-catalyst-container", 2, 0.25, 2)
+      PM.product("pm-ethylolamine", "fluid"):amount(10):done(),
+      PM.product("pm-vanadium-oxide-catalyst"):amount(2):chance(0.25, 1):catalyst(2):done(),
+      PM.product("pm-catalyst-container"):amount(2):chance(0, 0.25):catalyst(2):done()
     }
   } --[[@as data.RecipePrototype]],
   {
@@ -160,9 +160,13 @@ data:extend({
     name = "pm-boron",
     enabled = false,
     energy_required = 15,
-    category = "pm-washing",
+    categories = {"pm-washing"},
     subgroup = "pm-boron-mt",
     order = "d",
+    crafting_machine_tint = 
+    {
+        primary = {0.871, 0.686, 0.349}
+    },
     ingredients =
     {
       PM.ingredient("pm-diluted-boric-acid", 10, "fluid"),
@@ -170,7 +174,7 @@ data:extend({
     },
     results =
     {
-      PM.product("pm-boron", 20, "fluid"),
+      PM.product("pm-boron", "fluid"):amount(20):done(),
     }
   } --[[@as data.RecipePrototype]],
   {
@@ -183,7 +187,7 @@ data:extend({
     },
     enabled = false,
     energy_required = 3,
-    category = "chemistry",
+    categories = {"chemistry"},
     subgroup = "pm-boron-mt",
     order = "e",
     allow_productivity = true,
@@ -195,7 +199,7 @@ data:extend({
     },
     results =
     {
-      PM.product("pm-borax", 5)
+      PM.product("pm-borax"):amount(5):done()
     }
   } --[[@as data.RecipePrototype]],
   {
@@ -210,7 +214,7 @@ data:extend({
     },
     enabled = false,
     energy_required = 3,
-    category = "pm-acids",
+    categories = {"pm-acids"},
     subgroup = "pm-boron-mt",
     order = "f",
     allow_productivity = true,
@@ -221,7 +225,7 @@ data:extend({
     },
     results =
     {
-      PM.product("pm-boric-oxide", 5)
+      PM.product("pm-boric-oxide"):amount(5):done()
     }
   } --[[@as data.RecipePrototype]]
 })

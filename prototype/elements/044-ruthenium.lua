@@ -49,11 +49,23 @@ data:extend({
         name = "pm-ruthenium-filtered-anode-sludge",
         icon_size = 64,
         icon = "__periodic-madness__/graphics/icons/fluids/ruthenium-filtered-anode-sludge.png",
-        subgroup = "pm-osmium-tm",
+        subgroup = "pm-ruthenium-tm",
         order = "a",
         default_temperature = 15,
         base_color = {r = 0.36, g = 0.3, b = 0.55},
         flow_color = {r = 0.36, g = 0.3, b = 0.55}
+    },
+    {
+      type = "fluid",
+      name = "pm-molten-ruthenium",
+      icon_size = 64,
+      icon = "__periodic-madness__/graphics/icons/fluids/molten-silver.png",
+      subgroup = "pm-ruthenium-tm",
+      order = "d",
+      default_temperature = 15,
+      base_color = {r = 0.92, g = 0.92, b = 0.92},
+      flow_color = {r = 0.92, g = 0.92, b = 0.92},
+      auto_barrel = false,
     },
 
     {
@@ -61,9 +73,13 @@ data:extend({
         name = "pm-ruthenium-filtered-anode-sludge",
         enabled = false,
         energy_required = 15,
-        category = "pm-washing",
+        categories = {"pm-washing"},
         subgroup = "pm-ruthenium-tm",
         order = "a",
+        crafting_machine_tint =
+        {
+            primary = {r = 0.36, g = 0.3, b = 0.55}
+        },
         ingredients =
         {
             PM.ingredient("pm-filtered-anode-sludge", 10, "fluid"),
@@ -72,7 +88,7 @@ data:extend({
         },
         results = 
         {
-            PM.product("pm-ruthenium-filtered-anode-sludge", 12, "fluid")
+            PM.product("pm-ruthenium-filtered-anode-sludge", "fluid"):amount(12):done()
         }
     },
     {
@@ -93,7 +109,7 @@ data:extend({
         },--]]
         enabled = false,
         energy_required = 15,
-        category = "chemistry",
+        categories = {"chemistry"},
         subgroup = "pm-ruthenium-tm",
         order = "b",
         ingredients =
@@ -104,7 +120,7 @@ data:extend({
         },
         results =
         {
-            PM.product("pm-ammonium-ruthenium-chloride", 4),
+            PM.product("pm-ammonium-ruthenium-chloride"):amount(4):done(),
         }
     },
     {
@@ -126,7 +142,7 @@ data:extend({
         },
         enabled = false,
         energy_required = 10,
-        category = "chemistry",
+        categories = {"chemistry"},
         subgroup = "pm-ruthenium-tm",
         order = "ba",
         ingredients =
@@ -137,7 +153,7 @@ data:extend({
         },
         results =
         {
-            PM.product("pm-ammonium-ruthenium-chloride", 4),
+            PM.product("pm-ammonium-ruthenium-chloride"):amount(4):done(),
         }
     },
     {
@@ -145,7 +161,7 @@ data:extend({
         name = "pm-ruthenium-ore",
         enabled = false,
         energy_required = 7.5,
-        category = "chemistry",
+        categories = {"chemistry"},
         subgroup = "pm-ruthenium-tm",
         order = "c",
         main_product = "pm-ruthenium-ore",
@@ -157,10 +173,10 @@ data:extend({
         },
         results = 
         {
-            PM.product("pm-ruthenium-ore", 3),
-            PM.product_range("pm-ammonia-gas", 1.5, 2, "fluid"),
-            PM.product_chance("pm-cobalt-catalyst", 2, 0.85),
-            PM.product_chance("pm-catalyst-container", 2, 0.15)
+            PM.product("pm-ruthenium-ore"):amount(3):done(),
+            PM.product("pm-ammonia-gas", "fluid"):amount(1.5, 2):done(),
+            PM.product("pm-cobalt-catalyst"):amount(2):chance(0.15, 1):done(),
+            PM.product("pm-catalyst-container"):amount(2):chance(0, 0.15):done()
         }
     },
     {
@@ -168,7 +184,7 @@ data:extend({
         name = "pm-ruthenium-plate",
         enabled = false,
         energy_required = 6.4,
-        category = "smelting",
+        categories = {"smelting"},
         subgroup = "pm-ruthenium-tm",
         order = "d",
         allow_productivity = true,
@@ -178,8 +194,85 @@ data:extend({
         },
         results = 
         {
-            PM.product("pm-ruthenium-plate", 1)
+            PM.product("pm-ruthenium-plate"):amount(1):done()
         }
+    },
+    {
+      type = "recipe",
+      name = "pm-molten-ruthenium",
+      icon_size = 64,
+      icons =
+      {
+        {
+          icon = "__periodic-madness__/graphics/icons/fluids/molten-silver.png",
+          icon_size = 64,
+          shift = { 0, 1.5 }
+        },
+        {
+          icon = "__periodic-madness__/graphics/icons/plates/ruthenium-plate.png",
+          icon_size = 64,
+          scale = 0.33,
+          shift = {0, -7.5}
+        },
+      },
+      categories = {"pm-moltening"},
+      energy_required = 9,
+      enabled = false,
+      allow_decomposition = false,
+      ingredients =
+      {
+        PM.ingredient("pm-ruthenium-plate", 10),
+        PM.ingredient("steam", 50, "fluid")
+      },
+      results =
+      {
+        PM.product("pm-molten-ruthenium", "fluid"):amount(5):done()
+      }
+    },
+    {
+      type = "recipe",
+      name = "pm-molten-titanium-ruthenium",
+      enabled = false,
+      energy_required = 9,
+      categories = {"pm-reverberatory-smelting"},
+      subgroup = "pm-ruthenium-tm",
+      order = "da",
+      main_product = "pm-molten-ruthenium",
+      emissions_mutliplier = 1.5,
+      ingredients =
+      {
+        PM.ingredient("pm-ruthenium-ore", 5),
+        PM.ingredient("pm-titanium-ore", 2),
+        PM.ingredient("pm-borax", 2),
+        PM.ingredient("steam", 50, "fluid")
+      },
+      results = 
+      {
+        PM.product("pm-molten-ruthenium", "fluid"):amount(7.5):done(),
+        PM.product("pm-mixed-ore-slag"):amount(0, 3):done()
+      }
+    },
+    {
+      type = "recipe",
+      name = "pm-ruthenium-plate-cooling",
+      icon_size = 64,
+      icon = "__periodic-madness__/graphics/icons/recipes/silver-cooling.png",
+      categories = {"pm-coldening"},
+      subgroup = "pm-ruthenium-tm",
+      order = "e",
+      energy_required = 9,
+      enabled = false,
+      allow_decomposition = false,
+      ingredients =
+      {
+        PM.ingredient("pm-molten-ruthenium", 5, "fluid"),
+        PM.ingredient("pm-crucible", 1),
+      },
+      results =
+      {
+        PM.product("pm-ruthenium-plate"):amount(10):done(),
+        PM.product("pm-crucible"):amount(1):chance(0.8):done()
+      }
     },
 
     {
@@ -187,7 +280,7 @@ data:extend({
         name = "pm-ruthenium-sulfide",
         enabled = false,
         energy_required = 12,
-        category = "chemistry",
+        categories = {"chemistry"},
         ingredients = 
         {
             PM.ingredient("pm-ruthenium-plate", 4),
@@ -195,7 +288,7 @@ data:extend({
         },
         results = 
         {
-            PM.product("pm-ruthenium-sulfide", 3)
+            PM.product("pm-ruthenium-sulfide"):amount(3):done()
         }
     }
 })

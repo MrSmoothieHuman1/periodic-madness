@@ -56,7 +56,7 @@ data:extend({
     },
     enabled = false,
     energy_required = 4,
-    category = "pm-acids",
+    categories = {"pm-acids"},
     subgroup = "pm-thallium-ptm",
     allow_productivity = true,
     order = "a",
@@ -68,8 +68,8 @@ data:extend({
     },
     results =
     {
-      PM.product("pm-lorandite", 6),
-      PM.product_chance("sulfur", 2, 0.75)
+      PM.product("pm-lorandite"):amount(6):done(),
+      PM.product("sulfur"):amount(2):chance(0.75):done()
     }
   } --[[@as data.RecipePrototype]],
   {
@@ -83,7 +83,7 @@ data:extend({
     },
     enabled = false,
     energy_required = 6,
-    category = "pm-mixing",
+    categories = {"pm-mixing"},
     subgroup = "pm-thallium-ptm",
     order = "b",
     allow_productivity = true,
@@ -97,30 +97,39 @@ data:extend({
     },
     results =
     {
-      PM.product("pm-thallium-sulfate", 8),
-      PM.product_range_chance("pm-arsenic-ore", 0, 3, 0.66),
-      PM.catalyst_range("copper-ore", 4, 6, 3)
+      PM.product("pm-thallium-sulfate"):amount(8):done(),
+      PM.product("pm-arsenic-ore"):amount(0, 3):chance(0.66):done(),
+      PM.product("copper-ore"):amount(4, 6):catalyst(3):done()
     }
   } --[[@as data.RecipePrototype]],
   {
     type = "recipe",
     name = "pm-thallium-sulfate-electrolysis",
-    icon_size = 64,
-    icon = "__periodic-madness__/graphics/icons/recipes/thallium-electrolysis.png",
+    icons = 
+    {
+      {
+        icon = "__periodic-madness__/graphics/icons/ores/thallium-sulfate.png",
+        icon_size = 64,
+      },
+      {
+        icon = "__periodic-madness__/graphics/icons/plates/stainless-steel-plate.png",
+        scale = 0.38,
+      },
+    },
     enabled = false,
     energy_required = 3,
-    category = "pm-electrolysis",
+    categories = {"pm-electrolysis"},
     subgroup = "pm-thallium-ptm",
     order = "c",
     ingredients =
     {
       PM.ingredient("pm-thallium-sulfate", 4),
-      PM.ingredient("pm-stainless-steel-alloy", 6)
+      PM.ingredient("pm-stainless-steel-alloy", 5)
     },
     results =
     {
-      PM.product("pm-thallium-ore", 2),
-      PM.product_range("sulfur", 1, 2)
+      PM.product("pm-thallium-ore"):amount(2):done(),
+      PM.product("sulfur"):amount(1, 2):done()
     }
   } --[[@as data.RecipePrototype]],
   {
@@ -128,13 +137,13 @@ data:extend({
     name = "pm-thallium-plate",
     subgroup = "pm-thallium-ptm",
     order = "d",
-    category = "smelting",
+    categories = {"smelting"},
     energy_required = 6.4,
     enabled = false,
     allow_productivity = true,
     ingredients = { PM.ingredient("pm-thallium-ore", 1) },
     results = {
-      PM.product("pm-thallium-plate", 1)
+      PM.product("pm-thallium-plate"):amount(1):done()
     }
   },
   {
@@ -157,7 +166,7 @@ data:extend({
     },
     subgroup = "pm-thallium-ptm",
     order = "f",
-    category = "pm-moltening",
+    categories = {"pm-moltening"},
     energy_required = 9,
     enabled = false,
     allow_decomposition = false,
@@ -168,7 +177,7 @@ data:extend({
     },
     results =
     {
-      PM.product("pm-molten-thallium", 5, "fluid")
+      PM.product("pm-molten-thallium", "fluid"):amount(5):done()
     }
   },
   {
@@ -176,7 +185,7 @@ data:extend({
     name = "pm-thallium-plate-cooling",
     icon_size = 64,
     icon = "__periodic-madness__/graphics/icons/recipes/thallium-cooling.png",
-    category = "pm-coldening",
+    categories = {"pm-coldening"},
     subgroup = "pm-thallium-ptm",
     order = "g",
     energy_required = 9,
@@ -189,8 +198,8 @@ data:extend({
     },
     results =
     {
-      PM.product("pm-thallium-plate", 10),
-      PM.product_chance("pm-crucible", 1, 0.8)
+      PM.product("pm-thallium-plate"):amount(10):done(),
+      PM.product("pm-crucible"):amount(1):chance(0.8):done()
     }
   },
 })

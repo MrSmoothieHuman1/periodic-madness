@@ -79,7 +79,7 @@ data:extend({
         scale = 0.45,
       },
     },
-    category = "pm-acids",
+    categories = {"pm-acids"},
     subgroup = "pm-tungsten-tm",
     order = "a",
     enabled = false,
@@ -92,13 +92,13 @@ data:extend({
     },
     results =
     {
-      PM.product("pm-tungsten-chunks", 8)
+      PM.product("pm-tungsten-chunks"):amount(8):done()
     }
   } --[[@as data.RecipePrototype]],
   {
     type = "recipe",
     name = "pm-wolframite",
-    category = "pm-crushing",
+    categories = {"pm-crushing"},
     subgroup = "pm-tungsten-tm",
     order = "c",
     energy_required = 8,
@@ -109,7 +109,7 @@ data:extend({
     },
     results =
     {
-      PM.product("pm-wolframite", 6)
+      PM.product("pm-wolframite"):amount(6):done()
     }
   } --[[@as data.RecipePrototype]],
   {
@@ -117,7 +117,7 @@ data:extend({
     name = "pm-wolframite-washing",
     icon_size = 128,
     icon = "__periodic-madness__/graphics/icons/recipes/wolframite-washing.png",
-    category = "pm-washing",
+    categories = {"pm-washing"},
     subgroup = "pm-tungsten-tm",
     order = "d",
     energy_required = 2,
@@ -129,8 +129,8 @@ data:extend({
     },
     results =
     {
-      PM.product("pm-tungsten-crystals", 3),
-      PM.product("pm-scheelite", 2)
+      PM.product("pm-tungsten-crystals"):amount(3):done(),
+      PM.product("pm-scheelite"):amount(2):done()
     }
   } --[[@as data.RecipePrototype]],
   {
@@ -138,7 +138,7 @@ data:extend({
     name = "pm-tungsten-ore",
     icon_size = 64,
     icon = "__periodic-madness__/graphics/icons/ores/tungsten-ore-icon.png",
-    category = "pm-crushing",
+    categories = {"pm-crushing"},
     subgroup = "pm-tungsten-tm",
     order = "e",
     energy_required = 6,
@@ -151,7 +151,7 @@ data:extend({
     },
     results =
     {
-      PM.product("pm-tungsten-ore", 4),
+      PM.product("pm-tungsten-ore"):amount(4):done(),
     }
   } --[[@as data.RecipePrototype]],
 
@@ -162,7 +162,7 @@ data:extend({
     icon = "__periodic-madness__/graphics/icons/recipes/argon-titanium-welding.png",
     subgroup = "pm-tungsten-tm",
     order = "i",
-    category = "pm-moltening",
+    categories = {"pm-moltening"},
     energy_required = 4.5,
     enabled = false,
     ingredients =
@@ -172,7 +172,7 @@ data:extend({
     },
     results =
     {
-      PM.product("pm-molten-tungsten", 5, "fluid")
+      PM.product("pm-molten-tungsten", "fluid"):amount(5):done()
     }
   } --[[@as data.RecipePrototype]],
   {
@@ -191,7 +191,7 @@ data:extend({
         scale = 0.45,
       },
     },
-    category = "pm-acids",
+    categories = {"pm-acids"},
     subgroup = "pm-tungsten-tm",
     order = "b",
     enabled = false,
@@ -204,7 +204,7 @@ data:extend({
     },
     results =
     {
-      PM.product("pm-tungsten-chunks", 8)
+      PM.product("pm-tungsten-chunks"):amount(8):done()
     }
   } --[[@as data.RecipePrototype]],
 
@@ -213,7 +213,7 @@ data:extend({
     name = "pm-wolframite-crystallisation",
     icon_size = 128,
     icon = "__periodic-madness__/graphics/icons/recipes/wolframite-crystallisation.png",
-    category = "pm-crystallisation",
+    categories = {"pm-crystallisation"},
     subgroup = "pm-tungsten-tm",
     order = "da",
     energy_required = 2,
@@ -226,9 +226,9 @@ data:extend({
     },
     results =
     {
-      PM.product("pm-tungsten-crystals", 15),
-      PM.product("pm-scheelite", 10),
-      PM.catalyst("pm-hot-coolant", 2.5, 2.5, "fluid", 1),
+      PM.product("pm-tungsten-crystals"):amount(15):done(),
+      PM.product("pm-scheelite"):amount(10):done(),
+      PM.product("pm-hot-coolant", "fluid"):amount(2.5):catalyst(2.5):index(1):done(),
     }
   } --[[@as data.RecipePrototype]],
   {
@@ -236,13 +236,13 @@ data:extend({
     name = "pm-tungsten-plate",
     subgroup = "pm-tungsten-tm",
     order = "f",
-    category = "smelting",
+    categories = {"smelting"},
     energy_required = 3.2,
     enabled = false,
     allow_productivity = true,
     ingredients = { PM.ingredient("pm-tungsten-ore", 1) },
     results = {
-      PM.product("pm-tungsten-plate", 1)
+      PM.product("pm-tungsten-plate"):amount(1):done()
     }
   },
   {
@@ -265,7 +265,7 @@ data:extend({
     },
     subgroup = "pm-tungsten-tm",
     order = "g",
-    category = "pm-moltening",
+    categories = {"pm-moltening"},
     energy_required = 9,
     enabled = false,
     allow_decomposition = false,
@@ -276,7 +276,7 @@ data:extend({
     },
     results =
     {
-      PM.product("pm-molten-tungsten", 5, "fluid")
+      PM.product("pm-molten-tungsten", "fluid"):amount(5):done()
     }
   },
   {
@@ -284,7 +284,7 @@ data:extend({
     name = "pm-tungsten-plate-cooling",
     icon_size = 64,
     icon = "__periodic-madness__/graphics/icons/recipes/tungsten-cooling.png",
-    category = "pm-coldening",
+    categories = {"pm-coldening"},
     subgroup = "pm-tungsten-tm",
     order = "h",
     energy_required = 9,
@@ -297,8 +297,8 @@ data:extend({
     },
     results =
     {
-      PM.product("pm-tungsten-plate", 10),
-      PM.product_chance("pm-crucible", 1, 0.8)
+      PM.product("pm-tungsten-plate"):amount(10):done(),
+      PM.product("pm-crucible"):amount(1):chance(0.8):done()
     }
   },
 })

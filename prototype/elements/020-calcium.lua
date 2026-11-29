@@ -143,8 +143,8 @@ data:extend({
     name = "pm-calcite",
     subgroup = "pm-calcium-aem",
     order = "a",
-    category = "pm-evaporation",
-    enabled = true,
+    categories = {"pm-evaporation"},
+    enabled = false,
     energy_required = 4,
     main_product = "pm-calcite",
     ingredients =
@@ -153,9 +153,9 @@ data:extend({
     },
     results =
     {
-      PM.product("pm-calcite", 4),
-      PM.product_range_chance("pm-sea-salt", 0, 6, 0.75),
-      PM.product("water", 10, "fluid")
+      PM.product("pm-calcite"):amount(4):done(),
+      PM.product("pm-sea-salt"):amount(0, 6):chance(0.75):done(),
+      PM.product("water", "fluid"):amount(10):done()
     }
   } --[[@as data.RecipePrototype]],
   {
@@ -163,8 +163,8 @@ data:extend({
     name = "pm-calcium-dust",
     subgroup = "pm-calcium-aem",
     order = "b",
-    category = "pm-crushing",
-    enabled = true,
+    categories = {"pm-crushing"},
+    enabled = false,
     energy_required = 2,
     allow_productivity = true,
     ingredients =
@@ -173,19 +173,22 @@ data:extend({
     },
     results =
     {
-      PM.product("pm-calcium-dust", 8)
+      PM.product("pm-calcium-dust"):amount(8):done()
     }
   } --[[@as data.RecipePrototype]],
   {
     type = "recipe",
     name = "pm-calcium-ore",
-    icon_size = 64,
-    icon = "__periodic-madness__/graphics/icons/recipes/calcium-dust-washing.png",
-    subgroup = "pm-calcium-aem",
-    category = "pm-washing",
-    order = "c",
+    emabled = false,
     energy_required = 2,
+    subgroup = "pm-calcium-aem",
+    categories = {"pm-washing"},
+    order = "c",
     main_product = "pm-calcium-ore",
+    crafting_machine_tint = 
+    {
+        primary = {0.761, 0.906, 0.929}
+    },
     ingredients =
     {
       PM.ingredient("pm-calcium-dust", 4),
@@ -193,14 +196,14 @@ data:extend({
     },
     results =
     {
-      PM.product("pm-calcium-ore", 2),
-      PM.product_chance("pm-carbon", 1, 0.5)
+      PM.product("pm-calcium-ore"):amount(2):done(),
+      PM.product("pm-carbon"):amount(1):chance(0.5):done()
     }
   } --[[@as data.RecipePrototype]],
   {
     type = "recipe",
     name = "pm-mixed-calcium-rock",
-    category = "pm-acids",
+    categories = {"pm-acids"},
     subgroup = "pm-calcium-aem",
     order = "d",
     energy_required = 8,
@@ -214,8 +217,8 @@ data:extend({
     },
     results = 
     {
-      PM.product_range("pm-mixed-calcium-rock", 4, 6),
-      PM.product_range_chance("pm-calcium-sulfate", 1, 2, 0.15)
+      PM.product("pm-mixed-calcium-rock"):amount(4, 6):done(),
+      PM.product("pm-calcium-sulfate"):amount(1, 2):chance(0.15):done()
     }
   },
   {
@@ -226,7 +229,7 @@ data:extend({
         primary = {0.941, 0.922, 0.922}
     },
     subgroup = "pm-calcium-aem",
-    category = "pm-mixing",
+    categories = {"pm-mixing"},
     order = "d",
     energy_required = 6,
     allow_productivity = true,
@@ -239,13 +242,13 @@ data:extend({
     },
     results = 
     {
-      PM.product("pm-calcium-hydroxide-slurry", 20, "fluid")
+      PM.product("pm-calcium-hydroxide-slurry", "fluid"):amount(20):done()
     }
   },
   {
     type = "recipe",
     name = "pm-advanced-calcite",
-    category = "chemistry",
+    categories = {"chemistry"},
     subgroup = "pm-calcium-aem",
     order = "e",
     energy_required = 4,
@@ -258,13 +261,13 @@ data:extend({
     },
     results = 
     {
-      PM.product("pm-calcite", 6)
+      PM.product("pm-calcite"):amount(6):done()
     }
   },
   {
     type = "recipe",
     name = "pm-calcium-oxide",
-    category = "pm-moltening",
+    categories = {"pm-moltening"},
     subgroup = "pm-calcium-aem",
     order = "f",
     energy_required = 3,
@@ -278,15 +281,15 @@ data:extend({
     },
     results = 
     {
-      PM.product("pm-calcium-oxide", 4),
-      PM.product_range("pm-carbon-dioxide-gas", 8, 20, "fluid"),
-      PM.product_range("pm-flux-container", 1, 2)
+      PM.product("pm-calcium-oxide"):amount(4):done(),
+      PM.product("pm-carbon-dioxide-gas", "fluid"):amount(8, 20):done(),
+      PM.product("pm-used-flux-container"):amount(2):catalyst(1):done()
     }
   },
   {
     type = "recipe",
     name = "pm-alumnotheric-calcium",
-    category = "pm-coldening",
+    categories = {"pm-coldening"},
     subgroup = "pm-calcium-aem",
     order = "g",
     energy_required = 9,
@@ -300,8 +303,8 @@ data:extend({
     },
     results = 
     {
-      PM.product("pm-aluminium-plate", 10),
-      PM.product_range("pm-calcium-ore", 3, 8)
+      PM.product("pm-aluminium-plate"):amount(10):done(),
+      PM.product("pm-calcium-ore"):amount(3, 8):done()
     }
   },
   {
@@ -313,7 +316,7 @@ data:extend({
     },
     enabled = false,
     energy_required = 24,
-    category = "pm-mixing",
+    categories = {"pm-mixing"},
     subgroup = "pm-calcium-sulfate-aem",
     order = "a",
     allow_productivity = true,
@@ -325,7 +328,7 @@ data:extend({
     },
     results = 
     {
-      PM.product("pm-calcium-sulfate-slurry", 20, "fluid")
+      PM.product("pm-calcium-sulfate-slurry", "fluid"):amount(20):done()
     }
   },
   {
@@ -333,7 +336,7 @@ data:extend({
     name = "pm-calcium-sulfate-chunks",
     enabled = false,
     energy_required = 12,
-    category = "chemistry",
+    categories = {"chemistry"},
     subgroup = "pm-calcium-sulfate-aem",
     order = "b",
     main_product = "pm-calcium-sulfate-chunks",
@@ -344,9 +347,9 @@ data:extend({
     },
     results = 
     {
-      PM.product_range("pm-calcium-sulfate-chunks", 5, 10),
-      PM.product("pm-hot-coolant", 5, "fluid"),
-      PM.product_range_chance("sulfur", 0, 8, 0.75)
+      PM.product("pm-calcium-sulfate-chunks"):amount(5, 10):done(),
+      PM.product("pm-hot-coolant", "fluid"):amount(5):done(),
+      PM.product("sulfur"):amount(0, 8):chance(0.75):done()
     }
   },
   {
@@ -367,7 +370,7 @@ data:extend({
     },
     enabled = false,
     energy_required = 12,
-    category = "chemistry",
+    categories = {"chemistry"},
     subgroup = "pm-calcium-sulfate-aem",
     order = "ba",
     main_product = "pm-calcium-sulfate-chunks",
@@ -378,9 +381,9 @@ data:extend({
     },
     results =
     {
-      PM.product("pm-calcium-sulfate-chunks", 10),
-      PM.product("pm-hot-coolant", 2.5, "fluid"),
-      PM.product_range_chance("sulfur", 0, 4, 0.75)
+      PM.product("pm-calcium-sulfate-chunks"):amount(10):done(),
+      PM.product("pm-hot-coolant", "fluid"):amount(2.5):done(),
+      PM.product("sulfur"):amount(0, 4):chance(0.75):done()
     }
   },
   {
@@ -388,7 +391,7 @@ data:extend({
     name = "pm-calcium-sulfate",
     enabled = false,
     energy_required = 8,
-    category = "pm-crushing",
+    categories = {"pm-crushing"},
     subgroup = "pm-calcium-sulfate-aem",
     order = "c",
     main_product = "pm-calcium-sulfate",
@@ -399,9 +402,9 @@ data:extend({
     },
     results = 
     {
-      PM.product_range("pm-calcium-sulfate", 5, 10),
-      PM.product_range("stone", 0, 8),
-      PM.product_range_chance("pm-calcium-dust", 0, 8, 0.75)
+      PM.product("pm-calcium-sulfate"):amount(5, 10):done(),
+      PM.product("stone"):amount(0, 8):done(),
+      PM.product("pm-calcium-dust"):amount(0, 8):chance(0.75):done()
     }
   },
   {
@@ -411,7 +414,7 @@ data:extend({
     icon = "__periodic-madness__/graphics/icons/recipes/calcium-ore-voiding.png",
     enabled = false,
     energy_required = 4,
-    category = "pm-mixing",
+    categories = {"pm-mixing"},
     subgroup = "pm-calcium-aem",
     order = "k",
     ingredients = 
@@ -421,8 +424,8 @@ data:extend({
     },
     results = 
     {
-      PM.product_range("water", 25, 30, "fluid"),
-      PM.product_range("pm-seawater", 0, 5, "fluid")
+      PM.product("water", "fluid"):amount(25, 30):done(),
+      PM.product("pm-seawater", "fluid"):amount(0, 5):done()
     }
   }
 

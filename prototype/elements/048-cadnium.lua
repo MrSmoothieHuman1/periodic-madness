@@ -54,7 +54,7 @@ data:extend({
     type = "recipe",
     name = "pm-zinc-chunk-seperation",
     icon_size = 64,
-    category = "pm-moltening",
+    categories = {"pm-moltening"},
     main_product = "pm-zinc-tailings",
     subgroup = "pm-cadmium-tm",
     order = "a",
@@ -69,7 +69,7 @@ data:extend({
     },
     results =
     {
-      PM.product("pm-zinc-tailings", 10, "fluid")
+      PM.product("pm-zinc-tailings", "fluid"):amount(10):done()
     }
   },
   {
@@ -77,7 +77,7 @@ data:extend({
     name = "pm-zinc-tailings-condensing",
     icon_size = 64,
     icon = "__periodic-madness__/graphics/icons/recipes/zinc-tailings-seperation.png",
-    category = "pm-coldening",
+    categories = {"pm-coldening"},
     subgroup = "pm-cadmium-tm",
     order = "b",
     enabled = false,
@@ -89,9 +89,9 @@ data:extend({
     },
     results =
     {
-      PM.product("pm-cadnium-sulfate", 2),
-      PM.product_range("pm-zinc-chunk", 0, 2),
-      PM.product_range_chance("pm-patina", 1, 3, 0.5),
+      PM.product("pm-cadnium-sulfate"):amount(2):done(),
+      PM.product("pm-zinc-chunk"):amount(0, 2):done(),
+      PM.product("pm-patina"):amount(1, 3):chance(0.5):done(),
     }
   },
   {
@@ -99,7 +99,7 @@ data:extend({
     name = "pm-cadnium-ore",
     enabled = false,
     energy_required = 2,
-    category = "pm-electrolysis",
+    categories = {"pm-electrolysis"},
     subgroup = "pm-cadmium-tm",
     order = "c",
     main_product = "pm-cadnium-ore",
@@ -111,15 +111,15 @@ data:extend({
     },
     results = 
     {
-      PM.product_range("pm-cadnium-ore", 3, 4),
-      PM.product_range("sulfur", 1, 4)
+      PM.product("pm-cadnium-ore"):amount(3, 4):done(),
+      PM.product("sulfur"):amount(1, 4):done()
     }
   },
   {
     type = "recipe",
     name = "pm-cadnium-red",
     energy_required = 3,
-    category = "pm-moltening",
+    categories = {"pm-moltening"},
     subgroup = "pm-cadmium-tm",
     order = "ba",
     enabled = false,
@@ -131,7 +131,7 @@ data:extend({
     },
     results =
     {
-      PM.product("pm-cadnium-red", 6)
+      PM.product("pm-cadnium-red"):amount(6):done()
     }
   },
   {
@@ -139,13 +139,13 @@ data:extend({
     name = "pm-cadnium-plate",
     subgroup = "pm-cadmium-tm",
     order = "d",
-    category = "smelting",
+    categories = {"smelting"},
     energy_required = 3.2,
     enabled = false,
     allow_productivity = true,
     ingredients = { PM.ingredient("pm-cadnium-ore", 1) },
     results = {
-      PM.product("pm-cadnium-plate", 1)
+      PM.product("pm-cadnium-plate"):amount(1):done()
     }
   },
   {
@@ -168,7 +168,7 @@ data:extend({
     },
     subgroup = "pm-cadmium-tm",
     order = "e",
-    category = "pm-moltening",
+    categories = {"pm-moltening"},
     energy_required = 9,
     enabled = false,
     allow_decomposition = false,
@@ -179,7 +179,7 @@ data:extend({
     },
     results =
     {
-      PM.product("pm-molten-cadnium", 5, "fluid")
+      PM.product("pm-molten-cadnium", "fluid"):amount(5):done()
     }
   },
   {
@@ -187,7 +187,7 @@ data:extend({
     name = "pm-cadnium-plate-cooling",
     icon_size = 64,
     icon = "__periodic-madness__/graphics/icons/recipes/cadmium-cooling.png",
-    category = "pm-coldening",
+    categories = {"pm-coldening"},
     subgroup = "pm-cadmium-tm",
     order = "f",
     energy_required = 9,
@@ -200,8 +200,8 @@ data:extend({
     },
     results =
     {
-      PM.product("pm-cadnium-plate", 10),
-      PM.product_chance("pm-crucible", 1, 0.8)
+      PM.product("pm-cadnium-plate"):amount(10):done(),
+      PM.product("pm-crucible"):amount(1):chance(0.8):done()
     }
   },
 })

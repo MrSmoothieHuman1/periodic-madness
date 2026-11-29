@@ -1,4 +1,4 @@
-PM = require("pennyisms.library")
+PM = require("pennyisms.library")--[[@as Pennyisms]]
 
 require("compatibility.K2")
 require("compatibility.BZ.foundry")
@@ -25,7 +25,7 @@ data:extend{
 		hidden = true,
 		hidden_in_factoriopedia = true,
 		auto_recycle = false,
-		category = "pm-reactor-coolant-burning-with-exhuast",
+		categories = {"pm-reactor-coolant-burning-with-exhuast"},
 		energy_required = 10,
 		ingredients = {
 			PM.ingredient("water", 0.2, "fluid")
@@ -33,8 +33,8 @@ data:extend{
 		icons = {util.empty_icon()},
 		-- main_product = "pm-liquid-heat",
 		results = {
-			PM.product("pm-liquid-heat", 10, "fluid", 2),
-			PM.product("steam", 1, "fluid", 3),
+			PM.product("pm-liquid-heat", "fluid"):amount(10):index(2):done(),
+			PM.product("steam", "fluid"):amount(1):index(3):done(),
 		}
 	}--[[@as data.RecipePrototype]],
 	{
@@ -43,7 +43,7 @@ data:extend{
 		hidden = true,
 		hidden_in_factoriopedia = true,
 		auto_recycle = false,
-		category = "pm-reactor-coolant-burning-with-exhuast",
+		categories = {"pm-reactor-coolant-burning-with-exhuast"},
 		energy_required = 10,
 		ingredients = {
 			PM.ingredient("pm-coolant", 0.1, "fluid")
@@ -51,8 +51,8 @@ data:extend{
 		icons = {util.empty_icon()},
 		-- main_product = "pm-liquid-heat",
 		results = {
-			PM.product("pm-liquid-heat", 10, "fluid", 2),
-			PM.product("pm-hot-coolant", 0.1, "fluid", 3),
+			PM.product("pm-liquid-heat", "fluid"):amount(10):index(2):done(),
+			PM.product("pm-hot-coolant", "fluid"):amount(0.1):index(3):done(),
 		}
 	}--[[@as data.RecipePrototype]],
 		{
@@ -61,7 +61,7 @@ data:extend{
 		hidden = true,
 		hidden_in_factoriopedia = true,
 		auto_recycle = false,
-		category = "pm-reactor-coolant-burning-with-exhuast",
+		categories = {"pm-reactor-coolant-burning-with-exhuast"},
 		energy_required = 10,
 		ingredients = {
 			PM.ingredient("pm-light-coolant", 0.1, "fluid")
@@ -69,8 +69,8 @@ data:extend{
 		icons = {util.empty_icon()},
 		-- main_product = "pm-liquid-heat",
 		results = {
-			PM.product("pm-liquid-heat", 10, "fluid", 2),
-			PM.product("pm-hot-light-coolant", 0.1, "fluid", 3),
+			PM.product("pm-liquid-heat", "fluid"):amount(10):index(2):done(),
+			PM.product("pm-hot-light-coolant", "fluid"):amount(0.1):index(3):done(),
 		}
 	}--[[@as data.RecipePrototype]],
 	{
@@ -186,17 +186,21 @@ local ignored_entities = {
 	["pm-circuit-megassembler-MK2"] = true,
 	["pm-coil-heater"] = true,
 	["pm-electric-coke-oven"] = true,
-    ["pm-electronic-laser-etcher"] = true,
-    ["pm-cryogenic-plant"] = true,
-    ["pm-blast-furnace"] = true
+	["pm-electronic-laser-etcher"] = true,
+	["pm-cryogenic-plant"] = true,
+	["pm-blast-furnace"] = true,
+	["pm-reverberatory-furnace"] = true,
+	["pm-beamcon-platform"] = true,
 }
 
 for _, entity_type in pairs{
+	"agricultural-tower",
 	"beacon",
+	"assembling-machine",
+	-- "furnace", (Wasn't here because it causes conflict with the furnace categorifier?)
+	"rocket-silo",
 	"lab",
 	"mining-drill",
-	"assembling-machine",
-	"rocket-silo",
 } do
   for name, prototype in pairs(data.raw[entity_type] or {}) do
 		if not ignored_entities[name] then
@@ -205,10 +209,10 @@ for _, entity_type in pairs{
 				"pm-heating-coils",
 				"pm-circuit-megassembler-module",
 				"pm-circuit-megassembler-module-MK2",
-                "pm-laser-modules",
-                "pm-heat-pumps",
-                "pm-beamcon-speed",
-                "pm-beamcon-efficiency"
+				"pm-laser-modules",
+				"pm-heat-pumps",
+				--"pm-beamcon-speed",
+				--"pm-beamcon-efficiency"
 			})
 		end
 	end
@@ -223,8 +227,8 @@ local excluded_machines =
 	["pm-electric-furnace-2"] = true,
 	["pm-electric-boiler-1"] = true,
 	["pm-electric-boiler-2"] = true,
-    ["pm-alpha-inator"] = true,
-    ["pm-beta-inator"] = true,
+	["pm-alpha-inator"] = true,
+	["pm-beta-inator"] = true,
 }
 
 for name, machine in pairs(data.raw["furnace"]) do
@@ -271,8 +275,6 @@ if false then
 		end
 	end
 end
-
----@alias data.defines.inventory defines.inventory
 
 --MARK: Barrel subgroup moving
 data.raw["item-subgroup"]["fill-barrel"].group = "fluids"

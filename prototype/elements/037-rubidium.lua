@@ -81,7 +81,7 @@ data:extend({
     type = "recipe",
     name = "pm-caesium-rubidium-alum",
     enabled = false,
-    category = "pm-moltening",
+    categories = {"pm-moltening"},
     subgroup = "pm-rubidium-am",
     order = "a",
     energy_required = 6,
@@ -94,9 +94,9 @@ data:extend({
     },
     results =
     {
-      PM.product_range("pm-caesium-rubidium-alum", 3, 6),
-      PM.product_range_chance("pm-pollucite", 2, 3, 0.6),
-      PM.product_chance("pm-empty-glass-ampule", 1, 0.85)
+      PM.product("pm-caesium-rubidium-alum"):amount(3, 6):done(),
+      PM.product("pm-pollucite"):amount(2, 3):chance(0.6):done(),
+      PM.product("pm-empty-glass-ampule"):amount(1):chance(0.85):done()
     }
   } --[[@as data.RecipePrototype]],
   {
@@ -105,7 +105,7 @@ data:extend({
     icon_size = 128,
     icon = "__periodic-madness__/graphics/icons/recipes/ceasium-rubidium-alum-seperation.png",
     enabled = false,
-    category = "pm-crushing",
+    categories = {"pm-crushing"},
     subgroup = "pm-rubidium-am",
     order = "b",
     energy_required = 9,
@@ -115,17 +115,17 @@ data:extend({
     },
     results =
     {
-      PM.product_range("pm-30-rubidium-alum", 0, 4),
-      PM.product_range("pm-50-rubidium-alum", 0, 3),
-      PM.product_range("pm-70-rubidium-alum", 0, 2),
-      PM.product_chance("pm-rubidium-alum", 1, 0.5),
+      PM.product("pm-30-rubidium-alum"):amount(0, 4):done(),
+      PM.product("pm-50-rubidium-alum"):amount(0, 3):done(),
+      PM.product("pm-70-rubidium-alum"):amount(0, 2):done(),
+      PM.product("pm-rubidium-alum"):amount(1):chance(0.5):done(),
     }
   } --[[@as data.RecipePrototype]],
   {
     type = "recipe",
     name = "pm-70-to-100-rubidium-alum",
     enabled = false,
-    category = "chemistry",
+    categories = {"chemistry"},
     subgroup = "pm-rubidium-am",
     order = "c",
     energy_required = 3,
@@ -138,15 +138,15 @@ data:extend({
     },
     results =
     {
-      PM.product("pm-rubidium-alum", 2),
-      PM.product("pm-hot-coolant", 2.5, "fluid")
+      PM.product("pm-rubidium-alum"):amount(2):done(),
+      PM.product("pm-hot-coolant", "fluid"):amount(2.5):done()
     }
   } --[[@as data.RecipePrototype]],
   {
     type = "recipe",
     name = "pm-50-to-70-rubidium-alum",
     enabled = false,
-    category = "chemistry",
+    categories = {"chemistry"},
     subgroup = "pm-rubidium-am",
     order = "d",
     energy_required = 3,
@@ -159,15 +159,15 @@ data:extend({
     },
     results =
     {
-      PM.product("pm-70-rubidium-alum", 2),
-      PM.product("pm-hot-coolant", 5, "fluid")
+      PM.product("pm-70-rubidium-alum"):amount(2):done(),
+      PM.product("pm-hot-coolant", "fluid"):amount(5):done()
     }
   } --[[@as data.RecipePrototype]],
   {
     type = "recipe",
     name = "pm-30-to-50-rubidium-alum",
     enabled = false,
-    category = "chemistry",
+    categories = {"chemistry"},
     subgroup = "pm-rubidium-am",
     order = "e",
     energy_required = 3,
@@ -180,15 +180,15 @@ data:extend({
     },
     results =
     {
-      PM.product("pm-50-rubidium-alum", 2),
-      PM.product("pm-hot-coolant", 7.5, "fluid")
+      PM.product("pm-50-rubidium-alum"):amount(2):done(),
+      PM.product("pm-hot-coolant", "fluid"):amount(7.5):done()
     }
   } --[[@as data.RecipePrototype]],
   {
     type = "recipe",
     name = "pm-rubidium",
     enabled = false,
-    category = "pm-acids",
+    categories = {"pm-acids"},
     subgroup = "pm-rubidium-am",
     order = "f",
     energy_required = 9,
@@ -201,10 +201,10 @@ data:extend({
     },
     results =
     {
-      PM.product("pm-rubidium", 1),
-      PM.product_chance("pm-rubidium", 1, 0.5),
-      PM.product_range("pm-sulfur-dioxide", 2, 6, "fluid"),
-      PM.catalyst_range("pm-aluminium-plate", 0, 5, 5),
+      PM.product("pm-rubidium"):amount(1):done(),
+      PM.product("pm-rubidium"):amount(1):chance(0.5):done(),
+      PM.product("pm-sulfur-dioxide", "fluid"):amount(2, 6):done(),
+      PM.product("pm-aluminium-plate"):amount(0, 5):done(),
     }
   } --[[@as data.RecipePrototype]]
 })

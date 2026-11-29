@@ -3,13 +3,32 @@ data:extend({
         type = "item",
         name = "pm-uranium-233",
         icon_size = 64,
-        icon = "__base__/graphics/icons/uranium-238.png",
+        icon = "__periodic-madness__/graphics/icons/ores/uranium-233.png",
         fuel_value = "5GJ",
-        fuel_category = "pm-uranium-233",
+        fuel_categories = {"pm-uranium-233"},
         subgroup = "pm-uranium-ac",
         order = "ca",
         stack_size = 100,
-    }
+    },
+
+    {
+        type = "recipe",
+        name = "pm-uranium-233",
+        enabled = false,
+        energy_required = 12,
+        categories = {"pm-beta-decay"},
+        main_product = "pm-uranium-233",
+        allow_productivity = true,
+        ingredients = 
+        {
+            PM.ingredient("pm-protactinium-233", 6),
+        },
+        results =
+        {
+            PM.product("pm-uranium-233"):amount(3):chance(0, 0.5):done(),
+            PM.product("pm-protactinium-233"):amount(3):chance(0.5, 1):catalyst(3):done()
+        }
+    },
 })
 
 data.raw["item"]["uranium-ore"].subgroup = "pm-uranium-ac"

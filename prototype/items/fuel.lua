@@ -8,7 +8,7 @@ data:extend({
     icon = "__periodic-madness__/graphics/icons/hydrogen-fuel.png",
     subgroup = "pm-fuels",
     order = "a",
-    fuel_category = "pm-oxidiser",
+    fuel_categories = {"pm-oxidiser"},
     fuel_value = "64MJ",
     stack_size = 50
   },
@@ -27,7 +27,7 @@ data:extend({
     icon_size = 64,
     icon = "__periodic-madness__/graphics/icons/diesel-fuel-canister.png",
     fuel_value = "12MJ",
-    fuel_category = "pm-vehicle-fuel-canisters",
+    fuel_categories = {"pm-vehicle-fuel-canisters"},
     fuel_acceleration_multiplier = 1.3,
     fuel_top_speed_multiplier = 1.3,
     subgroup = "pm-fuels",
@@ -41,7 +41,7 @@ data:extend({
     icon_size = 64,
     icon = "__periodic-madness__/graphics/icons/petrol-fuel-canister.png",
     fuel_value = "3MJ",
-    fuel_category = "pm-vehicle-fuel-canisters",
+    fuel_categories = {"pm-vehicle-fuel-canisters"},
     fuel_acceleration_multiplier = 1.75,
     fuel_top_speed_multiplier = 2,
     subgroup = "pm-fuels",
@@ -55,7 +55,7 @@ data:extend({
     icon_size = 64,
     icon = "__periodic-madness__/graphics/icons/kerosene-fuel-canister.png",
     fuel_value = "24MJ",
-    fuel_category = "pm-vehicle-fuel-canisters",
+    fuel_categories = {"pm-vehicle-fuel-canisters"},
     fuel_acceleration_multiplier = 1,
     fuel_top_speed_multiplier = 1.05,
     subgroup = "pm-fuels",
@@ -69,7 +69,7 @@ data:extend({
     icon_size = 64,
     icon = "__periodic-madness__/graphics/icons/naptha-fuel-canister.png",
     fuel_value = "30MJ",
-    fuel_category = "pm-fuel-canisters",
+    fuel_categories = {"pm-fuel-canisters"},
     fuel_emissions_multiplier = 0.95,
     subgroup = "pm-fuels",
     order = "f",
@@ -83,7 +83,7 @@ data:extend({
     icon = "__periodic-madness__/graphics/icons/polonium-fuel-rod.png",
     subgroup = "pm-fuel-rods",
     order = "c",
-    fuel_category = "pm-fuel-rods",
+    fuel_categories = {"pm-fuel-rods"},
     burnt_result = "pm-spent-fuel-rod",
     fuel_value = "25MJ",
     stack_size = 10
@@ -94,10 +94,22 @@ data:extend({
     icon_size = 64,
     icon = "__periodic-madness__/graphics/icons/strontium-fuel-rod.png",
     subgroup = "pm-fuel-rods",
-    order = "c",
-    fuel_category = "pm-strontium-fuel-rods",
+    order = "d",
+    fuel_categories = {"pm-strontium-fuel-rods"},
     burnt_result = "pm-spent-fuel-rod",
     fuel_value = "25MJ",
+    stack_size = 10
+  },
+  {
+    type = "item",
+    name = "pm-thorium-fuel-rod",
+    icon_size = 64,
+    icon = "__periodic-madness__/graphics/icons/thorium-fuel-rod.png",
+    subgroup = "pm-fuel-rods",
+    order = "e",
+    fuel_categories = {"pm-thorium-fuel-rods"},
+    burnt_result = "pm-spent-fuel-rod",
+    fuel_value = "30MJ",
     stack_size = 10
   },
   {
@@ -124,7 +136,7 @@ data:extend({
     icon_size = 64,
     icon = "__periodic-madness__/graphics/icons/vehicle-octane-fuel-canister.png",
     fuel_value = "32MJ",
-    fuel_category = "pm-vehicle-fuel-canisters",
+    fuel_categories = {"pm-vehicle-fuel-canisters"},
     fuel_acceleration_multiplier = 2,
     fuel_top_speed_multiplier = 2.5,
     subgroup = "pm-fuels",
@@ -132,13 +144,13 @@ data:extend({
     burnt_result = "pm-empty-fuel-canister",
     stack_size = 200
   },
-    {
+  {
     type = "item",
     name = "pm-industrial-octane-fuel-canister",
     icon_size = 64,
     icon = "__periodic-madness__/graphics/icons/industrial-octane-fuel-canister.png",
     fuel_value = "32MJ",
-    fuel_category = "pm-fuel-canisters",
+    fuel_categories = {"pm-fuel-canisters"},
     fuel_emissions_multiplier = 0.75,
     subgroup = "pm-fuels",
     order = "h",
@@ -165,8 +177,8 @@ data.raw["recipe"]["rocket-fuel"].ingredients =
 }
 data.raw["recipe"]["rocket-fuel"].results =
 {
-    PM.product("rocket-fuel", 1),
-    PM.catalyst_chance("pm-empty-glass-ampule", 4, 0.95, 4)
+    PM.product("rocket-fuel"):amount(1):done(),
+    PM.product("pm-empty-glass-ampule"):amount(4):catalyst(4):chance(0.95):done()
 }
 data.raw["recipe"]["rocket-fuel"].main_product = "rocket-fuel"
 

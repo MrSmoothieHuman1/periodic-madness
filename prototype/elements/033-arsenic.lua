@@ -49,7 +49,7 @@ data:extend({
       {filename = "__periodic-madness__/graphics/icons/ores/arsenic-ore-icon-2.png", size = 64, scale = 0.5},
       {filename = "__periodic-madness__/graphics/icons/ores/arsenic-ore-icon-3.png", size = 64, scale = 0.5},
     },
-    subgroup = "pm-lead-ptm",
+    subgroup = "pm-arsenic-mt",
     order = "d",
     protons = 33,
     neutrons = 42,
@@ -57,11 +57,24 @@ data:extend({
   },
 
   {
+    type = "fluid",
+    name = "pm-arsine",
+    icon_size = 64,
+    icon = "__periodic-madness__/graphics/icons/fluids/arsine.png",
+    subgroup = "pm-arsenic-mt",
+    order = "a",
+    default_temperature = 15,
+    auto_barrel = false,
+    base_color = {r = 1, g = 0.68, b = 0.88},
+    flow_color = {r = 1, g = 0.68, b = 0.88}
+  },
+
+  {
     type = "recipe",
     name = "pm-arsenopyrite",
     enabled = false,
     energy_required = 8,
-    category = "pm-acids",
+    categories = {"pm-acids"},
     subgroup = "pm-arsenic-mt",
     order = "a",
     allow_productivity = true,
@@ -72,7 +85,7 @@ data:extend({
     },
     results =
     {
-      PM.product("pm-arsenopyrite", 4)
+      PM.product("pm-arsenopyrite"):amount(4):done()
     }
   } --[[@as data.RecipePrototype]],
   {
@@ -80,7 +93,7 @@ data:extend({
     name = "pm-impure-arsenic",
     enabled = false,
     energy_required = 9,
-    category = "pm-moltening",
+    categories = {"pm-moltening"},
     subgroup = "pm-arsenic-mt",
     order = "b",
     main_product = "pm-impure-arsenic",
@@ -92,9 +105,9 @@ data:extend({
     },
     results =
     {
-      PM.product_range("pm-impure-arsenic", 2, 6),
-      PM.catalyst_chance("pm-vanadium-oxide-catalyst", 2, 0.8, 1),
-      PM.catalyst_chance("pm-catalyst-container", 2, 0.2, 1),
+      PM.product("pm-impure-arsenic"):amount(2, 6):done(),
+      PM.product("pm-vanadium-oxide-catalyst"):amount(2):chance(0.2, 1):catalyst(1):done(),
+      PM.product("pm-catalyst-container"):amount(2):chance(0, 0.2):catalyst(1):done(),
     }
   } --[[@as data.RecipePrototype]],
   {
@@ -102,7 +115,7 @@ data:extend({
     name = "pm-arsenic-oxide",
     enabled = false,
     energy_required = 9,
-    category = "pm-moltening",
+    categories = {"pm-moltening"},
     subgroup = "pm-arsenic-mt",
     order = "c",
     main_product = "pm-arsenic-oxide",
@@ -113,10 +126,9 @@ data:extend({
     },
     results =
     {
-      PM.product("pm-arsenic-oxide", 6),
-      PM.product_range("pm-ferrum", 1, 4),
-      PM.product_range("pm-impure-lead", 1, 5),
-
+      PM.product("pm-arsenic-oxide"):amount(6):done(),
+      PM.product("pm-ferrum"):amount(1, 4):done(),
+      PM.product("pm-impure-lead"):amount(1, 5):catalyst(4):done(),
     }
   } --[[@as data.RecipePrototype]],
   {
@@ -124,10 +136,14 @@ data:extend({
     name = "pm-arsine",
     enabled = false,
     energy_required = 6,
-    category = "pm-washing",
+    categories = {"pm-washing"},
     subgroup = "pm-arsenic-mt",
     order = "d",
     main_product = "pm-arsine",
+    crafting_machine_tint = 
+    {
+        primary = {r = 1, g = 0.68, b = 0.88}
+    },
     ingredients =
     {
       PM.ingredient("pm-arsenic-oxide", 3),
@@ -136,7 +152,7 @@ data:extend({
     },
     results =
     {
-      PM.product("pm-arsine", 5, "fluid"),
+      PM.product("pm-arsine", "fluid"):amount(5):done(),
     }
   } --[[@as data.RecipePrototype]],
   {
@@ -144,7 +160,7 @@ data:extend({
     name = "pm-arsenic-ore",
     enabled = false,
     energy_required = 16,
-    category = "chemistry",
+    categories = {"chemistry"},
     subgroup = "pm-arsenic-mt",
     order = "e",
     main_product = "pm-arsenic-ore",
@@ -156,8 +172,8 @@ data:extend({
     },
     results =
     {
-      PM.product_range("pm-arsenic-ore", 6, 10),
-      PM.product("water", 10, "fluid"),
+      PM.product("pm-arsenic-ore"):amount(6, 10):done(),
+      PM.product("water", "fluid"):amount(10):done(),
     }
   } --[[@as data.RecipePrototype]]
 

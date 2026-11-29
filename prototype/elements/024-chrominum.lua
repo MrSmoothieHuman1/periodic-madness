@@ -57,13 +57,29 @@ data:extend({
     order = "c",
     stack_size = 50
   },
+  {
+    type = "item",
+    name = "pm-chromium-54",
+    icon_size = 64,
+    icon = "__periodic-madness__/graphics/icons/ores/chromium-ore-icon.png",
+    pictures =
+    {
+      {filename = "__periodic-madness__/graphics/icons/ores/chromium-ore-icon.png", size = 64, scale = 0.5},
+      --{filename = "__periodic-madness__/graphics/icons/ores/chromium-ore-icon-2.png", size = 64, scale = 0.5}, i forgot to commit it, whoops
+      {filename = "__periodic-madness__/graphics/icons/ores/chromium-ore-icon-3.png", size = 64, scale = 0.5},
+      {filename = "__periodic-madness__/graphics/icons/ores/chromium-ore-icon-4.png", size = 64, scale = 0.5}
+    },
+    subgroup = "pm-chrominum-tm",
+    order = "x",
+    stack_size = 200,
+  },
 
   {
     type = "recipe",
     name = "pm-chromite",
     energy_required = 4,
     enabled = false,
-    category = "pm-acids",
+    categories = {"pm-acids"},
     subgroup = "pm-chrominum-tm",
     order = "a",
     allow_productivity = true,
@@ -74,14 +90,14 @@ data:extend({
     },
     results =
     {
-      PM.product("pm-chromite", 8)
+      PM.product("pm-chromite"):amount(8):done()
     }
   } --[[@as data.RecipePrototype]],
   {
     type = "recipe",
     name = "pm-ferrochromium",
     energy_required = 2,
-    category = "pm-moltening",
+    categories = {"pm-moltening"},
     subgroup = "pm-chrominum-tm",
     order = "c",
     enabled = false,
@@ -93,13 +109,13 @@ data:extend({
     },
     results =
     {
-      PM.product("pm-ferrochromium", 4),
+      PM.product("pm-ferrochromium"):amount(4):done(),
     }
   } --[[@as data.RecipePrototype]],
   {
     type = "recipe",
     name = "pm-chromium-ore",
-    category = "pm-coldening",
+    categories = {"pm-coldening"},
     main_product = "pm-chromium-ore",
     subgroup = "pm-chrominum-tm",
     order = "d",
@@ -112,14 +128,14 @@ data:extend({
     },
     results =
     {
-      PM.product_range("pm-chromium-ore", 2, 4),
-      PM.product_chance("pm-ferrum", 2, 0.75)
+      PM.product("pm-chromium-ore"):amount(2, 4):done(),
+      PM.product("pm-ferrum"):amount(2):chance(0.75):done()
     }
   } --[[@as data.RecipePrototype]],
   {
     type = "recipe",
     name = "pm-chromic-acid",
-    category = "pm-acids",
+    categories = {"pm-acids"},
     subgroup = "pm-chrominum-tm",
     order = "e",
     enabled = false,
@@ -133,7 +149,7 @@ data:extend({
     },
     results =
     {
-      PM.product("pm-chromic-acid", 100, "fluid")
+      PM.product("pm-chromic-acid", "fluid"):amount(100):done()
     }
   } --[[@as data.RecipePrototype]],
 
@@ -155,7 +171,7 @@ data:extend({
     },
     energy_required = 4,
     enabled = false,
-    category = "pm-acids",
+    categories = {"pm-acids"},
     subgroup = "pm-chrominum-tm",
     order = "b",
     allow_productivity = true,
@@ -166,14 +182,14 @@ data:extend({
     },
     results =
     {
-      PM.product("pm-chromite", 8)
+      PM.product("pm-chromite"):amount(8):done()
     }
   } --[[@as data.RecipePrototype]],
   {
     type = "recipe",
     name = "pm-chrome-green",
     energy_required = 3,
-    category = "pm-moltening",
+    categories = {"pm-moltening"},
     subgroup = "pm-chrominum-tm",
     order = "c",
     enabled = false,
@@ -186,30 +202,26 @@ data:extend({
     },
     results =
     {
-      PM.product("pm-chrome-green", 6)
+      PM.product("pm-chrome-green"):amount(6):done()
     }
   } --[[@as data.RecipePrototype]],
+
   {
     type = "recipe",
-    name = "pm-chromic-acid-neutralisation",
-    icon_size = 64,
-    icon = "__periodic-madness__/graphics/icons/recipes/chromic-acid-neutralisation.png",
-    energy_required = 2,
-    category = "chemistry",
-    subgroup = "pm-chrominum-tm",
-    order = "ea",
+    name = "pm-chromium-54",
     enabled = false,
+    energy_required = 15,
+    categories = {"pm-beta-decay"},
+    allow_productivity = true,
+    main_product = "pm-chromium-54",
     ingredients = 
     {
-      PM.ingredient("pm-sodium-sulfite", 6),
-      PM.ingredient("pm-chromic-acid", 20, "fluid"),
-      PM.ingredient("water", 25, "fluid")
+        PM.ingredient("pm-manganese-54", 4)
     },
-    results = 
+    results =
     {
-      PM.product_range("pm-chromium-ore", 4, 6),
-      PM.product_range("pm-sulfur-dioxide", 8, 15, "fluid"),
-      PM.product_range_chance("pm-carbon-dioxide-gas", 6, 15, 0.65, "fluid")
+        PM.product("pm-manganese-54"):amount(2):chance(0, 0.5):catalyst(2):done(),
+        PM.product("pm-chromium-54"):amount(2):chance(0.5, 1):done()
     }
   }
 })

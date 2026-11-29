@@ -9,6 +9,7 @@ data:extend({
     limit_quality = "normal",
     amount = 1,
   },
+
   {
     type = "dont-research-before-researching-achievement",
     name = "pm-legacy-code",
@@ -28,6 +29,28 @@ data:extend({
     included = {"nuclear-reactor", "pm-polonium-reactor", "pm-RTG"},
     objective_condition = "rocket-launched",
   },
+  {
+    type = "dont-research-before-researching-achievement",
+    name = "pm-i-might-need-them-later",
+    icon_size = 128,
+    icon = "__periodic-madness__/graphics/achievements/legacy-code.png",
+    order = "h[limitation]-g[i-might-need-it-later]",
+    dont_research = {"speed-module", "efficiency-module", "productivity-module"},
+    research_with = {"space-science-pack"},
+  },
+
+  {
+    type = "produce-achievement",
+    name = "pm-end-of-the-line",
+    icon_size = 128,
+    icon = "__periodic-madness__/graphics/achievements/use-more-gun.png",
+    order = "a",
+    fluid_product = "pm-oganesson-294",
+    amount = 1,
+    limited_to_one_game = true,
+    hidden = true,
+  },
+
 
   {
     type = "research-with-science-pack-achievement",
@@ -87,7 +110,7 @@ data:extend({
   },
 })
 
-data.raw["complete-objective-achievement"]["there-is-no-spoon"].within = 100 * hour
+data.raw["complete-objective-achievement"]["there-is-no-spoon"].within = 80 * hour
 data.raw["complete-objective-achievement"]["no-time-for-chitchat"].within = 150 * hour
 data.raw["complete-objective-achievement"]["there-is-no-spoon"].allowed_without_fight = true
 data.raw["complete-objective-achievement"]["no-time-for-chitchat"].allowed_without_fight = true

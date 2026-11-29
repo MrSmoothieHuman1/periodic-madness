@@ -87,7 +87,7 @@ data:extend({
     name = "pm-mixed-bastnasite",
     enabled = false,
     energy_required = 12,
-    category = "pm-acids",
+    categories = {"pm-acids"},
     subgroup = "pm-yttrium-tm",
     order = "a",
     allow_productivity = true,
@@ -98,7 +98,7 @@ data:extend({
     },
     results =
     {
-      PM.product_range("pm-mixed-bastnasite", 3, 8)
+      PM.product("pm-mixed-bastnasite"):amount(3, 8):done()
     }
   } --[[@as data.RecipePrototype]],
   {
@@ -108,7 +108,7 @@ data:extend({
     icon = "__periodic-madness__/graphics/icons/recipes/bastnasite-seperation.png",
     enabled = false,
     energy_required = 6,
-    category = "pm-crushing",
+    categories = {"pm-crushing"},
     subgroup = "pm-yttrium-tm",
     order = "b",
     allow_productivity = true,
@@ -119,8 +119,8 @@ data:extend({
     },
     results =
     {
-      PM.product_range_chance("pm-bastnasite-Y", 2, 4, 0.5),
-      PM.product_range_chance("pm-bastnasite-C", 2, 4, 0.5)
+      PM.product("pm-bastnasite-Y"):amount(2, 4):chance(0.5):done(),
+      PM.product("pm-bastnasite-C"):amount(2, 4):chance(0.5):done()
     }
   } --[[@as data.RecipePrototype]],
   {
@@ -130,7 +130,7 @@ data:extend({
     icon = "__periodic-madness__/graphics/icons/recipes/bastnasite-Y-seperation.png",
     enabled = false,
     energy_required = 16,
-    category = "chemistry",
+    categories = {"chemistry"},
     subgroup = "pm-yttrium-tm",
     order = "c",
     main_product = "pm-yttrium-oxide",
@@ -142,10 +142,10 @@ data:extend({
     },
     results =
     {
-      PM.product_range("pm-yttrium-oxide", 1, 3),
-      PM.catalyst_chance("pm-vanadium-oxide-catalyst", 4, 0.85, 4),
-      PM.catalyst_chance("pm-catalyst-container", 4, 0.15, 4),
-      PM.product_chance("pm-flourine", 5, 0.456)
+      PM.product("pm-yttrium-oxide"):amount(1, 3):done(),
+      PM.product("pm-vanadium-oxide-catalyst"):amount(4):chance(0.15, 1):catalyst(4):done(),
+      PM.product("pm-catalyst-container"):amount(4):chance(0, 0.15):catalyst(4):done(),
+      PM.product("pm-flourine"):amount(5):chance(0.456):done()
     }
   } --[[@as data.RecipePrototype]],
   {
@@ -155,7 +155,7 @@ data:extend({
     icon = "__periodic-madness__/graphics/icons/recipes/bastnasite-C-seperation.png",
     enabled = false,
     energy_required = 16,
-    category = "chemistry",
+    categories = {"chemistry"},
     subgroup = "pm-yttrium-tm",
     order = "d",
     main_product = "pm-yttrium-oxide",
@@ -167,10 +167,10 @@ data:extend({
     },
     results =
     {
-      PM.product_range("pm-yttrium-oxide", 0, 1),
-      PM.catalyst_chance("pm-cobalt-catalyst", 4, 0.75, 4),
-      PM.catalyst_chance("pm-catalyst-container", 4, 0.25, 4),
-      PM.product_range("pm-carbon-trioxide", 8, 10, "fluid")
+      PM.product("pm-yttrium-oxide"):amount(0, 1):done(),
+      PM.product("pm-cobalt-catalyst"):amount(4):chance(0.25, 1):catalyst(4):done(),
+      PM.product("pm-catalyst-container"):amount(4):chance(0, 0.25):catalyst(4):done(),
+      PM.product("pm-carbon-trioxide", "fluid"):amount(8, 10):done()
     }
   } --[[@as data.RecipePrototype]],
   {
@@ -178,7 +178,7 @@ data:extend({
     name = "pm-yttrium-fluoride",
     enabled = false,
     energy_required = 12,
-    category = "chemistry",
+    categories = {"chemistry"},
     subgroup = "pm-yttrium-tm",
     order = "f",
     main_product = "pm-aqueous-yttrium-fluoride",
@@ -189,8 +189,8 @@ data:extend({
     },
     results =
     {
-      PM.product("pm-aqueous-yttrium-fluoride", 5, "fluid"),
-      PM.product("water", 10, "fluid")
+      PM.product("pm-aqueous-yttrium-fluoride", "fluid"):amount(5):done(),
+      PM.product("water", "fluid"):amount(10):done()
     }
   } --[[@as data.RecipePrototype]],
   {
@@ -198,9 +198,13 @@ data:extend({
     name = "pm-yttrium-ore",
     enabled = false,
     energy_required = 8,
-    category = "pm-washing",
+    categories = {"pm-washing"},
     subgroup = "pm-yttrium-tm",
     order = "g",
+    crafting_machine_tint = 
+    {
+        primary = {0.8, 0.937, 0.961}
+    },
     ingredients =
     {
       PM.ingredient("pm-aqueous-yttrium-fluoride", 5, "fluid"),
@@ -208,18 +212,18 @@ data:extend({
     },
     results =
     {
-      PM.product("pm-yttrium-ore", 5)
+      PM.product("pm-yttrium-ore"):amount(5):done()
     }
   } --[[@as data.RecipePrototype]],
 
   {
     type = "recipe",
     name = "pm-pure-bastnasite-crushing",
-    icon_size = 128,
-    icon = "__periodic-madness__/graphics/icons/recipes/bastnasite-seperation.png",
+    icon_size = 64,
+    icon = "__periodic-madness__/graphics/icons/recipes/pure-bastnasite-separation.png",
     enabled = false,
     energy_required = 6,
-    category = "pm-crushing",
+    categories = {"pm-crushing"},
     subgroup = "pm-yttrium-tm",
     order = "ba",
     allow_productivity = true,
@@ -230,9 +234,9 @@ data:extend({
     },
     results =
     {
-      PM.product_range("pm-bastnasite-Y", 3, 6),
-      PM.product_range("pm-bastnasite-C", 3, 6),
-      PM.product_range_chance("pm-bastnasite-ce", 0, 3, 0.75)
+      PM.product("pm-bastnasite-Y"):amount(3, 6):done(),
+      PM.product("pm-bastnasite-C"):amount(3, 6):done(),
+      PM.product("pm-bastnasite-ce"):amount(0, 3):chance(0.75):done()
     }
   } --[[@as data.RecipePrototype]],
 })

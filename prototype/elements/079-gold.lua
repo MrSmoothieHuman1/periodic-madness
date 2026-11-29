@@ -51,7 +51,7 @@ data:extend({
     },
     subgroup = "pm-gold-tm",
     order = "a",
-    category = "pm-acids",
+    categories = {"pm-acids"},
     crafting_machine_tint =
     {
       primary = { r = 0, g = 0.6, b = 0.1, a = 1 },         --main visible colour
@@ -69,7 +69,7 @@ data:extend({
     enabled = false,
     results =
     {
-      PM.product("pm-gold-chunks", 5),
+      PM.product("pm-gold-chunks"):amount(5):done(),
     }
   } --[[@as data.RecipePrototype]],
   {
@@ -89,7 +89,7 @@ data:extend({
     },
     subgroup = "pm-gold-tm",
     order = "c",
-    category = "pm-acids",
+    categories = {"pm-acids"},
     energy_required = 2,
     main_product = "pm-gold-ore",
     ingredients =
@@ -100,8 +100,8 @@ data:extend({
     enabled = false,
     results =
     {
-      PM.product("pm-gold-ore", 10),
-      PM.product("pm-mercury-vapour", 5, "fluid")
+      PM.product("pm-gold-ore"):amount(10):done(),
+      PM.product("pm-mercury-vapour", "fluid"):amount(5):done()
     }
   } --[[@as data.RecipePrototype]],
 
@@ -122,7 +122,7 @@ data:extend({
     },
     subgroup = "pm-gold-tm",
     order = "b",
-    category = "pm-acids",
+    categories = {"pm-acids"},
     crafting_machine_tint =
     {
       primary = { r = 0, g = 0.6, b = 0.1, a = 1 },      --main visible colour
@@ -140,7 +140,7 @@ data:extend({
     enabled = false,
     results =
     {
-      PM.product("pm-gold-chunks", 5),
+      PM.product("pm-gold-chunks"):amount(5):done(),
     }
   } --[[@as data.RecipePrototype]],
   {
@@ -148,13 +148,13 @@ data:extend({
     name = "pm-gold-plate",
     subgroup = "pm-gold-tm",
     order = "d",
-    category = "smelting",
+    categories = {"smelting"},
     energy_required = 3.2,
     enabled = false,
     allow_productivity = true,
     ingredients = { PM.ingredient("pm-gold-ore", 1) },
     results = {
-      PM.product("pm-gold-plate", 1)
+      PM.product("pm-gold-plate"):amount(1):done()
     }
   },
   {
@@ -175,9 +175,7 @@ data:extend({
         shift = {0, -7.5}
       },
     },
-    subgroup = "pm-gold-tm",
-    order = "e",
-    category = "pm-moltening",
+    categories = {"pm-moltening"},
     energy_required = 9,
     enabled = false,
     allow_decomposition = false,
@@ -188,7 +186,30 @@ data:extend({
     },
     results =
     {
-      PM.product("pm-molten-gold", 5, "fluid")
+      PM.product("pm-molten-gold", "fluid"):amount(5):done()
+    }
+  },
+  {
+    type = "recipe",
+    name = "pm-molten-platinum-gold",
+    enabled = false,
+    energy_required = 9,
+    categories = {"pm-reverberatory-smelting"},
+    subgroup = "pm-gold-tm",
+    order = "ea",
+    main_product = "pm-molten-gold",
+    emissions_mutliplier = 1.5,
+    ingredients =
+    {
+      PM.ingredient("pm-gold-ore", 5),
+      PM.ingredient("pm-platinum-ore", 2),
+      PM.ingredient("pm-borax", 2),
+      PM.ingredient("steam", 50, "fluid")
+    },
+    results = 
+    {
+      PM.product("pm-molten-gold", "fluid"):amount(7.5):done(),
+      PM.product("pm-mixed-ore-slag"):amount(0, 2):done()
     }
   },
   {
@@ -196,7 +217,7 @@ data:extend({
     name = "pm-gold-plate-cooling",
     icon_size = 64,
     icon = "__periodic-madness__/graphics/icons/recipes/gold-cooling.png",
-    category = "pm-coldening",
+    categories = {"pm-coldening"},
     subgroup = "pm-gold-tm",
     order = "f",
     energy_required = 9,
@@ -209,8 +230,8 @@ data:extend({
     },
     results =
     {
-      PM.product("pm-gold-plate", 10),
-      PM.product_chance("pm-crucible", 1, 0.8)
+      PM.product("pm-gold-plate"):amount(10):done(),
+      PM.product("pm-crucible"):amount(1):chance(0.8):done()
     }
   },
 })

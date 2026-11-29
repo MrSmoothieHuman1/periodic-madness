@@ -19,7 +19,6 @@ data:extend({
       },
     },
     energy_required = 1,
-    show_amount_in_title = true,
     subgroup = "pm-multimetal-temp-plates",
     order = "a[pm-heating-plating]",
     enabled = false,
@@ -30,7 +29,7 @@ data:extend({
     },
     results =
     {
-      PM.product("pm-heating-plating", 2)
+      PM.product("pm-heating-plating"):amount(2):done()
     }
   },
   {
@@ -50,7 +49,6 @@ data:extend({
       },
     },
     energy_required = 1,
-    show_amount_in_title = true,
     subgroup = "pm-multimetal-temp-plates",
     order = "a[pm-heating-plating]",
     enabled = false,
@@ -61,7 +59,7 @@ data:extend({
     },
     results =
     {
-      PM.product("pm-heating-plating", 2)
+      PM.product("pm-heating-plating"):amount(2):done()
     }
   },
   {
@@ -81,7 +79,6 @@ data:extend({
       },
     },
     energy_required = 1,
-    show_amount_in_title = true,
     subgroup = "pm-multimetal-temp-plates",
     order = "a[pm-heating-plating]",
     enabled = false,
@@ -92,7 +89,7 @@ data:extend({
     },
     results =
     {
-      PM.product("pm-heating-plating", 2)
+      PM.product("pm-heating-plating"):amount(2):done()
     }
   },
   {
@@ -112,7 +109,6 @@ data:extend({
       },
     },
     energy_required = 1,
-    show_amount_in_title = true,
     subgroup = "pm-multimetal-temp-plates",
     order = "a[pm-heating-plating]",
     enabled = false,
@@ -123,17 +119,27 @@ data:extend({
     },
     results =
     {
-      PM.product("pm-heating-plating", 4)
+      PM.product("pm-heating-plating"):amount(4):done()
     }
   },
 
   {
     type = "recipe",
     name = "pm-silver-cooling-plating",
-    icon_size = 128,
-    icon = "__periodic-madness__/graphics/icons/recipes/silver-cooling-plating.png",
+    icons =
+    {
+      {
+        icon = "__periodic-madness__/graphics/icons/cooling-plating.png",
+        icon_size = 64,
+      },
+      {
+        icon = "__periodic-madness__/graphics/icons/plates/silver-plate.png",
+        icon_size = 64,
+        scale = 0.28,
+        shift = {10, -6}
+      },
+    },
     energy_required = 1,
-    show_amount_in_title = true,
     subgroup = "pm-multimetal-temp-plates",
     order = "b[pm-cooling-plating]",
     enabled = false,
@@ -144,16 +150,26 @@ data:extend({
     },
     results =
     {
-      PM.product("pm-cooling-plating", 2)
+      PM.product("pm-cooling-plating"):amount(2):done()
     }
   },
   {
     type = "recipe",
     name = "pm-copper-cooling-plating",
-    icon_size = 128,
-    icon = "__periodic-madness__/graphics/icons/recipes/copper-cooling-plating.png",
+    icons =
+    {
+      {
+        icon = "__periodic-madness__/graphics/icons/cooling-plating.png",
+        icon_size = 64,
+      },
+      {
+        icon = "__base__/graphics/icons/copper-cable.png",
+        icon_size = 64,
+        scale = 0.28,
+        shift = {10, -6}
+      },
+    },
     energy_required = 1,
-    show_amount_in_title = true,
     subgroup = "pm-multimetal-temp-plates",
     order = "b[pm-cooling-plating]",
     enabled = false,
@@ -164,16 +180,26 @@ data:extend({
     },
     results =
     {
-      PM.product("pm-cooling-plating", 2)
+      PM.product("pm-cooling-plating"):amount(2):done()
     }
   },
   {
     type = "recipe",
     name = "pm-steel-cooling-plating",
-    icon_size = 128,
-    icon = "__periodic-madness__/graphics/icons/recipes/steel-cooling-plating.png",
+    icons =
+    {
+      {
+        icon = "__periodic-madness__/graphics/icons/cooling-plating.png",
+        icon_size = 64,
+      },
+      {
+        icon = "__periodic-madness__/graphics/icons/plates/steel-plate.png",
+        icon_size = 64,
+        scale = 0.28,
+        shift = {10, -6}
+      },
+    },
     energy_required = 1,
-    show_amount_in_title = true,
     subgroup = "pm-multimetal-temp-plates",
     order = "b[pm-cooling-plating]",
     enabled = false,
@@ -184,16 +210,26 @@ data:extend({
     },
     results =
     {
-      PM.product("pm-cooling-plating", 2)
+      PM.product("pm-cooling-plating"):amount(2):done()
     }
   },
   {
     type = "recipe",
     name = "pm-manganese-cooling-plating",
-    icon_size = 128,
-    icon = "__periodic-madness__/graphics/icons/recipes/manganese-cooling-plating.png",
+    icons =
+    {
+      {
+        icon = "__periodic-madness__/graphics/icons/cooling-plating.png",
+        icon_size = 64,
+      },
+      {
+        icon = "__periodic-madness__/graphics/icons/plates/manganese-plate.png",
+        icon_size = 64,
+        scale = 0.28,
+        shift = {10, -6}
+      },
+    },
     energy_required = 1,
-    show_amount_in_title = true,
     subgroup = "pm-multimetal-temp-plates",
     order = "b[pm-cooling-plating]",
     enabled = false,
@@ -204,7 +240,37 @@ data:extend({
     },
     results =
     {
-      PM.product("pm-cooling-plating", 2)
+      PM.product("pm-cooling-plating"):amount(2):done()
+    }
+  },
+  {
+    type = "recipe",
+    name = "pm-erbium-cooling-plating",
+    icons =
+    {
+      {
+        icon = "__periodic-madness__/graphics/icons/cooling-plating.png",
+        icon_size = 64,
+      },
+      {
+        icon = "__periodic-madness__/graphics/icons/plates/erbium-plate.png",
+        icon_size = 64,
+        scale = 0.28,
+        shift = {10, -6}
+      },
+    },
+    energy_required = 1,
+    subgroup = "pm-multimetal-temp-plates",
+    order = "b[pm-cooling-plating]",
+    enabled = false,
+    ingredients =
+    {
+      PM.ingredient("pm-basic-panelling", 2),
+      PM.ingredient("pm-erbium-plate", 2)
+    },
+    results =
+    {
+      PM.product("pm-cooling-plating"):amount(6):done()
     }
   },
 
@@ -228,7 +294,6 @@ data:extend({
       },
     },
     energy_required = 0.5,
-    show_amount_in_title = true,
     subgroup = "pm-multimetal-tubing",
     order = "a",
     ingredients =
@@ -237,7 +302,7 @@ data:extend({
     },
     results =
     {
-      PM.product("pm-basic-tubing", 2)
+      PM.product("pm-basic-tubing"):amount(2):done()
     }
   },
   {
@@ -258,7 +323,6 @@ data:extend({
       },
     },
     energy_required = 0.5,
-    show_amount_in_title = true,
     subgroup = "pm-multimetal-tubing",
     order = "b",
     ingredients =
@@ -267,7 +331,7 @@ data:extend({
     },
     results =
     {
-      PM.product("pm-basic-tubing", 2)
+      PM.product("pm-basic-tubing"):amount(2):done()
     }
   },
   {
@@ -288,7 +352,6 @@ data:extend({
       },
     },
     energy_required = 0.5,
-    show_amount_in_title = true,
     subgroup = "pm-multimetal-tubing",
     order = "c",
     ingredients =
@@ -297,7 +360,7 @@ data:extend({
     },
     results =
     {
-      PM.product("pm-basic-tubing", 2)
+      PM.product("pm-basic-tubing"):amount(2):done()
     }
   },
   {
@@ -318,7 +381,6 @@ data:extend({
       },
     },
     energy_required = 0.5,
-    show_amount_in_title = true,
     enabled = false,
     subgroup = "pm-multimetal-tubing",
     order = "d",
@@ -328,7 +390,7 @@ data:extend({
     },
     results =
     {
-      PM.product("pm-basic-tubing", 4)
+      PM.product("pm-basic-tubing"):amount(4):done()
     }
   },
   {
@@ -349,7 +411,6 @@ data:extend({
       },
     },
     energy_required = 0.5,
-    show_amount_in_title = true,
     enabled = false,
     subgroup = "pm-multimetal-tubing",
     order = "e",
@@ -359,7 +420,7 @@ data:extend({
     },
     results =
     {
-      PM.product("pm-basic-tubing", 4)
+      PM.product("pm-basic-tubing"):amount(4):done()
     }
   },
   {
@@ -380,7 +441,6 @@ data:extend({
       },
     },
     energy_required = 0.5,
-    show_amount_in_title = true,
     enabled = false,
     subgroup = "pm-multimetal-cr-tubing",
     order = "c",
@@ -391,7 +451,7 @@ data:extend({
     },
     results =
     {
-      PM.product("pm-corrosion-resistant-tubing", 4)
+      PM.product("pm-corrosion-resistant-tubing"):amount(4):done()
     }
   },
   {
@@ -412,7 +472,6 @@ data:extend({
       },
     },
     energy_required = 0.5,
-    show_amount_in_title = true,
     enabled = false,
     subgroup = "pm-multimetal-cr-tubing",
     order = "a",
@@ -423,7 +482,7 @@ data:extend({
     },
     results =
     {
-      PM.product("pm-corrosion-resistant-tubing", 2)
+      PM.product("pm-corrosion-resistant-tubing"):amount(2):done()
     }
   },
   {
@@ -444,7 +503,6 @@ data:extend({
       },
     },
     energy_required = 0.5,
-    show_amount_in_title = true,
     enabled = false,
     subgroup = "pm-multimetal-cr-tubing",
     order = "b",
@@ -455,7 +513,7 @@ data:extend({
     },
     results =
     {
-      PM.product("pm-corrosion-resistant-tubing", 2)
+      PM.product("pm-corrosion-resistant-tubing"):amount(2):done()
     }
   },
   {
@@ -476,7 +534,6 @@ data:extend({
       },
     },
     energy_required = 0.5,
-    show_amount_in_title = true,
     enabled = false,
     subgroup = "pm-multimetal-cr-tubing",
     order = "d",
@@ -487,7 +544,7 @@ data:extend({
     },
     results =
     {
-      PM.product("pm-corrosion-resistant-tubing", 6)
+      PM.product("pm-corrosion-resistant-tubing"):amount(6):done()
     }
   },
 
@@ -519,7 +576,7 @@ data:extend({
     },
     results =
     {
-      PM.product("pm-anti-bacterial-tubing", 4)
+      PM.product("pm-anti-bacterial-tubing"):amount(4):done()
     }
   },
   {
@@ -550,7 +607,7 @@ data:extend({
     },
     results =
     {
-      PM.product("pm-anti-bacterial-tubing", 2)
+      PM.product("pm-anti-bacterial-tubing"):amount(2):done()
     }
   },
   {
@@ -581,7 +638,7 @@ data:extend({
     },
     results =
     {
-      PM.product("pm-anti-bacterial-tubing", 4)
+      PM.product("pm-anti-bacterial-tubing"):amount(4):done()
     }
   },
   {
@@ -612,7 +669,7 @@ data:extend({
     },
     results =
     {
-      PM.product("pm-radiation-resistant-tubing", 4)
+      PM.product("pm-radiation-resistant-tubing"):amount(4):done()
     }
   },
 
@@ -636,7 +693,6 @@ data:extend({
       },
     },
     energy_required = 0.5,
-    show_amount_in_title = true,
     subgroup = "pm-multimetal-framing",
     order = "a",
     ingredients =
@@ -645,7 +701,7 @@ data:extend({
     },
     results =
     {
-      PM.product("pm-basic-framing", 2)
+      PM.product("pm-basic-framing"):amount(2):done()
     }
   },
   {
@@ -665,7 +721,6 @@ data:extend({
       },
     },
     energy_required = 0.5,
-    show_amount_in_title = true,
     enabled = false,
     subgroup = "pm-multimetal-framing",
     order = "c",
@@ -675,7 +730,7 @@ data:extend({
     },
     results =
     {
-      PM.product("pm-basic-framing", 4)
+      PM.product("pm-basic-framing"):amount(4):done()
     }
   },
   {
@@ -695,7 +750,6 @@ data:extend({
       },
     },
     energy_required = 0.5,
-    show_amount_in_title = true,
     enabled = false,
     subgroup = "pm-multimetal-framing",
     order = "d",
@@ -705,7 +759,7 @@ data:extend({
     },
     results =
     {
-      PM.product("pm-basic-framing", 4)
+      PM.product("pm-basic-framing"):amount(4):done()
     }
   },
   {
@@ -725,7 +779,6 @@ data:extend({
       },
     },
     energy_required = 0.5,
-    show_amount_in_title = true,
     enabled = false,
     subgroup = "pm-multimetal-framing",
     order = "e",
@@ -735,7 +788,7 @@ data:extend({
     },
     results =
     {
-      PM.product("pm-basic-framing", 6)
+      PM.product("pm-basic-framing"):amount(6):done()
     }
   },
   {
@@ -756,7 +809,6 @@ data:extend({
     },
     energy_required = 0.5,
     enabled = false,
-    show_amount_in_title = true,
     subgroup = "pm-multimetal-hw-framing",
     order = "a",
     ingredients =
@@ -766,7 +818,7 @@ data:extend({
     },
     results =
     {
-      PM.product("pm-heavyweight-framing", 2)
+      PM.product("pm-heavyweight-framing"):amount(2):done()
     }
   },
   {
@@ -786,7 +838,6 @@ data:extend({
       },
     },
     energy_required = 0.5,
-    show_amount_in_title = true,
     enabled = false,
     subgroup = "pm-multimetal-hw-framing",
     order = "b",
@@ -797,7 +848,7 @@ data:extend({
     },
     results =
     {
-      PM.product("pm-heavyweight-framing", 2)
+      PM.product("pm-heavyweight-framing"):amount(2):done()
     }
   },
   {
@@ -818,7 +869,6 @@ data:extend({
     },
     energy_required = 0.5,
     enabled = false,
-    show_amount_in_title = true,
     subgroup = "pm-multimetal-lw-framing",
     order = "b",
     ingredients =
@@ -828,7 +878,7 @@ data:extend({
     },
     results =
     {
-      PM.product("pm-lightweight-framing", 4)
+      PM.product("pm-lightweight-framing"):amount(4):done()
     }
   },
   {
@@ -848,7 +898,6 @@ data:extend({
       },
     },
     energy_required = 0.5,
-    show_amount_in_title = true,
     enabled = false,
     subgroup = "pm-multimetal-lw-framing",
     order = "a",
@@ -859,7 +908,7 @@ data:extend({
     },
     results =
     {
-      PM.product("pm-lightweight-framing", 2)
+      PM.product("pm-lightweight-framing"):amount(2):done()
     }
   },
   {
@@ -879,7 +928,6 @@ data:extend({
       },
     },
     energy_required = 0.5,
-    show_amount_in_title = true,
     enabled = false,
     subgroup = "pm-multimetal-lw-framing",
     order = "c",
@@ -890,7 +938,7 @@ data:extend({
     },
     results =
     {
-      PM.product("pm-lightweight-framing", 4)
+      PM.product("pm-lightweight-framing"):amount(4):done()
     }
   },
 
@@ -898,7 +946,6 @@ data:extend({
     type = "recipe",
     name = "pm-molten-framing",
     energy_required = 0.5,
-    show_amount_in_title = true,
     enabled = false,
     subgroup = "pm-multimetal-ht-framing",
     order = "a",
@@ -909,14 +956,13 @@ data:extend({
     },
     results =
     {
-      PM.product("pm-molten-framing", 2)
+      PM.product("pm-molten-framing"):amount(2):done()
     }
   },
   {
     type = "recipe",
     name = "pm-cooling-framing",
     energy_required = 0.5,
-    show_amount_in_title = true,
     enabled = false,
     subgroup = "pm-multimetal-cd-framing",
     order = "a",
@@ -927,7 +973,7 @@ data:extend({
     },
     results =
     {
-      PM.product("pm-cooling-framing", 2)
+      PM.product("pm-cooling-framing"):amount(2):done()
     }
   },
 
@@ -950,7 +996,6 @@ data:extend({
       },
     },
     energy_required = 0.5,
-    show_amount_in_title = true,
     subgroup = "pm-multimetal-panelling",
     order = "a",
     ingredients =
@@ -959,7 +1004,7 @@ data:extend({
     },
     results =
     {
-      PM.product("pm-basic-panelling", 2)
+      PM.product("pm-basic-panelling"):amount(2):done()
     }
   },
   {
@@ -979,7 +1024,6 @@ data:extend({
       },
     },
     energy_required = 0.5,
-    show_amount_in_title = true,
     enabled = false,
     subgroup = "pm-multimetal-panelling",
     order = "c",
@@ -989,7 +1033,7 @@ data:extend({
     },
     results =
     {
-      PM.product("pm-basic-panelling", 4)
+      PM.product("pm-basic-panelling"):amount(4):done()
     }
   },
   {
@@ -1009,7 +1053,6 @@ data:extend({
       },
     },
     energy_required = 0.5,
-    show_amount_in_title = true,
     enabled = false,
     subgroup = "pm-multimetal-panelling",
     order = "d",
@@ -1019,7 +1062,7 @@ data:extend({
     },
     results =
     {
-      PM.product("pm-basic-panelling", 6)
+      PM.product("pm-basic-panelling"):amount(6):done()
     }
   },
   {
@@ -1039,7 +1082,6 @@ data:extend({
       },
     },
     energy_required = 0.5,
-    show_amount_in_title = true,
     subgroup = "pm-multimetal-panelling",
     order = "b",
     ingredients =
@@ -1048,7 +1090,7 @@ data:extend({
     },
     results =
     {
-      PM.product("pm-basic-panelling", 2)
+      PM.product("pm-basic-panelling"):amount(2):done()
     }
   },
   {
@@ -1069,7 +1111,6 @@ data:extend({
     },
     energy_required = 0.5,
     enabled = false,
-    show_amount_in_title = true,
     subgroup = "pm-multimetal-lw-panelling",
     order = "c",
     ingredients =
@@ -1079,7 +1120,7 @@ data:extend({
     },
     results =
     {
-      PM.product("pm-lightweight-panelling", 4)
+      PM.product("pm-lightweight-panelling"):amount(4):done()
     }
   },
   {
@@ -1099,7 +1140,6 @@ data:extend({
       },
     },
     energy_required = 0.5,
-    show_amount_in_title = true,
     enabled = false,
     subgroup = "pm-multimetal-lw-panelling",
     order = "a",
@@ -1110,7 +1150,7 @@ data:extend({
     },
     results =
     {
-      PM.product("pm-lightweight-panelling", 2)
+      PM.product("pm-lightweight-panelling"):amount(2):done()
     }
   },
   {
@@ -1130,7 +1170,6 @@ data:extend({
       },
     },
     energy_required = 0.5,
-    show_amount_in_title = true,
     enabled = false,
     subgroup = "pm-multimetal-lw-panelling",
     order = "b",
@@ -1141,7 +1180,7 @@ data:extend({
     },
     results =
     {
-      PM.product("pm-lightweight-panelling", 4)
+      PM.product("pm-lightweight-panelling"):amount(4):done()
     }
   },
   {
@@ -1162,7 +1201,6 @@ data:extend({
     },
     energy_required = 0.5,
     enabled = false,
-    show_amount_in_title = true,
     subgroup = "pm-multimetal-hw-panelling",
     order = "a",
     ingredients =
@@ -1172,7 +1210,7 @@ data:extend({
     },
     results =
     {
-      PM.product("pm-heavyweight-panelling", 2)
+      PM.product("pm-heavyweight-panelling"):amount(2):done()
     }
   },
   {
@@ -1193,7 +1231,6 @@ data:extend({
     },
     energy_required = 0.5,
     enabled = false,
-    show_amount_in_title = true,
     subgroup = "pm-multimetal-hw-panelling",
     order = "b",
     ingredients =
@@ -1203,7 +1240,7 @@ data:extend({
     },
     results =
     {
-      PM.product("pm-heavyweight-panelling", 2)
+      PM.product("pm-heavyweight-panelling"):amount(2):done()
     }
   },
   {
@@ -1233,7 +1270,7 @@ data:extend({
     },
     results =
     {
-      PM.product("pm-anti-bacterial-panelling", 4)
+      PM.product("pm-anti-bacterial-panelling"):amount(4):done()
     }
   },
   {
@@ -1263,7 +1300,7 @@ data:extend({
     },
     results =
     {
-      PM.product("pm-anti-bacterial-panelling", 2)
+      PM.product("pm-anti-bacterial-panelling"):amount(2):done()
     }
   },
   {
@@ -1293,7 +1330,7 @@ data:extend({
     },
     results =
     {
-      PM.product("pm-anti-bacterial-panelling", 4)
+      PM.product("pm-anti-bacterial-panelling"):amount(4):done()
     }
   },
   {
@@ -1323,7 +1360,7 @@ data:extend({
     },
     results =
     {
-      PM.product("pm-radiation-resistant-panelling", 2)
+      PM.product("pm-radiation-resistant-panelling"):amount(2):done()
     }
   },
 

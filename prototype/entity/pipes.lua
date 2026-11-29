@@ -539,6 +539,8 @@ data:extend({
       }
     },
     fast_replaceable_group = "pipe",
+    circuit_connector = circuit_connector_definitions["pipe"],
+    circuit_wire_max_distance = default_circuit_wire_max_distance,
     collision_box = {{-0.29, -0.29}, {0.29, 0.29}},
     selection_box = {{-0.5, -0.5}, {0.5, 0.5}},
     damaged_trigger_effect = hit_effects.entity(),
@@ -556,7 +558,7 @@ data:extend({
       },
       hide_connection_info = true
     },
-    impact_category = "metal",
+    impact_categories = {"metal"},
     pictures = pm_stainlesspipepictures(),
     working_sound = sounds.pipe,
     open_sound = sounds.metal_small_open,
@@ -609,7 +611,7 @@ data:extend({
             },
             hide_connection_info = true
         },
-        impact_category = "metal",
+        impact_categories = {"metal"},
         pictures =
         {
             north =
@@ -672,6 +674,8 @@ data:extend({
       }
     },
     fast_replaceable_group = "pipe",
+    circuit_connector = circuit_connector_definitions["pipe"],
+    circuit_wire_max_distance = default_circuit_wire_max_distance,
     collision_box = {{-0.29, -0.29}, {0.29, 0.29}},
     selection_box = {{-0.5, -0.5}, {0.5, 0.5}},
     damaged_trigger_effect = hit_effects.entity(),
@@ -682,14 +686,14 @@ data:extend({
       pipe_covers = pm_stainlesspipecoverspictures(), -- in case a real pipe is connected to a ghost
       pipe_connections =
       {
-        { direction = defines.direction.north, position = {0, 0}, connection_category = "pm-osmium-pipes" },
-        { direction = defines.direction.east, position = {0, 0}, connection_category = "pm-osmium-pipes" },
-        { direction = defines.direction.south, position = {0, 0}, connection_category = "pm-osmium-pipes" },
-        { direction = defines.direction.west, position = {0, 0}, connection_category = "pm-osmium-pipes" }
+        { direction = defines.direction.north, position = {0, 0}, connection_categories = {"pm-osmium-pipes"} },
+        { direction = defines.direction.east, position = {0, 0}, connection_categories = {"pm-osmium-pipes"} },
+        { direction = defines.direction.south, position = {0, 0}, connection_categories = {"pm-osmium-pipes"} },
+        { direction = defines.direction.west, position = {0, 0}, connection_categories = {"pm-osmium-pipes"} }
       },
       hide_connection_info = true
     },
-    impact_category = "metal",
+    impact_categories = {"metal"},
     pictures = pm_osmiumpipepictures(),
     working_sound = sounds.pipe,
     open_sound = sounds.metal_small_open,
@@ -733,7 +737,7 @@ data:extend({
             pipe_covers = pm_osmiumpipecoverspictures(),
             pipe_connections =
             {
-                { direction = defines.direction.north--[[@as int]], position = {0, 0}, connection_category = "pm-osmium-pipes" },
+                { direction = defines.direction.north--[[@as int]], position = {0, 0}, connection_categories = {"pm-osmium-pipes"} },
                 {
                     connection_type = "underground",
                     direction = defines.direction.south--[[@as int]],
@@ -743,7 +747,7 @@ data:extend({
             },
             hide_connection_info = true
         },
-        impact_category = "metal",
+        impact_categories = {"metal"},
         pictures =
         {
             north =
@@ -840,7 +844,7 @@ data:extend({
         },
         energy_usage = "35kW",
         pumping_speed = 400,
-        impact_category = "metal-large",
+        impact_categories = {"metal-large"},
         open_sound = sounds.machine_open,
         close_sound = sounds.machine_close,
         animations =
@@ -891,8 +895,7 @@ data:extend({
             }
         },
         fluid_wagon_connector_frame_count = 35,
-        fluid_wagon_connector_alignment_tolerance = 2.0 / 32.0,
-        fluid_wagon_connector_graphics = require("__base__.prototypes.entity.pump-connector"),
+        fluid_wagon_connector_graphics = require("__base__.prototypes.entity.pump-wagon-connector-graphics"),
         fluid_animation =
         {
             north =

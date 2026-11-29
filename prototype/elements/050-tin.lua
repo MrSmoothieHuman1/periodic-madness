@@ -86,7 +86,7 @@ data:extend({
     },
     subgroup = "pm-tin-ptm",
     order = "a",
-    category = "pm-acids",
+    categories = {"pm-acids"},
     crafting_machine_tint =
     {
       primary = { r = 0, g = 0.6, b = 0.1, a = 1 },         --main visible colour
@@ -104,7 +104,7 @@ data:extend({
     enabled = false,
     results =
     {
-      PM.product("pm-cassiterite", 2),
+      PM.product("pm-cassiterite"):amount(2):done(),
     }
   } --[[@as data.RecipePrototype]],
   {
@@ -112,7 +112,7 @@ data:extend({
     name = "pm-tin-chunks",
     icon_size = 64,
     icon = "__periodic-madness__/graphics/icons/ores/tin-chunks.png",
-    category = "pm-crushing",
+    categories = {"pm-crushing"},
     subgroup = "pm-tin-ptm",
     order = "c",
     energy_required = 8,
@@ -124,7 +124,7 @@ data:extend({
     },
     results =
     {
-      PM.product("pm-tin-chunks", 4),
+      PM.product("pm-tin-chunks"):amount(4):done(),
     }
   } --[[@as data.RecipePrototype]],
   {
@@ -142,7 +142,7 @@ data:extend({
         icon_size = 64,
       },
     },
-    category = "pm-acids",
+    categories = {"pm-acids"},
     subgroup = "pm-tin-ptm",
     order = "d",
     energy_required = 6,
@@ -155,8 +155,8 @@ data:extend({
     },
     results =
     {
-      PM.product("pm-black-tin", 4),
-      PM.product("pm-white-tin", 4),
+      PM.product("pm-black-tin"):amount(4):done(),
+      PM.product("pm-white-tin"):amount(4):done(),
     }
   } --[[@as data.RecipePrototype]],
   {
@@ -164,7 +164,7 @@ data:extend({
     name = "pm-tin-ore",
     icon_size = 64,
     icon = "__periodic-madness__/graphics/icons/recipes/tin-combining.png",
-    category = "chemistry",
+    categories = {"chemistry"},
     subgroup = "pm-tin-ptm",
     order = "e",
     main_product = "pm-tin-ore",
@@ -177,8 +177,8 @@ data:extend({
     },
     results =
     {
-      PM.product("pm-tin-ore", 6),
-      PM.product("pm-cassiterite", 1)
+      PM.product("pm-tin-ore"):amount(6):done(),
+      PM.product("pm-cassiterite"):amount(1):done()
     }
   } --[[@as data.RecipePrototype]],
   -- tin plate is order f
@@ -200,7 +200,7 @@ data:extend({
     },
     subgroup = "pm-tin-ptm",
     order = "b",
-    category = "pm-acids",
+    categories = {"pm-acids"},
     crafting_machine_tint =
     {
       primary = { r = 0, g = 0.6, b = 0.1, a = 1 },      --main visible colour
@@ -218,7 +218,7 @@ data:extend({
     enabled = false,
     results =
     {
-      PM.product("pm-cassiterite", 4),
+      PM.product("pm-cassiterite"):amount(4):done(),
     }
   } --[[@as data.RecipePrototype]],
   {
@@ -226,13 +226,13 @@ data:extend({
     name = "pm-tin-plate",
     subgroup = "pm-tin-ptm",
     order = "f",
-    category = "smelting",
+    categories = {"smelting"},
     energy_required = 3.2,
     enabled = false,
     allow_productivity = true,
     ingredients = { PM.ingredient("pm-tin-ore", 1) },
     results = {
-      PM.product("pm-tin-plate", 1)
+      PM.product("pm-tin-plate"):amount(1):done()
     }
   },
   {
@@ -247,7 +247,7 @@ data:extend({
         shift = { 0, 1.5 }
       },
       {
-        icon = "__periodic-madness__/graphics/icons/plates/molybdenum-plate.png",
+        icon = "__periodic-madness__/graphics/icons/plates/tin-plate.png",
         icon_size = 64,
         scale = 0.33,
         shift = {0, -7.5}
@@ -255,7 +255,7 @@ data:extend({
     },
     subgroup = "pm-tin-ptm",
     order = "g",
-    category = "pm-moltening",
+    categories = {"pm-moltening"},
     energy_required = 9,
     enabled = false,
     allow_decomposition = false,
@@ -266,7 +266,7 @@ data:extend({
     },
     results =
     {
-      PM.product("pm-molten-tin", 5, "fluid")
+      PM.product("pm-molten-tin", "fluid"):amount(5):done()
     }
   },
   {
@@ -274,7 +274,7 @@ data:extend({
     name = "pm-tin-plate-cooling",
     icon_size = 64,
     icon = "__periodic-madness__/graphics/icons/recipes/tin-cooling.png",
-    category = "pm-coldening",
+    categories = {"pm-coldening"},
     subgroup = "pm-tin-ptm",
     order = "h",
     energy_required = 9,
@@ -287,8 +287,8 @@ data:extend({
     },
     results =
     {
-      PM.product("pm-tin-plate", 10),
-      PM.product_chance("pm-crucible", 1, 0.8)
+      PM.product("pm-tin-plate"):amount(10):done(),
+      PM.product("pm-crucible"):amount(1):chance(0.8):done()
     }
   },
 })

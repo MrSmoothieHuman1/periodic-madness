@@ -46,7 +46,7 @@ data:extend({
     name = "pm-copper-chunk-frothing",
     icon_size = 64,
     icon = "__periodic-madness__/graphics/icons/recipes/copper-chunk-frothing.png",
-    category = "pm-washing",
+    categories = {"pm-washing"},
     subgroup = "pm-cobalt-tm",
     order = "a",
     enabled = false,
@@ -60,8 +60,8 @@ data:extend({
     },
     results =
     {
-      PM.product("pm-copper-froth", 5, "fluid"),
-      PM.product("pm-copper-tailings", 10, "fluid")
+      PM.product("pm-copper-froth", "fluid"):amount(5):done(),
+      PM.product("pm-copper-tailings", "fluid"):amount(10):done()
     }
   } --[[@as data.RecipePrototype]],
   {
@@ -69,7 +69,7 @@ data:extend({
     name = "pm-copper-froth-seperation",
     icon_size = 64,
     icon = "__periodic-madness__/graphics/icons/recipes/copper-froth-seperation.png",
-    category = "pm-moltening",
+    categories = {"pm-moltening"},
     subgroup = "pm-cobalt-tm",
     order = "b",
     enabled = false,
@@ -83,9 +83,9 @@ data:extend({
     },
     results =
     {
-      PM.product("pm-copper-chunk", 2),
-      PM.product_range_chance("pm-cobaltite", 0, 2, 0.69),
-      PM.product("pm-cobalt-blue", 4)
+      PM.product("pm-copper-chunk"):amount(2):done(),
+      PM.product("pm-cobaltite"):amount(0, 2):chance(0.69):done(),
+      PM.product("pm-cobalt-blue"):amount(4):done()
     }
   } --[[@as data.RecipePrototype]],
   {
@@ -93,7 +93,7 @@ data:extend({
     name = "pm-cobalt-blue-seperation",
     icon_size = 64,
     icon = "__periodic-madness__/graphics/icons/recipes/cobalt-blue-seperation.png",
-    category = "pm-crushing",
+    categories = {"pm-crushing"},
     subgroup = "pm-cobalt-tm",
     order = "c",
     enabled = false,
@@ -104,8 +104,8 @@ data:extend({
     },
     results =
     {
-      PM.product("pm-cobalt-ore", 2),
-      PM.product_range("pm-aluminium-ore", 0, 2)
+      PM.product("pm-cobalt-ore"):amount(2):done(),
+      PM.product("pm-aluminium-ore"):amount(0, 2):done()
     }
   } --[[@as data.RecipePrototype]],
   {
@@ -117,7 +117,7 @@ data:extend({
     {
         primary = {0.91, 0.62, 0.322}
     },
-    category = "pm-mixing",
+    categories = {"pm-mixing"},
     subgroup = "pm-cobalt-tm",
     order = "ca",
     enabled = false,
@@ -129,8 +129,8 @@ data:extend({
     },
     results =
     {
-      PM.product_range("pm-copper-tailings", 2, 8, "fluid"),
-      PM.product_chance("pm-copper-froth", 5, 0.7, "fluid")
+      PM.product("pm-copper-tailings", "fluid"):amount(2, 8):done(),
+      PM.product("pm-copper-froth", "fluid"):amount(5):chance(0.7):done()
     }
   } --[[@as data.RecipePrototype]],
 
@@ -139,7 +139,7 @@ data:extend({
     name = "pm-fluxed-copper-froth-seperation",
     icon_size = 64,
     icon = "__periodic-madness__/graphics/icons/recipes/fluxed-copper-froth-seperation.png",
-    category = "pm-moltening",
+    categories = {"pm-moltening"},
     subgroup = "pm-cobalt-tm",
     order = "ba",
     enabled = false,
@@ -152,17 +152,17 @@ data:extend({
     },
     results =
     {
-      PM.product("pm-copper-chunk", 1),
-      PM.product_chance("pm-cobaltite", 1, 0.34),
-      PM.product("pm-cobalt-blue", 4),
-      PM.product_chance("pm-flux-container", 1, 0.66),
+      PM.product("pm-copper-chunk"):amount(1):done(),
+      PM.product("pm-cobaltite"):amount(1):chance(0.34):done(),
+      PM.product("pm-cobalt-blue"):amount(4):done(),
+      PM.product("pm-used-flux-container"):amount(1):catalyst(1):done(),
     }
   } --[[@as data.RecipePrototype]],
   {
     type = "recipe",
     name = "pm-cobalt-blue",
     energy_required = 3,
-    category = "pm-moltening",
+    categories = {"pm-moltening"},
     subgroup = "pm-cobalt-tm",
     order = "ca",
     enabled = false,
@@ -175,7 +175,7 @@ data:extend({
     },
     results =
     {
-      PM.product("pm-cobalt-blue", 6)
+      PM.product("pm-cobalt-blue"):amount(6):done()
     }
   } --[[@as data.RecipePrototype]],
   {
@@ -183,13 +183,13 @@ data:extend({
     name = "pm-cobalt-plate",
     subgroup = "pm-cobalt-tm",
     order = "d",
-    category = "smelting",
+    categories = {"smelting"},
     energy_required = 3.2,
     enabled = false,
     allow_productivity = true,
     ingredients = { PM.ingredient("pm-cobalt-ore", 1) },
     results = {
-      PM.product("pm-cobalt-plate", 1)
+      PM.product("pm-cobalt-plate"):amount(1):done()
     }
   },
   {
@@ -212,7 +212,7 @@ data:extend({
     },
     subgroup = "pm-cobalt-tm",
     order = "e",
-    category = "pm-moltening",
+    categories = {"pm-moltening"},
     energy_required = 9,
     enabled = false,
     allow_decomposition = false,
@@ -223,7 +223,7 @@ data:extend({
     },
     results =
     {
-      PM.product("pm-molten-cobalt", 5, "fluid")
+      PM.product("pm-molten-cobalt", "fluid"):amount(5):done()
     }
   },
   {
@@ -231,7 +231,7 @@ data:extend({
     name = "pm-cobalt-plate-cooling",
     icon_size = 64,
     icon = "__periodic-madness__/graphics/icons/recipes/cobalt-cooling.png",
-    category = "pm-coldening",
+    categories = {"pm-coldening"},
     subgroup = "pm-cobalt-tm",
     order = "f",
     energy_required = 9,
@@ -244,8 +244,8 @@ data:extend({
     },
     results =
     {
-      PM.product("pm-cobalt-plate", 10),
-      PM.product_chance("pm-crucible", 1, 0.8)
+      PM.product("pm-cobalt-plate"):amount(10):done(),
+      PM.product("pm-crucible"):amount(1):chance(0.8):done()
     }
   },
 })

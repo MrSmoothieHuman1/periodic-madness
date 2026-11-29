@@ -17,12 +17,13 @@ data:extend({
   {
     type = "item",
     name = "pm-fine-pollucite-powder",
-    icon_size = 128,
+    icon_size = 64,
     icon = "__periodic-madness__/graphics/icons/ores/pollucite-powder.png",
     pictures =
     {
-      { filename = "__periodic-madness__/graphics/icons/ores/pollucite-powder.png",   size = 128, scale = 0.25 },
-      { filename = "__periodic-madness__/graphics/icons/ores/pollucite-powder-2.png", size = 128, scale = 0.25 },
+      { filename = "__periodic-madness__/graphics/icons/ores/pollucite-powder.png",   size = 64, scale = 0.5 },
+      { filename = "__periodic-madness__/graphics/icons/ores/pollucite-powder-2.png", size = 64, scale = 0.5 },
+      { filename = "__periodic-madness__/graphics/icons/ores/pollucite-powder-3.png", size = 64, scale = 0.45 },
     },
     subgroup = "pm-caesium-am",
     order = "a",
@@ -115,7 +116,7 @@ data:extend({
     },
     enabled = false,
     energy_required = 15,
-    category = "pm-acids",
+    categories = {"pm-acids"},
     subgroup = "pm-caesium-am",
     order = "a",
     allow_productivity = true,
@@ -126,7 +127,7 @@ data:extend({
     },
     results =
     {
-      PM.product_range("pm-pollucite", 6, 12)
+      PM.product("pm-pollucite"):amount(6, 12):done()
     }
   },
   {
@@ -134,18 +135,22 @@ data:extend({
     name = "pm-pollucite-crushing",
     enabled = false,
     energy_required = 10,
-    category = "pm-crushing",
+    categories = {"pm-crushing"},
     subgroup = "pm-caesium-am",
     order = "b",
     main_product = "pm-fine-pollucite-powder",
+    crafting_machine_tint = 
+    {
+        primary = {0.878, 0.808, 0.878}
+    },
     ingredients =
     {
       PM.ingredient("pm-pollucite", 12),
     },
     results =
     {
-      PM.product("pm-fine-pollucite-powder", 14),
-      PM.product_range_chance("pm-alkali-metals-ore", 0, 4, 0.5)
+      PM.product("pm-fine-pollucite-powder"):amount(14):done(),
+      PM.product("pm-alkali-metals-ore"):amount(0, 4):chance(0.5):done()
     }
   } --[[@as data.RecipePrototype]],
   {
@@ -153,7 +158,7 @@ data:extend({
     name = "pm-pollucite-seperation",
     enabled = false,
     energy_required = 8,
-    category = "chemistry",
+    categories = {"chemistry"},
     subgroup = "pm-caesium-am",
     order = "c",
     main_product = "pm-caesium-iodine-chloride",
@@ -165,9 +170,9 @@ data:extend({
     },
     results =
     {
-      PM.product_range("pm-caesium-hexachlorocerate", 2, 6),
-      PM.product_range("pm-caesium-iodine-chloride", 2, 6),
-      PM.product_range("pm-caesium-antimony-chloride", 2, 6),
+      PM.product("pm-caesium-hexachlorocerate"):amount(2, 6):done(),
+      PM.product("pm-caesium-iodine-chloride"):amount(2, 6):done(),
+      PM.product("pm-caesium-antimony-chloride"):amount(2, 6):done(),
     }
   },
   {
@@ -177,7 +182,7 @@ data:extend({
     icon = "__periodic-madness__/graphics/icons/recipes/caesium-iodine-to-chloride.png",
     enabled = false,
     energy_required = 4,
-    category = "chemistry",
+    categories = {"chemistry"},
     subgroup = "pm-caesium-am",
     order = "d",
     allow_productivity = true,
@@ -188,9 +193,9 @@ data:extend({
     },
     results =
     {
-      PM.product_range_chance("pm-caesium-chloride", 2, 5, 0.75),
-      PM.product_range("pm-chlorine", 2.5, 5, "fluid"),
-      PM.product_range("pm-iodine", 0, 3)
+      PM.product("pm-caesium-chloride"):amount(2, 5):chance(0.75):done(),
+      PM.product("pm-chlorine", "fluid"):amount(2.5, 5):done(),
+      PM.product("pm-iodine"):amount(0, 3):done()
     }
   },
   {
@@ -200,7 +205,7 @@ data:extend({
     icon = "__periodic-madness__/graphics/icons/recipes/caesium-antimony-to-chloride.png",
     enabled = false,
     energy_required = 4,
-    category = "chemistry",
+    categories = {"chemistry"},
     subgroup = "pm-caesium-am",
     order = "e",
     allow_productivity = true,
@@ -211,9 +216,9 @@ data:extend({
     },
     results =
     {
-      PM.product_range_chance("pm-caesium-chloride", 2, 5, 0.75),
-      PM.product_range("pm-hydrogen-gas", 2.5, 5, "fluid"),
-      PM.product_range("pm-antimony-ore", 0, 2)
+      PM.product("pm-caesium-chloride"):amount(2, 5):chance(0.75):done(),
+      PM.product("pm-hydrogen-gas", "fluid"):amount(2.5, 5):done(),
+      PM.product("pm-antimony-ore"):amount(0, 2):done()
     }
   },
   {
@@ -223,7 +228,7 @@ data:extend({
     icon = "__periodic-madness__/graphics/icons/recipes/caesium-hexachlorocerate-to-chloride.png",
     enabled = false,
     energy_required = 4,
-    category = "chemistry",
+    categories = {"chemistry"},
     subgroup = "pm-caesium-am",
     order = "e",
     allow_productivity = true,
@@ -234,8 +239,8 @@ data:extend({
     },
     results =
     {
-      PM.product_range_chance("pm-caesium-chloride", 2, 5, 0.75),
-      PM.product_range("pm-hydrochloric-acid", 7.5, 10, "fluid"),
+      PM.product("pm-caesium-chloride"):amount(2, 5):chance(0.75):done(),
+      PM.product("pm-hydrochloric-acid", "fluid"):amount(7.5, 10):done(),
     }
   },
   {
@@ -243,7 +248,7 @@ data:extend({
     name = "pm-caesium-glass-ampule",
     enabled = false,
     energy_required = 8,
-    category = "pm-washing",
+    categories = {"crafting-with-fluid"},
     subgroup = "pm-caesium-am",
     main_product = "pm-caesium-glass-ampule",
     order = "g",
@@ -255,7 +260,7 @@ data:extend({
     },
     results =
     {
-      PM.product("pm-caesium-glass-ampule", 2),
+      PM.product("pm-caesium-glass-ampule"):amount(2):done(),
     }
   },
 })

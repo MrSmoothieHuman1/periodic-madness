@@ -15,7 +15,7 @@ data:extend({
       PM.ingredient("pm-zinc-disc", 8),
     },
     results = {
-      PM.product("pm-uncharged-voltatic-pile", 1)
+      PM.product("pm-uncharged-voltatic-pile"):amount(1):done()
     }
   },
   {
@@ -25,7 +25,7 @@ data:extend({
     icon = "__periodic-madness__/graphics/icons/charged-voltatic-pile.png",
     subgroup = "pm-batteries",
     order = "g",
-    category = "pm-voltatic-charging",
+    categories = {"pm-voltatic-charging"},
     enabled = false,
     energy_required = 1,
     ingredients =
@@ -34,8 +34,8 @@ data:extend({
     },
     results =
     {
-      PM.product_chance("pm-charged-voltatic-pile", 1, 0.66),
-      PM.product_chance("pm-broken-voltatic-pile", 1, 0.33)
+      PM.product("pm-charged-voltatic-pile"):amount(1):chance(0.66):done(),
+      PM.product("pm-broken-voltatic-pile"):amount(1):chance(0.33):done()
     }
   },
   {
@@ -52,7 +52,7 @@ data:extend({
       PM.ingredient("pm-zinc-disc", 4),
     },
     results = {
-      PM.product("pm-uncharged-voltatic-pile", 1)
+      PM.product("pm-uncharged-voltatic-pile"):amount(1):done()
     }
   },
   {
@@ -60,7 +60,7 @@ data:extend({
     name = "pm-copper-disk-anodization",
     enabled = false,
     energy_required = 3.2,
-    category = "smelting",
+    categories = {"smelting"},
     subgroup = "pm-batteries",
     order = "c",
     ingredients =
@@ -69,7 +69,7 @@ data:extend({
     },
     results =
     {
-      PM.product("pm-copper-anode", 1)
+      PM.product("pm-copper-anode"):amount(1):done()
     }
   },
   {
@@ -77,7 +77,6 @@ data:extend({
     name = "pm-copper-disc",
     enabled = false,
     energy_required = 0.5,
-    show_amount_in_title = true,
     subgroup = "pm-batteries",
     order = "a",
     ingredients =
@@ -86,14 +85,13 @@ data:extend({
     },
     results =
     {
-      PM.product("pm-copper-disc", 4)
+      PM.product("pm-copper-disc"):amount(4):done()
     }
   },
   {
     type = "recipe",
     name = "pm-zinc-disc",
     energy_required = 0.5,
-    show_amount_in_title = true,
     enabled = false,
     subgroup = "pm-batteries",
     order = "b",
@@ -103,7 +101,7 @@ data:extend({
     },
     results =
     {
-      PM.product("pm-zinc-disc", 4)
+      PM.product("pm-zinc-disc"):amount(4):done()
     }
   },
   {
@@ -111,7 +109,7 @@ data:extend({
     name = "pm-zinc-disk-cathodization",
     enabled = false,
     energy_required = 3.2,
-    category = "smelting",
+    categories = {"smelting"},
     subgroup = "pm-batteries",
     order = "d",
     ingredients =
@@ -120,7 +118,7 @@ data:extend({
     },
     results =
     {
-      PM.product("pm-zinc-cathode", 1)
+      PM.product("pm-zinc-cathode"):amount(1):done()
     }
   },
   {
@@ -128,7 +126,7 @@ data:extend({
     name = "pm-vanadium-oxide",
     enabled = false,
     energy_required = 2,
-    category = "crafting-with-fluid",
+    categories = {"crafting-with-fluid"},
     subgroup = "pm-batteries",
     order = "i",
     allow_productivity = true,
@@ -139,7 +137,7 @@ data:extend({
     },
     results =
     {
-      PM.product("pm-vanadium-oxide", 2)
+      PM.product("pm-vanadium-oxide"):amount(2):done()
     }
   },
   {
@@ -147,7 +145,7 @@ data:extend({
     name = "pm-vanadium-oxide-positive-solution",
     enabled = false,
     energy_required = 2,
-    category = "chemistry",
+    categories = {"chemistry"},
     subgroup = "pm-batteries",
     order = "j",
     ingredients =
@@ -157,7 +155,7 @@ data:extend({
     },
     results =
     {
-      PM.product("pm-vanadium-oxide-positive-solution", 60, "fluid")
+      PM.product("pm-vanadium-oxide-positive-solution", "fluid"):amount(60):done()
     }
   },
   {
@@ -165,7 +163,7 @@ data:extend({
     name = "pm-vanadium-oxide-negative-solution",
     enabled = false,
     energy_required = 2,
-    category = "chemistry",
+    categories = {"chemistry"},
     subgroup = "pm-batteries",
     order = "k",
     ingredients =
@@ -175,7 +173,7 @@ data:extend({
     },
     results =
     {
-      PM.product("pm-vanadium-oxide-negative-solution", 60, "fluid")
+      PM.product("pm-vanadium-oxide-negative-solution", "fluid"):amount(60):done()
     }
   },
   {
@@ -194,13 +192,13 @@ data:extend({
     },
     results =
     {
-      PM.product("pm-battery-casing", 1)
+      PM.product("pm-battery-casing"):amount(1):done()
     }
   },
   {
     type = "recipe",
     name = "pm-vanadium-redox-battery",
-    category = "chemistry",
+    categories = {"chemistry"},
     subgroup = "pm-batteries",
     order = "l",
     energy_required = 6,
@@ -216,7 +214,7 @@ data:extend({
     },
     results =
     {
-      PM.product("pm-vanadium-redox-battery", 1)
+      PM.product("pm-vanadium-redox-battery"):amount(1):done()
     }
   },
   {
@@ -224,7 +222,7 @@ data:extend({
     name = "pm-ethylene-carbonate",
     enabled = false,
     energy_required = 4,
-    category = "chemistry",
+    categories = {"chemistry"},
     subgroup = "pm-batteries",
     order = "m",
     allow_productivity = true,
@@ -235,13 +233,13 @@ data:extend({
     },
     results =
     {
-      PM.product("pm-ethylene-carbonate", 10, "fluid")
+      PM.product("pm-ethylene-carbonate", "fluid"):amount(10):done()
     }
   },
   {
     type = "recipe",
     name = "pm-lithium-ion-battery",
-    category = "chemistry",
+    categories = {"chemistry"},
     subgroup = "pm-batteries",
     order = "n",
     energy_required = 6,
@@ -256,13 +254,13 @@ data:extend({
     },
     results =
     {
-      PM.product("pm-lithium-ion-battery", 1)
+      PM.product("pm-lithium-ion-battery"):amount(1):done()
     }
   },
   {
     type = "recipe",
     name = "pm-lithium-sulfur-battery",
-    category = "chemistry",
+    categories = {"chemistry"},
     subgroup = "pm-batteries",
     order = "o",
     energy_required = 6,
@@ -277,7 +275,7 @@ data:extend({
     },
     results =
     {
-      PM.product("pm-lithium-sulfur-battery", 1)
+      PM.product("pm-lithium-sulfur-battery"):amount(1):done()
     }
   },
   {
@@ -285,24 +283,24 @@ data:extend({
     name = "pm-lead-fluoride",
     enabled = false,
     energy_required = 3,
-    category = "pm-acids",
+    categories = {"pm-acids"},
     subgroup = "pm-batteries",
     order = "p",
     allow_productivity = true,
     ingredients =
     {
-      PM.ingredient("pm-lead-plate", 3),
-      PM.ingredient("pm-hydroflouric-acid", 6, "fluid")
+      PM.ingredient("pm-lead-plate", 8),
+      PM.ingredient("pm-hydroflouric-acid", 18, "fluid")
     },
     results =
     {
-      PM.product("pm-lead-fluoride", 1)
+      PM.product("pm-lead-fluoride"):amount(2):done()
     }
   },
   {
     type = "recipe",
     name = "pm-selenium-sulfur-battery",
-    category = "chemistry",
+    categories = {"chemistry"},
     subgroup = "pm-batteries",
     order = "q",
     energy_required = 6,
@@ -311,21 +309,21 @@ data:extend({
     ingredients =
     {
       PM.ingredient("pm-battery-casing", 1),
-      PM.ingredient("pm-lead-fluoride", 2),
+      PM.ingredient("pm-lead-fluoride", 4),
       PM.ingredient("pm-selenium-plate", 6),
       PM.ingredient("sulfur", 8),
-      PM.ingredient("pm-lithium-ore", 8)
+      PM.ingredient("pm-lithium-ore", 6)
     },
     results =
     {
-      PM.product("pm-selenium-sulfur-battery", 1)
+      PM.product("pm-selenium-sulfur-battery"):amount(1):done()
     }
   },
 
   {
     type = "recipe",
     name = "pm-charged-vanadium-redox-battery",
-    category = "pm-battery-charging",
+    categories = {"pm-battery-charging"},
     subgroup = "pm-batteries",
     order = "la",
     energy_required = 5,
@@ -337,14 +335,14 @@ data:extend({
     },
     results =
     {
-      PM.product_chance("pm-charged-vanadium-redox-battery", 1, 0.8),
-      PM.product_chance("pm-broken-vanadium-redox-battery", 1, 0.2)
+      PM.product("pm-charged-vanadium-redox-battery"):amount(1):chance(0.8):done(),
+      PM.product("pm-broken-vanadium-redox-battery"):amount(1):chance(0.2):done()
     }
   },
   {
     type = "recipe",
     name = "pm-charged-lithium-sulfur-battery",
-    category = "pm-battery-charging",
+    categories = {"pm-battery-charging"},
     subgroup = "pm-batteries",
     order = "oa",
     energy_required = 2.5,
@@ -356,14 +354,14 @@ data:extend({
     },
     results =
     {
-      PM.product_chance("pm-charged-lithium-sulfur-battery", 1, 0.9),
-      PM.product_chance("pm-broken-lithium-sulfur-battery", 1, 0.1)
+      PM.product("pm-charged-lithium-sulfur-battery"):amount(1):chance(0.9):done(),
+      PM.product("pm-broken-lithium-sulfur-battery"):amount(1):chance(0.1):done()
     }
   },
   {
     type = "recipe",
     name = "pm-vanadium-redox-battery-fixing",
-    category = "crafting-with-fluid",
+    categories = {"crafting-with-fluid"},
     subgroup = "pm-batteries",
     order = "lb",
     energy_required = 5,
@@ -376,13 +374,13 @@ data:extend({
     },
     results = 
     {
-      PM.product("pm-vanadium-redox-battery", 2)
+      PM.product("pm-vanadium-redox-battery"):amount(2):done()
     }
   },
   {
     type = "recipe",
     name = "pm-lithium-sulfur-battery-fixing",
-    category = "crafting-with-fluid",
+    categories = {"crafting-with-fluid"},
     subgroup = "pm-batteries",
     order = "ob",
     energy_required = 5,
@@ -395,7 +393,7 @@ data:extend({
     },
     results = 
     {
-      PM.product("pm-lithium-sulfur-battery", 2)
+      PM.product("pm-lithium-sulfur-battery"):amount(2):done()
     }
   },
 } --[[@as data.RecipePrototype[] ]])

@@ -7,11 +7,12 @@ data:extend({
     subgroup = "pm-sulfur-rnm",
     order = "f",
     default_temperature = 15,
-    base_color = {r = 1, g = 1, b = 0},
-    flow_color = {r = 1, g = 1, b = 0},
+    base_color = {r = 1, g = 0.89, b = 0},
+    flow_color = {r = 0.9, g = 0.79, b = 0},
     auto_barrel = false,
-    auto_void = true,
-    auto_void_emissions = 1.5,
+    auto_void = {
+      emissions = 1.5,
+    },
   },
   {
     type = "fluid",
@@ -21,11 +22,12 @@ data:extend({
     subgroup = "pm-sulfur-rnm",
     order = "g",
     default_temperature = 15,
-    base_color = {r = 1, g = 0.8, b = 0},
-    flow_color = {r = 1, g = 0.8, b = 0},
+    base_color = {r = 1, g = 0.7, b = 0},
+    flow_color = {r = 0.9, g = 0.7, b = 0},
     auto_barrel = false,
-    auto_void = true,
-    auto_void_emissions = 1.75,
+    auto_void = {
+      emissions = 1.75
+    },
   },
   {
     type = "fluid",
@@ -49,8 +51,9 @@ data:extend({
     default_temperature = 15,
     base_color = {r = 0.56, g = 0.422, b = 0.22},
     flow_color = {r = 0.56, g = 0.422, b = 0.22},
-    auto_void = true,
-    auto_void_emissions = 2,
+    auto_void = {
+      emissions = 2
+    },
   },
 
   --MARK: Sulfuric acid
@@ -61,9 +64,13 @@ data:extend({
     icon = "__periodic-madness__/graphics/icons/recipes/fuel-oil-hydrosulfurisation.png",
     energy_required = 4,
     enabled = false,
-    category = "pm-washing",
+    categories = {"pm-washing"},
     subgroup = "pm-sulfuric-acid-rnm",
     order = "b",
+    crafting_machine_tint = 
+    {
+        primary = {0.58, 0.443, 0}
+    },
     ingredients =
     {
       PM.ingredient("pm-fuel-oils", 20, "fluid"),
@@ -72,10 +79,10 @@ data:extend({
     },
     results =
     {
-      PM.product("pm-sulfur-dioxide", 10, "fluid"),
-      PM.product_range("water", 1.2, 2, "fluid"),
-      PM.catalyst_chance("pm-cobalt-catalyst", 2, 0.75, 1),
-      PM.catalyst_chance("pm-catalyst-container", 2, 0.25, 1)
+      PM.product("pm-sulfur-dioxide", "fluid"):amount(10):done(),
+      PM.product("water", "fluid"):amount(1.2, 2):done(),
+      PM.product("pm-cobalt-catalyst"):amount(2):chance(0.25, 1):catalyst(1):done(),
+      PM.product("pm-catalyst-container"):amount(2):chance(0, 0.25):catalyst(1):done()
     }
   },
   {
@@ -85,9 +92,13 @@ data:extend({
     icon = "__periodic-madness__/graphics/icons/recipes/kerosene-hydrosulfurisation.png",
     energy_required = 4,
     enabled = false,
-    category = "pm-washing",
+    categories = {"pm-washing"},
     subgroup = "pm-sulfuric-acid-rnm",
     order = "c",
+    crafting_machine_tint = 
+    {
+        primary = {0.839, 0.78, 0.337}
+    },
     ingredients =
     {
       PM.ingredient("pm-kerosene", 20, "fluid"),
@@ -96,10 +107,10 @@ data:extend({
     },
     results =
     {
-      PM.product("pm-sulfur-dioxide", 10, "fluid"),
-      PM.product_range("water", 1.2, 2, "fluid"),
-      PM.catalyst_chance("pm-cobalt-catalyst", 2, 0.75, 1),
-      PM.catalyst_chance("pm-catalyst-container", 2, 0.25, 1)
+      PM.product("pm-sulfur-dioxide", "fluid"):amount(10):done(),
+      PM.product("water", "fluid"):amount(1.2, 2):done(),
+      PM.product("pm-cobalt-catalyst"):amount(2):chance(0.25, 1):catalyst(1):done(),
+      PM.product("pm-catalyst-container"):amount(2):chance(0, 0.25):catalyst(1):done()
     }
   },
   {
@@ -115,7 +126,7 @@ data:extend({
         quaternary = {0.902, 0.78, 0.353}
     },
     energy_required = 2,
-    category = "chemistry",
+    categories = {"chemistry"},
     subgroup = "pm-sulfuric-acid-rnm",
     order = "d",
     enabled = false,
@@ -127,9 +138,9 @@ data:extend({
     },
     results =
     {
-      PM.product("sulfuric-acid", 20, "fluid"),
-      PM.catalyst_chance("pm-vanadium-oxide-catalyst", 1, 0.75, 1),
-      PM.catalyst_chance("pm-catalyst-container", 1, 0.25, 1)
+      PM.product("sulfuric-acid", "fluid"):amount(20):done(),
+      PM.product("pm-vanadium-oxide-catalyst"):amount(1):chance(0.25, 1):catalyst(1):done(),
+      PM.product("pm-catalyst-container"):amount(1):chance(0, 0.25):catalyst(1):done()
     }
   },
     {
@@ -137,7 +148,7 @@ data:extend({
     name = "pm-sulfur-dioxide",
     enabled = false,
     energy_required = 2,
-    category = "pm-moltening",
+    categories = {"pm-moltening"},
     subgroup = "pm-sulfuric-acid-rnm",
     order = "e",
     main_product = "pm-sulfur-dioxide",
@@ -149,9 +160,9 @@ data:extend({
     },
     results =
     {
-      PM.product("pm-sulfur-dioxide", 20, "fluid"),
-      PM.catalyst_chance("pm-cobalt-catalyst", 3, 0.85, 2),
-      PM.catalyst_chance("pm-catalyst-container", 3, 0.15, 2)
+      PM.product("pm-sulfur-dioxide", "fluid"):amount(20):done(),
+      PM.product("pm-cobalt-catalyst"):amount(3):chance(0.15, 1):catalyst(2):done(),
+      PM.product("pm-catalyst-container"):amount(3):chance(0, 0.15):catalyst(2):done()
     }
   },
   {
@@ -161,7 +172,7 @@ data:extend({
     icon = "__periodic-madness__/graphics/icons/recipes/sulfur-trioxide.png",
     enabled = false,
     energy_required = 3,
-    category = "pm-acids",
+    categories = {"pm-acids"},
     subgroup = "pm-sulfuric-acid-rnm",
     order = "f",
     ingredients =
@@ -173,10 +184,10 @@ data:extend({
     },
     results =
     {
-      PM.product("pm-sulfur-trioxide", 10, "fluid"),
-      PM.product_range_chance("pm-oxygen-gas", 5, 10, 0.5, "fluid"),
-      PM.catalyst_chance("pm-vanadium-oxide-catalyst", 3, 0.8, 2),
-      PM.catalyst_chance("pm-catalyst-container", 3, 0.2, 2)
+      PM.product("pm-sulfur-trioxide", "fluid"):amount(10):done(),
+      PM.product("pm-oxygen-gas", "fluid"):amount(5, 10):chance(0.5):done(),
+      PM.product("pm-vanadium-oxide-catalyst"):amount(3):chance(0.2, 1):catalyst(2):done(),
+      PM.product("pm-catalyst-container"):amount(3):chance(0, 0.2):catalyst(2):done()
     }
   },
   {
@@ -184,7 +195,7 @@ data:extend({
     name = "pm-oleum",
     enabled = false,
     energy_required = 6,
-    category = "pm-acids",
+    categories = {"pm-acids"},
     subgroup = "pm-sulfuric-acid-rnm",
     order = "g",
     allow_productivity = true,
@@ -195,7 +206,7 @@ data:extend({
     },
     results =
     {
-      PM.product_range("pm-oleum", 10, 15, "fluid")
+      PM.product("pm-oleum", "fluid"):amount(10, 15):done()
     }
   },
   {
@@ -203,11 +214,15 @@ data:extend({
     name = "pm-better-sulfuric-acid",
     enabled = false,
     energy_required = 6,
-    category = "pm-washing",
+    categories = {"pm-washing"},
     subgroup = "pm-sulfuric-acid-rnm",
     order = "h",
     allow_productivity = true,
     main_product = "sulfuric-acid",
+    crafting_machine_tint =
+    {
+        primary = {0.75, 0.65, 0}
+    },
     ingredients =
     {
       PM.ingredient("pm-oleum", 5, "fluid"),
@@ -215,8 +230,8 @@ data:extend({
     },
     results =
     {
-      PM.product("sulfuric-acid", 30, "fluid"),
-      PM.catalyst_chance("pm-empty-glass-ampule", 1, 0.8, 1)
+      PM.product("sulfuric-acid", "fluid"):amount(30):done(),
+      PM.product("pm-empty-glass-ampule"):amount(1):chance(0.8):catalyst(1):done()
     }
   },
 --MARK: Sulfur
@@ -232,7 +247,7 @@ data:extend({
         quaternary = {0.671, 0.439, 0.2}
     },
     energy_required = 2,
-    category = "chemistry",
+    categories = {"chemistry"},
     subgroup = "pm-sulfur-rnm",
     order = "a",
     allow_productivity = true,
@@ -245,8 +260,8 @@ data:extend({
     },
     results =
     {
-      PM.product("pm-hydrogen-sulfide", 15, "fluid"),
-      PM.product_range("pm-carbon-dioxide-gas", 0, 5, "fluid")
+      PM.product("pm-hydrogen-sulfide", "fluid"):amount(15):done(),
+      PM.product("pm-carbon-dioxide-gas", "fluid"):amount(0, 5):done()
     }
   },
   {
@@ -261,7 +276,7 @@ data:extend({
     },
     energy_required = 4,
     enabled = false,
-    category = "chemistry",
+    categories = {"chemistry"},
     subgroup = "pm-sulfur-rnm",
     order = "b",
     allow_productivity = true,
@@ -273,10 +288,10 @@ data:extend({
     },
     results =
     {
-      PM.product_range("sulfur", 4, 10),
-      PM.product_range("water", 0, 5, "fluid"),
-      PM.catalyst_chance("pm-nickel-tungsten-catalyst", 1, 0.85, 1),
-      PM.catalyst_chance("pm-catalyst-container", 1, 0.15, 1)
+      PM.product("sulfur"):amount(4, 10):done(),
+      PM.product("water", "fluid"):amount(0, 5):done(),
+      PM.product("pm-nickel-tungsten-catalyst"):amount(1):chance(0.15, 1):catalyst(1):done(),
+      PM.product("pm-catalyst-container"):amount(1):chance(0, 0.15):catalyst(1):done()
     }
   },
 })
@@ -287,7 +302,7 @@ data.raw["item"]["sulfur"].protons = 16
 data.raw["item"]["sulfur"].neutrons = 16
 
 data.raw["recipe"]["sulfuric-acid"].energy_required = 4
-data.raw["recipe"]["sulfuric-acid"].category = "pm-mixing"
+data.raw["recipe"]["sulfuric-acid"].categories = {"pm-mixing"}
 data.raw["recipe"]["sulfuric-acid"].subgroup = "pm-sulfuric-acid-rnm"
 data.raw["recipe"]["sulfuric-acid"].order = "a"
 data.raw["recipe"]["sulfuric-acid"].main_product = "sulfuric-acid"
@@ -300,7 +315,7 @@ data.raw["recipe"]["sulfuric-acid"].ingredients =
 }
 data.raw["recipe"]["sulfuric-acid"].results =
 {
-  PM.catalyst_chance("pm-ferrum", 3, 0.5, 3),
-  PM.catalyst_chance("pm-patina", 3, 0.5, 3),
-  PM.product("sulfuric-acid", 10, "fluid")
+  PM.product("pm-ferrum"):amount(3):chance(0.5):catalyst(3):done(),
+  PM.product("pm-patina"):amount(3):chance(0.5):catalyst(3):done(),
+  PM.product("sulfuric-acid", "fluid"):amount(10):done()
 }

@@ -44,7 +44,7 @@ data:extend({
     {
         type = "recipe",
         name = "pm-nitrogen-air-filter",
-        category = "advanced-crafting",
+        categories = {"advanced-crafting"},
         subgroup = "pm-nitrogen-rnm",
         order = "a",
         energy_required = 4,
@@ -57,13 +57,13 @@ data:extend({
         },
         results =
         {
-          PM.product("pm-nitrogen-air-filter", 1)
+          PM.product("pm-nitrogen-air-filter"):amount(1):done()
         }
     },
     {
         type = "recipe",
         name = "pm-advanced-nitrogen-air-filter",
-        category = "advanced-crafting",
+        categories = {"advanced-crafting"},
         subgroup = "pm-nitrogen-rnm",
         order = "b",
         energy_required = 4,
@@ -78,13 +78,13 @@ data:extend({
         },
         results =
         {
-          PM.product("pm-advanced-nitrogen-air-filter", 1)
+          PM.product("pm-advanced-nitrogen-air-filter"):amount(1):done()
         }
     },
     {
         type = "recipe",
         name = "pm-nitrogen-gas",
-        category = "pm-atmospheric-condensing",
+        categories = {"pm-atmospheric-condensing"},
         subgroup = "pm-nitrogen-rnm",
         order = "c",
         enabled = false,
@@ -97,7 +97,7 @@ data:extend({
         },
         results =
         {
-          PM.product("pm-nitrogen-gas", 25, "fluid")
+          PM.product("pm-nitrogen-gas", "fluid"):amount(25):done()
         }
     },
     {
@@ -105,7 +105,7 @@ data:extend({
         name = "pm-advanced-nitrogen-atmosphere-filtering",
         icon_size = 128,
         icon = "__periodic-madness__/graphics/icons/recipes/nitrogen-condensation.png",
-        category = "pm-atmospheric-condensing",
+        categories = {"pm-atmospheric-condensing"},
         subgroup = "pm-nitrogen-rnm",
         order = "d",
         enabled = false,
@@ -118,7 +118,7 @@ data:extend({
         },
         results =
         {
-          PM.product("pm-nitrogen-gas", 50, "fluid")
+          PM.product("pm-nitrogen-gas", "fluid"):amount(50):done()
         }
     },
     {
@@ -126,7 +126,7 @@ data:extend({
         name = "pm-nitrogen-atmospheric-voiding",
         icon_size = 128,
         icon = "__periodic-madness__/graphics/icons/recipes/nitrogen-voiding.png",
-        category = "pm-atmospheric-condensing",
+        categories = {"pm-atmospheric-condensing"},
         subgroup = "pm-nitrogen-rnm",
         order = "e",
         enabled = false,
@@ -143,7 +143,7 @@ data:extend({
         name = "pm-ammonia-trace-gas-seperation",
         energy_required = 6,
         enabled = false,
-        category = "pm-atmospheric-condensing",
+        categories = {"pm-atmospheric-condensing"},
         subgroup = "pm-nitrogen-rnm",
         order = "f",
         main_product = "pm-ammonia-gas",
@@ -154,9 +154,9 @@ data:extend({
         },
         results =
         {
-          PM.product("pm-ammonia-gas", 15, "fluid"),
-          PM.product("pm-water-vapour", 5, "fluid"),
-          PM.product_chance("pm-nitrogen-gas", 5, 0.6, "fluid")
+          PM.product("pm-ammonia-gas", "fluid"):amount(15):done(),
+          PM.product("pm-water-vapour", "fluid"):amount(5):done(),
+          PM.product("pm-nitrogen-gas", "fluid"):amount(5):chance(0.6):done()
         }
     },
     {
@@ -171,7 +171,7 @@ data:extend({
       },
       energy_required = 3,
       enabled = false,
-      category = "chemistry",
+      categories = {"chemistry"},
       subgroup = "pm-nitrogen-rnm",
       order = "g",
       main_product = "pm-ammonia-gas",
@@ -183,9 +183,9 @@ data:extend({
       },
       results = 
       {
-        PM.product_range("pm-hydrogen-gas", 0, 15, "fluid"),
-        PM.product_range("pm-ammonia-gas", 15, 20, "fluid"),
-        PM.catalyst_chance("pm-nitrous-iron", 1, 0.75, 1)
+        PM.product("pm-hydrogen-gas", "fluid"):amount(0, 15):done(),
+        PM.product("pm-ammonia-gas", "fluid"):amount(15, 20):done(),
+        PM.product("pm-nitrous-iron"):amount(1):chance(0.75):catalyst(1):done()
       }
     },
     {
@@ -193,7 +193,7 @@ data:extend({
       name = "pm-nitrous-iron-seperation",
       energy_required = 6,
       enabled = false,
-      category = "pm-electrolysis",
+      categories = {"pm-electrolysis"},
       subgroup = "pm-nitrogen-rnm",
       order = "ga",
       main_product = "iron-plate",
@@ -204,10 +204,10 @@ data:extend({
       },
       results =
       {
-        PM.product_range("pm-nitrogen-gas", 0, 5, "fluid"),
-        PM.product_range("iron-plate", 5, 10),
-        PM.product_chance("pm-yttrium-catalyst", 1, 0.9),
-        PM.product_chance("pm-catalyst-container", 1, 0.1)
+        PM.product("pm-nitrogen-gas", "fluid"):amount(0, 5):done(),
+        PM.product("iron-plate"):amount(5, 10):done(),
+        PM.product("pm-yttrium-catalyst"):amount(1):chance(0.1, 1):done(),
+        PM.product("pm-catalyst-container"):amount(1):chance(0, 0.1):done()
       }
     },
     {
@@ -215,14 +215,20 @@ data:extend({
         name = "pm-liquid-nitrogen",
         enabled = false,
         energy_required = 10,
-        category = "pm-cryogenics",
+        categories = {"pm-cryogenics"},
+        allow_productivity = true,
+        crafting_machine_tint = 
+        {
+            primary = {0.173, 0.467, 0.929},
+            secondary = {0.216, 0.8, 1}
+        },
         ingredients =
         {
             PM.ingredient("pm-nitrogen-gas", 10, "fluid")
         },
         results =
         {
-            PM.product("pm-liquid-nitrogen", 1, "fluid")
+            PM.product("pm-liquid-nitrogen", "fluid"):amount(1):done()
         }
     },
     {
@@ -230,7 +236,7 @@ data:extend({
         name = "pm-ammonia-atmospheric-voiding",
         icon_size = 128,
         icon = "__periodic-madness__/graphics/icons/recipes/ammonia-voiding.png",
-        category = "pm-atmospheric-condensing",
+        categories = {"pm-atmospheric-condensing"},
         subgroup = "pm-nitrogen-rnm",
         order = "x",
         enabled = false,

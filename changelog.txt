@@ -1,6 +1,145 @@
 ---------------------------------------------------------------------------------------------------
+Version: 1.0.0
+Date: 2025-11-05
+  The [placeholder] Update:
+
+  Additions:
+    - Added Actinium.
+    - Added Neptunium.
+    - Added Plutonium.
+    - Added Americium.
+    - Added Curium.
+    - Added Berkelium.
+    - Added Californium.
+    - Added Einsteinium.
+    - Added Ferminium.
+    - Added Mendelevium.
+    - Added Nobelium.
+    - Added Lawrencium.
+    - Added Seaborgium.
+    - Added Bohrium.
+    - Added Hassium.
+    - Added Meitnerium.
+    - Added Darmstadium.
+    - Added Roetgenium.
+    - Added Copernicium.
+    - Added Nihonium.
+    - Added Flevorium.
+    - Added Moscovium.
+    - Added Livermorium.
+    - Added Tennessine.
+    - Added Oganesson.
+    - Added the final major science pack, the actinide pack.
+    - Added thorium fuel rods.
+    - Added fuel rods for all fissile actinides.
+    - Added a new tier of locomotives, the modular locomotive. It has 1.5x max speed, 120% efficiency and a 10x10 equipment grid.
+    - Added tiers of accumulators from the different battery tiers.
+    - Remodeled the burner crusher to fit in with my current skills, and gave it tinting.
+    - Added deep space satellites, the final tier of satellites. Gives 2500 space research data when launched.
+    - Finally designed the crafting tabs instead of using placeholder jpegs.
+    - Remodelled the fractional distillator, finally, and made it 6x6 to make it easier to design around.
+    - Added mixed-molten metal recipes. They're a set of recipes that give a 25% bonus on making molten metals by mixing in an additive, but output more pollution and byproducts.
+    - Finally gave calcium it's own technology, in ATM science.
+
+  Changes:
+    - Updated strontium fuel rods technology icon.
+    - Updated fine pollucite powder icon and added more variations.
+    - Updated advanced material processing 3 technology icon.
+    - Changed all thrusters to stack to 10 instead of 100.
+    - Added variations to the molten metals design, to help with colour availability and readability.
+    - Buffed stone brick move speed to 150%, up from 130%.
+    - Buffed concrete move speed to 175%.
+    - Buffed concrete move speed to 200%.
+    - Seperated all 4 plastic into seperate subgroups.
+    - Made express and high density belts craft 2 at a time, making them cheaper.
+    - Increase dthe amount of ReBCO mixture needed for the precursor alloy from 10 to 15.
+    - Moved stainless steel to Advanced transition metal science, just after molybdenum processing.
+    - Changed mixing tank 1 to take 3 stainless steel to craft, rather then 6 steel plate.
+    - Removed glass shards. I didn't want to remodel them and they were neat in concept, but felt more like an annoyance then anything
+    - Rebalanced research speed bonus technologies to go (0.1 * 2) > (0.15 * 2) > (0.25 * 2) > (0.5 * 2) > (0.75 * 2) > (1), which makes the total speed bonus 450%, down from 600%.
+    - Halved research prod bonus, from 100% to 50%. This in aid of increasing science requirements and in a general curbing to rampant bonuses.
+
+  Fixes:
+    - Fixed borosilicate glass not unlocking borosilicate ampules.
+
+---------------------------------------------------------------------------------------------------
+Version: 0.9.005
+Date: 2026-11-25
+  The nap, pot noodle and a turbo patch Update:
+
+  Changes:
+    - Liquid science plants now have 1 module slot, down from 2. This is because the compounding productivity felt way too strong.
+    - Doubled the amount of terbium needed for lanthanide science, from 24 to 48.
+    - Generally rebalanced lanthanide ingredients, they are now usually made up more from monazite/bastnasite then their fill-ins (fluorine, zirconia, etc)
+    - Removed productivity from samarium recipe. Why all of samarium had productivity, i dont know
+    - Removed productivity from molten europium chloride.
+
+  Fixes:
+    - Fixed erbium bromide to impure erbium producing boron and not bromine.
+    - Fixed productivity causing issues with euxeniute and ion-exchange beads.
+
+---------------------------------------------------------------------------------------------------
+Version: 0.9.004
+Date: 2026-11-21
+  The nothing nothing SOMETHING nothing nothing Update:
+
+  Additions:
+    - Backported the new tab icons from 1.0 to public, because I really like them
+    - Added a lead waste water and a way to void lead froth, unlocked at lead processing.
+
+  Changes:
+    - Made germanium not have a chance output for its main product.
+    - Made rhenium oxide be made in either an electric furnace or a reverberatory furnace.
+    - Fixed advanced EEU's not being proddable.
+    - Lowered the amount of lead powder made by germanium from 0-6 to 1-3.
+    - Lowered the amount of sulfur made by germanium sulfide from 2-4 to 1-4.
+    - Made antimony and arsenic both take molten lead and output impure lead. This is part of the larger change to the lead requirements in metalloids.
+
+  Fixes:
+    - Fixed atmospheric condensers not being upgradeable.
+    - Fixed beacons not being upgradeable.
+    - Merged lead chunks in the Factoriopedia.
+
+---------------------------------------------------------------------------------------------------
+Version: 0.9.003
+Date: 2026-11-15
+  The when she map on my color Update:
+
+  Changes:
+    - Updated the molding recipe icons for integrated circuits, to use the new models.
+
+  Fixes:
+    - Fixed Alkaline earth metal ore map colour being a bright red, instead of matching the science pack color.
+    - Fixed lanthanum sharing a map colour with Post-transition metals, it's now white to match the science pack color.
+    - Fixed light coolant fluorite crystallisation outputting hot coolant and not hot light coolant.
+    - Fixed reusable rocket part unpacking producing more guidance units then you insert.
+
+---------------------------------------------------------------------------------------------------
+Version: 0.9.002
+Date: 2026-11-12
+  The gyulp Update:
+
+  Fixes:
+    - Fixed prod modules not being allowed in assembling machine 4's. Whoops!
+    - Fixed washing plant 2's not being upgradeable via upgrade planners.
+
+---------------------------------------------------------------------------------------------------
+Version: 0.9.001
+Date: 2026-11-04
+  The GOOOOOOOOOD EVENING VIETNAMMMMM Update:
+
+  Changes:
+    - Began updating integrated circuit mold technology icons, since this is just a copy of a gitPM build they arent all done :P
+    - Changed methanol, carbon monoxide, both lubricants and hydrofluoric acid to be barrelable, courtesy of Acqua forcing my hand.
+
+  Fixes:
+    - Fixed beamcons not actually distributing their effects. Now they can be placed in both beamcon platforms and machine, but are functionally useless outside of the platform.
+    - Fixed the Liquid science plant returning a mixing tank 2 when picked up.
+    - Fixed decay-inators not taking prod modules.
+    - Fixed butene > butane recipe being locked. It's now unlocked in the basic PE plastic technology.
+---------------------------------------------------------------------------------------------------
 Version: 0.9.000
-Date: 2025-12-19
+Date: 2026-11-03
   The OH GOD OH CHRIST HOW IS PM NEARLY DONE Update:
 
   Additions:
@@ -21,6 +160,7 @@ Date: 2025-12-19
     - Added Ytterbium.
     - Added Lutetium.
     - Added Thorium.
+    - Added Protactinium.
     - Added the lanthanide science pack, which requires an entirely new lab and any research past lanthanides now requires double of TM/ATM/AATM science!
     - Speaking about what i just spoke, added the final tier of labs!
     - Added thorium power.
@@ -34,6 +174,11 @@ Date: 2025-12-19
     - Added superconductive substations, which take, you guessed it, superconductors! and are upgraded versions of substations.
     - Gave the rocket silo circuit connections.
     - Added an advanced steam turbine, with 150% efficiency thats unlocked at advanced advanced advanced transition metals.
+    - Updated the colourblind friendly circuit icons.
+    - Buildings that cannot work in certain pollution values now show their max pollutant value, and the amount of pollutant in the chunk they currently exist in.
+    - Added the next tier of satellite, the interplanetary satellite! I'm a massive space nerd and want to explore more space concepts within PM, and having progressivly more advanced satellites fits that perfectly.
+    - Added 'Used flux container', an intemeditary stage between a filled and empty flux container. If outputted by a recipe, it requires half the input of a filled flux container to be made usable again.
+    - Added a better recipe for flux, unlocked in AEM and uses magnesium carbonate.
 
   Changes:
     - Updated the two steel items graphics and their technology icons.
@@ -44,15 +189,152 @@ Date: 2025-12-19
     - Made space circuit RCU recipe be 35s, but made it craft 2 at once.
     - Rebalanced flux requirements for alloys/molten metal chains: starter alloys (up to kasethal/stainless steel) takes 1 flux, uhrlumin/inconel/HDS take 2 flux, and any alloys past this take 3.
     - Changed zirconium sand icon to fit with newer graphics.
-    - Lowered hub beacon distribution efficiency from 0.75 to 0.5.
+    - Lowered hub beacon distribution efficiency from 0.75 to 0.5. This is part of a larger change towards beacon balance, as the three types of beacons should all have their own pros and cons.
     - Changed nitrous iron to be produced 75% of the time instead of 50%.
     - Lowered amount of cobaltite from 0-3 69%, to 0-2 69% chance, with the fluxed recipe being 1 34%.
     - Lowered amount of arsenic from cobaltite from 3-6 to 2-5.
+    - Made all processing units visually distinct from circuits. They were already separated via subgroups plus have different suffixes and making them visually distinct helps further sell that idea.
+    - Moved strontium glass/molten strontium glass into the glass subgroup.
+    - Move LDS and HDS into a combined subgroup.
+    - Lowered polonium reactors power output from 50MW to 40MW. This is done to make reactor tiers feel more significant, and to make power more of a concern when building (esp with modules).
+    - Removed the beacon distribution bonus technologies. This is in tandem with the hub beacon change, as i feel like the want for more bonuses didnt justify having them (too preoccupied with whether you could, to consider if you should)
+    - Added a couple more entity/item descriptions, and touched up some other descriptions.
+    - Made the steam from aluminium come out at 165 degrees.
+    - Gave all reactors unique map colours.
+    - Reworked hub beacons to work more similarily to WAB's from Space Exploration. having 1 or 2 hub beacons stays at their base strength, but anymore and their strength starts dropping.
+    - Hub beacons now only lose transmission strength from other hub beacons.
+    - Proximity beacons now lose transmission strength from all beacons.
+    - Proximity beacons now have 2 distribution efficiency instead of 2.25.
+    - Redesigned all the washing plants up to my current standard of modelling, instead of working on new content.
+    - Moved caesium glass ampules into the assembling machine.
+    - The normal satellite now makes 500 space research data per launch, down from 1000.
+    - Lowered the amount of PE plastic needed for space circuits from 6 to 5.
+    - Made the fluorine recipe accept productivity.
+    - Rebalanced personal batteries, to make them all act the same. It made the numbers scale way too hard, especially with selenium.
+    - Fluxed titanium oxide, fluxed froth recipes, fluxed bismite, ferrosilicon, fluxed phosphor vapour, calcium oxide and pure baryte now output a fixed amount of used flux containers.
+    - Moved fluorine recipe into the electrolyser, to diversify the buildings needed and for some 1.0 changes.
+    - Changed magesnium chloride technology into a trigger technology.
+    - Made the satellite tech have solar energy 3 as a prerequisite.
+    - Updated advanced sodium extraction technology icon.
+    - Changed semiconductors from using phosphoric acid to nitric acid, so that the split path technology tree is more doable.
+    - Added gallium arsenide unlock to processing unit technology.
+    - Fixed a large handful of missing or otherwise erroneous prerequisites.
+    - Made all catalyst/catalyst containers use exclusive probability, the one that was added in 2.1.
+    - Removed chromic acid neutralisation.
+    - Added unique technology icons for all oil fractions, apart from refinery gas.
+    - Modernised PE plastic technology icons.
+    - Updated cobalt processing technology icon.
+    - Removed the palladium refinery gas technology, palladium hydride and the palladium catalyst refinery gas recipe. This was to simplify and modernise the ATM tech tree, especially around oil. Also, the recipe was pretty jank and out of place.
+    - Made butene > butane output half its nickel at an 85% chance, to make it match every other similar recipe.
+    - Increased the amount of nickel needed from butene > butane from 3 to 4.
+    - Modernised vanadium processing technology icon and vanadium recipe icons.
+    - Updated solder wire icon.
+    - Updated vacuum tubes technology icon.
+    - Updated all solder technology icons.
+    - Updated chemical-based resin technology icon.
+    - Modelled all integrated circuits and IC molds, and made them more differentiable from eachother.
+    - Renamed Lab to Research lab and Science center to Research center, for a more consistent naming scheme.
 
   Fixes:
     - Fixed bismuth chunk leeching icon being old.
     - Fixed ammonium chloride seperation icon being old and weird-looking.
     - Fixed research productivity 5 depending on level 3.
+    - Fixed ordering of mixing tanks and washing plants in their own subgroup.
+    - Fixed arsenic being in the lead subgroup.
+    - Fixed vanadium ore factoriopedia merging.
+    - Moved solder wire to the wire subgroup.
+    - Fixed electric boilers outputting 15 degree steam. This might caused issues with factory planner, if you were in the middle of planning out a recipe that used steam.
+
+---------------------------------------------------------------------------------------------------
+Version: 0.8.015
+Date: 2026-08-14
+  The pity update for 0.9 taking 8 FUCKING MONTHS AUGHHHHHH Update:
+
+  Changes:
+    - Updated the crusher 1 and 2's design and icons. This was a 0.9 thing, but 8 months with no major update make dev a dull boy (questioning)
+
+  Fixes:
+    - Updated indium electrolysis/thallium's recipe icon.
+    - Lowered the amount of stainless needed for indium electrolysis from 4 > 3.
+    - Lowered the amount of stainless needed for thallium from 6 > 5.
+
+---------------------------------------------------------------------------------------------------
+Version: 0.8.014
+Date: 2026-03-07
+  The god i'd so like 0.9 to be done right now Update:
+
+  Changes:
+    - Lowered the amount of aluminium needed for silicon (and by extension, purple boards).
+
+  Fixes:
+    - Fixed selenium plate not accepted productivity.
+    - Fixed 'andoe' mud locale.
+    - Fixed logistics 5 not prerequisiting logistics 4.
+    - Gave the voiding group a locale.
+
+---------------------------------------------------------------------------------------------------
+Version: 0.8.013
+Date: 2026-03-07
+  The look man i was rushing to college and SOMEONE wanted an update Update:
+
+  Changes:
+    - Reverted potassium output change. I did think about it, and wether the change would work, but i trusted the intuition of other people. never again.
+    - Removed the outdated rubber/resin recipe icons.
+    - Removed outdated circuit board mold recipe icon.
+
+  Fixes:
+    - Fixed plastic metalloid science again.
+    - Fixed empty fuel canisters not stacking to the highest fuel types stack size.
+
+---------------------------------------------------------------------------------------------------
+Version: 0.8.012
+Date: 2026-03-06
+  The y'know, i wanted 0.9 out last month, lmao Update:
+
+  Changes:
+    - Changed potassium output from sea salt to sodium bicarbonate. (also lowered the bicarb output from 6 to 2, to not have fucky numbers)
+
+  Fixes:
+    - Fixed plastic metalloid science being incorrect.
+    - Fixed light coolant fluorite outputting hot coolant.
+    - Fixed light coolant bismuth outputing hot coolant.
+    - Fixed bacteria'd methyl chloride producing more agar then its input.
+
+---------------------------------------------------------------------------------------------------
+Version: 0.8.011
+Date: 2026-12-01
+  The 1 thing a day is 1 thing done Update:
+
+  Fixes:
+    - Fixed HDS producing isogrid crucibles when prodded.
+    - Fixed polysilicon prod causing wacky stuff.
+    - Fixed hafnium producing iodine when prodded.
+
+---------------------------------------------------------------------------------------------------
+Version: 0.8.010
+Date: 2026-12-01
+  The noble gas? how'd a gas get to be king? Update:
+
+  Changes:
+    - Reworked noble gas science packs to require all 6 noble gasses to be made - industrial noble gas is still the same, but is no longer the science ingredient.
+
+  Fixes:
+    - Fixed helium to industrial noble gas eating catalyst containers.
+
+---------------------------------------------------------------------------------------------------
+Version: 0.8.009
+Date: 2026-12-01
+  The requester? I barely even know her! Update:
+
+  Changes:
+    - Let buffer chests have the vanilla amount of request slots, but made it so you cannot use inserters or loaders to insert or remove items from them. (PennyJim's idea)
+
+  Fixes:
+    - Fixed fluid resistant molding not requiring fluid resistant electronics as a prerequisite.
+    - Fixed HMX producing catalysts when prodded.
+    - Fixed plastic science bottles producing molds when prodded.
+    - Fixed ammonium nitrate producing more catalysts then go into it.
+    - Let seawater extractors have circuit connections.
 
 ---------------------------------------------------------------------------------------------------
 Version: 0.8.008
@@ -127,7 +409,7 @@ Version: 0.8.003
 Date: 2025-12-21
   The old chlorine ways but not really Update:
 
-  Additons:
+  Additions:
     - Added a water electrolysis recipe that only takes water as an input, but has solid byproducts.
 
   Fixes:
@@ -138,7 +420,7 @@ Version: 0.8.002
 Date: 2025-12-19
   The boulder has already begun rolling to 0.9 Update:
 
-  Additons:
+  Additions:
     - Added back the platinum water electrolysis recipe, unlocked at platinum processing. It now also outputs platinum.
     - Added nitrobenzene processing, as an allegory to octane fuels! its unlocked at alkali metals and is the advanced way to make burning oil.
 

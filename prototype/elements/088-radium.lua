@@ -86,7 +86,7 @@ data:extend({
         name = "pm-barium-radium-sulfate",
         enabled = false,
         energy_required = 8,
-        category = "pm-acids",
+        categories = {"pm-acids"},
         subgroup = "pm-radium-aem",
         order = "b",
         allow_productivity = true,
@@ -98,7 +98,7 @@ data:extend({
         },
         results =
         {
-            PM.product("pm-barium-radium-sulfate", 8)
+            PM.product("pm-barium-radium-sulfate"):amount(8):done()
         }
     },
     {
@@ -106,7 +106,7 @@ data:extend({
         name = "pm-barium-radium-carbonate",
         enabled = false,
         energy_required = 6,
-        category = "chemistry",
+        categories = {"chemistry"},
         subgroup = "pm-radium-aem",
         order = "c",
         main_product = "pm-barium-radium-carbonate",
@@ -118,9 +118,9 @@ data:extend({
         },
         results =
         {
-            PM.product("pm-barium-radium-carbonate", 2),
-            PM.product_chance("pm-barium-radium-carbonate", 1, 0.75),
-            PM.product("pm-cobalt-catalyst", 2),
+            PM.product("pm-barium-radium-carbonate"):amount(2):done(),
+            PM.product("pm-barium-radium-carbonate"):amount(1):chance(0.75):done(),
+            PM.product("pm-cobalt-catalyst"):amount(2):done(),
         }
     },
     {
@@ -132,7 +132,7 @@ data:extend({
         },
         enabled = false,
         energy_required = 3,
-        category = "pm-mixing",
+        categories = {"pm-mixing"},
         subgroup = "pm-radium-aem",
         order = "d",
         main_product = "pm-radium-sulfate",
@@ -144,9 +144,9 @@ data:extend({
         },
         results =
         {
-            PM.product_chance("pm-barium-nitrate", 1, 0.33),
-            PM.product_chance("pm-radium-sulfate", 1, 0.34),
-            PM.product_chance("pm-barium-radium-sulfate", 1, 0.33),
+            PM.product("pm-barium-nitrate"):amount(1):chance(0.33):done(),
+            PM.product("pm-radium-sulfate"):amount(1):chance(0.34):done(),
+            PM.product("pm-barium-radium-sulfate"):amount(1):chance(0.33):done(),
         }
     },
     {
@@ -154,7 +154,7 @@ data:extend({
         name = "pm-radium-chloride",
         enabled = false,
         energy_required = 7.5,
-        category = "chemistry",
+        categories = {"chemistry"},
         subgroup = "pm-radium-aem",
         order = "e",
         main_product = "pm-radium-chloride",
@@ -165,8 +165,8 @@ data:extend({
         },
         results = 
         {
-            PM.product("pm-radium-chloride", 2),
-            PM.product_range("pm-sulfur-dichloride", 0, 4, "fluid")
+            PM.product("pm-radium-chloride"):amount(2):done(),
+            PM.product("pm-sulfur-dichloride", "fluid"):amount(0, 4):done()
         }
     },
     {
@@ -174,11 +174,15 @@ data:extend({
         name = "pm-radium-ore",
         enabled = false,
         energy_required = 5,
-        category = "pm-washing",
+        categories = {"pm-washing"},
         subgroup = "pm-radium-aem",
         order = "f",
         main_product = "pm-radium-ore",
         allow_productivity = true,
+        crafting_machine_tint = 
+        {
+            primary = {0.325, 0.8, 0.737}
+        },
         ingredients = 
         {
             PM.ingredient("pm-radium-chloride", 2),
@@ -186,9 +190,9 @@ data:extend({
         },
         results = 
         {
-            PM.product_chance("pm-radium-ore", 2),
-            PM.product_chance("pm-radium-sulfate", 1, 0.5),
-            PM.catalyst("pm-hot-coolant", 1, 1, "fluid"),
+            PM.product("pm-radium-ore"):amount(2):done(),
+            PM.product("pm-radium-sulfate"):amount(1):chance(0.5):done(),
+            PM.product("pm-hot-coolant", "fluid"):amount(1):catalyst(1):done(),
         }
     },
     {
@@ -202,7 +206,7 @@ data:extend({
         },
         enabled = false,
         energy_required = 2,
-        category = "pm-mixing",
+        categories = {"pm-mixing"},
         subgroup = "pm-radium-aem",
         order = "g",
         ingredients =
@@ -212,8 +216,8 @@ data:extend({
         },
         results =
         {
-            PM.product_range("pm-sulfur-dioxide", 0, 5, "fluid"),
-            PM.product_range("pm-chlorine", 2, 8, "fluid"),
+            PM.product("pm-sulfur-dioxide", "fluid"):amount(0, 5):done(),
+            PM.product("pm-chlorine", "fluid"):amount(2, 8):done(),
         }
     },
     {
@@ -227,7 +231,7 @@ data:extend({
         },
         enabled = false,
         energy_required = 2,
-        category = "pm-mixing",
+        categories = {"pm-mixing"},
         subgroup = "pm-radium-aem",
         order = "h",
         ingredients =
@@ -241,8 +245,8 @@ data:extend({
         {
             PM.ingredient("pm-hydrogen-sulfide", 10, "fluid"),
             PM.ingredient("pm-hydrochloric-acid", 10, "fluid"),
-            PM.catalyst_chance("pm-cobalt-catalyst", 1, 0.8, 1),
-            PM.catalyst_chance("pm-catalyst-container", 1, 0.2, 1)
+            PM.product("pm-cobalt-catalyst"):amount(1):chance(0.2, 1):catalyst(1):done(),
+            PM.product("pm-catalyst-container"):amount(1):chance(0, 0.2):catalyst(1):done()
         }
     }
 })

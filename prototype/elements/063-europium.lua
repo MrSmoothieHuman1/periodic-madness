@@ -80,7 +80,7 @@ data:extend({
         name = "pm-europium-trioxide-concentrate",
         enabled = false,
         energy_required = 8,
-        category = "pm-mixing",
+        categories = {"pm-mixing"},
         allow_productivity = true,
         main_product = "pm-europium-trioxide-concentrate",
         ingredients =
@@ -91,8 +91,8 @@ data:extend({
         },
         results =
         {
-            PM.product("pm-europium-trioxide-concentrate", 20, "fluid"),
-            PM.catalyst_range("pm-sodium", 6, 12, 8)
+            PM.product("pm-europium-trioxide-concentrate", "fluid"):amount(15):done(),
+            PM.product("pm-sodium"):amount(6, 12):catalyst(8):done()
         }
     },
     {
@@ -100,8 +100,7 @@ data:extend({
         name = "pm-europium-trioxide",
         enabled = false,
         energy_required = 16,
-        category = "chemistry",
-        allow_productivity = true,
+        categories = {"chemistry"},
         main_product = "pm-europium-trioxide",
         ingredients =
         {
@@ -109,8 +108,8 @@ data:extend({
         },
         results =
         {
-            PM.product_range("pm-europium-trioxide", 3, 4),
-            PM.catalyst("pm-acidic-water", 12.5, 12.5, "fluid")
+            PM.product("pm-europium-trioxide"):amount(3, 4):done(),
+            PM.product("pm-acidic-water", "fluid"):amount(12.5):catalyst(12.5):done()
         }
     },
     {
@@ -118,7 +117,7 @@ data:extend({
         name = "pm-zinc-amalgam",
         enabled = false,
         energy_required = 9,
-        category = "pm-moltening",
+        categories = {"pm-moltening"},
         allow_productivity = true,
         ingredients =
         {
@@ -127,7 +126,7 @@ data:extend({
         },
         results =
         {
-            PM.product("pm-zinc-amalgam", 4)
+            PM.product("pm-zinc-amalgam"):amount(4):done()
         }
     },
     {
@@ -135,8 +134,8 @@ data:extend({
         name = "pm-molten-europium-chloride",
         enabled = false,
         energy_required = 27,
-        category = "pm-moltening",
-        allow_productivity = true,
+        categories = {"pm-moltening"},
+        main_product = "pm-molten-europium-chloride",
         ingredients =
         {
             PM.ingredient("pm-europium-trioxide", 4),
@@ -146,7 +145,8 @@ data:extend({
         },
         results =
         {
-            PM.product("pm-molten-europium-chloride", 7.5, "fluid"),
+            PM.product("pm-molten-europium-chloride", "fluid"):amount(7.5):done(),
+            PM.product("pm-zinc-amalgam"):amount(1):catalyst(1):done(),
         }
     },
     {
@@ -154,7 +154,7 @@ data:extend({
         name = "pm-europium",
         enabled = false,
         energy_required = 9,
-        category = "pm-electrolysis",
+        categories = {"pm-electrolysis"},
         main_product = "pm-europium",
         ingredients =
         {
@@ -163,8 +163,8 @@ data:extend({
         },
         results =
         {
-            PM.product("pm-europium", 5),
-            PM.product("pm-chlorine", 10, "fluid"),
+            PM.product("pm-europium"):amount(6):done(),
+            PM.product("pm-chlorine", "fluid"):amount(10):done(),
         }
     }
 })

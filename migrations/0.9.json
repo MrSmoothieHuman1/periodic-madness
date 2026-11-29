@@ -1,6 +1,20 @@
 {
     "recipe":
     [
-        ["pm-sodium-bicarbonate-heating", "pm-sodium-carbonate"]
+        ["pm-sodium-bicarbonate-heating", "pm-sodium-carbonate"],
+        ["pm-fluid-circuit-breadboard", "pm-fluid-breadboard"],
+        ["pm-gallium-liqouring", "pm-gallium-liqour"],
+        ["pm-hydroflouric-acid-filtering", "pm-flourine"],
+        ["pm-better-flourite-crystallisation", "pm-coolant-flourite-crystallisation"],
+        ["pm-vanadate-solution-seperation", "pm-vanadium-ore"]
+    ],
+    "technology": 
+    [
+        ["pm-better-sodium-extraction", "pm-advanced-sodium-extraction"],
+        ["pm-better-vanadium-oxide", "pm-advanced-sodium-oxide"],
+        ["pm-better-calcium-extraction", "pm-advanced-calcium-extraction"],
+        ["pm-better-module-lights", "pm-promethium-module-lights"],
+        ["pm-better-sulfur-extraction", "pm-advanced-sulfur-extraction"],
+        ["pm-science-center", "pm-research-center"]
     ]
 }

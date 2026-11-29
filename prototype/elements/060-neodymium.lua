@@ -77,7 +77,7 @@ data:extend({
         name = "pm-neodymium-frothing",
         enabled = false,
         energy_required = 12,
-        category = "pm-mixing",
+        categories = {"pm-mixing"},
         subgroup = "pm-neodymium-la",
         order = "a",
         allow_productivity = true,
@@ -87,12 +87,12 @@ data:extend({
             PM.ingredient("pm-roasted-bastnasite", 3),
             PM.ingredient("water", 25, "fluid"),
             PM.ingredient("sulfuric-acid", 15, "fluid"),
-            PM.ingredient("pm-potassium", 1)
+            PM.ingredient("pm-potassium", 2)
         },
         results =
         {
-            PM.product("pm-neodymium-froth", 15, "fluid"),
-            PM.product("pm-neodymium-tailings", 30, "fluid")
+            PM.product("pm-neodymium-froth", "fluid"):amount(15):done(),
+            PM.product("pm-neodymium-tailings", "fluid"):amount(30):done()
         }
     },
     {
@@ -100,9 +100,13 @@ data:extend({
         name = "pm-neodymium-concentrate",
         enabled = false,
         energy_required = 24,
-        category = "pm-washing",
+        categories = {"pm-washing"},
         allow_productivity = true,
         main_product = "pm-neodymium-concentrate",
+        crafting_machine_tint = 
+        {
+            primary = {r = 0.3, g = 0.3, b = 0.2}
+        },
         ingredients =
         {
             PM.ingredient("pm-neodymium-froth", 15, "fluid"),
@@ -111,9 +115,9 @@ data:extend({
         },
         results =
         {
-            PM.product("pm-neodymium-concentrate", 7.5, "fluid"),
-            PM.product_range("pm-hydrogen-sulfide", 0, 2.5, "fluid"),
-            PM.product_range("pm-ion-exchange-beads", 4, 6)
+            PM.product("pm-neodymium-concentrate", "fluid"):amount(7.5):done(),
+            PM.product("pm-hydrogen-sulfide", "fluid"):amount(0, 2.5):done(),
+            PM.product("pm-ion-exchange-beads"):amount(5, 8):catalyst(8):done()
         }
     },
     {
@@ -121,7 +125,7 @@ data:extend({
         name = "pm-neodymium-oxide",
         enabled = false,
         energy_required = 9,
-        category = "pm-moltening",
+        categories = {"pm-moltening"},
         main_product = "pm-neodymium-oxide",
         ingredients =
         {
@@ -130,8 +134,8 @@ data:extend({
         },
         results = 
         {
-            PM.product("pm-neodymium-oxide", 4),
-            PM.product("pm-yttrium-catalyst", 2),
+            PM.product("pm-neodymium-oxide"):amount(4):done(),
+            PM.product("pm-yttrium-catalyst"):amount(2):done(),
         }
     },
     {
@@ -139,7 +143,7 @@ data:extend({
         name = "pm-molten-neodymium",
         enabled = false,
         energy_required = 18,
-        category = "pm-moltening",
+        categories = {"pm-moltening"},
         allow_productivity = true,
         ingredients =
         {
@@ -148,7 +152,7 @@ data:extend({
         },
         results =
         {
-            PM.product("pm-molten-neodymium", 5, "fluid"),
+            PM.product("pm-molten-neodymium", "fluid"):amount(5):done(),
         }
     },
     {
@@ -156,7 +160,7 @@ data:extend({
         name = "pm-neodymium-plate",
         enabled = false,
         energy_required = 18,
-        category = "pm-coldening",
+        categories = {"pm-coldening"},
         allow_productivity = true,
         main_product = "pm-neodymium-plate",
         ingredients =
@@ -166,8 +170,8 @@ data:extend({
         },
         results =
         {
-            PM.product("pm-neodymium-plate", 3),
-            PM.catalyst_chance("pm-crucible", 2, 0.75, 2)
+            PM.product("pm-neodymium-plate"):amount(3):done(),
+            PM.product("pm-crucible"):amount(2):chance(0.75):catalyst(2):done()
         }
     },
     {
@@ -177,7 +181,7 @@ data:extend({
         icon = "__periodic-madness__/graphics/icons/recipes/neodymium-tailings-looping.png",
         enabled = false,
         energy_required = 6,
-        category = "pm-mixing",
+        categories = {"pm-mixing"},
         subgroup = "pm-neodymium-la",
         order = "h",
         main_product = "pm-neodymium-froth",
@@ -188,8 +192,8 @@ data:extend({
         },
         results =
         {
-            PM.product_range("pm-neodymium-tailings", 5, 10, "fluid"),
-            PM.product_range("pm-neodymium-froth", 2.5, 7.5, "fluid")
+            PM.product("pm-neodymium-tailings", "fluid"):amount(5, 10):done(),
+            PM.product("pm-neodymium-froth", "fluid"):amount(2.5, 7.5):done()
         }
     },
 })

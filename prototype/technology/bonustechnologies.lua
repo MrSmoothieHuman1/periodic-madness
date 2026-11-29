@@ -121,7 +121,7 @@ data:extend({
     icons = util.technology_icon_constant_productivity("__base__/graphics/technology/research-speed.png"),
     effects =
     {
-      PM.modify("laboratory-productivity", 0.1)
+      PM.modify("laboratory-productivity", 0.05)
     },
     prerequisites = {"pm-research-productivity-3"},
     unit =
@@ -145,7 +145,7 @@ data:extend({
     icons = util.technology_icon_constant_productivity("__base__/graphics/technology/research-speed.png"),
     effects =
     {
-      PM.modify("laboratory-productivity", 0.1)
+      PM.modify("laboratory-productivity", 0.05)
     },
     prerequisites = {"pm-research-productivity-4", "pm-advanced-advanced-advanced-transition-metal-pack-unlock"},
     unit =
@@ -170,7 +170,7 @@ data:extend({
     icons = util.technology_icon_constant_productivity("__base__/graphics/technology/research-speed.png"),
     effects =
     {
-      PM.modify("laboratory-productivity", 0.1)
+      PM.modify("laboratory-productivity", 0.05)
     },
     prerequisites = {"pm-research-productivity-5"},
     unit =
@@ -195,7 +195,7 @@ data:extend({
     icons = util.technology_icon_constant_productivity("__base__/graphics/technology/research-speed.png"),
     effects =
     {
-      PM.modify("laboratory-productivity", 0.15)
+      PM.modify("laboratory-productivity", 0.05)
     },
     prerequisites = {"pm-research-productivity-6", "pm-noble-gas-pack-unlock"},
     unit =
@@ -224,7 +224,7 @@ data:extend({
     icons = util.technology_icon_constant_productivity("__base__/graphics/technology/research-speed.png"),
     effects =
     {
-      PM.modify("laboratory-productivity", 0.15)
+      PM.modify("laboratory-productivity", 0.05)
     },
     prerequisites = {"pm-research-productivity-7", "pm-lanthanide-science-pack"},
     unit =
@@ -248,6 +248,36 @@ data:extend({
     },
     upgrade = true
   },
+  {
+    type = "technology",
+    name = "pm-research-productivity-9",
+    icons = util.technology_icon_constant_productivity("__base__/graphics/technology/research-speed.png"),
+    effects =
+    {
+      PM.modify("laboratory-productivity", 0.1)
+    },
+    prerequisites = {"pm-research-productivity-8", "pm-actinide-science-pack"},
+    unit =
+    {
+      count = 6000,
+      ingredients =
+      {
+        {"automation-science-pack", 2},
+        {"logistic-science-pack", 2},
+        {"pm-advanced-advanced-transition-metal-science-pack", 2},
+        {"chemical-science-pack", 2},
+        {"pm-post-transition-metal-science-pack", 2},
+        {"pm-alkali-metal-science-pack", 1},
+        {"pm-metalloid-science-pack", 1},
+        {"pm-alkaline-earth-metal-science-pack", 1},
+        {"pm-advanced-advanced-advanced-transition-metal-science-pack", 1},
+        {"pm-noble-gas-science-pack", 1},
+        {"pm-lanthanide-science-pack", 1}
+      },
+      time = 360
+    },
+    upgrade = true
+  },
 --MARK:Lab speed
 {
     type = "technology",
@@ -257,7 +287,7 @@ data:extend({
     {
       {
         type = "laboratory-speed",
-        modifier = 0.6
+        modifier = 0.5
       }
     },
     prerequisites = {"research-speed-6", "pm-alkaline-earth-metal-pack-unlock"},
@@ -285,7 +315,7 @@ data:extend({
   {
     {
       type = "laboratory-speed",
-      modifier = 0.8
+      modifier = 0.5
     }
   },
   prerequisites = {"pm-research-speed-7"},
@@ -313,7 +343,7 @@ data:extend({
   {
     {
       type = "laboratory-speed",
-      modifier = 0.8
+      modifier = 0.75
     }
   },
   prerequisites = {"pm-research-speed-8", "pm-noble-gas-pack-unlock"},
@@ -345,7 +375,7 @@ data:extend({
   {
     {
       type = "laboratory-speed",
-      modifier = 1
+      modifier = 0.75
     }
   },
   prerequisites = {"pm-research-speed-9", "pm-lanthanide-science-pack"},
@@ -368,6 +398,39 @@ data:extend({
       {"pm-lanthanide-science-pack", 1}
     },
     time = 240
+  },
+},
+{
+  type = "technology",
+  name = "pm-research-speed-11",
+  icons = util.technology_icon_constant_speed("__base__/graphics/technology/research-speed.png"),
+  effects =
+  {
+    {
+      type = "laboratory-speed",
+      modifier = 1
+    }
+  },
+  prerequisites = {"pm-research-speed-10", "pm-actinide-science-pack"},
+  upgrade = true,
+  unit =
+  {
+    count = 4000,
+    ingredients =
+    {
+      {"automation-science-pack", 2},
+      {"logistic-science-pack", 2},
+      {"pm-advanced-advanced-transition-metal-science-pack", 2},
+      {"chemical-science-pack", 2},
+      {"pm-post-transition-metal-science-pack", 2},
+      {"pm-alkali-metal-science-pack", 1},
+      {"pm-metalloid-science-pack", 1},
+      {"pm-alkaline-earth-metal-science-pack", 1},
+      {"pm-advanced-advanced-advanced-transition-metal-science-pack", 1},
+      {"pm-noble-gas-science-pack", 1},
+      {"pm-lanthanide-science-pack", 1}
+    },
+    time = 360
   },
 },
 
@@ -763,6 +826,40 @@ data:extend({
   },
   upgrade = true
 },
+{
+  type = "technology",
+  name = "pm-worker-robots-speed-11",
+  icons = util.technology_icon_constant_movement_speed("__base__/graphics/technology/worker-robots-speed.png"),
+  effects =
+  {
+    {
+      type = "worker-robot-speed",
+      modifier = 1 --400%
+    }
+  },
+  prerequisites = {"pm-worker-robots-speed-10", "pm-actinide-science-pack"},
+  unit =
+  {
+    count = 4500,
+    ingredients =
+    {
+      {"automation-science-pack", 2},
+      {"logistic-science-pack", 2},
+      {"pm-advanced-advanced-transition-metal-science-pack", 2},
+      {"chemical-science-pack", 2},
+      {"pm-post-transition-metal-science-pack", 2},
+      {"pm-alkali-metal-science-pack", 1},
+      {"pm-metalloid-science-pack", 1},
+      {"pm-alkaline-earth-metal-science-pack", 1},
+      {"pm-advanced-advanced-advanced-transition-metal-science-pack", 1},
+      {"pm-noble-gas-science-pack", 1},
+      {"pm-lanthanide-science-pack", 1},
+      {"pm-actinide-science-pack", 1}
+    },
+    time = 300
+  },
+  upgrade = true
+},
 --MARK: Robot storage
 {
   type = "technology",
@@ -1005,7 +1102,7 @@ data:extend({
 },
 
 --MARK: Beacon distribution
-{
+--[[{
   type = "technology",
   name = "pm-stronger-beacon-distribution-1",
   icons = util.technology_icon_constant_productivity("__base__/graphics/technology/effect-transmission.png"),
@@ -1155,6 +1252,36 @@ data:extend({
       },
       time = 240
     }
+},--]]
+{
+  type = "technology",
+  name = "pm-stronger-beacon-distribution",
+  icons = util.technology_icon_constant_productivity("__base__/graphics/technology/effect-transmission.png"),
+  effects = 
+  {
+    PM.modify("beacon-distribution", 0.02)
+  },
+  prerequisites = {"space-science-pack"},
+  max_level = 25,
+  unit =
+  {
+    count_formula = "1.25^L*250",
+    ingredients = 
+    {
+        {"automation-science-pack", 1},
+        {"logistic-science-pack", 1},
+        {"pm-advanced-advanced-transition-metal-science-pack", 1},
+        {"chemical-science-pack", 1},
+        {"pm-post-transition-metal-science-pack", 1},
+        {"pm-metalloid-science-pack", 1},
+        {"pm-alkali-metal-science-pack", 1},
+        {"pm-alkaline-earth-metal-science-pack", 1},
+        {"pm-advanced-advanced-advanced-transition-metal-science-pack", 1},
+        {"pm-noble-gas-science-pack", 1},
+        {"space-science-pack", 1}
+    },
+    time = 160,
+  },
 },
 
 --MARK: Shooting damage
@@ -2036,6 +2163,38 @@ data:extend({
   },
 
   --MARK: Productivity
+  {
+    type = "technology",
+    name = "pm-improved-reusable-rocket-part-unpacking",
+    icon_size = 64,
+    icons = util.technology_icon_constant_productivity("__periodic-madness__/graphics/technology/improved-reusable-rocket-part-unpacking.png"),
+    effects =
+    {
+        PM.modify_recipe_productivity("pm-reusable-rocket-part-unpacking", 0.04),
+    },
+    prerequisites = {"pm-reusable-rocket-parts"},
+    max_level = 50,
+    unit =
+    {
+      count_formula = "1.25^L*500",
+      ingredients =
+      {
+        {"automation-science-pack", 2},
+        {"logistic-science-pack", 2},
+        {"pm-advanced-advanced-transition-metal-science-pack", 2},
+        {"chemical-science-pack", 1},
+        {"pm-post-transition-metal-science-pack", 1},
+        {"pm-alkali-metal-science-pack", 1},
+        {"pm-metalloid-science-pack", 1},
+        {"pm-alkaline-earth-metal-science-pack", 1},
+        {"pm-advanced-advanced-advanced-transition-metal-science-pack", 1},
+        {"pm-noble-gas-science-pack", 1},
+        {"pm-lanthanide-science-pack", 1},
+        {"space-science-pack", 1}
+      },
+      time = 160
+    }
+  },
 
   --MARK: Science prod
   {
@@ -2396,6 +2555,37 @@ data:extend({
         time = 220
     },
   },
+  {
+    type = "technology",
+    name = "pm-requester-chest-inventory-bonus-capacity-5",
+    icon_size = 256,
+    icons = util.technology_icon_constant_stack_size("__base__/graphics/technology/logistic-system.png"),
+    effects =
+    {
+        PM.custom_modifier("pm-requester-chest-inventory-size", 5) --12 total
+    },
+    upgrade = true,
+    prerequisites = {"pm-requester-chest-inventory-bonus-capacity-4", "pm-actinide-science-pack"},
+    unit =
+    {
+        count = 3000,
+        ingredients =
+        {
+            {"automation-science-pack", 2},
+            {"logistic-science-pack", 2},
+            {"pm-advanced-advanced-transition-metal-science-pack", 2},
+            {"chemical-science-pack", 2},
+            {"pm-post-transition-metal-science-pack", 2},
+            {"pm-metalloid-science-pack", 1},
+            {"pm-alkali-metal-science-pack", 1},
+            {"pm-alkaline-earth-metal-science-pack", 1},
+            {"pm-advanced-advanced-advanced-transition-metal-science-pack", 1},
+            {"pm-noble-gas-science-pack", 1},
+            {"pm-lanthanide-science-pack", 1}
+        },
+        time = 300
+    },
+  },
 --MARK: Artillery damage
   {
     type = "technology",
@@ -2654,6 +2844,134 @@ data:extend({
     },
     upgrade = true
   },
+--MARK: Braking force
+{
+    type = "technology",
+    name = "pm-braking-force-8",
+    icons = util.technology_icon_constant_braking_force("__base__/graphics/technology/braking-force.png"),
+    effects =
+    {
+      {
+        type = "train-braking-force-bonus",
+        modifier = 0.25
+      }
+    },
+    prerequisites = {"braking-force-7"},
+    unit =
+    {
+      count = 650,
+      ingredients =
+      {
+        {"automation-science-pack", 1},
+        {"logistic-science-pack", 1},
+        {"pm-advanced-advanced-transition-metal-science-pack", 1},
+        {"chemical-science-pack", 1},
+        {"pm-alkali-metal-science-pack", 1},
+        {"pm-alkaline-earth-metal-science-pack", 1}
+      },
+      time = 80
+    },
+    upgrade = true
+},
+{
+    type = "technology",
+    name = "pm-braking-force-9",
+    icons = util.technology_icon_constant_braking_force("__base__/graphics/technology/braking-force.png"),
+    effects =
+    {
+      {
+        type = "train-braking-force-bonus",
+        modifier = 0.3
+      }
+    },
+    prerequisites = {"pm-braking-force-8", "pm-noble-gas-pack-unlock"},
+    unit =
+    {
+      count = 650,
+      ingredients =
+      {
+        {"automation-science-pack", 1},
+        {"logistic-science-pack", 1},
+        {"pm-advanced-advanced-transition-metal-science-pack", 1},
+        {"chemical-science-pack", 1},
+        {"pm-post-transition-metal-science-pack", 1},
+        {"pm-alkali-metal-science-pack", 1},
+        {"pm-metalloid-science-pack", 1},
+        {"pm-alkaline-earth-metal-science-pack", 1},
+        {"pm-advanced-advanced-advanced-transition-metal-science-pack", 1},
+        {"pm-lanthanide-science-pack", 1},
+        {"pm-noble-gas-science-pack", 1}
+      },
+      time = 80
+    },
+    upgrade = true
+},
+{
+    type = "technology",
+    name = "pm-braking-force-10",
+    icons = util.technology_icon_constant_braking_force("__base__/graphics/technology/braking-force.png"),
+    effects =
+    {
+      {
+        type = "train-braking-force-bonus",
+        modifier = 0.5
+      }
+    },
+    prerequisites = {"pm-braking-force-9", "pm-lanthanide-science-pack"},
+    unit =
+    {
+      count = 650,
+      ingredients =
+      {
+        {"automation-science-pack", 2},
+        {"logistic-science-pack", 2},
+        {"pm-advanced-advanced-transition-metal-science-pack", 2},
+        {"chemical-science-pack", 1},
+        {"pm-post-transition-metal-science-pack", 1},
+        {"pm-alkali-metal-science-pack", 1},
+        {"pm-metalloid-science-pack", 1},
+        {"pm-alkaline-earth-metal-science-pack", 1},
+        {"pm-advanced-advanced-advanced-transition-metal-science-pack", 1},
+        {"pm-noble-gas-science-pack", 1},
+        {"pm-lanthanide-science-pack", 1},
+        {"pm-actinide-science-pack", 1}
+      },
+      time = 80
+    },
+    upgrade = true
+},
+{
+    type = "technology",
+    name = "pm-braking-force-11",
+    icons = util.technology_icon_constant_braking_force("__base__/graphics/technology/braking-force.png"),
+    effects =
+    {
+      {
+        type = "train-braking-force-bonus",
+        modifier = 0.3
+      }
+    },
+    prerequisites = {"pm-braking-force-10", "pm-actinide-science-pack"},
+    unit =
+    {
+      count = 650,
+      ingredients =
+      {
+        {"automation-science-pack", 2},
+        {"logistic-science-pack", 2},
+        {"pm-advanced-advanced-transition-metal-science-pack", 2},
+        {"chemical-science-pack", 2},
+        {"pm-post-transition-metal-science-pack", 2},
+        {"pm-alkali-metal-science-pack", 1},
+        {"pm-metalloid-science-pack", 1},
+        {"pm-alkaline-earth-metal-science-pack", 1},
+        {"pm-advanced-advanced-advanced-transition-metal-science-pack", 1},
+        {"pm-noble-gas-science-pack", 1}
+      },
+      time = 80
+    },
+    upgrade = true
+},
 })
 
 --MARK: V.Robot speed
@@ -2778,17 +3096,17 @@ data.raw["technology"]["research-speed-2"].effects =
 data.raw["technology"]["research-speed-3"].unit.time = 60
 data.raw["technology"]["research-speed-3"].effects =
 {
-    PM.modify("laboratory-speed", 0.2)
+    PM.modify("laboratory-speed", 0.15)
 }
 data.raw["technology"]["research-speed-4"].unit.time = 60
 data.raw["technology"]["research-speed-4"].effects =
 {
-    PM.modify("laboratory-speed", 0.2)
+    PM.modify("laboratory-speed", 0.15)
 }
 data.raw["technology"]["research-speed-5"].prerequisites = {"research-speed-4", "pm-alkali-metal-pack-unlock"}
 data.raw["technology"]["research-speed-5"].effects =
 {
-    PM.modify("laboratory-speed", 0.4)
+    PM.modify("laboratory-speed", 0.25)
 }
 data.raw["technology"]["research-speed-5"].unit.ingredients =
 {
@@ -2797,10 +3115,6 @@ data.raw["technology"]["research-speed-5"].unit.ingredients =
   {"pm-advanced-advanced-transition-metal-science-pack", 1},
   {"chemical-science-pack", 1},
   {"pm-alkali-metal-science-pack", 1}
-}
-data.raw["technology"]["research-speed-5"].effects =
-{
-    PM.modify("laboratory-speed", 0.4)
 }
 data.raw["technology"]["research-speed-5"].unit.time = 80
 data.raw["technology"]["research-speed-5"].unit.count = 750
@@ -2817,7 +3131,7 @@ data.raw["technology"]["research-speed-6"].unit.count = 1000
 data.raw["technology"]["research-speed-6"].unit.time = 80
 data.raw["technology"]["research-speed-6"].effects =
 {
-    PM.modify("laboratory-speed", 0.6)
+    PM.modify("laboratory-speed", 0.25)
 }
 
 --MARK: V.Mining prod
@@ -3444,12 +3758,87 @@ data.raw["technology"]["braking-force-1"].unit.ingredients =
   {"logistic-science-pack", 1},
   {"pm-advanced-advanced-transition-metal-science-pack", 1},
 }
+data.raw["technology"]["braking-force-3"].effects = 
+{
+    {
+        type = "train-braking-force-bonus",
+        modifier = 0.1
+    },
+}
 data.raw["technology"]["braking-force-2"].unit.ingredients =
 {
   {"automation-science-pack", 1},
   {"logistic-science-pack", 1},
   {"pm-advanced-advanced-transition-metal-science-pack", 1},
+}
+data.raw["technology"]["braking-force-3"].prerequisites = {"braking-force-2", "chemical-science-pack"}
+data.raw["technology"]["braking-force-3"].unit.ingredients =
+{
+  {"automation-science-pack", 1},
+  {"logistic-science-pack", 1},
+  {"pm-advanced-advanced-transition-metal-science-pack", 1},
   {"chemical-science-pack", 1}
+}
+data.raw["technology"]["braking-force-4"].unit.ingredients =
+{
+  {"automation-science-pack", 1},
+  {"logistic-science-pack", 1},
+  {"pm-advanced-advanced-transition-metal-science-pack", 1},
+  {"chemical-science-pack", 1}
+}
+data.raw["technology"]["braking-force-5"].effects = 
+{
+    {
+        type = "train-braking-force-bonus",
+        modifier = 0.2
+    },
+}
+data.raw["technology"]["braking-force-5"].prerequisites = {"braking-force-4", "pm-alkali-metal-pack-unlock"}
+data.raw["technology"]["braking-force-5"].unit.ingredients =
+{
+  {"automation-science-pack", 1},
+  {"logistic-science-pack", 1},
+  {"pm-advanced-advanced-transition-metal-science-pack", 1},
+  {"chemical-science-pack", 1},
+  {"pm-alkali-metal-science-pack", 1}
+}
+data.raw["technology"]["braking-force-6"].prerequisites = {"braking-force-5"}
+data.raw["technology"]["braking-force-6"].effects = 
+{
+    {
+        type = "train-braking-force-bonus",
+        modifier = 0.2
+    },
+}
+data.raw["technology"]["braking-force-6"].unit.ingredients =
+{
+  {"automation-science-pack", 1},
+  {"logistic-science-pack", 1},
+  {"pm-advanced-advanced-transition-metal-science-pack", 1},
+  {"chemical-science-pack", 1},
+  {"pm-alkali-metal-science-pack", 1}
+}
+data.raw["technology"]["braking-force-7"].prerequisites = {"braking-force-6", "pm-alkaline-earth-metal-pack-unlock"}
+data.raw["technology"]["braking-force-7"].effects = 
+{
+    {
+        type = "train-braking-force-bonus",
+        modifier = 0.25
+    },
+}
+data.raw["technology"]["braking-force-7"].unit =
+{
+    count = 800,
+    ingredients =
+    {
+      {"automation-science-pack", 1},
+      {"logistic-science-pack", 1},
+      {"pm-advanced-advanced-transition-metal-science-pack", 1},
+      {"chemical-science-pack", 1},
+      {"pm-alkali-metal-science-pack", 1},
+      {"pm-alkaline-earth-metal-science-pack", 1}
+    },
+    time = 80
 }
 
 --MARK: V.Stronger explosives

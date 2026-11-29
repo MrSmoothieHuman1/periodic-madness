@@ -32,8 +32,6 @@ data.raw["technology"]["automation-3"].unit.ingredients =
 data.raw["technology"]["logistic-science-pack"].icon_size = 256
 data.raw["technology"]["logistic-science-pack"].icon = "__periodic-madness__/graphics/technology/advanced-transition-metal-unlock.png"
 data.raw["technology"]["logistic-science-pack"].prerequisites = {"pm-mercury-processing", "steel-processing", "pm-advanced-transition-metal-refining"}
-data.raw["tool"]["logistic-science-pack"].icon = "__periodic-madness__/graphics/icons/science/advanced-transition-metal-pack.png"
-data.raw["tool"]["logistic-science-pack"].icon_size = 64
 data.raw["technology"]["sulfur-processing"].effects =
 {
   PM.unlock_recipe("pm-vanadium-oxide"),
@@ -212,7 +210,7 @@ data.raw["technology"]["chemical-science-pack"].unit.ingredients =
 data.raw["technology"]["chemical-science-pack"].icon =
 "__periodic-madness__/graphics/technology/reactive-non-metal-unlock.png"
 data.raw["technology"]["chemical-science-pack"].unit.time = 80
-data.raw["technology"]["chemical-science-pack"].prerequisites = {"pm-atmospheric-condensation", "pm-science-center", "pm-phosphor-processing"}
+data.raw["technology"]["chemical-science-pack"].prerequisites = {"pm-atmospheric-condensation", "pm-research-center", "pm-phosphor-processing"}
 data.raw["technology"]["chemical-science-pack"].unit.count = 200
 
 data.raw["technology"]["steel-processing"].icon = "__periodic-madness__/graphics/icons/plates/steel-plate.png"
@@ -406,6 +404,7 @@ data.raw["technology"]["nuclear-power"].unit.ingredients =
 data.raw["technology"]["processing-unit"].effects =
 {
   PM.unlock_recipe("pm-cobalt-blue"),
+  PM.unlock_recipe("pm-gallium-arsenide"),
   PM.unlock_recipe("pm-indium-wire"),
   PM.unlock_recipe("pm-ferrum-ferric-chloride"),
   PM.unlock_recipe("pm-metal-ferric-chloride"),
@@ -465,7 +464,6 @@ data.raw["technology"]["electric-energy-distribution-2"].unit.ingredients =
   {"pm-advanced-advanced-transition-metal-science-pack", 1},
   {"pm-post-transition-metal-science-pack", 1}
 }
-data.raw["technology"]["electric-energy-distribution-2"].prerequisites = {"pm-post-transition-metal-pack-unlock"}
 
 data.raw["technology"]["electric-energy-accumulators"].unit.ingredients =
 {
@@ -633,7 +631,7 @@ data.raw["technology"]["military-2"].effects =
   PM.unlock_recipe("pm-heavy-piercing-shotgun-slug")
 }
 data.raw["technology"]["military-2"].unit.count = 50
-data.raw["technology"]["power-armor-mk2"].prerequisites = {"pm-metalloid-pack-unlock"}
+data.raw["technology"]["power-armor-mk2"].prerequisites = {"pm-metalloid-pack-unlock", "processing-unit"}
 data.raw["technology"]["power-armor-mk2"].unit.ingredients =
 {
   {"automation-science-pack", 1},
@@ -653,7 +651,7 @@ data.raw["technology"]["energy-shield-equipment"].unit.ingredients =
 }
 data.raw["technology"]["energy-shield-equipment"].unit.count = 250
 
-data.raw["technology"]["fission-reactor-equipment"].effects = 
+data.raw["technology"]["fission-reactor-equipment"].effects =
 {
   PM.unlock_recipe("pm-empty-fuel-rod"),
   PM.unlock_recipe("pm-polonium-fuel-rod"),
@@ -667,7 +665,7 @@ data.raw["technology"]["fission-reactor-equipment"].research_trigger =
   count = 10
 }
 data.raw["technology"]["fission-reactor-equipment"].unit = nil
-data.raw["technology"]["fission-reactor-equipment"].prerequisites = {"pm-metalloid-pack-unlock"}
+data.raw["technology"]["fission-reactor-equipment"].prerequisites = {"pm-metalloid-pack-unlock", "processing-unit"}
 data.raw["technology"]["logistics-2"].icon = "__periodic-madness__/graphics/technology/logistics-2.png"
 data.raw["technology"]["rocketry"].unit.time = 30
 data.raw["technology"]["rocketry"].unit.count = 75
@@ -817,7 +815,7 @@ data.raw["technology"]["flamethrower"].unit.ingredients =
   {"pm-advanced-advanced-transition-metal-science-pack", 1},
 }
 table.remove(data.raw["technology"]["rocket-silo"].effects, 4)
-data.raw["technology"]["rocket-silo"].prerequisites = {"rocket-fuel", "pm-rocket-nozzle-parts", "pm-rocket-cladding-parts", "pm-rocket-control-unit", "concrete"}
+data.raw["technology"]["rocket-silo"].prerequisites = {"rocket-fuel", "pm-rocket-nozzle-parts", "pm-rocket-cladding-parts", "pm-rocket-control-unit", "concrete", "pm-advanced-processing-unit"}
 data.raw["technology"]["rocket-silo"].unit =
 {
   count = 850,
@@ -868,6 +866,22 @@ data.raw["technology"]["space-science-pack"].prerequisites = {"pm-satellite"}
 data.raw["technology"]["space-science-pack"].icon = "__periodic-madness__/graphics/technology/space-research-data.png"
 data.raw["technology"]["uranium-mining"].hidden = true
 data.raw["technology"]["spidertron"].prerequisites = {"pm-thorium-processing"}
+data.raw["technology"]["spidertron"].unit.count = 1500
+data.raw["technology"]["spidertron"].unit.time = 240
+data.raw["technology"]["spidertron"].unit.ingredients = 
+{
+    {"automation-science-pack", 2},
+    {"logistic-science-pack", 2},
+    {"pm-advanced-advanced-transition-metal-science-pack", 2},
+    {"chemical-science-pack", 1},
+    {"pm-post-transition-metal-science-pack", 1},
+    {"pm-alkali-metal-science-pack", 1},
+    {"pm-metalloid-science-pack", 1},
+    {"pm-alkaline-earth-metal-science-pack", 1},
+    {"pm-advanced-advanced-advanced-transition-metal-science-pack", 1},
+    {"pm-noble-gas-science-pack", 1},
+    {"pm-lanthanide-science-pack", 1}
+}
 
 data.raw["technology"]["speed-module"].icon_size = 256
 data.raw["technology"]["speed-module"].icon = "__periodic-madness__/graphics/technology/speed-module-1-tech.png"
@@ -930,7 +944,7 @@ data.raw["technology"]["steam-power"].effects =
   PM.unlock_recipe("pm-dirty-boiler"),
   PM.unlock_recipe("steam-engine")
 }
-data.raw["technology"]["artillery"].prerequisites = {"pm-metalloid-pack-unlock"}
+data.raw["technology"]["artillery"].prerequisites = {"pm-metalloid-pack-unlock", "processing-unit"}
 data.raw["technology"]["artillery"].unit.ingredients =
 {
   {"automation-science-pack", 1},

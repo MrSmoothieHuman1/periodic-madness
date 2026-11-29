@@ -76,7 +76,7 @@ data:extend({
       },
     },
     subgroup = "pm-mercury-tm",
-    category = "pm-acids",
+    categories = {"pm-acids"},
     order = "a",
     energy_required = 4,
     ingredients =
@@ -88,7 +88,7 @@ data:extend({
     allow_productivity = true,
     results =
     {
-      PM.product("pm-mercury-ore", 8)
+      PM.product("pm-mercury-ore"):amount(8):done()
     }
   } --[[@as data.RecipePrototype]],
   {
@@ -101,24 +101,22 @@ data:extend({
     {
       PM.ingredient("pm-mercury-ore", 2)
     },
-    category = "pm-crushing",
+    categories = {"pm-crushing"},
     subgroup = "pm-mercury-tm",
     order = "c",
     enabled = false,
     results =
     {
-      PM.product("pm-mercury-powder", 4),
-      PM.product("pm-red-mercury", 4),
+      PM.product("pm-mercury-powder"):amount(4):done(),
+      PM.product("pm-red-mercury"):amount(4):done(),
     }
   } --[[@as data.RecipePrototype]],
   {
     type = "recipe",
     name = "pm-liquid-mercury",
-    icon_size = 64,
-    icon = "__periodic-madness__/graphics/icons/recipes/mercury-liquifying.png",
     energy_required = 2,
     subgroup = "pm-mercury-tm",
-    category = "crafting-with-fluid",
+    categories = {"crafting-with-fluid"},
     order = "d",
     enabled = false,
     allow_productivity = true,
@@ -140,7 +138,7 @@ data:extend({
     icon = "__periodic-madness__/graphics/icons/recipes/mercury-condensing.png",
     subgroup = "pm-mercury-tm",
     order = "e",
-    category = "pm-acids",
+    categories = {"pm-acids"},
     allow_decomposition = false,
     enabled = false,
     energy_required = 4,
@@ -150,7 +148,7 @@ data:extend({
     },
     results =
     {
-      PM.product("pm-liquid-mercury", 10, "fluid")
+      PM.product("pm-liquid-mercury", "fluid"):amount(10):done()
     }
   } --[[@as data.RecipePrototype]],
 
@@ -171,7 +169,7 @@ data:extend({
       },
     },
     subgroup = "pm-mercury-tm",
-    category = "pm-acids",
+    categories = {"pm-acids"},
     order = "b",
     energy_required = 2,
     allow_productivity = true,
@@ -183,7 +181,7 @@ data:extend({
     enabled = false,
     results =
     {
-      PM.product("pm-mercury-ore", 8)
+      PM.product("pm-mercury-ore"):amount(8):done()
     }
   } --[[@as data.RecipePrototype]],
 })

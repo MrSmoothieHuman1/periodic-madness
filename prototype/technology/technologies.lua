@@ -131,7 +131,7 @@ data:extend({
   {
     type = "technology",
     name = "pm-mercury-processing",
-    icon_size = 256,
+    icon_size = 64,
     icon = "__periodic-madness__/graphics/icons/fluids/liquid-mercury.png",
     effects =
     {
@@ -407,7 +407,6 @@ data:extend({
     {
       PM.unlock_recipe("pm-glass-fibers"),
       PM.unlock_recipe("pm-fiberoptic-cable"),
-      PM.unlock_recipe("pm-glass-resmelting"),
       PM.unlock_recipe("pm-rubber-air-filter")
     },
     prerequisites = {"lamp", "pm-pheonlic-resin-processing", "pm-gold-processing"},
@@ -477,7 +476,7 @@ data:extend({
     icon = "__periodic-madness__/graphics/technology/fluid-resistant-circuit.png",
     effects =
     {
-      PM.unlock_recipe("pm-fluid-circuit-breadboard"),
+      PM.unlock_recipe("pm-fluid-breadboard"),
       PM.unlock_recipe("pm-transistors"),
       PM.unlock_recipe("pm-fluid-integrated-circuits"),
       PM.unlock_recipe("pm-fluid-circuit")
@@ -614,8 +613,29 @@ data:extend({
       time = 30
     }
   },
-
---MARK: A-ATM science
+  {
+    type = "technology",
+    name = "pm-calcium-processing",
+    icon_size = 256,
+    icon = "__periodic-madness__/graphics/technology/coke-processing.png",
+    effects =
+    {
+        PM.unlock_recipe("pm-calcite"),
+        PM.unlock_recipe("pm-calcium-dust"),
+        PM.unlock_recipe("pm-calcium-ore")
+    },
+    prerequisites = {"pm-washing-plant-1"},
+    unit =
+    {
+      count = 50,
+      ingredients =
+      {
+        {"automation-science-pack", 1},
+        {"logistic-science-pack", 1},
+      },
+      time = 15
+    }
+  },
   {
     type = "technology",
     name = "pm-stainless-steel-processing",
@@ -628,24 +648,25 @@ data:extend({
       PM.unlock_recipe("pm-stainless-steel-basic-framing"),
       PM.unlock_recipe("pm-stainless-steel-panelling"),
     },
-    prerequisites = {"steel-processing", "pm-advanced-advanced-transition-metal-pack-unlock", "pm-molybdenum-processing"},
+    prerequisites = {"steel-processing", "pm-molybdenum-processing"},
     unit =
     {
-      count = 125,
+      count = 100,
       ingredients =
       {
         {"automation-science-pack", 1},
         {"logistic-science-pack", 1},
-        {"pm-advanced-advanced-transition-metal-science-pack", 1},
       },
       time = 30
     }
   },
+
+--MARK: A-ATM science
   {
     type = "technology",
     name = "pm-oil-residual-recipes",
-    icon_size = 64,
-    icon = "__periodic-madness__/graphics/icons/fluids/oil-residuals.png",
+    icon_size = 256,
+    icon = "__periodic-madness__/graphics/technology/oil-residual-processing.png",
     effects =
     {
       PM.unlock_recipe("pm-oil-residuals-splitting"),
@@ -655,7 +676,7 @@ data:extend({
       PM.unlock_recipe("pm-bitumen-to-crude-oil"),
       PM.unlock_recipe("pm-bitumen-creosote")
     },
-    prerequisites = {"oil-processing"},
+    prerequisites = {"oil-processing", "pm-calcium-processing"},
     research_trigger =
     {
       type = "craft-fluid",
@@ -666,8 +687,8 @@ data:extend({
   {
     type = "technology",
     name = "pm-naptha-recipes",
-    icon_size = 64,
-    icon = "__periodic-madness__/graphics/icons/fluids/naptha.png",
+    icon_size = 256,
+    icon = "__periodic-madness__/graphics/technology/naptha-processing.png",
     effects =
     {
       PM.unlock_recipe("pm-butane-cracking"),
@@ -688,7 +709,7 @@ data:extend({
     icon = "__periodic-madness__/graphics/technology/refinery-gases-recipes.png",
     effects =
     {
-      PM.unlock_recipe("pm-refinery-gases-refining")
+      PM.unlock_recipe("pm-refinery-gases-refining"),
     },
     prerequisites = {"oil-processing"},
     research_trigger =
@@ -701,8 +722,8 @@ data:extend({
   {
     type = "technology",
     name = "pm-fuel-oils-recipes",
-    icon_size = 64,
-    icon = "__periodic-madness__/graphics/icons/fluids/fuel-oils.png",
+    icon_size = 256,
+    icon = "__periodic-madness__/graphics/technology/fuel-oils-processing.png",
     effects =
     {
       PM.unlock_recipe("pm-catalyst-container"),
@@ -725,8 +746,8 @@ data:extend({
   {
     type = "technology",
     name = "pm-lubricating-oils-recipes",
-    icon_size = 64,
-    icon = "__periodic-madness__/graphics/icons/fluids/lubricating-oils.png",
+    icon_size = 256,
+    icon = "__periodic-madness__/graphics/technology/lubricating-oils-processing.png",
     effects =
     {
       PM.unlock_recipe("lubricant"),
@@ -748,8 +769,8 @@ data:extend({
   {
     type = "technology",
     name = "pm-diesel-recipes",
-    icon_size = 64,
-    icon = "__periodic-madness__/graphics/icons/fluids/diesel.png",
+    icon_size = 256,
+    icon = "__periodic-madness__/graphics/technology/diesel-processing.png",
     effects =
     {
       PM.unlock_recipe("pm-diesel-seperation"),
@@ -773,8 +794,8 @@ data:extend({
   {
     type = "technology",
     name = "pm-kerosene-recipes",
-    icon_size = 64,
-    icon = "__periodic-madness__/graphics/icons/fluids/kerosene.png",
+    icon_size = 256,
+    icon = "__periodic-madness__/graphics/technology/kerosene-processing.png",
     effects =
     {
       PM.unlock_recipe("pm-catalyst-container"),
@@ -798,8 +819,8 @@ data:extend({
   {
     type = "technology",
     name = "pm-petrol-recipes",
-    icon_size = 64,
-    icon = "__periodic-madness__/graphics/icons/fluids/petrol.png",
+    icon_size = 256,
+    icon = "__periodic-madness__/graphics/technology/petrol-processing.png",
     effects =
     {
       PM.unlock_recipe("pm-petrol-to-solid-fuel")
@@ -825,6 +846,7 @@ data:extend({
     effects =
     {
       PM.unlock_recipe("pm-butene-cracking"),
+      PM.unlock_recipe("pm-butene-to-butane"),
       PM.unlock_recipe("pm-ethylene-polymerisation"),
       PM.unlock_recipe("pm-polyethylene-plastic")
     },
@@ -908,33 +930,6 @@ data:extend({
         {"pm-advanced-advanced-transition-metal-science-pack", 1}
       },
       time = 30
-    }
-  },
-  {
-    type = "technology",
-    name = "pm-advanced-refinery-gas-recipes",
-    icon_size = 256,
-    icon = "__periodic-madness__/graphics/technology/advanced-refinery-gases.png",
-    effects =
-    {
-      PM.unlock_recipe("pm-catalyst-container"),
-      PM.unlock_recipe("pm-palladium-catalyst"),
-      PM.unlock_recipe("pm-palladium-catalyst-refinery-gas-cracking"),
-      PM.unlock_recipe("pm-palladium-hydride-crushing"),
-      PM.unlock_recipe("pm-palladium-plate"),
-      PM.unlock_recipe("pm-butene-to-butane")
-    },
-    prerequisites = {"pm-diesel-recipes", "pm-refinery-gases-recipes"},
-    unit =
-    {
-      count = 100,
-      ingredients =
-      {
-        {"automation-science-pack", 1},
-        {"logistic-science-pack", 1},
-        {"pm-advanced-advanced-transition-metal-science-pack", 1}
-      },
-      time = 45
     }
   },
   {
@@ -1161,7 +1156,7 @@ data:extend({
       PM.unlock_recipe("pm-silver-corrosion-tubing"),
       PM.unlock_recipe("pm-brass-corrosion-tubing"),
     },
-    prerequisites = {"pm-advanced-advanced-transition-metal-pack-unlock"},
+    prerequisites = {"pm-advanced-advanced-transition-metal-pack-unlock", "pm-stainless-steel-processing"},
     unit =
     {
       count = 125,
@@ -1176,7 +1171,7 @@ data:extend({
   },
   {
     type = "technology",
-    name = "pm-science-center",
+    name = "pm-research-center",
     icon_size = 256,
     icon = "__periodic-madness__/graphics/technology/science-center-tech.png",
     effects =
@@ -1221,7 +1216,7 @@ data:extend({
     type = "technology",
     name = "pm-washing-plant-2",
     icon_size = 256,
-    icon = "__periodic-madness__/graphics/technology/washing-plant-tech.png",
+    icon = "__periodic-madness__/graphics/technology/washing-plant-2-tech.png",
     effects =
     {
       PM.unlock_recipe("pm-washing-plant-2"),
@@ -1308,9 +1303,12 @@ data:extend({
     {
       PM.unlock_recipe("pm-nickel-chunk-frothing"),
       PM.unlock_recipe("pm-palladium-nickel-froth-seperation"),
-      PM.unlock_recipe("pm-nickel-tailings-looping")
+      PM.unlock_recipe("pm-nickel-tailings-looping"),
+      PM.unlock_recipe("pm-palladium-plate"),
+      PM.unlock_recipe("pm-catalyst-container"),
+      PM.unlock_recipe("pm-palladium-catalyst"),
     },
-    prerequisites = {"pm-diesel-recipes", "pm-advanced-refinery-gas-recipes"},
+    prerequisites = {"pm-diesel-recipes"},
     unit =
     {
       count = 150,
@@ -1333,7 +1331,7 @@ data:extend({
       PM.unlock_recipe("pm-magnetite-forming"),
       PM.unlock_recipe("pm-ferrovanadium"),
       PM.unlock_recipe("pm-vanadate-solution"),
-      PM.unlock_recipe("pm-vanadate-solution-seperation")
+      PM.unlock_recipe("pm-vanadium-ore")
     },
     prerequisites = {"pm-oil-residual-recipes", "sulfur-processing"},
     unit =
@@ -1403,7 +1401,7 @@ data:extend({
     {
       PM.unlock_recipe("pm-post-transition-metal-science-pack")
     },
-    prerequisites = {"pm-science-center", "pm-crystallisation", "pm-lead-processing"},
+    prerequisites = {"pm-research-center", "pm-crystallisation", "pm-lead-processing"},
     unit =
     {
       count = 200,
@@ -1461,7 +1459,7 @@ data:extend({
       PM.unlock_recipe("pm-thallium-plate"),
       PM.unlock_recipe("pm-bauxite-mixing"),
       PM.unlock_recipe("pm-sodium-sodium-hydroxide"),
-      PM.unlock_recipe("pm-gallium-liqouring"),
+      PM.unlock_recipe("pm-gallium-liqour"),
       PM.unlock_recipe("pm-ion-exchange-beads"),
       PM.unlock_recipe("pm-gallium-filtering"),
     },
@@ -1672,9 +1670,10 @@ data:extend({
     icon = "__periodic-madness__/graphics/technology/mixing-material-processing-1.png",
     effects =
     {
-      PM.unlock_recipe("pm-mixing-tank-1")
+      PM.unlock_recipe("pm-mixing-tank-1"),
+      PM.unlock_recipe("pm-calcium-ore-voiding")
     },
-    prerequisites = {"pm-advanced-advanced-transition-metal-pack-unlock"},
+    prerequisites = {"pm-advanced-advanced-transition-metal-pack-unlock", "pm-stainless-steel-processing"},
     unit =
     {
       count = 100,
@@ -1881,14 +1880,16 @@ data:extend({
     icon = "__periodic-madness__/graphics/technology/lead-processing.png",
     effects =
     {
-      PM.unlock_recipe("pm-lead-leeching"),
+      PM.unlock_recipe("pm-lead-chunks"),
       PM.unlock_recipe("pm-lead-powder"),
       PM.unlock_recipe("pm-lead-froth"),
       PM.unlock_recipe("pm-impure-lead"),
       PM.unlock_recipe("pm-lead-ore"),
       PM.unlock_recipe("pm-lead-plate"),
+      PM.unlock_recipe("pm-lead-waste-water"),
+      PM.unlock_recipe("pm-lead-waste-looping")
     },
-    prerequisites = {"pm-science-center"},
+    prerequisites = {"pm-research-center"},
     unit =
     {
       count = 150,
@@ -1914,7 +1915,7 @@ data:extend({
       PM.unlock_recipe("pm-phosphoric-acid-filtering"),
       PM.unlock_recipe("pm-white-to-red-phosphorus")
     },
-    prerequisites = {"pm-science-center"},
+    prerequisites = {"pm-research-center"},
     unit =
     {
       count = 150,
@@ -2158,7 +2159,7 @@ data:extend({
     icon_size = 256,
     icons = util.technology_icon_constant_equipment(
     "__periodic-madness__/graphics/technology/solar-panel-equipment-2.png"),
-    prerequisites = {"solar-panel-equipment", "pm-post-transition-metal-pack-unlock"},
+    prerequisites = {"solar-panel-equipment", "processing-unit"},
     effects =
     {
       PM.unlock_recipe("pm-solar-panel-equipment-2")
@@ -2218,7 +2219,7 @@ data:extend({
       PM.unlock_recipe("pm-polonium-fuel-cell"),
       PM.unlock_recipe("pm-polonium-cell-reprocessing"),
     },
-    prerequisites = {"pm-radiation-resistant-multimetals", "pm-fluid-burning-energy"},
+    prerequisites = {"pm-decay-inators", "pm-fluid-burning-energy"},
     unit =
     {
       count = 250,
@@ -2264,7 +2265,7 @@ data:extend({
     {
       PM.unlock_recipe("pm-electrolysis-plant-2")
     },
-    prerequisites = {"pm-post-transition-metal-pack-unlock"},
+    prerequisites = {"processing-unit"},
     unit =
     {
       count = 250,
@@ -2658,6 +2659,30 @@ data:extend({
       time = 60,
     }
   },
+  {
+    type = "technology",
+    name = "pm-decay-inators",
+    icon_size = 256,
+    icon = "__periodic-madness__/graphics/technology/decay-inators.png",
+    effects =
+    {
+      PM.unlock_recipe("pm-alpha-inator"),
+      PM.unlock_recipe("pm-beta-inator")
+    },
+    prerequisites = {"pm-radiation-resistant-multimetals", "concrete"},
+    unit =
+    {
+      count = 200,
+      ingredients =
+      {
+        {"automation-science-pack", 1},
+        {"logistic-science-pack", 1},
+        {"pm-advanced-advanced-transition-metal-science-pack", 1},
+        {"pm-post-transition-metal-science-pack", 1}
+      },
+      time = 45
+    }
+  },
 
 --MARK: R-NM science
   {
@@ -2829,7 +2854,7 @@ data:extend({
       PM.unlock_recipe("pm-greenhouse"),
       PM.unlock_recipe("pm-basic-wood-growth")
     },
-    prerequisites = {"chemical-science-pack", "pm-anti-bacterial-multiproperty-multimetals", "pm-wood-processing"},
+    prerequisites = {"chemical-science-pack", "pm-anti-bacterial-multiproperty-multimetals", "pm-wood-processing", "landfill"},
     unit =
     {
       count = 200,
@@ -2884,7 +2909,7 @@ data:extend({
       PM.unlock_recipe("pm-phosphoric-acid-filtering"),
       PM.unlock_recipe("pm-white-to-red-phosphorus")
     },
-    prerequisites = {"pm-science-center"},
+    prerequisites = {"pm-research-center"},
     unit =
     {
       count = 150,
@@ -2933,7 +2958,7 @@ data:extend({
       PM.unlock_recipe("pm-bacteriaed-agar-solution"),
       PM.unlock_recipe("pm-gene-base"),
     },
-    prerequisites = {"pm-greenhouse"},
+    prerequisites = {"pm-greenhouse", "pm-biomass-processing"},
     unit =
     {
       count = 200,
@@ -3015,14 +3040,16 @@ data:extend({
       PM.unlock_recipe("pm-flourite-crystallisation"),
       PM.unlock_recipe("pm-hydrogen-flouride"),
       PM.unlock_recipe("pm-hydroflouric-acid"),
-      PM.unlock_recipe("pm-hydroflouric-acid-filtering"),
+      PM.unlock_recipe("pm-flourine"),
       PM.unlock_recipe("pm-calcium-sulfate-seperation"),
       PM.unlock_recipe("pm-flux-container"),
       PM.unlock_recipe("pm-filled-flux-container"),
+      PM.unlock_recipe("pm-used-flux-container-filling"),
       PM.unlock_recipe("pm-fluxed-palladium-nickel-froth-seperation"),
       PM.unlock_recipe("pm-fluxed-platinum-nickel-froth-seperation"),
       PM.unlock_recipe("pm-fluxed-copper-froth-seperation"),
-      PM.unlock_recipe("pm-fluxed-phosphor-vapour")
+      PM.unlock_recipe("pm-fluxed-phosphor-vapour"),
+      PM.unlock_recipe("pm-fluxed-titanium-oxide")
     },
     prerequisites = {"chemical-science-pack"},
     unit =
@@ -3548,7 +3575,8 @@ data:extend({
       PM.unlock_recipe("pm-borosilicate-module-speed-light"),
       PM.unlock_recipe("pm-borosilicate-module-efficiency-light"),
       PM.unlock_recipe("pm-borosilicate-module-productivity-light"),
-      PM.unlock_recipe("pm-borosilicate-empty-reactor-cell")
+      PM.unlock_recipe("pm-borosilicate-empty-reactor-cell"),
+      PM.unlock_recipe("pm-borosilicate-empty-glass-ampule")
     },
     prerequisites = {"pm-metalloid-pack-unlock"},
     unit =
@@ -3634,10 +3662,11 @@ data:extend({
       PM.unlock_recipe("pm-heat-furnace"),
       PM.unlock_recipe("pm-electric-furnace-2"),
       PM.unlock_recipe("pm-blast-furnace"),
+      PM.unlock_recipe("pm-reverberatory-furnace"),
       PM.unlock_recipe("heat-pipe"),
       PM.unlock_recipe("pm-heat-pipe-3"),
     },
-    prerequisites = {"pm-silicone-processing", "advanced-material-processing-2", "pm-fluid-burning-energy"},
+    prerequisites = {"pm-silicone-processing", "advanced-material-processing-2", "pm-fluid-burning-energy", "processing-unit"},
     unit =
       {
         count = 325,
@@ -3692,11 +3721,12 @@ data:extend({
       PM.unlock_recipe("pm-hot-light-coolant-cooling"),
       PM.unlock_recipe("pm-light-coolant-flourite-crystallisation"),
       PM.unlock_recipe("pm-light-coolant-bismuth-ore"),
+      PM.unlock_recipe("pm-light-coolant-calcium-sulfate-chunks"),
       PM.unlock_recipe("pm-molten-inator-3"),
       PM.unlock_recipe("pm-cold-inator-3"),
       PM.unlock_recipe("pm-ammonium-tetrafluoroberyllate")
     },
-    prerequisites = {"pm-silicone-processing", "pm-tempature-inators-2"},
+    prerequisites = {"pm-silicone-processing", "pm-tempature-inators-2", "processing-unit"},
     unit =
     {
       count = 350,
@@ -3895,12 +3925,12 @@ data:extend({
     type = "technology",
     name = "pm-washing-plant-3",
     icon_size = 256,
-    icon = "__periodic-madness__/graphics/technology/washing-plant-3.png",
+    icon = "__periodic-madness__/graphics/technology/washing-plant-3-tech.png",
     effects =
     {
       PM.unlock_recipe("pm-washing-plant-3"),
     },
-    prerequisites = {"pm-washing-plant-2", "pm-silicone-processing"},
+    prerequisites = {"pm-washing-plant-2", "pm-silicone-processing", "processing-unit"},
     unit =
     {
       count = 400,
@@ -3942,7 +3972,7 @@ data:extend({
   },
   {
     type = "technology",
-    name = "pm-better-vanadium-oxide",
+    name = "pm-advanced-vanadium-oxide",
     icon_size = 256,
     icon = "__periodic-madness__/graphics/technology/advanced-vanadium-oxide.png",
     effects =
@@ -3975,7 +4005,7 @@ data:extend({
     {
       PM.unlock_recipe("pm-electric-boiler-2")
     },
-    prerequisites = {"pm-electric-boiler", "pm-silicone-processing"},
+    prerequisites = {"pm-electric-boiler", "pm-silicone-processing", "processing-unit"},
     unit =
     {
       count = 400,
@@ -3989,6 +4019,33 @@ data:extend({
       },
       time = 80
     }
+  },
+  {
+    type = "technology",
+    name = "pm-molten-metal-mixing",
+    icon_size = 256,
+    icon = "__periodic-madness__/graphics/technology/intermediate-casting.png",
+    effects =
+    {
+        PM.unlock_recipe("pm-molten-arsenic-lead"),
+        PM.unlock_recipe("pm-molten-silicon-aluminium"),
+        PM.unlock_recipe("pm-molten-chromium-manganese"),
+        PM.unlock_recipe("pm-molten-platinum-gold"),
+    },
+    prerequisites = {"pm-advanced-material-processing-3"},
+    unit =
+      {
+        count = 350,
+        ingredients =
+        {
+          {"automation-science-pack", 1},
+          {"logistic-science-pack", 1},
+          {"pm-advanced-advanced-transition-metal-science-pack", 1},
+          {"pm-post-transition-metal-science-pack", 1},
+          {"pm-metalloid-science-pack", 1},
+        },
+        time = 80,
+      }
   },
 
 --MARK: AM science
@@ -4046,9 +4103,9 @@ data:extend({
   },
   {
     type = "technology",
-    name = "pm-better-sodium-extraction",
+    name = "pm-advanced-sodium-extraction",
     icon_size = 256,
-    icon = "__periodic-madness__/graphics/technology/sodium-processing.png",
+    icon = "__periodic-madness__/graphics/technology/advanced-sodium-extraction.png",
     effects =
     {
       PM.unlock_recipe("pm-sodium-bicarbonate"),
@@ -4335,7 +4392,7 @@ data:extend({
   },
   {
     type = "technology",
-    name = "pm-better-sulfur-extraction",
+    name = "pm-advanced-sulfur-extraction",
     icon_size = 256,
     icon = "__periodic-madness__/graphics/technology/better-sulfur-extraction.png",
     effects =
@@ -4446,7 +4503,7 @@ data:extend({
     {
       PM.unlock_recipe("pm-lithium-sulfur-battery-equipment")
     },
-    prerequisites = {"pm-lithium-sulfur-battery"},
+    prerequisites = {"pm-lithium-sulfur-battery", "processing-unit"},
     unit =
     {
       count = 350,
@@ -4688,6 +4745,30 @@ data:extend({
         {"pm-alkali-metal-science-pack", 1},
       },
       time = 80
+    }
+  },
+  {
+    type = "technology",
+    name = "pm-lithium-sulfur-electric-energy-accumulators",
+    icon_size = 256,
+    icon = "__periodic-madness__/graphics/technology/lithium-sulfur-battery.png",
+    effects =
+    {
+      PM.unlock_recipe("pm-lithium-sulfur-accumulator"),
+    },
+    prerequisites = {"pm-lithium-sulfur-battery", "electric-energy-accumulators"},
+    unit =
+    {
+      count = 350,
+      ingredients =
+      {
+        {"automation-science-pack", 1},
+        {"logistic-science-pack", 1},
+        {"pm-advanced-advanced-transition-metal-science-pack", 1},
+        {"chemical-science-pack", 1},
+        {"pm-alkali-metal-science-pack", 1},
+      },
+      time = 60
     }
   },
 
@@ -4954,7 +5035,9 @@ data:extend({
       PM.unlock_recipe("pm-ammonium-ruthenium-chloride"),
       PM.unlock_recipe("pm-acetone-ammonium-ruthenium-chloride"),
       PM.unlock_recipe("pm-ruthenium-ore"),
-      PM.unlock_recipe("pm-ruthenium-plate")
+      PM.unlock_recipe("pm-ruthenium-plate"),
+      PM.unlock_recipe("pm-molten-ruthenium"),
+      PM.unlock_recipe("pm-ruthenium-plate-cooling")
     },
     prerequisites = {"pm-metalloid-pack-unlock"},
     unit =
@@ -4986,7 +5069,9 @@ data:extend({
       PM.unlock_recipe("pm-rhodium-filtered-anode-sludge"),
       PM.unlock_recipe("pm-rhodium-chunks"),
       PM.unlock_recipe("pm-rhodium-ore"),
-      PM.unlock_recipe("pm-rhodium-plate")
+      PM.unlock_recipe("pm-rhodium-plate"),
+      PM.unlock_recipe("pm-molten-rhodium"),
+      PM.unlock_recipe("pm-rhodium-plate-cooling")
     },
     prerequisites = {"pm-metalloid-pack-unlock"},
     unit =
@@ -5151,7 +5236,7 @@ data:extend({
       PM.unlock_recipe("pm-tantalum-advanced-electric-engine-unit"),
       PM.unlock_recipe("pm-niobium-advanced-electric-engine-unit")
     },
-    prerequisites = {"pm-light-lubricant"},
+    prerequisites = {"pm-light-lubricant", "processing-unit"},
     unit =
     {
       count = 475,
@@ -5178,7 +5263,7 @@ data:extend({
       PM.unlock_recipe("pm-long-handed-sideserter"),
       PM.unlock_recipe("pm-bulk-sideserter")
     },
-    prerequisites = {"pm-advanced-electric-engine-unit"},
+    prerequisites = {"pm-advanced-electric-engine-unit", "processing-unit"},
     unit =
     {
       count = 500,
@@ -5309,7 +5394,7 @@ data:extend({
     {
       PM.unlock_recipe("pm-experimental-research-data")
     },
-    prerequisites = {"pm-technectium-processing", "pm-dubnium-processing"},
+    prerequisites = {"pm-technectium-processing", "pm-dubnium-processing", "processing-unit"},
     unit =
     {
       count = 600,
@@ -5496,6 +5581,57 @@ data:extend({
       time = 100
     }
   },
+  {
+    type = "technology",
+    name = "pm-advanced-steam-turbine",
+    icon_size = 256,
+    icon = "__periodic-madness__/graphics/technology/advanced-steam-turbine.png",
+    effects =
+    {
+      PM.unlock_recipe("pm-advanced-steam-turbine")
+    },
+    prerequisites = {"pm-advanced-electric-engine-unit",},
+    unit =
+    {
+      count = 550,
+      ingredients =
+      {
+        {"automation-science-pack", 1},
+        {"logistic-science-pack", 1},
+        {"pm-advanced-advanced-transition-metal-science-pack", 1},
+        {"pm-post-transition-metal-science-pack", 1},
+        {"pm-metalloid-science-pack", 1},
+        {"pm-advanced-advanced-advanced-transition-metal-science-pack", 1}
+      },
+      time = 100
+    }
+  },
+  {
+    type = "technology",
+    name = "pm-molten-metal-mixing-2",
+    icon_size = 256,
+    icon = "__periodic-madness__/graphics/technology/intermediate-casting.png",
+    effects =
+    {
+        PM.unlock_recipe("pm-molten-palladium-rhodium"),
+        PM.unlock_recipe("pm-molten-titanium-ruthenium")
+    },
+    prerequisites = {"pm-molten-metal-mixing", "pm-advanced-advanced-advanced-transition-metal-pack-unlock"},
+    unit =
+      {
+        count = 500,
+        ingredients =
+        {
+            {"automation-science-pack", 1},
+            {"logistic-science-pack", 1},
+            {"pm-advanced-advanced-transition-metal-science-pack", 1},
+            {"pm-post-transition-metal-science-pack", 1},
+            {"pm-metalloid-science-pack", 1},
+            {"pm-advanced-advanced-advanced-transition-metal-science-pack", 1}
+        },
+        time = 80,
+      }
+  },
 
 
 --MARK: AEM science
@@ -5513,7 +5649,7 @@ data:extend({
       PM.unlock_recipe("pm-CRT"),
       PM.unlock_recipe("pm-rocket-control-unit")
     },
-    prerequisites = {"pm-vacuum-tubes", "pm-alkaline-earth-metal-pack-unlock"},
+    prerequisites = {"pm-vacuum-tubes", "pm-alkaline-earth-metal-pack-unlock", "processing-unit"},
     unit =
       {
         count = 450,
@@ -5585,7 +5721,7 @@ data:extend({
   },
   {
     type = "technology",
-    name = "pm-better-calcium-extraction",
+    name = "pm-advanced-calcium-extraction",
     icon_size = 256,
     icon = "__periodic-madness__/graphics/technology/calcium-processing.png",
     effects =
@@ -5596,7 +5732,7 @@ data:extend({
       PM.unlock_recipe("pm-calcium-oxide"),
       PM.unlock_recipe("pm-alumnotheric-calcium")
     },
-    prerequisites = {"pm-alkaline-earth-metal-pack-unlock"},
+    prerequisites = {"pm-alkaline-earth-metal-pack-unlock", "pm-calcium-processing"},
     unit =
     {
       count = 450,
@@ -5625,7 +5761,7 @@ data:extend({
       PM.unlock_recipe("pm-calcium-sulfate-concrete"),
       PM.unlock_recipe("pm-calcium-sulfate-refined-concrete"),
     },
-    prerequisites = {"pm-better-calcium-extraction", "pm-better-sulfur-extraction"},
+    prerequisites = {"pm-advanced-calcium-extraction", "pm-advanced-sulfur-extraction"},
     unit =
     {
       count = 500,
@@ -5701,23 +5837,17 @@ data:extend({
     effects =
     {
       PM.unlock_recipe("pm-magnesium-carbonate"),
-      PM.unlock_recipe("pm-magnesium-chloride")
+      PM.unlock_recipe("pm-magnesium-chloride"),
+      PM.unlock_recipe("pm-advanced-filled-flux-container"),
+      PM.unlock_recipe("pm-advanced-used-flux-container-filling")
     },
     prerequisites = {"pm-alkaline-earth-metal-pack-unlock"},
-    unit =
+    research_trigger = 
     {
-      count = 450,
-      ingredients =
-      {
-        {"automation-science-pack", 1},
-        {"logistic-science-pack", 1},
-        {"pm-advanced-advanced-transition-metal-science-pack", 1},
-        {"chemical-science-pack", 1},
-        {"pm-alkali-metal-science-pack", 1},
-        {"pm-alkaline-earth-metal-science-pack", 1}
-      },
-      time = 80
-    },
+        type = "craft-item",
+        item = "pm-magnesium-plate",
+        count = 20,
+    }
   },
   {
     type = "technology",
@@ -6210,7 +6340,7 @@ data:extend({
     {
       PM.unlock_recipe("pm-selenium-sulfur-battery-equipment")
     },
-    prerequisites = {"pm-selenium-sulfur-battery"},
+    prerequisites = {"pm-selenium-sulfur-battery", "processing-unit"},
     unit =
     {
       count = 600,
@@ -6307,6 +6437,9 @@ data:extend({
         PM.unlock_recipe("pm-xenon-gas-into-industrial-noble-gas"),
         PM.unlock_recipe("pm-radon-gas-into-industrial-noble-gas"),
         PM.unlock_recipe("pm-neon-gas-atmospheric-voiding"),
+        PM.unlock_recipe("pm-krypton-gas-atmospheric-voiding"),
+        PM.unlock_recipe("pm-xenon-gas-atmospheric-voiding"),
+        PM.unlock_recipe("pm-radon-gas-atmospheric-voiding"),
         PM.unlock_recipe("pm-helium-air-filter"),
         PM.unlock_recipe("pm-helium-gas"),
         PM.unlock_recipe("pm-neon-air-filter"),
@@ -6372,6 +6505,62 @@ data:extend({
       time = 120
     }
   },
+  {
+    type = "technology",
+    name = "pm-modular-locomotive",
+    icon_size = 256,
+    icon = "__base__/graphics/technology/railway.png",
+    effects =
+    {
+        PM.unlock_recipe("pm-modular-locomotive")
+    },
+    prerequisites = {"pm-selenium-sulfur-battery", "pm-advanced-electric-engine-unit", "railway"},
+    unit =
+    {
+      count = 500,
+      ingredients =
+      {
+        {"automation-science-pack", 1},
+        {"logistic-science-pack", 1},
+        {"pm-advanced-advanced-transition-metal-science-pack", 1},
+        {"chemical-science-pack", 1},
+        {"pm-post-transition-metal-science-pack", 1},
+        {"pm-alkali-metal-science-pack", 1},
+        {"pm-metalloid-science-pack", 1},
+        {"pm-alkaline-earth-metal-science-pack", 1},
+        {"pm-advanced-advanced-advanced-transition-metal-science-pack", 1}
+      },
+      time = 100
+    }
+  },
+  {
+    type = "technology",
+    name = "pm-selenium-sulfur-electric-energy-accumulators",
+    icon_size = 256,
+    icon = "__periodic-madness__/graphics/technology/selenium-sulfur-battery.png",
+    effects =
+    {
+      PM.unlock_recipe("pm-selenium-sulfur-accumulator"),
+    },
+    prerequisites = {"pm-selenium-sulfur-battery", "pm-lithium-sulfur-electric-energy-accumulators"},
+    unit =
+    {
+      count = 500,
+      ingredients =
+      {
+        {"automation-science-pack", 1},
+        {"logistic-science-pack", 1},
+        {"pm-advanced-advanced-transition-metal-science-pack", 1},
+        {"chemical-science-pack", 1},
+        {"pm-post-transition-metal-science-pack", 1},
+        {"pm-alkali-metal-science-pack", 1},
+        {"pm-metalloid-science-pack", 1},
+        {"pm-alkaline-earth-metal-science-pack", 1},
+        {"pm-advanced-advanced-advanced-transition-metal-science-pack", 1}
+      },
+      time = 120
+    }
+  },
 --MARK: NB science
   {
     type = "technology",
@@ -6384,7 +6573,7 @@ data:extend({
         PM.unlock_recipe("pm-YAG-laser"),
         PM.unlock_recipe("pm-YAG-laser-head")
     },
-    prerequisites = {"pm-noble-gas-pack-unlock"},
+    prerequisites = {"pm-noble-gas-pack-unlock", "processing-unit"},
     unit =
     {
       count = 600,
@@ -6413,7 +6602,7 @@ data:extend({
     {
         PM.unlock_recipe("pm-electronic-laser-etcher")
     },
-    prerequisites = {"pm-YAG-laser"},
+    prerequisites = {"pm-YAG-laser", "concrete"},
     unit =
     {
       count = 650,
@@ -6642,7 +6831,7 @@ data:extend({
     {
         PM.unlock_recipe("satellite")
     },
-    prerequisites = {"rocket-silo", "pm-gyroscope", "pm-selenium-sulfur-battery"},
+    prerequisites = {"rocket-silo", "pm-gyroscope", "pm-selenium-sulfur-battery", "pm-solar-energy-3"},
     unit =
     {
       count = 800,
@@ -7032,7 +7221,7 @@ data:extend({
     type = "technology",
     name = "pm-advanced-science-production",
     icon_size = 256,
-    icon = "__periodic-madness__/graphics/icons/placeholder-tech.png",
+    icon = "__periodic-madness__/graphics/technology/advanced-science-production.png",
     effects =
     {
         PM.unlock_recipe("pm-liquid-transition-metal-science"),
@@ -7045,6 +7234,17 @@ data:extend({
         PM.unlock_recipe("pm-liquid-alkaline-earth-metal-science"),
         PM.unlock_recipe("pm-liquid-advanced-advanced-advanced-transition-metal-science"),
         PM.unlock_recipe("pm-liquid-noble-gas-science"),
+        PM.unlock_recipe("pm-liquid-transition-metal-science-bottling"),
+        PM.unlock_recipe("pm-liquid-advanced-transition-metal-science-bottling"),
+        PM.unlock_recipe("pm-liquid-advanced-advanced-transition-metal-science-bottling"),
+        PM.unlock_recipe("pm-liquid-reactive-non-metal-science-bottling"),
+        PM.unlock_recipe("pm-liquid-post-transition-metal-science-bottling"),
+        PM.unlock_recipe("pm-liquid-alkali-metal-science-bottling"),
+        PM.unlock_recipe("pm-liquid-metalloid-science-bottling"),
+        PM.unlock_recipe("pm-liquid-alkaline-earth-metal-science-bottling"),
+        PM.unlock_recipe("pm-liquid-advanced-advanced-advanced-transition-metal-science-bottling"),
+        PM.unlock_recipe("pm-liquid-noble-gas-science-bottling"),
+        PM.unlock_recipe("pm-liquid-science-plant")
     },
     prerequisites = {"pm-advanced-processing-unit", "pm-high-density-structure"},
     unit =
@@ -7068,12 +7268,13 @@ data:extend({
   },
   {
     type = "technology",
-    name = "pm-betterer-lab",
+    name = "pm-research-supercluster",
     icon_size = 256,
-    icon = "__periodic-madness__/graphics/icons/placeholder-tech.png",
+    icon = "__periodic-madness__/graphics/technology/research-supercluster.png",
     effects =
     {
-
+        PM.unlock_recipe("pm-biomechanical-cortex"),
+        PM.unlock_recipe("pm-research-supercluster")
     },
     prerequisites = {"pm-advanced-processing-unit"},
     unit =
@@ -7102,9 +7303,10 @@ data:extend({
     icon = "__base__/graphics/technology/space-science-pack.png",
     effects =
     {
-        PM.unlock_recipe("pm-lanthanide-science-pack")
+        PM.unlock_recipe("pm-liquid-lanthanide-science"),
+        PM.unlock_recipe("pm-liquid-lanthanide-science-bottling")
     },
-    prerequisites = {"pm-advanced-science-production", "pm-betterer-lab", "pm-cerium-processing", "pm-praseodymium-processing", "pm-neodymium-processing", "pm-promethium-processing", "pm-samarium-processing", "pm-europium-processing", "pm-gadolinium-processing", "pm-terbium-processing", "pm-dysprosium-processing", "pm-holmium-processing", "pm-erbium-processing", "pm-thulium-processing", "pm-ytterbium-processing", "pm-lutetium-processing"},
+    prerequisites = {"pm-advanced-science-production", "pm-research-supercluster", "pm-cerium-processing", "pm-praseodymium-processing", "pm-neodymium-processing", "pm-promethium-processing", "pm-samarium-processing", "pm-europium-processing", "pm-gadolinium-processing", "pm-terbium-processing", "pm-dysprosium-processing", "pm-holmium-processing", "pm-erbium-processing", "pm-thulium-processing", "pm-ytterbium-processing", "pm-lutetium-processing"},
     unit =
     {
       count = 850,
@@ -7259,7 +7461,7 @@ data:extend({
     type = "technology",
     name = "pm-praseodymium-processing",
     icon_size = 256,
-    icon = "__periodic-madness__/graphics/icons/placeholder-tech.png",
+    icon = "__periodic-madness__/graphics/technology/praseodymium-processing.png",
     effects =
     {
         PM.unlock_recipe("pm-ammonium-nitrate"),
@@ -7328,14 +7530,14 @@ data:extend({
     type = "technology",
     name = "pm-promethium-processing",
     icon_size = 256,
-    icon = "__periodic-madness__/graphics/icons/placeholder-tech.png",
+    icon = "__periodic-madness__/graphics/technology/promethium-processing.png",
     effects =
     {
         PM.unlock_recipe("pm-neodymium-146"),
         PM.unlock_recipe("pm-neodymium-147"),
         PM.unlock_recipe("pm-promethium-147")
     },
-    prerequisites = {"pm-bastnasite-processing"},
+    prerequisites = {"pm-bastnasite-processing", "pm-decay-inators"},
     unit =
     {
       count = 600,
@@ -7359,7 +7561,7 @@ data:extend({
     type = "technology",
     name = "pm-samarium-processing",
     icon_size = 256,
-    icon = "__periodic-madness__/graphics/icons/placeholder-tech.png",
+    icon = "__periodic-madness__/graphics/technology/samarium-processing.png",
     effects =
     {
         PM.unlock_recipe("pm-mixed-samarium-deposit"),
@@ -7458,7 +7660,7 @@ data:extend({
     type = "technology",
     name = "pm-terbium-processing",
     icon_size = 256,
-    icon = "__periodic-madness__/graphics/icons/placeholder-tech.png",
+    icon = "__periodic-madness__/graphics/technology/terbium-processing.png",
     effects =
     {
         PM.unlock_recipe("pm-o-phenylenediamine"),
@@ -7569,7 +7771,7 @@ data:extend({
     type = "technology",
     name = "pm-erbium-processing",
     icon_size = 256,
-    icon = "__periodic-madness__/graphics/icons/placeholder-tech.png",
+    icon = "__periodic-madness__/graphics/technology/erbium-processing.png",
     effects =
     {
         PM.unlock_recipe("pm-o-phenylenediamine"),
@@ -7582,7 +7784,8 @@ data:extend({
         PM.unlock_recipe("pm-erbium-iodide-to-impure-erbium"),
         PM.unlock_recipe("pm-erbium-fluoride"),
         PM.unlock_recipe("pm-molten-erbium"),
-        PM.unlock_recipe("pm-erbium-plate")
+        PM.unlock_recipe("pm-erbium-plate"),
+        PM.unlock_recipe("pm-erbium-cooling-plating")
     },
     prerequisites = {"pm-monazite-processing"},
     unit =
@@ -7608,7 +7811,7 @@ data:extend({
     type = "technology",
     name = "pm-thulium-processing",
     icon_size = 256,
-    icon = "__periodic-madness__/graphics/icons/placeholder-tech.png",
+    icon = "__periodic-madness__/graphics/technology/thulium-processing.png",
     effects =
     {
         PM.unlock_recipe("pm-monazite-sand"),
@@ -7677,7 +7880,7 @@ data:extend({
     type = "technology",
     name = "pm-lutetium-processing",
     icon_size = 256,
-    icon = "__periodic-madness__/graphics/icons/placeholder-tech.png",
+    icon = "__periodic-madness__/graphics/technology/lutetium-processing.png",
     effects =
     {
         PM.unlock_recipe("pm-trace-lutetium"),
@@ -7759,7 +7962,6 @@ data:extend({
         PM.unlock_recipe("pm-silicon-on-sapphire"),
         PM.unlock_recipe("pm-space-hardened-shielding"),
         PM.unlock_recipe("pm-space-processing-unit"),
-        PM.unlock_recipe("pm-space-processing-unit-satellite"),
         PM.unlock_recipe("pm-space-processing-unit-rocket-control-unit")
     },
     prerequisites = {"space-science-pack"},
@@ -7823,7 +8025,9 @@ data:extend({
       time = 160
     }
   },
-  {
+
+--anything behind this line should take double of TM/ATM/AATM science
+  --[[{
     type = "technology",
     name = "pm-asteroid-mining",
     icon_size = 256,
@@ -7853,12 +8057,12 @@ data:extend({
       },
       time = 240
     }
-  },
+  },--]]
   {
     type = "technology",
     name = "pm-beamcons",
     icon_size = 256,
-    icon = "__periodic-madness__/graphics/icons/placeholder-tech.png",
+    icon = "__periodic-madness__/graphics/technology/beamcons.png",
     effects =
     {
         PM.unlock_recipe("pm-speed-beamcon-satellite"),
@@ -7890,7 +8094,7 @@ data:extend({
     type = "technology",
     name = "pm-reusable-rocket-parts",
     icon_size = 256,
-    icon = "__periodic-madness__/graphics/icons/placeholder-tech.png",
+    icon = "__periodic-madness__/graphics/technology/reusable-rocket-parts.png",
     effects =
     {
         PM.unlock_recipe("pm-reusable-rocket-guidance-unit"),
@@ -7920,41 +8124,9 @@ data:extend({
   },
   {
     type = "technology",
-    name = "pm-improved-reusable-rocket-part-unpacking",
-    icon_size = 64,
-    icons = util.technology_icon_constant_productivity("__periodic-madness__/graphics/technology/improved-reusable-rocket-part-unpacking.png"),
-    effects =
-    {
-        PM.modify_recipe_productivity("pm-reusable-rocket-part-unpacking", 0.04),
-    },
-    prerequisites = {"pm-reusable-rocket-parts"},
-    max_level = 50,
-    unit =
-    {
-      count_formula = "1.25^L*500",
-      ingredients =
-      {
-        {"automation-science-pack", 2},
-        {"logistic-science-pack", 2},
-        {"pm-advanced-advanced-transition-metal-science-pack", 2},
-        {"chemical-science-pack", 1},
-        {"pm-post-transition-metal-science-pack", 1},
-        {"pm-alkali-metal-science-pack", 1},
-        {"pm-metalloid-science-pack", 1},
-        {"pm-alkaline-earth-metal-science-pack", 1},
-        {"pm-advanced-advanced-advanced-transition-metal-science-pack", 1},
-        {"pm-noble-gas-science-pack", 1},
-        {"pm-lanthanide-science-pack", 1},
-        {"space-science-pack", 1}
-      },
-      time = 160
-    }
-  },
-  {
-    type = "technology",
     name = "pm-liquid-oxygen-oxidiser",
     icon_size = 256,
-    icon = "__periodic-madness__/graphics/icons/placeholder-tech.png",
+    icon = "__periodic-madness__/graphics/technology/liquid-oxygen-oxidiser.png",
     effects =
     {
         PM.unlock_recipe("pm-liquid-oxygen-rocket-oxidiser-tank")
@@ -7981,8 +8153,133 @@ data:extend({
       time = 220
     }
   },
+  {
+    type = "technology",
+    name = "pm-interplanetary-satellite",
+    icon_size = 64,
+    icon = "__periodic-madness__/graphics/icons/interplanetary-satellite.png",
+    effects =
+    {
+        PM.unlock_recipe("pm-ion-thruster-fuel-tank"),
+        PM.unlock_recipe("pm-ion-thruster"),
+        PM.unlock_recipe("pm-interplanetary-satellite")
+    },
+    prerequisites = {"pm-travelling-wave-erbium-amplifier-tubes", "pm-space-processing-units"},
+    unit =
+    {
+      count = 1000,
+      ingredients =
+      {
+        {"automation-science-pack", 2},
+        {"logistic-science-pack", 2},
+        {"pm-advanced-advanced-transition-metal-science-pack", 2},
+        {"chemical-science-pack", 1},
+        {"pm-post-transition-metal-science-pack", 1},
+        {"pm-alkali-metal-science-pack", 1},
+        {"pm-metalloid-science-pack", 1},
+        {"pm-alkaline-earth-metal-science-pack", 1},
+        {"pm-advanced-advanced-advanced-transition-metal-science-pack", 1},
+        {"pm-noble-gas-science-pack", 1},
+        {"pm-lanthanide-science-pack", 1},
+        {"space-science-pack", 1}
+      },
+      time = 240
+    }
+  },
+  {
+    type = "technology",
+    name = "pm-deep-space-satellite",
+    icon_size = 64,
+    icon = "__periodic-madness__/graphics/icons/deep-space-satellite.png",
+    effects =
+    {
+        PM.unlock_recipe("pm-liquid-hydrogen"),
+        PM.unlock_recipe("pm-deep-space-satellite")
+    },
+    prerequisites = {"pm-interplanetary-satellite", "pm-actinide-science-pack"},
+    unit =
+    {
+      count = 1500,
+      ingredients =
+      {
+        {"automation-science-pack", 2},
+        {"logistic-science-pack", 2},
+        {"pm-advanced-advanced-transition-metal-science-pack", 2},
+        {"chemical-science-pack", 2},
+        {"pm-post-transition-metal-science-pack", 2},
+        {"pm-alkali-metal-science-pack", 1},
+        {"pm-metalloid-science-pack", 1},
+        {"pm-alkaline-earth-metal-science-pack", 1},
+        {"pm-advanced-advanced-advanced-transition-metal-science-pack", 1},
+        {"pm-noble-gas-science-pack", 1},
+        {"pm-lanthanide-science-pack", 1},
+        {"pm-actinide-science-pack", 1},
+        {"space-science-pack", 1}
+      },
+      time = 360
+    }
+  },
+  {
+    type = "technology",
+    name = "pm-space-solar-energy",
+    icon_size = 64,
+    icon = "__periodic-madness__/graphics/icons/placeholder-tech.png",
+    effects =
+    {
+    },
+    prerequisites = {"pm-travelling-wave-erbium-amplifier-tubes", "pm-space-processing-units"},
+    unit =
+    {
+      count = 1000,
+      ingredients =
+      {
+        {"automation-science-pack", 2},
+        {"logistic-science-pack", 2},
+        {"pm-advanced-advanced-transition-metal-science-pack", 2},
+        {"chemical-science-pack", 1},
+        {"pm-post-transition-metal-science-pack", 1},
+        {"pm-alkali-metal-science-pack", 1},
+        {"pm-metalloid-science-pack", 1},
+        {"pm-alkaline-earth-metal-science-pack", 1},
+        {"pm-advanced-advanced-advanced-transition-metal-science-pack", 1},
+        {"pm-noble-gas-science-pack", 1},
+        {"pm-lanthanide-science-pack", 1},
+        {"space-science-pack", 1}
+      },
+      time = 240
+    }
+  },
+  {
+    type = "technology",
+    name = "pm-space-lunar-energy",
+    icon_size = 64,
+    icon = "__periodic-madness__/graphics/icons/placeholder-tech.png",
+    effects =
+    {
+    },
+    prerequisites = {"pm-actinide-science-pack", "pm-space-solar-energy"},
+    unit =
+    {
+      count = 1500,
+      ingredients =
+      {
+        {"automation-science-pack", 2},
+        {"logistic-science-pack", 2},
+        {"pm-advanced-advanced-transition-metal-science-pack", 2},
+        {"chemical-science-pack", 1},
+        {"pm-post-transition-metal-science-pack", 1},
+        {"pm-alkali-metal-science-pack", 1},
+        {"pm-metalloid-science-pack", 1},
+        {"pm-alkaline-earth-metal-science-pack", 1},
+        {"pm-advanced-advanced-advanced-transition-metal-science-pack", 1},
+        {"pm-noble-gas-science-pack", 1},
+        {"pm-lanthanide-science-pack", 1},
+        {"space-science-pack", 1}
+      },
+      time = 330
+    }
+  },
 
---anything behind this line should take double of TM/ATM/AATM science
 --MARK: LA science
   {
     type = "technology",
@@ -8112,7 +8409,7 @@ data:extend({
     type = "technology",
     name = "pm-scandium-processing",
     icon_size = 256,
-    icon = "__periodic-madness__/graphics/icons/placeholder-tech.png",
+    icon = "__periodic-madness__/graphics/technology/scandium-processing.png",
     effects =
     {
         PM.unlock_recipe("pm-thortveitite"),
@@ -8146,7 +8443,7 @@ data:extend({
     type = "technology",
     name = "pm-advanced-magnets",
     icon_size = 256,
-    icon = "__periodic-madness__/graphics/icons/placeholder-tech.png",
+    icon = "__periodic-madness__/graphics/technology/advanced-magnets.png",
     effects =
     {
         PM.unlock_recipe("pm-molten-neodymium-magnet-alloy"),
@@ -8182,7 +8479,7 @@ data:extend({
     type = "technology",
     name = "pm-thorium-processing",
     icon_size = 256,
-    icon = "__periodic-madness__/graphics/icons/placeholder-tech.png",
+    icon = "__periodic-madness__/graphics/technology/thorium-processing.png",
     effects =
     {
         PM.unlock_recipe("pm-thorium-cast-iron-vessel"),
@@ -8191,14 +8488,19 @@ data:extend({
         PM.unlock_recipe("pm-fine-monazite-sand"),
         PM.unlock_recipe("pm-thorium-filtered-concentrate"),
         PM.unlock_recipe("pm-thorium-filter-cake"),
-        PM.unlock_recipe("pm-thorium-filter-cake-seperation"),
+        PM.unlock_recipe("pm-thorium-precipitate"),
         PM.unlock_recipe("pm-trace-thorium"),
         PM.unlock_recipe("pm-thorium-232"),
         PM.unlock_recipe("pm-thorium-233"),
         PM.unlock_recipe("pm-liquid-thorium-fluoride"),
-        PM.unlock_recipe("pm-liquid-thorium-fluoride-fuel-cell")
+        PM.unlock_recipe("pm-liquid-thorium-fluoride-waste-seperation"),
+        PM.unlock_recipe("pm-protactinium-233"),
+        PM.unlock_recipe("pm-uranium-233"),
+        PM.unlock_recipe("pm-molten-salt-thorium-reactor"),
+        PM.unlock_recipe("pm-uranium-233-reactor"),
+        PM.unlock_recipe("pm-heat-pipe-4"),
     },
-    prerequisites = {"pm-advanced-magnets"},
+    prerequisites = {"pm-advanced-magnets", "pm-decay-inators"},
     research_trigger =
     {
         type = "craft-item",
@@ -8210,7 +8512,7 @@ data:extend({
     type = "technology",
     name = "pm-advanced-yttrium-extraction",
     icon_size = 256,
-    icon = "__periodic-madness__/graphics/icons/placeholder-tech.png",
+    icon = "__periodic-madness__/graphics/technology/advanced-yttrium-extraction.png",
     effects =
     {
         PM.unlock_recipe("pm-pure-bastnasite-crushing")
@@ -8240,9 +8542,13 @@ data:extend({
     type = "technology",
     name = "pm-advanced-LDS-production",
     icon_size = 256,
-    icon = "__periodic-madness__/graphics/icons/placeholder-tech.png",
+    icon = "__periodic-madness__/graphics/technology/advanced-low-density-structure-production.png",
     effects =
     {
+        PM.unlock_recipe("pm-molten-red-low-density-structure-alloy"),
+        PM.unlock_recipe("pm-molten-green-low-density-structure-alloy"),
+        PM.unlock_recipe("pm-molten-low-density-structure-mixture"),
+        PM.unlock_recipe("pm-molten-low-density-structure")
     },
     prerequisites = {"pm-scandium-processing"},
     unit =
@@ -8269,7 +8575,7 @@ data:extend({
     type = "technology",
     name = "pm-pennyjim-neodymium-146-enrichment-process",
     icon_size = 256,
-    icon = "__periodic-madness__/graphics/icons/placeholder-tech.png",
+    icon = "__periodic-madness__/graphics/technology/pennyjim-neodymium-146-enrichment-process.png",
     effects =
     {
         PM.unlock_recipe("pm-pennyjim-neodymium-146-enrichment-process")
@@ -8286,7 +8592,7 @@ data:extend({
     type = "technology",
     name = "pm-akip-neodymium-147-enrichment-process",
     icon_size = 256,
-    icon = "__periodic-madness__/graphics/icons/placeholder-tech.png",
+    icon = "__periodic-madness__/graphics/technology/akip-neodymium-147-enrichment-process.png",
     effects =
     {
         PM.unlock_recipe("pm-akip-neodymium-147-enrichment-process")
@@ -8301,9 +8607,9 @@ data:extend({
   },
   {
     type = "technology",
-    name = "pm-better-module-lights",
+    name = "pm-promethium-module-lights",
     icon_size = 256,
-    icon = "__periodic-madness__/graphics/icons/placeholder-tech.png",
+    icon = "__periodic-madness__/graphics/technology/promethium-module-lights.png",
     effects =
     {
         PM.unlock_recipe("pm-promethium-module-speed-light"),
@@ -8338,9 +8644,11 @@ data:extend({
     type = "technology",
     name = "pm-travelling-wave-erbium-amplifier-tubes",
     icon_size = 256,
-    icon = "__periodic-madness__/graphics/icons/placeholder-tech.png",
+    icon = "__periodic-madness__/graphics/technology/travelling-wave-erbium-amplifier-tubes.png",
     effects =
     {
+        PM.unlock_recipe("pm-erbium-doped-fiberglass"),
+        PM.unlock_recipe("pm-travelling-wave-erbium-amplifier-tube")
     },
     prerequisites = {"pm-lanthanide-science-pack", "effect-transmission"},
     unit =
@@ -8367,11 +8675,18 @@ data:extend({
     type = "technology",
     name = "pm-cryocooling",
     icon_size = 256,
-    icon = "__periodic-madness__/graphics/icons/placeholder-tech.png",
+    icon = "__periodic-madness__/graphics/technology/cryocooling.png",
     effects =
     {
         PM.modify_recipe_productivity("pm-coolant", 0.25),
-        PM.modify_recipe_productivity("pm-light-coolant", 0.25)
+        PM.modify_recipe_productivity("pm-light-coolant", 0.25),
+        PM.unlock_recipe("pm-cryogenic-plant"),
+        PM.unlock_recipe("pm-copper-heat-pump"),
+        PM.unlock_recipe("pm-aluminium-heat-pump"),
+        PM.unlock_recipe("pm-tungsten-heat-pump"),
+        PM.unlock_recipe("pm-molybdenum-heat-pump"),
+        PM.unlock_recipe("pm-gold-heat-pump"),
+        PM.unlock_recipe("pm-inconel-625-heat-pump"),
     },
     prerequisites = {"pm-lanthanide-science-pack"},
     unit =
@@ -8402,8 +8717,11 @@ data:extend({
     effects =
     {
         PM.unlock_recipe("pm-liquid-oxygen"),
+        PM.unlock_recipe("pm-liquid-oxygen-scandium-oxide"),
         PM.unlock_recipe("pm-liquid-nitrogen"),
+        PM.unlock_recipe("pm-liquid-nitrogen-terbium-salts"),
         PM.unlock_recipe("pm-liquid-chlorine"),
+        PM.unlock_recipe("pm-liquid-chlorine-heavily-seperated-anode-mud")
     },
     prerequisites = {"pm-cryocooling"},
     unit =
@@ -8430,7 +8748,7 @@ data:extend({
     type = "technology",
     name = "pm-superconductors",
     icon_size = 256,
-    icon = "__periodic-madness__/graphics/icons/placeholder-tech.png",
+    icon = "__periodic-madness__/graphics/technology/superconductors.png",
     effects =
     {
         PM.unlock_recipe("pm-ReBCO-mixture"),
@@ -8463,11 +8781,12 @@ data:extend({
   },
   {
     type = "technology",
-    name = "pm-superconductive-substation",
+    name = "pm-electric-energy-distribution-3",
     icon_size = 256,
-    icon = "__periodic-madness__/graphics/icons/placeholder-tech.png",
+    icon = "__periodic-madness__/graphics/technology/electric-energy-distribution-3.png",
     effects =
     {
+        PM.unlock_recipe("pm-superconductive-substation")
     },
     prerequisites = {"pm-superconductors", "electric-energy-distribution-2"},
     unit =
@@ -8490,7 +8809,1269 @@ data:extend({
       time = 240
     }
   },
+  {
+    type = "technology",
+    name = "pm-actinide-science-pack",
+    icon_size = 256,
+    icon = "__periodic-madness__/graphics/technology/actinide-science-pack.png",
+    effects =
+    {
+        PM.unlock_recipe("pm-liquid-actinide-science"),
+        PM.unlock_recipe("pm-liquid-actinide-science-bottling")
+    },
+    prerequisites = {"pm-thorium-processing", "pm-protactinium-processing", "pm-uranium-processing", "pm-neptunium-processing", "pm-plutonium-processing", "pm-americium-processing", "pm-curium-processing", "pm-berkelium-processing", "pm-californium-processing", "pm-einsteinium-processing", "pm-fermium-processing", "pm-mendelevium-processing", "pm-nobelium-processing", "pm-lawrencium-processing"},
+    unit = 
+    {
+      count = 1000,
+      ingredients =
+      {
+        {"automation-science-pack", 2},
+        {"logistic-science-pack", 2},
+        {"pm-advanced-advanced-transition-metal-science-pack", 2},
+        {"chemical-science-pack", 1},
+        {"pm-post-transition-metal-science-pack", 1},
+        {"pm-alkali-metal-science-pack", 1},
+        {"pm-metalloid-science-pack", 1},
+        {"pm-alkaline-earth-metal-science-pack", 1},
+        {"pm-advanced-advanced-advanced-transition-metal-science-pack", 1},
+        {"pm-noble-gas-science-pack", 1},
+        {"pm-lanthanide-science-pack", 1}
+      },
+      time = 240
+    }
+  },
+  {
+    type = "technology",
+    name = "pm-actinium-processing",
+    icon_size = 256,
+    icon = "__periodic-madness__/graphics/icons/placeholder-tech.png",
+    effects =
+    {
+        PM.unlock_recipe("pm-unsorted-actinium"),
+        PM.unlock_recipe("pm-fissile-actinium-deposit"),
+        PM.unlock_recipe("pm-light-actinium-deposit"),
+        PM.unlock_recipe("pm-heavy-actinium-deposit")
+    },
+    prerequisites = {"pm-advanced-magnets"},
+    unit =
+    {
+      count = 950,
+      ingredients =
+      {
+        {"automation-science-pack", 2},
+        {"logistic-science-pack", 2},
+        {"pm-advanced-advanced-transition-metal-science-pack", 2},
+        {"chemical-science-pack", 1},
+        {"pm-post-transition-metal-science-pack", 1},
+        {"pm-alkali-metal-science-pack", 1},
+        {"pm-metalloid-science-pack", 1},
+        {"pm-alkaline-earth-metal-science-pack", 1},
+        {"pm-advanced-advanced-advanced-transition-metal-science-pack", 1},
+        {"pm-noble-gas-science-pack", 1},
+        {"pm-lanthanide-science-pack", 1},
+        {"pm-actinide-science-pack", 1}
+      },
+      time = 200
+    }
+  },
+  {
+    type = "technology",
+    name = "pm-protactinium-processing",
+    icon_size = 256,
+    icon = "__periodic-madness__/graphics/icons/placeholder-tech.png",
+    effects =
+    {
+        PM.unlock_recipe("pm-mixed-protactinium-salts"),
+        PM.unlock_recipe("pm-mixed-protactinium-salts-seperation"),
+        PM.unlock_recipe("pm-protactinium-chloride-to-fluoride"),
+        PM.unlock_recipe("pm-protactinium-terbate-to-oxide"),
+        PM.unlock_recipe("pm-protactinium-oxide-to-fluoride"),
+        PM.unlock_recipe("pm-protactinium-231"),
+    },
+    prerequisites = {"pm-actinium-processing"},
+    unit =
+    {
+      count = 950,
+      ingredients =
+      {
+        {"automation-science-pack", 2},
+        {"logistic-science-pack", 2},
+        {"pm-advanced-advanced-transition-metal-science-pack", 2},
+        {"chemical-science-pack", 1},
+        {"pm-post-transition-metal-science-pack", 1},
+        {"pm-alkali-metal-science-pack", 1},
+        {"pm-metalloid-science-pack", 1},
+        {"pm-alkaline-earth-metal-science-pack", 1},
+        {"pm-advanced-advanced-advanced-transition-metal-science-pack", 1},
+        {"pm-noble-gas-science-pack", 1},
+        {"pm-lanthanide-science-pack", 1}
+      },
+      time = 200
+    }
+  },
+  {
+    type = "technology",
+    name = "pm-uranium-processing",
+    icon_size = 256,
+    icon = "__periodic-madness__/graphics/icons/placeholder-tech.png",
+    effects =
+    {
+
+    },
+    prerequisites = {"pm-actinium-processing"},
+    unit =
+    {
+      count = 950,
+      ingredients =
+      {
+        {"automation-science-pack", 2},
+        {"logistic-science-pack", 2},
+        {"pm-advanced-advanced-transition-metal-science-pack", 2},
+        {"chemical-science-pack", 1},
+        {"pm-post-transition-metal-science-pack", 1},
+        {"pm-alkali-metal-science-pack", 1},
+        {"pm-metalloid-science-pack", 1},
+        {"pm-alkaline-earth-metal-science-pack", 1},
+        {"pm-advanced-advanced-advanced-transition-metal-science-pack", 1},
+        {"pm-noble-gas-science-pack", 1},
+        {"pm-lanthanide-science-pack", 1}
+      },
+      time = 200
+    }
+  },
+  {
+    type = "technology",
+    name = "pm-neptunium-processing",
+    icon_size = 256,
+    icon = "__periodic-madness__/graphics/icons/placeholder-tech.png",
+    effects =
+    {
+
+    },
+    prerequisites = {"pm-actinium-processing"},
+    unit =
+    {
+      count = 950,
+      ingredients =
+      {
+        {"automation-science-pack", 2},
+        {"logistic-science-pack", 2},
+        {"pm-advanced-advanced-transition-metal-science-pack", 2},
+        {"chemical-science-pack", 1},
+        {"pm-post-transition-metal-science-pack", 1},
+        {"pm-alkali-metal-science-pack", 1},
+        {"pm-metalloid-science-pack", 1},
+        {"pm-alkaline-earth-metal-science-pack", 1},
+        {"pm-advanced-advanced-advanced-transition-metal-science-pack", 1},
+        {"pm-noble-gas-science-pack", 1},
+        {"pm-lanthanide-science-pack", 1}
+      },
+      time = 200
+    }
+  },
+  {
+    type = "technology",
+    name = "pm-plutonium-processing",
+    icon_size = 256,
+    icon = "__periodic-madness__/graphics/icons/placeholder-tech.png",
+    effects =
+    {
+
+    },
+    prerequisites = {"pm-actinium-processing"},
+    unit =
+    {
+      count = 950,
+      ingredients =
+      {
+        {"automation-science-pack", 2},
+        {"logistic-science-pack", 2},
+        {"pm-advanced-advanced-transition-metal-science-pack", 2},
+        {"chemical-science-pack", 1},
+        {"pm-post-transition-metal-science-pack", 1},
+        {"pm-alkali-metal-science-pack", 1},
+        {"pm-metalloid-science-pack", 1},
+        {"pm-alkaline-earth-metal-science-pack", 1},
+        {"pm-advanced-advanced-advanced-transition-metal-science-pack", 1},
+        {"pm-noble-gas-science-pack", 1},
+        {"pm-lanthanide-science-pack", 1}
+      },
+      time = 200
+    }
+  },
+  {
+    type = "technology",
+    name = "pm-americium-processing",
+    icon_size = 256,
+    icon = "__periodic-madness__/graphics/icons/placeholder-tech.png",
+    effects =
+    {
+
+    },
+    prerequisites = {"pm-actinium-processing"},
+    unit =
+    {
+      count = 950,
+      ingredients =
+      {
+        {"automation-science-pack", 2},
+        {"logistic-science-pack", 2},
+        {"pm-advanced-advanced-transition-metal-science-pack", 2},
+        {"chemical-science-pack", 1},
+        {"pm-post-transition-metal-science-pack", 1},
+        {"pm-alkali-metal-science-pack", 1},
+        {"pm-metalloid-science-pack", 1},
+        {"pm-alkaline-earth-metal-science-pack", 1},
+        {"pm-advanced-advanced-advanced-transition-metal-science-pack", 1},
+        {"pm-noble-gas-science-pack", 1},
+        {"pm-lanthanide-science-pack", 1}
+      },
+      time = 200
+    }
+  },
+  {
+    type = "technology",
+    name = "pm-curium-processing",
+    icon_size = 256,
+    icon = "__periodic-madness__/graphics/icons/placeholder-tech.png",
+    effects =
+    {
+
+    },
+    prerequisites = {"pm-actinium-processing"},
+    unit =
+    {
+      count = 950,
+      ingredients =
+      {
+        {"automation-science-pack", 2},
+        {"logistic-science-pack", 2},
+        {"pm-advanced-advanced-transition-metal-science-pack", 2},
+        {"chemical-science-pack", 1},
+        {"pm-post-transition-metal-science-pack", 1},
+        {"pm-alkali-metal-science-pack", 1},
+        {"pm-metalloid-science-pack", 1},
+        {"pm-alkaline-earth-metal-science-pack", 1},
+        {"pm-advanced-advanced-advanced-transition-metal-science-pack", 1},
+        {"pm-noble-gas-science-pack", 1},
+        {"pm-lanthanide-science-pack", 1}
+      },
+      time = 200
+    }
+  },
+  {
+    type = "technology",
+    name = "pm-berkelium-processing",
+    icon_size = 256,
+    icon = "__periodic-madness__/graphics/icons/placeholder-tech.png",
+    effects =
+    {
+
+    },
+    prerequisites = {"pm-actinium-processing"},
+    unit =
+    {
+      count = 950,
+      ingredients =
+      {
+        {"automation-science-pack", 2},
+        {"logistic-science-pack", 2},
+        {"pm-advanced-advanced-transition-metal-science-pack", 2},
+        {"chemical-science-pack", 1},
+        {"pm-post-transition-metal-science-pack", 1},
+        {"pm-alkali-metal-science-pack", 1},
+        {"pm-metalloid-science-pack", 1},
+        {"pm-alkaline-earth-metal-science-pack", 1},
+        {"pm-advanced-advanced-advanced-transition-metal-science-pack", 1},
+        {"pm-noble-gas-science-pack", 1},
+        {"pm-lanthanide-science-pack", 1}
+      },
+      time = 200
+    }
+  },
+  {
+    type = "technology",
+    name = "pm-californium-processing",
+    icon_size = 256,
+    icon = "__periodic-madness__/graphics/icons/placeholder-tech.png",
+    effects =
+    {
+
+    },
+    prerequisites = {"pm-actinium-processing"},
+    unit =
+    {
+      count = 950,
+      ingredients =
+      {
+        {"automation-science-pack", 2},
+        {"logistic-science-pack", 2},
+        {"pm-advanced-advanced-transition-metal-science-pack", 2},
+        {"chemical-science-pack", 1},
+        {"pm-post-transition-metal-science-pack", 1},
+        {"pm-alkali-metal-science-pack", 1},
+        {"pm-metalloid-science-pack", 1},
+        {"pm-alkaline-earth-metal-science-pack", 1},
+        {"pm-advanced-advanced-advanced-transition-metal-science-pack", 1},
+        {"pm-noble-gas-science-pack", 1},
+        {"pm-lanthanide-science-pack", 1}
+      },
+      time = 200
+    }
+  },
+  {
+    type = "technology",
+    name = "pm-einsteinium-processing",
+    icon_size = 256,
+    icon = "__periodic-madness__/graphics/icons/placeholder-tech.png",
+    effects =
+    {
+
+    },
+    prerequisites = {"pm-actinium-processing"},
+    unit =
+    {
+      count = 950,
+      ingredients =
+      {
+        {"automation-science-pack", 2},
+        {"logistic-science-pack", 2},
+        {"pm-advanced-advanced-transition-metal-science-pack", 2},
+        {"chemical-science-pack", 1},
+        {"pm-post-transition-metal-science-pack", 1},
+        {"pm-alkali-metal-science-pack", 1},
+        {"pm-metalloid-science-pack", 1},
+        {"pm-alkaline-earth-metal-science-pack", 1},
+        {"pm-advanced-advanced-advanced-transition-metal-science-pack", 1},
+        {"pm-noble-gas-science-pack", 1},
+        {"pm-lanthanide-science-pack", 1}
+      },
+      time = 200
+    }
+  },
+  {
+    type = "technology",
+    name = "pm-fermium-processing",
+    icon_size = 256,
+    icon = "__periodic-madness__/graphics/icons/placeholder-tech.png",
+    effects =
+    {
+
+    },
+    prerequisites = {"pm-actinium-processing"},
+    unit =
+    {
+      count = 950,
+      ingredients =
+      {
+        {"automation-science-pack", 2},
+        {"logistic-science-pack", 2},
+        {"pm-advanced-advanced-transition-metal-science-pack", 2},
+        {"chemical-science-pack", 1},
+        {"pm-post-transition-metal-science-pack", 1},
+        {"pm-alkali-metal-science-pack", 1},
+        {"pm-metalloid-science-pack", 1},
+        {"pm-alkaline-earth-metal-science-pack", 1},
+        {"pm-advanced-advanced-advanced-transition-metal-science-pack", 1},
+        {"pm-noble-gas-science-pack", 1},
+        {"pm-lanthanide-science-pack", 1}
+      },
+      time = 200
+    }
+  },
+  {
+    type = "technology",
+    name = "pm-mendelevium-processing",
+    icon_size = 256,
+    icon = "__periodic-madness__/graphics/icons/placeholder-tech.png",
+    effects =
+    {
+
+    },
+    prerequisites = {"pm-actinium-processing"},
+    unit =
+    {
+      count = 950,
+      ingredients =
+      {
+        {"automation-science-pack", 2},
+        {"logistic-science-pack", 2},
+        {"pm-advanced-advanced-transition-metal-science-pack", 2},
+        {"chemical-science-pack", 1},
+        {"pm-post-transition-metal-science-pack", 1},
+        {"pm-alkali-metal-science-pack", 1},
+        {"pm-metalloid-science-pack", 1},
+        {"pm-alkaline-earth-metal-science-pack", 1},
+        {"pm-advanced-advanced-advanced-transition-metal-science-pack", 1},
+        {"pm-noble-gas-science-pack", 1},
+        {"pm-lanthanide-science-pack", 1}
+      },
+      time = 200
+    }
+  },
+  {
+    type = "technology",
+    name = "pm-nobelium-processing",
+    icon_size = 256,
+    icon = "__periodic-madness__/graphics/icons/placeholder-tech.png",
+    effects =
+    {
+
+    },
+    prerequisites = {"pm-actinium-processing"},
+    unit =
+    {
+      count = 950,
+      ingredients =
+      {
+        {"automation-science-pack", 2},
+        {"logistic-science-pack", 2},
+        {"pm-advanced-advanced-transition-metal-science-pack", 2},
+        {"chemical-science-pack", 1},
+        {"pm-post-transition-metal-science-pack", 1},
+        {"pm-alkali-metal-science-pack", 1},
+        {"pm-metalloid-science-pack", 1},
+        {"pm-alkaline-earth-metal-science-pack", 1},
+        {"pm-advanced-advanced-advanced-transition-metal-science-pack", 1},
+        {"pm-noble-gas-science-pack", 1},
+        {"pm-lanthanide-science-pack", 1}
+      },
+      time = 200
+    }
+  },
+  {
+    type = "technology",
+    name = "pm-lawrencium-processing",
+    icon_size = 256,
+    icon = "__periodic-madness__/graphics/icons/placeholder-tech.png",
+    effects =
+    {
+
+    },
+    prerequisites = {"pm-actinium-processing"},
+    unit =
+    {
+      count = 950,
+      ingredients =
+      {
+        {"automation-science-pack", 2},
+        {"logistic-science-pack", 2},
+        {"pm-advanced-advanced-transition-metal-science-pack", 2},
+        {"chemical-science-pack", 1},
+        {"pm-post-transition-metal-science-pack", 1},
+        {"pm-alkali-metal-science-pack", 1},
+        {"pm-metalloid-science-pack", 1},
+        {"pm-alkaline-earth-metal-science-pack", 1},
+        {"pm-advanced-advanced-advanced-transition-metal-science-pack", 1},
+        {"pm-noble-gas-science-pack", 1},
+        {"pm-lanthanide-science-pack", 1}
+      },
+      time = 200
+    }
+  },
+  {
+    type = "technology",
+    name = "pm-thorium-fuel-rods",
+    icon_size = 256,
+    icon = "__periodic-madness__/graphics/technology/thorium-fuel-rods.png",
+    effects =
+    {
+        PM.unlock_recipe("pm-thorium-fuel-rod")
+    },
+    prerequisites = {"pm-thorium-processing", "pm-strontium-fuel-rods"},
+    unit =
+    {
+      count = 950,
+      ingredients =
+      {
+        {"automation-science-pack", 2},
+        {"logistic-science-pack", 2},
+        {"pm-advanced-advanced-transition-metal-science-pack", 2},
+        {"chemical-science-pack", 1},
+        {"pm-post-transition-metal-science-pack", 1},
+        {"pm-alkali-metal-science-pack", 1},
+        {"pm-metalloid-science-pack", 1},
+        {"pm-alkaline-earth-metal-science-pack", 1},
+        {"pm-advanced-advanced-advanced-transition-metal-science-pack", 1},
+        {"pm-noble-gas-science-pack", 1},
+        {"pm-lanthanide-science-pack", 1}
+      },
+      time = 220
+    }
+  },
+  {
+    type = "technology",
+    name = "pm-molten-metal-mixing-3",
+    icon_size = 256,
+    icon = "__periodic-madness__/graphics/technology/intermediate-casting.png",
+    effects =
+    {
+    },
+    prerequisites = {"pm-molten-metal-mixing-2", "pm-lanthanide-science-pack"},
+    unit =
+      {
+        count = 900,
+        ingredients =
+        {
+          {"automation-science-pack", 2},
+          {"logistic-science-pack", 2},
+          {"pm-advanced-advanced-transition-metal-science-pack", 2},
+          {"chemical-science-pack", 1},
+          {"pm-post-transition-metal-science-pack", 1},
+          {"pm-alkali-metal-science-pack", 1},
+          {"pm-metalloid-science-pack", 1},
+          {"pm-alkaline-earth-metal-science-pack", 1},
+          {"pm-advanced-advanced-advanced-transition-metal-science-pack", 1},
+          {"pm-noble-gas-science-pack", 1},
+          {"pm-lanthanide-science-pack", 1}
+        },
+        time = 180
+      }
+  },
+
 --MARK: AC science
+  {
+    type = "technology",
+    name = "pm-heullserloch-alloy-processing",
+    icon_size = 256,
+    icon = "__periodic-madness__/graphics/icons/placeholder-tech.png",
+    effects =
+    {
+        PM.unlock_recipe("pm-molten-cyan-heullserloch-alloy"),
+        PM.unlock_recipe("pm-molten-yellow-heullserloch-alloy"),
+        PM.unlock_recipe("pm-molten-magenta-heullserloch-alloy"),
+        PM.unlock_recipe("pm-molten-black-heullserloch-alloy"),
+        PM.unlock_recipe("pm-molten-bright-heullserloch-mixture"),
+        PM.unlock_recipe("pm-molten-dark-heullserloch-mixture"),
+        PM.unlock_recipe("pm-molten-heullserloch-alloy-precursor"),
+        PM.unlock_recipe("pm-heullserloch-alloy-precursor-scrap-seperation"),
+        PM.unlock_recipe("pm-cooled-heullserloch-magnet-block"),
+        PM.unlock_recipe("pm-heullserloch-magnet-block"),
+        PM.unlock_recipe("pm-heullserloch-magnet"),
+    },
+    prerequisites = {"pm-actinide-science-pack"},
+    unit =
+    {
+      count = 1250,
+      ingredients =
+      {
+        {"automation-science-pack", 2},
+        {"logistic-science-pack", 2},
+        {"pm-advanced-advanced-transition-metal-science-pack", 2},
+        {"chemical-science-pack", 2},
+        {"pm-post-transition-metal-science-pack", 2},
+        {"pm-alkali-metal-science-pack", 1},
+        {"pm-metalloid-science-pack", 1},
+        {"pm-alkaline-earth-metal-science-pack", 1},
+        {"pm-advanced-advanced-advanced-transition-metal-science-pack", 1},
+        {"pm-noble-gas-science-pack", 1},
+        {"pm-lanthanide-science-pack", 1},
+        {"pm-actinide-science-pack", 1}
+      },
+      time = 300
+    }
+  },
+  {
+    type = "technology",
+    name = "pm-particle-accelerator-section-production",
+    icon_size = 256,
+    icon = "__periodic-madness__/graphics/icons/placeholder-tech.png",
+    effects =
+    {
+        PM.unlock_recipe("pm-particle-accelerator-section")
+    },
+    prerequisites = {"pm-superconductors", "pm-heullserloch-alloy-processing"},
+    unit =
+    {
+      count = 1500,
+      ingredients =
+      {
+        {"automation-science-pack", 2},
+        {"logistic-science-pack", 2},
+        {"pm-advanced-advanced-transition-metal-science-pack", 2},
+        {"chemical-science-pack", 2},
+        {"pm-post-transition-metal-science-pack", 2},
+        {"pm-alkali-metal-science-pack", 1},
+        {"pm-metalloid-science-pack", 1},
+        {"pm-alkaline-earth-metal-science-pack", 1},
+        {"pm-advanced-advanced-advanced-transition-metal-science-pack", 1},
+        {"pm-noble-gas-science-pack", 1},
+        {"pm-lanthanide-science-pack", 1},
+        {"pm-actinide-science-pack", 1}
+      },
+      time = 330
+    }
+  },
+  {
+    type = "technology",
+    name = "pm-omnireactor",
+    icon_size = 256,
+    icon = "__periodic-madness__/graphics/icons/placeholder-tech.png",
+    effects =
+    {
+        PM.unlock_recipe("pm-omnireactor")
+    },
+    prerequisites = {"pm-liquid-gasses", "pm-actinide-science-pack"},
+    unit =
+    {
+      count = 2000,
+      ingredients =
+      {
+        {"automation-science-pack", 2},
+        {"logistic-science-pack", 2},
+        {"pm-advanced-advanced-transition-metal-science-pack", 2},
+        {"chemical-science-pack", 2},
+        {"pm-post-transition-metal-science-pack", 2},
+        {"pm-alkali-metal-science-pack", 1},
+        {"pm-metalloid-science-pack", 1},
+        {"pm-alkaline-earth-metal-science-pack", 1},
+        {"pm-advanced-advanced-advanced-transition-metal-science-pack", 1},
+        {"pm-noble-gas-science-pack", 1},
+        {"pm-lanthanide-science-pack", 1},
+        {"pm-actinide-science-pack", 1}
+      },
+      time = 330
+    }
+  },
+  {
+    type = "technology",
+    name = "pm-gamma-ray-effect-transmission",
+    icon_size = 256,
+    icon = "__periodic-madness__/graphics/icons/placeholder-tech.png",
+    effects =
+    {
+
+    },
+    prerequisites = {"pm-liquid-gasses", "pm-actinide-science-pack", "pm-effect-transmission-2", "pm-travelling-wave-erbium-amplifier-tubes", "pm-productivity-module-6"},
+    unit =
+    {
+      count = 2000,
+      ingredients =
+      {
+        {"automation-science-pack", 2},
+        {"logistic-science-pack", 2},
+        {"pm-advanced-advanced-transition-metal-science-pack", 2},
+        {"chemical-science-pack", 2},
+        {"pm-post-transition-metal-science-pack", 2},
+        {"pm-alkali-metal-science-pack", 1},
+        {"pm-metalloid-science-pack", 1},
+        {"pm-alkaline-earth-metal-science-pack", 1},
+        {"pm-advanced-advanced-advanced-transition-metal-science-pack", 1},
+        {"pm-noble-gas-science-pack", 1},
+        {"pm-lanthanide-science-pack", 1},
+        {"pm-actinide-science-pack", 1}
+      },
+      time = 360
+    }
+  },
+  {
+    type = "technology",
+    name = "pm-actinide-fuel-rods",
+    icon_size = 256,
+    icon = "__periodic-madness__/graphics/technology/actinide-fuel-rods.png",
+    effects =
+    {
+
+    },
+    prerequisites = {"pm-omnireactor", "pm-thorium-fuel-rods"},
+    unit =
+    {
+      count = 1750,
+      ingredients =
+      {
+        {"automation-science-pack", 2},
+        {"logistic-science-pack", 2},
+        {"pm-advanced-advanced-transition-metal-science-pack", 2},
+        {"chemical-science-pack", 2},
+        {"pm-post-transition-metal-science-pack", 2},
+        {"pm-alkali-metal-science-pack", 1},
+        {"pm-metalloid-science-pack", 1},
+        {"pm-alkaline-earth-metal-science-pack", 1},
+        {"pm-advanced-advanced-advanced-transition-metal-science-pack", 1},
+        {"pm-noble-gas-science-pack", 1},
+        {"pm-lanthanide-science-pack", 1},
+        {"pm-actinide-science-pack", 1}
+      },
+      time = 300
+    }
+  },
+  {
+    type = "technology",
+    name = "pm-8-particle-accelerator",
+    icon_size = 256,
+    icon = "__periodic-madness__/graphics/icons/placeholder-tech.png",
+    effects =
+    {
+        PM.unlock_recipe("pm-fluorine-18"),
+        PM.unlock_recipe("pm-oxygen-18"),
+        PM.unlock_recipe("pm-seaborgium-263")
+    },
+    prerequisites = {"pm-particle-accelerator-section-production"},
+    unit =
+    {
+      count = 2000,
+      ingredients =
+      {
+        {"automation-science-pack", 2},
+        {"logistic-science-pack", 2},
+        {"pm-advanced-advanced-transition-metal-science-pack", 2},
+        {"chemical-science-pack", 2},
+        {"pm-post-transition-metal-science-pack", 2},
+        {"pm-alkali-metal-science-pack", 1},
+        {"pm-metalloid-science-pack", 1},
+        {"pm-alkaline-earth-metal-science-pack", 1},
+        {"pm-advanced-advanced-advanced-transition-metal-science-pack", 1},
+        {"pm-noble-gas-science-pack", 1},
+        {"pm-lanthanide-science-pack", 1},
+        {"pm-actinide-science-pack", 1},
+      },
+      time = 360
+    }
+  },
+  {
+    type = "technology",
+    name = "pm-particle-accelerator-nuclear-waste-recycling",
+    icon_size = 256,
+    icon = "__periodic-madness__/graphics/icons/placeholder-tech.png",
+    effects =
+    {
+        
+    },
+    prerequisites = {"pm-8-particle-accelerator"},
+    unit =
+    {
+      count = 1500,
+      ingredients =
+      {
+        {"automation-science-pack", 2},
+        {"logistic-science-pack", 2},
+        {"pm-advanced-advanced-transition-metal-science-pack", 2},
+        {"chemical-science-pack", 2},
+        {"pm-post-transition-metal-science-pack", 2},
+        {"pm-alkali-metal-science-pack", 1},
+        {"pm-metalloid-science-pack", 1},
+        {"pm-alkaline-earth-metal-science-pack", 1},
+        {"pm-advanced-advanced-advanced-transition-metal-science-pack", 1},
+        {"pm-noble-gas-science-pack", 1},
+        {"pm-lanthanide-science-pack", 1},
+        {"pm-actinide-science-pack", 1},
+      },
+      time = 330
+    }
+  },
+
+  --##MARK: Win condition
+  {
+    type = "technology",
+    name = "pm-bohrium-processing",
+    icon_size = 256,
+    icon = "__periodic-madness__/graphics/icons/placeholder-tech.png",
+    effects =
+    {
+        PM.unlock_recipe("pm-manganese-54"),
+        PM.unlock_recipe("pm-chromium-54"),
+        PM.unlock_recipe("pm-bohrium-262")
+    },
+    prerequisites = {"pm-8-particle-accelerator"},
+    research_trigger =
+    {
+        type = "craft-item",
+        item = "pm-seaborgium-263",
+        amount = 5
+    }
+  },
+  {
+    type = "technology",
+    name = "pm-hassium-processing",
+    icon_size = 256,
+    icon = "__periodic-madness__/graphics/icons/placeholder-tech.png",
+    effects =
+    {
+        PM.unlock_recipe("pm-neon-isotope-centrifuging"),
+        PM.unlock_recipe("pm-hassium-270")
+    },
+    prerequisites = {"pm-bohrium-processing", "pm-experimental-research-data"},
+    unit =
+    {
+      count = 3000,
+      ingredients =
+      {
+        {"automation-science-pack", 2},
+        {"logistic-science-pack", 2},
+        {"pm-advanced-advanced-transition-metal-science-pack", 2},
+        {"chemical-science-pack", 2},
+        {"pm-post-transition-metal-science-pack", 2},
+        {"pm-alkali-metal-science-pack", 1},
+        {"pm-metalloid-science-pack", 1},
+        {"pm-alkaline-earth-metal-science-pack", 1},
+        {"pm-advanced-advanced-advanced-transition-metal-science-pack", 1},
+        {"pm-noble-gas-science-pack", 1},
+        {"pm-lanthanide-science-pack", 1},
+        {"pm-actinide-science-pack", 1},
+        {"pm-experimental-research-data", 1}
+      },
+      time = 360
+    }
+  },
+  {
+    type = "technology",
+    name = "pm-meitnerium-processing",
+    icon_size = 256,
+    icon = "__periodic-madness__/graphics/icons/placeholder-tech.png",
+    effects =
+    {
+        PM.unlock_recipe("pm-iron-isotope-centrifuging"),
+        PM.unlock_recipe("pm-meitnerium-266")
+    },
+    prerequisites = {"pm-hassium-processing"},
+    unit =
+    {
+      count = 4000,
+      ingredients =
+      {
+        {"automation-science-pack", 2},
+        {"logistic-science-pack", 2},
+        {"pm-advanced-advanced-transition-metal-science-pack", 2},
+        {"chemical-science-pack", 2},
+        {"pm-post-transition-metal-science-pack", 2},
+        {"pm-alkali-metal-science-pack", 1},
+        {"pm-metalloid-science-pack", 1},
+        {"pm-alkaline-earth-metal-science-pack", 1},
+        {"pm-advanced-advanced-advanced-transition-metal-science-pack", 1},
+        {"pm-noble-gas-science-pack", 1},
+        {"pm-lanthanide-science-pack", 1},
+        {"pm-actinide-science-pack", 1},
+        {"pm-experimental-research-data", 1}
+      },
+      time = 360
+    }
+  },
+  {
+    type = "technology",
+    name = "pm-12-particle-accelerator",
+    icon_size = 256,
+    icon = "__periodic-madness__/graphics/icons/placeholder-tech.png",
+    effects =
+    {
+        PM.unlock_recipe("pm-advanced-experimental-research-data")
+    },
+    prerequisites = {"pm-meitnerium-processing"},
+    unit =
+    {
+      count = 5000,
+      ingredients =
+      {
+        {"automation-science-pack", 2},
+        {"logistic-science-pack", 2},
+        {"pm-advanced-advanced-transition-metal-science-pack", 2},
+        {"chemical-science-pack", 2},
+        {"pm-post-transition-metal-science-pack", 2},
+        {"pm-alkali-metal-science-pack", 1},
+        {"pm-metalloid-science-pack", 1},
+        {"pm-alkaline-earth-metal-science-pack", 1},
+        {"pm-advanced-advanced-advanced-transition-metal-science-pack", 1},
+        {"pm-noble-gas-science-pack", 1},
+        {"pm-lanthanide-science-pack", 1},
+        {"pm-actinide-science-pack", 1},
+        {"pm-experimental-research-data", 2}
+      },
+      time = 720
+    }
+  },
+  {
+    type = "technology",
+    name = "pm-darmstadium-processing",
+    icon_size = 256,
+    icon = "__periodic-madness__/graphics/icons/placeholder-tech.png",
+    effects =
+    {
+        PM.unlock_recipe("pm-nickel-isotope-centrifuging"),
+        PM.unlock_recipe("pm-darmstadium-269")
+    },
+    prerequisites = {"pm-meitnerium-processing"},
+    unit =
+    {
+      count = 6000,
+      ingredients =
+      {
+        {"automation-science-pack", 2},
+        {"logistic-science-pack", 2},
+        {"pm-advanced-advanced-transition-metal-science-pack", 2},
+        {"chemical-science-pack", 2},
+        {"pm-post-transition-metal-science-pack", 2},
+        {"pm-alkali-metal-science-pack", 1},
+        {"pm-metalloid-science-pack", 1},
+        {"pm-alkaline-earth-metal-science-pack", 1},
+        {"pm-advanced-advanced-advanced-transition-metal-science-pack", 1},
+        {"pm-noble-gas-science-pack", 1},
+        {"pm-lanthanide-science-pack", 1},
+        {"pm-actinide-science-pack", 1},
+        {"pm-experimental-research-data", 2}
+      },
+      time = 720
+    }
+  },
+  {
+    type = "technology",
+    name = "pm-roetgenium-processing",
+    icon_size = 256,
+    icon = "__periodic-madness__/graphics/icons/placeholder-tech.png",
+    effects =
+    {
+        PM.unlock_recipe("pm-copper-64"),
+        PM.unlock_recipe("pm-copper-64-beta-decay"),
+        PM.unlock_recipe("pm-nickel-64"),
+        PM.unlock_recipe("pm-roetgenium-272")
+    },
+    prerequisites = {"pm-darmstadium-processing"},
+    unit =
+    {
+      count = 7000,
+      ingredients =
+      {
+        {"automation-science-pack", 2},
+        {"logistic-science-pack", 2},
+        {"pm-advanced-advanced-transition-metal-science-pack", 2},
+        {"chemical-science-pack", 2},
+        {"pm-post-transition-metal-science-pack", 2},
+        {"pm-alkali-metal-science-pack", 1},
+        {"pm-metalloid-science-pack", 1},
+        {"pm-alkaline-earth-metal-science-pack", 1},
+        {"pm-advanced-advanced-advanced-transition-metal-science-pack", 1},
+        {"pm-noble-gas-science-pack", 1},
+        {"pm-lanthanide-science-pack", 1},
+        {"pm-actinide-science-pack", 1},
+        {"pm-experimental-research-data", 2}
+      },
+      time = 720
+    }
+  },
+  {
+    type = "technology",
+    name = "pm-copernicium-processing",
+    icon_size = 256,
+    icon = "__periodic-madness__/graphics/icons/placeholder-tech.png",
+    effects =
+    {
+        PM.unlock_recipe("pm-zinc-isotope-centrifuging"),
+        PM.unlock_recipe("pm-copernicium-277")
+    },
+    prerequisites = {"pm-roetgenium-processing"},
+    unit =
+    {
+      count = 7000,
+      ingredients =
+      {
+        {"automation-science-pack", 2},
+        {"logistic-science-pack", 2},
+        {"pm-advanced-advanced-transition-metal-science-pack", 2},
+        {"chemical-science-pack", 2},
+        {"pm-post-transition-metal-science-pack", 2},
+        {"pm-alkali-metal-science-pack", 1},
+        {"pm-metalloid-science-pack", 1},
+        {"pm-alkaline-earth-metal-science-pack", 1},
+        {"pm-advanced-advanced-advanced-transition-metal-science-pack", 1},
+        {"pm-noble-gas-science-pack", 1},
+        {"pm-lanthanide-science-pack", 1},
+        {"pm-actinide-science-pack", 1},
+        {"pm-experimental-research-data", 2}
+      },
+      time = 720
+    }
+  },
+  {
+    type = "technology",
+    name = "pm-nihonium-processing",
+    icon_size = 256,
+    icon = "__periodic-madness__/graphics/icons/placeholder-tech.png",
+    effects =
+    {
+        PM.unlock_recipe("pm-calcium-isotope-centrifuging"),
+        PM.unlock_recipe("pm-nihonium-288")
+    },
+    prerequisites = {"pm-copernicium-processing"},
+    unit =
+    {
+      count = 8000,
+      ingredients =
+      {
+        {"automation-science-pack", 2},
+        {"logistic-science-pack", 2},
+        {"pm-advanced-advanced-transition-metal-science-pack", 2},
+        {"chemical-science-pack", 2},
+        {"pm-post-transition-metal-science-pack", 2},
+        {"pm-alkali-metal-science-pack", 1},
+        {"pm-metalloid-science-pack", 1},
+        {"pm-alkaline-earth-metal-science-pack", 1},
+        {"pm-advanced-advanced-advanced-transition-metal-science-pack", 1},
+        {"pm-noble-gas-science-pack", 1},
+        {"pm-lanthanide-science-pack", 1},
+        {"pm-actinide-science-pack", 1},
+        {"pm-experimental-research-data", 2}
+      },
+      time = 720
+    }
+  },
+  {
+    type = "technology",
+    name = "pm-flerovium-processing",
+    icon_size = 256,
+    icon = "__periodic-madness__/graphics/icons/placeholder-tech.png",
+    effects =
+    {
+        PM.unlock_recipe("pm-flevorium-292"),
+        PM.unlock_recipe("pm-flevorium-290")
+    },
+    prerequisites = {"pm-nihonium-processing"},
+    unit =
+    {
+      count = 9000,
+      ingredients =
+      {
+        {"automation-science-pack", 2},
+        {"logistic-science-pack", 2},
+        {"pm-advanced-advanced-transition-metal-science-pack", 2},
+        {"chemical-science-pack", 2},
+        {"pm-post-transition-metal-science-pack", 2},
+        {"pm-alkali-metal-science-pack", 1},
+        {"pm-metalloid-science-pack", 1},
+        {"pm-alkaline-earth-metal-science-pack", 1},
+        {"pm-advanced-advanced-advanced-transition-metal-science-pack", 1},
+        {"pm-noble-gas-science-pack", 1},
+        {"pm-lanthanide-science-pack", 1},
+        {"pm-actinide-science-pack", 1},
+        {"pm-experimental-research-data", 4}
+      },
+      time = 720
+    }
+  },
+  {
+    type = "technology",
+    name = "pm-24-particle-accelerator",
+    icon_size = 256,
+    icon = "__periodic-madness__/graphics/icons/placeholder-tech.png",
+    effects =
+    {
+        PM.unlock_recipe("pm-advanced-advanced-experimental-research-data")
+    },
+    prerequisites = {"pm-nihonium-processing"},
+    unit =
+    {
+      count = 9000,
+      ingredients =
+      {
+        {"automation-science-pack", 2},
+        {"logistic-science-pack", 2},
+        {"pm-advanced-advanced-transition-metal-science-pack", 2},
+        {"chemical-science-pack", 2},
+        {"pm-post-transition-metal-science-pack", 2},
+        {"pm-alkali-metal-science-pack", 1},
+        {"pm-metalloid-science-pack", 1},
+        {"pm-alkaline-earth-metal-science-pack", 1},
+        {"pm-advanced-advanced-advanced-transition-metal-science-pack", 1},
+        {"pm-noble-gas-science-pack", 1},
+        {"pm-lanthanide-science-pack", 1},
+        {"pm-actinide-science-pack", 1},
+        {"pm-experimental-research-data", 4}
+      },
+      time = 720
+    }
+  },
+  {
+    type = "technology",
+    name = "pm-moscovium-processing",
+    icon_size = 256,
+    icon = "__periodic-madness__/graphics/icons/placeholder-tech.png",
+    effects =
+    {
+        PM.unlock_recipe("pm-moscovium-288")
+    },
+    prerequisites = {"pm-flerovium-processing"},
+    unit =
+    {
+      count = 10000,
+      ingredients =
+      {
+        {"automation-science-pack", 2},
+        {"logistic-science-pack", 2},
+        {"pm-advanced-advanced-transition-metal-science-pack", 2},
+        {"chemical-science-pack", 2},
+        {"pm-post-transition-metal-science-pack", 2},
+        {"pm-alkali-metal-science-pack", 1},
+        {"pm-metalloid-science-pack", 1},
+        {"pm-alkaline-earth-metal-science-pack", 1},
+        {"pm-advanced-advanced-advanced-transition-metal-science-pack", 1},
+        {"pm-noble-gas-science-pack", 1},
+        {"pm-lanthanide-science-pack", 1},
+        {"pm-actinide-science-pack", 1},
+        {"pm-experimental-research-data", 4}
+      },
+      time = 720
+    }
+  },
+  {
+    type = "technology",
+    name = "pm-livermorium-processing",
+    icon_size = 256,
+    icon = "__periodic-madness__/graphics/icons/placeholder-tech.png",
+    effects =
+    {
+        PM.unlock_recipe("pm-livermorium-296"),
+        PM.unlock_recipe("pm-livermorium-293")
+    },
+    prerequisites = {"pm-moscovium-processing"},
+    unit =
+    {
+      count = 11000,
+      ingredients =
+      {
+        {"automation-science-pack", 2},
+        {"logistic-science-pack", 2},
+        {"pm-advanced-advanced-transition-metal-science-pack", 2},
+        {"chemical-science-pack", 2},
+        {"pm-post-transition-metal-science-pack", 2},
+        {"pm-alkali-metal-science-pack", 1},
+        {"pm-metalloid-science-pack", 1},
+        {"pm-alkaline-earth-metal-science-pack", 1},
+        {"pm-advanced-advanced-advanced-transition-metal-science-pack", 1},
+        {"pm-noble-gas-science-pack", 1},
+        {"pm-lanthanide-science-pack", 1},
+        {"pm-actinide-science-pack", 1},
+        {"pm-experimental-research-data", 4}
+      },
+      time = 720
+    }
+  },
+  {
+    type = "technology",
+    name = "pm-tennessine-processing",
+    icon_size = 256,
+    icon = "__periodic-madness__/graphics/icons/placeholder-tech.png",
+    effects =
+    {
+        PM.unlock_recipe("pm-tennessine-297"),
+        PM.unlock_recipe("pm-tennessine-294")
+    },
+    prerequisites = {"pm-livermorium-processing"},
+    unit =
+    {
+      count = 12000,
+      ingredients =
+      {
+        {"automation-science-pack", 2},
+        {"logistic-science-pack", 2},
+        {"pm-advanced-advanced-transition-metal-science-pack", 2},
+        {"chemical-science-pack", 2},
+        {"pm-post-transition-metal-science-pack", 2},
+        {"pm-alkali-metal-science-pack", 1},
+        {"pm-metalloid-science-pack", 1},
+        {"pm-alkaline-earth-metal-science-pack", 1},
+        {"pm-advanced-advanced-advanced-transition-metal-science-pack", 1},
+        {"pm-noble-gas-science-pack", 1},
+        {"pm-lanthanide-science-pack", 1},
+        {"pm-actinide-science-pack", 1},
+        {"pm-experimental-research-data", 4}
+      },
+      time = 720
+    }
+  },
+  {
+    type = "technology",
+    name = "pm-oganesson-processing",
+    icon_size = 256,
+    icon = "__periodic-madness__/graphics/icons/placeholder-tech.png",
+    effects =
+    {
+        PM.unlock_recipe("pm-oganesson-294")
+    },
+    prerequisites = {"pm-tennessine-processing"},
+    unit =
+    {
+      count = 13000,
+      ingredients =
+      {
+        {"automation-science-pack", 2},
+        {"logistic-science-pack", 2},
+        {"pm-advanced-advanced-transition-metal-science-pack", 2},
+        {"chemical-science-pack", 2},
+        {"pm-post-transition-metal-science-pack", 2},
+        {"pm-alkali-metal-science-pack", 1},
+        {"pm-metalloid-science-pack", 1},
+        {"pm-alkaline-earth-metal-science-pack", 1},
+        {"pm-advanced-advanced-advanced-transition-metal-science-pack", 1},
+        {"pm-noble-gas-science-pack", 1},
+        {"pm-lanthanide-science-pack", 1},
+        {"pm-actinide-science-pack", 1},
+        {"pm-experimental-research-data", 8}
+      },
+      time = 720
+    }
+  },
+  {
+    type = "technology",
+    name = "pm-30-particle-accelerator",
+    icon_size = 256,
+    icon = "__periodic-madness__/graphics/icons/placeholder-tech.png",
+    effects =
+    {
+        PM.unlock_recipe("pm-advanced-advanced-advanced-experimental-research-data")
+    },
+    prerequisites = {"pm-tennessine-processing"},
+    unit =
+    {
+      count = 13000,
+      ingredients =
+      {
+        {"automation-science-pack", 2},
+        {"logistic-science-pack", 2},
+        {"pm-advanced-advanced-transition-metal-science-pack", 2},
+        {"chemical-science-pack", 2},
+        {"pm-post-transition-metal-science-pack", 2},
+        {"pm-alkali-metal-science-pack", 1},
+        {"pm-metalloid-science-pack", 1},
+        {"pm-alkaline-earth-metal-science-pack", 1},
+        {"pm-advanced-advanced-advanced-transition-metal-science-pack", 1},
+        {"pm-noble-gas-science-pack", 1},
+        {"pm-lanthanide-science-pack", 1},
+        {"pm-actinide-science-pack", 1},
+        {"pm-experimental-research-data", 8}
+      },
+      time = 720
+    }
+  },
+  {
+    type = "technology",
+    name = "pm-element-119",
+    icon_size = 256,
+    icon = "__periodic-madness__/graphics/icons/placeholder-tech.png",
+    effects =
+    {
+        
+    },
+    prerequisites = {"pm-30-particle-accelerator", "pm-oganesson-processing"},
+    unit =
+    {
+      count = 15000,
+      ingredients =
+      {
+        {"automation-science-pack", 2},
+        {"logistic-science-pack", 2},
+        {"pm-advanced-advanced-transition-metal-science-pack", 2},
+        {"chemical-science-pack", 2},
+        {"pm-post-transition-metal-science-pack", 2},
+        {"pm-alkali-metal-science-pack", 1},
+        {"pm-metalloid-science-pack", 1},
+        {"pm-alkaline-earth-metal-science-pack", 1},
+        {"pm-advanced-advanced-advanced-transition-metal-science-pack", 1},
+        {"pm-noble-gas-science-pack", 1},
+        {"pm-lanthanide-science-pack", 1},
+        {"pm-actinide-science-pack", 1},
+        {"pm-experimental-research-data", 8}
+      },
+      time = 720
+    }
+  },
+
 
   {
     type = "technology",

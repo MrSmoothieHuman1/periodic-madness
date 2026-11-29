@@ -72,7 +72,7 @@ data:extend({
     order = "c",
     default_temperature = 15,
     base_color = {r = 0.529, g = 0.43, b = 0.35},
-    flow_color = {r = 0.529, g = 0.43, b = 0.35},
+    flow_color = {r = 0.329, g = 0.13, b = 0.15},
     auto_barrel = false
   },
   {
@@ -92,7 +92,7 @@ data:extend({
     name = "pm-magnetite-forming",
     enabled = false,
     energy_required = 9,
-    category = "pm-moltening",
+    categories = {"pm-moltening"},
     subgroup = "pm-vanadium-tm",
     order = "a",
     ingredients =
@@ -103,7 +103,7 @@ data:extend({
     },
     results =
     {
-      PM.product("pm-magnetite", 4)
+      PM.product("pm-magnetite"):amount(4):done()
     }
   } --[[@as data.RecipePrototype]],
   {
@@ -111,7 +111,7 @@ data:extend({
     name = "pm-ferrovanadium",
     enabled = false,
     energy_required = 6,
-    category = "chemistry",
+    categories = {"chemistry"},
     subgroup = "pm-vanadium-tm",
     order = "b",
     main_product = "pm-ferrovanadium",
@@ -122,8 +122,8 @@ data:extend({
     },
     results =
     {
-      PM.product("pm-ferrovanadium", 4),
-      PM.product_range("iron-ore", 0, 2)
+      PM.product("pm-ferrovanadium"):amount(4):done(),
+      PM.product("iron-ore"):amount(0, 2):done()
     }
   } --[[@as data.RecipePrototype]],
   {
@@ -131,10 +131,14 @@ data:extend({
     name = "pm-vanadate-solution",
     enabled = false,
     energy_required = 3,
-    category = "pm-washing",
+    categories = {"pm-washing"},
     subgroup = "pm-vanadium-tm",
     order = "c",
     allow_productivity = true,
+    crafting_machine_tint =
+    {
+        primary = {r = 0.529, g = 0.43, b = 0.35}
+    },
     ingredients =
     {
       PM.ingredient("pm-ferrovanadium", 2),
@@ -143,17 +147,15 @@ data:extend({
     },
     results =
     {
-      PM.product("pm-vanadate-solution", 5, "fluid")
+      PM.product("pm-vanadate-solution", "fluid"):amount(5):done()
     }
   } --[[@as data.RecipePrototype]],
   {
     type = "recipe",
-    name = "pm-vanadate-solution-seperation",
-    icon_size = 64,
-    icon = "__periodic-madness__/graphics/icons/recipes/vanadate-solution-seperation.png",
+    name = "pm-vanadium-ore",
     enabled = false,
     energy_required = 9,
-    category = "pm-coldening",
+    categories = {"pm-coldening"},
     subgroup = "pm-vanadium-tm",
     order = "d",
     allow_productivity = true,
@@ -163,19 +165,37 @@ data:extend({
     },
     results =
     {
-      PM.product_range("pm-vanadium-ore", 6, 10)
+      PM.product("pm-vanadium-ore"):amount(6, 10):done()
     }
   } --[[@as data.RecipePrototype]],
 
   {
     type = "recipe",
     name = "pm-ammonium-vanadate-solution",
+    icon_size = 64,
+    icons =
+    {
+      {
+        icon = "__periodic-madness__/graphics/icons/fluids/vanadate-solution.png",
+        icon_size = 64,
+      },
+      {
+        icon = "__periodic-madness__/graphics/icons/ammonium-chloride.png",
+        icon_size = 64,
+        shift = {8, -8},
+        scale = 0.33
+      },
+    },
     enabled = false,
     energy_required = 3,
-    category = "pm-washing",
+    categories = {"pm-washing"},
     subgroup = "pm-vanadium-tm",
     order = "ca",
     allow_productivity = true,
+    crafting_machine_tint =
+    {
+        primary = {r = 0.7, b = 0.584, g = 0.435}
+    },
     ingredients =
     {
       PM.ingredient("pm-ferrovanadium", 2),
@@ -184,17 +204,29 @@ data:extend({
     },
     results =
     {
-      PM.product("pm-vanadate-solution", 10, "fluid")
+      PM.product("pm-vanadate-solution", "fluid"):amount(10):done()
     }
   } --[[@as data.RecipePrototype]],
   {
     type = "recipe",
     name = "pm-iodine-vanadate-solution-seperation",
     icon_size = 64,
-    icon = "__periodic-madness__/graphics/icons/recipes/iodine-vanadate-solution-seperation.png",
+    icons =
+    {
+      {
+        icon = "__periodic-madness__/graphics/icons/ores/vanadium-ore-icon.png",
+        icon_size = 64,
+      },
+      {
+        icon = "__periodic-madness__/graphics/icons/ores/iodine.png",
+        icon_size = 64,
+        shift = {8, -8},
+        scale = 0.33
+      },
+    },
     enabled = false,
     energy_required = 9,
-    category = "pm-coldening",
+    categories = {"pm-coldening"},
     subgroup = "pm-vanadium-tm",
     order = "da",
     allow_productivity = true,
@@ -205,8 +237,8 @@ data:extend({
     },
     results =
     {
-      PM.product("pm-vanadium-ore", 10),
-      PM.product_range("pm-vanadium-ore", 0, 4)
+      PM.product("pm-vanadium-ore"):amount(10):done(),
+      PM.product("pm-vanadium-ore"):amount(0, 4):done()
     }
   } --[[@as data.RecipePrototype]],
   {
@@ -215,7 +247,7 @@ data:extend({
     enabled = false,
     allow_productivity = true,
     energy_required = 4,
-    category = "chemistry",
+    categories = {"chemistry"},
     subgroup = "pm-vanadium-tm",
     order = "e",
     main_product = "pm-sodium-metavanadate",
@@ -228,8 +260,8 @@ data:extend({
     },
     results = 
     {
-      PM.product("pm-sodium-metavanadate", 4),
-      PM.product_range("pm-high-sulfur-residuals", 1, 3, "fluid")
+      PM.product("pm-sodium-metavanadate"):amount(4):done(),
+      PM.product("pm-high-sulfur-residuals", "fluid"):amount(1, 3):done()
     }
   },
   {
@@ -238,7 +270,7 @@ data:extend({
     enabled = false,
     allow_productivity = true,
     energy_required = 4,
-    category = "pm-acids",
+    categories = {"pm-acids"},
     subgroup = "pm-vanadium-tm",
     order = "f",
     ingredients = 
@@ -248,7 +280,7 @@ data:extend({
     },
     results = 
     {
-      PM.product("pm-red-cake-precipitate", 8, "fluid"),
+      PM.product("pm-red-cake-precipitate", "fluid"):amount(8):done(),
     }
   },
   {
@@ -257,7 +289,7 @@ data:extend({
     allow_productivity = true,
     enabled = false,
     energy_required = 3,
-    category = "pm-moltening",
+    categories = {"pm-moltening"},
     subgroup = "pm-vanadium-tm",
     order = "g",
     main_product = "pm-vanadium-oxide",
@@ -268,8 +300,8 @@ data:extend({
     },
     results = 
     {
-      PM.product("pm-vanadium-oxide", 3),
-      PM.product_range("pm-flux-container", 1, 2),
+      PM.product("pm-vanadium-oxide"):amount(3):done(),
+      PM.product("pm-flux-container"):amount(1, 2):done(),
     }
   }
 })

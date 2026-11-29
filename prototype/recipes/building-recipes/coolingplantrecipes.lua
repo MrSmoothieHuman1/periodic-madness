@@ -3,7 +3,7 @@ data:extend({
 {
     type = "recipe",
     name = "pm-coolant",
-    category = "pm-cooling",
+    categories = {"pm-cooling"},
     subgroup = "pm-coolant",
     order = "b",
     energy_required = 4,
@@ -16,13 +16,13 @@ data:extend({
     },
     results =
     {
-        PM.product("pm-coolant", 10, "fluid")
+        PM.product("pm-coolant", "fluid"):amount(10):done()
     }
 },
 {
     type = "recipe",
     name = "pm-light-coolant",
-    category = "pm-cooling",
+    categories = {"pm-cooling"},
     subgroup = "pm-coolant",
     order = "e",
     energy_required = 4,
@@ -35,14 +35,14 @@ data:extend({
     },
     results =
     {
-        PM.product("pm-light-coolant", 10, "fluid")
+        PM.product("pm-light-coolant", "fluid"):amount(10):done()
     }
 },
 
 {
     type = "recipe",
     name = "pm-hot-coolant-cooling",
-    category = "pm-cooling",
+    categories = {"pm-cooling"},
     subgroup = "pm-coolant",
     order = "c",
     energy_required = 8,
@@ -53,13 +53,13 @@ data:extend({
     },
     results = 
     {
-        PM.product("pm-coolant", 9.5, "fluid")
+        PM.product("pm-coolant", "fluid"):amount(9.5):done()
     }
 },
 {
     type = "recipe",
     name = "pm-hot-light-coolant-cooling",
-    category = "pm-cooling",
+    categories = {"pm-cooling"},
     subgroup = "pm-coolant",
     order = "f",
     energy_required = 8,
@@ -70,7 +70,7 @@ data:extend({
     },
     results = 
     {
-        PM.product("pm-light-coolant", 9.75, "fluid")
+        PM.product("pm-light-coolant", "fluid"):amount(9.75):done()
     }
 },
 })

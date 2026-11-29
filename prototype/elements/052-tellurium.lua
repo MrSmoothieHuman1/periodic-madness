@@ -46,14 +46,31 @@ data:extend({
   },
 
   {
+    type = "fluid",
+    name = "pm-copper-sludge",
+    icon_size = 64,
+    icon = "__periodic-madness__/graphics/icons/fluids/copper-sludge.png",
+    subgroup = "pm-tellurium-mt",
+    order = "a",
+    default_temperature = 15,
+    auto_barrel = false,
+    base_color = {r = 0.56, g = 0.422, b = 0.22},
+    flow_color = {r = 0.36, g = 0.222, b = 0.12}
+  },
+
+  {
     type = "recipe",
     name = "pm-copper-sludge",
     enabled = false,
     energy_required = 4,
-    category = "pm-washing",
+    categories = {"pm-washing"},
     subgroup = "pm-tellurium-mt",
     order = "a",
     allow_productivity = true,
+    crafting_machine_tint = 
+    {
+        primary = {r = 0.56, g = 0.422, b = 0.22}
+    },
     ingredients =
     {
       PM.ingredient("pm-copper-tailings", 5, "fluid"),
@@ -61,7 +78,7 @@ data:extend({
     },
     results =
     {
-      PM.product("pm-copper-sludge", 8, "fluid")
+      PM.product("pm-copper-sludge", "fluid"):amount(8):done()
     }
   } --[[@as data.RecipePrototype]],
   {
@@ -69,7 +86,7 @@ data:extend({
     name = "pm-sodium-tellurite",
     enabled = false,
     energy_required = 4,
-    category = "pm-moltening",
+    categories = {"pm-moltening"},
     subgroup = "pm-tellurium-mt",
     order = "b",
     main_product = "pm-sodium-tellurite",
@@ -80,10 +97,10 @@ data:extend({
     },
     results =
     {
-      PM.product("pm-sodium-tellurite", 4),
-      PM.product_range("pm-carbon-trioxide", 4, 8, "fluid"),
-      PM.product_range_chance("copper-ore", 2, 5, 0.3),
-      PM.product_range_chance("pm-silver-ore", 2, 5, 0.6),
+      PM.product("pm-sodium-tellurite"):amount(4):done(),
+      PM.product("pm-carbon-trioxide", "fluid"):amount(4, 8):done(),
+      PM.product("copper-ore"):amount(2, 5):chance(0.3):done(),
+      PM.product("pm-silver-ore"):amount(2, 5):chance(0.6):done(),
     }
   } --[[@as data.RecipePrototype]],
   {
@@ -91,7 +108,7 @@ data:extend({
     name = "pm-sodium-bicarbonate-tellurite",
     enabled = false,
     energy_required = 2,
-    category = "pm-moltening",
+    categories = {"pm-moltening"},
     subgroup = "pm-tellurium-mt",
     order = "ba",
     main_product = "pm-sodium-tellurite",
@@ -102,10 +119,10 @@ data:extend({
     },
     results =
     {
-      PM.product("pm-sodium-tellurite", 6),
-      PM.product("pm-carbon-dioxide-gas", 6, "fluid"),
-      PM.product_range_chance("copper-ore", 2, 5, 0.7),
-      PM.product_range_chance("pm-gold-ore", 2, 5, 0.2),
+      PM.product("pm-sodium-tellurite"):amount(6):done(),
+      PM.product("pm-carbon-dioxide-gas", "fluid"):amount(6):done(),
+      PM.product("copper-ore"):amount(2, 5):chance(0.7):done(),
+      PM.product("pm-gold-ore"):amount(2, 5):chance(0.2):done(),
     }
   } --[[@as data.RecipePrototype]],
   {
@@ -113,7 +130,7 @@ data:extend({
     name = "pm-tellurium-oxide",
     enabled = false,
     energy_required = 4,
-    category = "chemistry",
+    categories = {"chemistry"},
     subgroup = "pm-tellurium-mt",
     order = "c",
     main_product = "pm-tellurium-oxide",
@@ -124,8 +141,8 @@ data:extend({
     },
     results =
     {
-      PM.product("pm-tellurium-oxide", 6),
-      PM.product("pm-sulfur-dioxide", 15, "fluid")
+      PM.product("pm-tellurium-oxide"):amount(6):done(),
+      PM.product("pm-sulfur-dioxide", "fluid"):amount(15):done()
     }
   } --[[@as data.RecipePrototype]],
   {
@@ -133,7 +150,7 @@ data:extend({
     name = "pm-tellurium-oxide-seperation",
     enabled = false,
     energy_required = 8,
-    category = "chemistry",
+    categories = {"chemistry"},
     subgroup = "pm-tellurium-mt",
     order = "d",
     main_product = "pm-tellurium-ore",
@@ -146,8 +163,8 @@ data:extend({
     },
     results =
     {
-      PM.product("pm-tellurium-ore", 6),
-      PM.product("sulfuric-acid", 7.5, "fluid")
+      PM.product("pm-tellurium-ore"):amount(6):done(),
+      PM.product("sulfuric-acid", "fluid"):amount(7.5):done()
     }
   } --[[@as data.RecipePrototype]],
   {
@@ -155,13 +172,13 @@ data:extend({
     name = "pm-tellurium-plate",
     subgroup = "pm-tellurium-mt",
     order = "e",
-    category = "smelting",
+    categories = {"smelting"},
     energy_required = 6.4,
     enabled = false,
     allow_productivity = true,
     ingredients = { PM.ingredient("pm-tellurium-ore", 1) },
     results = {
-      PM.product("pm-tellurium-plate", 1)
+      PM.product("pm-tellurium-plate"):amount(1):done()
     }
   },
 })

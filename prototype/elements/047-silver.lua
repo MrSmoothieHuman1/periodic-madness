@@ -51,7 +51,7 @@ data:extend({
     },
     subgroup = "pm-silver-tm",
     order = "a",
-    category = "pm-acids",
+    categories = {"pm-acids"},
     crafting_machine_tint =
     {
       primary = { r = 0, g = 0.6, b = 0.1, a = 1 },         --main visible colour
@@ -69,7 +69,7 @@ data:extend({
     enabled = false,
     results =
     {
-      PM.product("pm-silver-chunks", 5)
+      PM.product("pm-silver-chunks"):amount(5):done()
     }
   } --[[@as data.RecipePrototype]],
   {
@@ -90,7 +90,7 @@ data:extend({
     },
     subgroup = "pm-silver-tm",
     order = "c",
-    category = "pm-acids",
+    categories = {"pm-acids"},
     crafting_machine_tint =
     {
       primary = { r = 0, g = 0.6, b = 0.1, a = 1 },         --main visible colour
@@ -108,8 +108,8 @@ data:extend({
     },
     results =
     {
-      PM.product("pm-silver-ore", 10),
-      PM.product("pm-mercury-vapour", 5, "fluid")
+      PM.product("pm-silver-ore"):amount(10):done(),
+      PM.product("pm-mercury-vapour", "fluid"):amount(5):done()
     }
   } --[[@as data.RecipePrototype]],
 
@@ -131,7 +131,7 @@ data:extend({
     },
     subgroup = "pm-silver-tm",
     order = "b",
-    category = "pm-acids",
+    categories = {"pm-acids"},
     crafting_machine_tint =
     {
       primary = { r = 0, g = 0.6, b = 0.1, a = 1 },      --main visible colour
@@ -149,7 +149,7 @@ data:extend({
     enabled = false,
     results =
     {
-      PM.product("pm-silver-chunks", 5),
+      PM.product("pm-silver-chunks"):amount(5):done(),
     }
   } --[[@as data.RecipePrototype]],
   {
@@ -157,13 +157,13 @@ data:extend({
     name = "pm-silver-plate",
     subgroup = "pm-silver-tm",
     order = "d",
-    category = "smelting",
+    categories = {"smelting"},
     energy_required = 3.2,
     enabled = false,
     allow_productivity = true,
     ingredients = { PM.ingredient("pm-silver-ore", 1) },
     results = {
-      PM.product("pm-silver-plate", 1)
+      PM.product("pm-silver-plate"):amount(1):done()
     }
   },
   {
@@ -186,7 +186,7 @@ data:extend({
     },
     subgroup = "pm-silver-tm",
     order = "e",
-    category = "pm-moltening",
+    categories = {"pm-moltening"},
     energy_required = 9,
     enabled = false,
     allow_decomposition = false,
@@ -197,7 +197,7 @@ data:extend({
     },
     results =
     {
-      PM.product("pm-molten-silver", 5, "fluid")
+      PM.product("pm-molten-silver", "fluid"):amount(5):done()
     }
   },
   {
@@ -205,7 +205,7 @@ data:extend({
     name = "pm-silver-plate-cooling",
     icon_size = 64,
     icon = "__periodic-madness__/graphics/icons/recipes/silver-cooling.png",
-    category = "pm-coldening",
+    categories = {"pm-coldening"},
     subgroup = "pm-silver-tm",
     order = "f",
     energy_required = 9,
@@ -218,8 +218,8 @@ data:extend({
     },
     results =
     {
-      PM.product("pm-silver-plate", 10),
-      PM.product_chance("pm-crucible", 1, 0.8)
+      PM.product("pm-silver-plate"):amount(10):done(),
+      PM.product("pm-crucible"):amount(1):chance(0.8):done()
     }
   },
 })

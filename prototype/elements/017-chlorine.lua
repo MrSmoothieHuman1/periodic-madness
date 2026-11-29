@@ -27,52 +27,6 @@ data:extend({
   },
   {
     type = "fluid",
-    name = "pm-methyl-chloride",
-    icon_size = 64,
-    icon = "__periodic-madness__/graphics/icons/fluids/methyl-chloride.png",
-    subgroup = "pm-chlorine-rnm",
-    order = "k",
-    default_temperature = 15,
-    base_color = {r = 0.33, g = 0.66, b = 0.32},
-    flow_color = {r = 0.33, g = 0.66, b = 0.32},
-    auto_barrel = false
-  },
-  {
-    type = "fluid",
-    name = "pm-carbon-tetrachloride",
-    icon_size = 64,
-    icon = "__periodic-madness__/graphics/icons/fluids/carbon-tetrachloride.png",
-    subgroup = "fluid",
-    default_temperature = 15,
-    base_color = {r = 0.33, g = 0.99, b = 0.32},
-    flow_color = {r = 0.33, g = 0.99, b = 0.32},
-    auto_barrel = false
-  },
-  {
-    type = "fluid",
-    name = "pm-chloronated-solution",
-    icon_size = 64,
-    icon = "__periodic-madness__/graphics/icons/fluids/chloronated-solution.png",
-    subgroup = "pm-plastics",
-    order = "j",
-    default_temperature = 15,
-    base_color = {r = 0.66, g = 0.99, b = 0.66},
-    flow_color = {r = 0.66, g = 0.99, b = 0.66},
-    auto_barrel = false
-  },
-  {
-    type = "fluid",
-    name = "pm-chloroform",
-    icon_size = 64,
-    icon = "__periodic-madness__/graphics/icons/fluids/chloroform.png",
-    subgroup = "fluid",
-    default_temperature = 15,
-    base_color = {r = 0.66, g = 0.99, b = 0.66},
-    flow_color = {r = 0.66, g = 0.99, b = 0.66},
-    auto_barrel = false
-  },
-  {
-    type = "fluid",
     name = "pm-liquid-chlorine",
     icon_size = 64,
     icon = "__periodic-madness__/graphics/icons/fluids/liquid-chlorine.png",
@@ -86,7 +40,7 @@ data:extend({
   {
     type = "recipe",
     name = "pm-chlorine-air-filter",
-    category = "advanced-crafting",
+    categories = {"advanced-crafting"},
     subgroup = "pm-chlorine-rnm",
     order = "a",
     energy_required = 4,
@@ -99,13 +53,13 @@ data:extend({
     },
     results =
     {
-      PM.product("pm-chlorine-air-filter", 1)
+      PM.product("pm-chlorine-air-filter"):amount(1):done()
     }
   },
   {
     type = "recipe",
     name = "pm-advanced-chlorine-air-filter",
-    category = "advanced-crafting",
+    categories = {"advanced-crafting"},
     subgroup = "pm-chlorine-rnm",
     order = "b",
     energy_required = 4,
@@ -120,13 +74,13 @@ data:extend({
     },
     results =
     {
-      PM.product("pm-advanced-chlorine-air-filter", 1)
+      PM.product("pm-advanced-chlorine-air-filter"):amount(1):done()
     }
   },
   {
     type = "recipe",
     name = "pm-chlorine",
-    category = "pm-atmospheric-condensing",
+    categories = {"pm-atmospheric-condensing"},
     subgroup = "pm-chlorine-rnm",
     order = "c",
     enabled = false,
@@ -139,7 +93,7 @@ data:extend({
     },
     results =
     {
-      PM.product("pm-chlorine", 25, "fluid")
+      PM.product("pm-chlorine", "fluid"):amount(25):done()
     }
   },
   {
@@ -147,7 +101,7 @@ data:extend({
     name = "pm-advanced-chlorine-atmosphere-filtering",
     icon_size = 64,
     icon = "__periodic-madness__/graphics/icons/recipes/chlorine-condensation.png",
-    category = "pm-atmospheric-condensing",
+    categories = {"pm-atmospheric-condensing"},
     subgroup = "pm-chlorine-rnm",
     order = "d",
     enabled = false,
@@ -160,7 +114,7 @@ data:extend({
     },
     results =
     {
-      PM.product("pm-chlorine", 50, "fluid")
+      PM.product("pm-chlorine", "fluid"):amount(50):done()
     }
   },
   {
@@ -168,7 +122,7 @@ data:extend({
     name = "pm-chlorine-atmospheric-voiding",
     icon_size = 128,
     icon = "__periodic-madness__/graphics/icons/recipes/chlorine-voiding.png",
-    category = "pm-atmospheric-condensing",
+    categories = {"pm-atmospheric-condensing"},
     subgroup = "pm-chlorine-rnm",
     order = "e",
     enabled = false,
@@ -188,7 +142,7 @@ data:extend({
     icon = "__periodic-madness__/graphics/icons/recipes/seawater-refining.png",
     subgroup = "pm-chlorine-rnm",
     order = "fa",
-    category = "pm-evaporation",
+    categories = {"pm-evaporation"},
     enabled = false,
     energy_required = 2,
     ingredients =
@@ -197,8 +151,8 @@ data:extend({
     },
     results =
     {
-      PM.product("pm-sea-salt", 4),
-      PM.product("water", 25, "fluid")
+      PM.product("pm-sea-salt"):amount(4):done(),
+      PM.product("water", "fluid"):amount(25):done()
     }
   } --[[@as data.RecipePrototype]],
   {
@@ -208,7 +162,7 @@ data:extend({
     icon = "__periodic-madness__/graphics/icons/recipes/seawater-electrolysis.png",
     subgroup = "pm-chlorine-rnm",
     order = "fb",
-    category = "pm-electrolysis",
+    categories = {"pm-electrolysis"},
     energy_required = 1,
     enabled = false,
     ingredients =
@@ -217,9 +171,9 @@ data:extend({
     },
     results =
     {
-      PM.product("pm-chlorine", 5, "fluid"),
-      PM.product("pm-hydrogen-gas", 10, "fluid"),
-      PM.product_range("pm-solid-sodium-hydroxide", 0, 2)
+      PM.product("pm-chlorine", "fluid"):amount(5):done(),
+      PM.product("pm-hydrogen-gas", "fluid"):amount(10):done(),
+      PM.product("pm-solid-sodium-hydroxide"):amount(0, 2):done()
     }
   },
   {
@@ -229,7 +183,7 @@ data:extend({
     icon = "__periodic-madness__/graphics/icons/recipes/sodium-hydroxide-seawater.png",
     enabled = false,
     energy_required = 1,
-    category = "pm-acids",
+    categories = {"pm-acids"},
     subgroup = "pm-chlorine-rnm",
     order = "fc",
     main_product = "pm-seawater",
@@ -241,8 +195,8 @@ data:extend({
     },
     results = 
     {
-        PM.product("pm-seawater", 12.5, "fluid"),
-        PM.product_range("pm-sodium", 1, 3)
+        PM.product("pm-seawater", "fluid"):amount(12.5):done(),
+        PM.product("pm-sodium"):amount(1, 3):done()
     }
   },
   {
@@ -251,7 +205,7 @@ data:extend({
     icon_size = 64,
     icon = "__periodic-madness__/graphics/icons/recipes/sodium-to-solid-sodium-hydroxide.png",
     enabled = false,
-    category = "pm-evaporation",
+    categories = {"pm-evaporation"},
     subgroup = "pm-chlorine-rnm",
     order = "fd",
     main_product = "pm-solid-sodium-hydroxide",
@@ -262,8 +216,8 @@ data:extend({
     },
     results =
     {
-        PM.product("pm-chlorine", 5, "fluid"),
-        PM.product("pm-solid-sodium-hydroxide", 2)
+        PM.product("pm-chlorine", "fluid"):amount(5):done(),
+        PM.product("pm-solid-sodium-hydroxide"):amount(2):done()
     }
   },
   {
@@ -271,7 +225,7 @@ data:extend({
     name = "pm-hydrochloric-acid",
     subgroup = "pm-chlorine-rnm",
     order = "j",
-    category = "pm-acids",
+    categories = {"pm-acids"},
     enabled = false,
     crafting_machine_tint =
     {
@@ -289,7 +243,7 @@ data:extend({
     },
     results =
     {
-      PM.product("pm-hydrochloric-acid", 5, "fluid")
+      PM.product("pm-hydrochloric-acid", "fluid"):amount(5):done()
     }
   } --[[@as data.RecipePrototype]],
   {
@@ -299,7 +253,7 @@ data:extend({
     icon = "__periodic-madness__/graphics/icons/recipes/HCl-neutralisation.png",
     energy_required = 1,
     enabled = false,
-    category = "pm-washing",
+    categories = {"pm-washing"},
     subgroup = "pm-chlorine-rnm",
     order = "ja",
     ingredients = 
@@ -309,78 +263,26 @@ data:extend({
     },
     results = 
     {
-      PM.product_range_chance("pm-calcium-chloride", 0, 3, 0.5),
-      PM.product_range("pm-hydrogen-gas", 14, 20, "fluid"),
-      PM.product_range("pm-chlorine", 8, 16, "fluid")
+      PM.product("pm-calcium-chloride"):amount(0, 3):chance(0.5):done(),
+      PM.product("pm-hydrogen-gas", "fluid"):amount(14, 20):done(),
+      PM.product("pm-chlorine", "fluid"):amount(8, 16):done()
     }
   },
   
   {
     type = "recipe",
-    name = "pm-methyl-chloride",
-    crafting_machine_tint =
-    {
-        primary = {0.75, 0.6, 0.5},
-        secondary = {0.349, 0.89, 0.345},
-        tertiary = {0.349, 0.89, 0.345},
-        quarternary = {0.649, 0.89, 0.645}
-    },
-    enabled = false,
-    energy_required = 3,
-    category = "chemistry",
-    subgroup = "pm-chlorine-rnm",
-    order = "k",
-    ingredients =
-    {
-      PM.ingredient("pm-methanol", 5, "fluid"),
-      PM.ingredient("pm-hydrochloric-acid", 15, "fluid")
-    },
-    results =
-    {
-      PM.product("pm-methyl-chloride", 10, "fluid")
-    }
-  } --[[@as data.RecipePrototype]],
-  {
-    type = "recipe",
-    name = "pm-carbon-tetrachloride-seperation",
-    icon_size = 64,
-    icon = "__periodic-madness__/graphics/icons/recipes/carbon-tetrachloride-seperation.png",
-    crafting_machine_tint = 
-    {
-        primary = {0.4, 0.6, 0.4},
-        secondary = {0.3, 0.3, 0.3},
-        tertiary = {0.5, 0.7, 0.5},
-        quaternary = {0.5, 0.7, 0.5}
-    },
-    enabled = false,
-    category = "chemistry",
-    subgroup = "pm-chlorine-rnm",
-    order = "l",
-    ingredients =
-    {
-      PM.ingredient("pm-hydrogen-gas", 10, "fluid"),
-      PM.ingredient("pm-carbon-tetrachloride", 20, "fluid"),
-      PM.ingredient("iron-plate", 6) --should be catalyst for hard mode
-    },
-    results =
-    {
-      PM.product_range("pm-chlorine", 8, 12, "fluid"),
-      PM.product_range("pm-chloroform", 6, 12, "fluid")
-    }
-  } --[[@as data.RecipePrototype]],
-  {
-    type = "recipe",
     name = "pm-liquid-chlorine",
     enabled = false,
     energy_required = 10,
-    category = "pm-cryogenics",
+    categories = {"pm-cryogenics"},
+    allow_productivity = true,
     ingredients =
     {
         PM.ingredient("pm-chlorine", 10, "fluid")
     },
     results =
     {
-        PM.product("pm-liquid-chlorine", 1, "fluid")
+        PM.product("pm-liquid-chlorine", "fluid"):amount(1):done()
     }
   },
   

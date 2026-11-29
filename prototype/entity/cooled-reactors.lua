@@ -40,7 +40,7 @@ local function coolant_reactor(reactor, coolant_life, coolant_categories, coolan
   -- Get the fluidbox definition for the coolant
   coolant_fluidbox = coolant_fluidbox or reactor.coolant_fluid_box
   reactor.coolant_fluid_box = nil
-  if not coolant_life then error("Not given a coolant_fluid_box for the reactor '"..reactor.name.."'") end
+  if not coolant_fluidbox then error("Not given a coolant_fluid_box for the reactor '"..reactor.name.."'") end
 
   -- Get the fluidbox definition for the coolant exhuast
   coolant_exhuast_fluidbox = coolant_exhuast_fluidbox or reactor.coolant_exhuast_fluidbox
@@ -66,16 +66,18 @@ local function coolant_reactor(reactor, coolant_life, coolant_categories, coolan
     if not reactor_sprite.layers then
       reactor_sprite = {layers = {reactor_sprite}}
     end
+    ---@cast reactor_sprite.layers -?
 
     -- Add the sprite layers
-    for _, layer in pairs(reactor_sprite--[[@as data.Animation]].layers) do
+    for _, layer in pairs(reactor_sprite.layers) do
       if not layer.draw_as_shadow then
         index = index + 1
         layer = util.copy(layer)
+        ---@diagnostic disable-next-line: cast-type-mismatch
+        ---@cast layer data.Animation
         if layer.frame_count and layer.frame_count ~= 1
         or layer.repeat_count and layer.repeat_count ~= 1 then
           log("The '"..reactor.name.."' had an animation for it's picture (a sprite)")
-          ---@cast layer data.Animation
         end
         layer.frame_count = nil
         layer.repeat_count = nil
@@ -112,7 +114,7 @@ local function coolant_reactor(reactor, coolant_life, coolant_categories, coolan
         index = index + 1
         input_connections[index] = connection
         
-        connection.connection_category = "null-category-fuck-off" -- Don't *actually* connect to anything
+        connection.connection_category = {"null-category-fuck-off"} -- Don't *actually* connect to anything
       end
     end
   end
@@ -207,8 +209,8 @@ local function coolant_reactor(reactor, coolant_life, coolant_categories, coolan
       producing = 1/600, -- Punish you for not cooling your reactor :)
     },
 
-    dying_trigger_effect = PM.script_trigger_effect("pm-cooled-reactor-died"),
-    damaged_trigger_effect = PM.script_trigger_effect("pm-cooled-reactor-hurt"),
+    dying_trigger_effect = PM.script_trigger_effect("pm_on_cooled_reactor_died"),
+    damaged_trigger_effect = PM.script_trigger_effect("pm_on_cooled_reactor_hurt"),
   }--[[@as data.FurnacePrototype]]}
 
   --MARK: Reactor modifications
@@ -224,8 +226,8 @@ local function coolant_reactor(reactor, coolant_life, coolant_categories, coolan
     }
   }--[[@as data.FluidEnergySource]]
 
-  -- Get an event for when the reactor is created :: This is at risk of being lost D:
-  -- reactor.created_effect = PM.script_trigger("pm-cooled-reactor-placed", reactor.created_effect)
+  -- Get an event for when the reactor is created
+  reactor.created_effect = PM.script_trigger("pm_on_cooled_reactor_created", reactor.created_effect)
   -- Hide the burning of liquid heat until hovered on
   PM.set_flag(reactor, "hide-alt-info")
 
@@ -306,7 +308,7 @@ data:extend({
     energy_source =
     {
       type = "burner",
-      fuel_categories = {"pm-polonium"},
+      fuel_category = "pm-polonium",
       effectivity = 1,
       fuel_inventory_size = 1,
       burnt_inventory_size = 1,

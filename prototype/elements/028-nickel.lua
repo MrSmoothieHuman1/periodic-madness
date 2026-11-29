@@ -103,16 +103,20 @@ data:extend({
     name = "pm-nickel-powder",
     enabled = false,
     energy_required = 2,
-    category = "pm-crushing",
+    categories = {"pm-crushing"},
     subgroup = "pm-nickel-tm",
     order = "a",
+    crafting_machine_tint =
+    {
+        primary = {0.584, 0.804, 0.82}
+    },
     ingredients = 
     {
       PM.ingredient("pm-nickel-chunk", 2),
     },
     results = 
     {
-      PM.product("pm-nickel-powder", 4)
+      PM.product("pm-nickel-powder"):amount(4):done()
     }
   },
   {
@@ -132,7 +136,7 @@ data:extend({
     },
     subgroup = "pm-nickel-tm",
     order = "b",
-    category = "pm-acids",
+    categories = {"pm-acids"},
     crafting_machine_tint =
     {
       primary = { r = 0, g = 0.6, b = 0.1, a = 1 },         --main visible colour
@@ -151,8 +155,8 @@ data:extend({
     enabled = false,
     results =
     {
-      PM.product("pm-nickel-ore", 2),
-      PM.product_range_chance("sulfur", 1, 2, 0.33),
+      PM.product("pm-nickel-ore"):amount(2):done(),
+      PM.product("sulfur"):amount(1, 2):chance(0.33):done(),
     }
   },
   {
@@ -172,7 +176,7 @@ data:extend({
     },
     subgroup = "pm-nickel-tm",
     order = "c",
-    category = "pm-acids",
+    categories = {"pm-acids"},
     crafting_machine_tint =
     {
       primary = { r = 0, g = 0.6, b = 0.1, a = 1 },         --main visible colour
@@ -191,7 +195,7 @@ data:extend({
     enabled = false,
     results =
     {
-      PM.product("pm-nickel-ore", 2),
+      PM.product("pm-nickel-ore"):amount(2):done(),
     }
   },
   {
@@ -213,7 +217,7 @@ data:extend({
     },
     subgroup = "pm-nickel-tm",
     order = "d",
-    category = "smelting",
+    categories = {"smelting"},
     enabled = true,
     allow_decomposition = false,
     energy_required = 3.2,
@@ -222,7 +226,7 @@ data:extend({
       PM.ingredient("pm-nickel-chunk", 2)
     },
     results = {
-      PM.product("pm-nickel-plate", 1)
+      PM.product("pm-nickel-plate"):amount(1):done()
     }
   },
   {
@@ -230,12 +234,12 @@ data:extend({
     name = "pm-nickel-plate",
     subgroup = "pm-nickel-tm",
     order = "e",
-    category = "smelting",
+    categories = {"smelting"},
     energy_required = 3.2,
     allow_productivity = true,
     ingredients = { PM.ingredient("pm-nickel-ore", 1) },
     results = {
-      PM.product("pm-nickel-plate", 1)
+      PM.product("pm-nickel-plate"):amount(1):done()
     }
   },
   {
@@ -258,7 +262,7 @@ data:extend({
     },
     subgroup = "pm-nickel-tm",
     order = "f",
-    category = "pm-moltening",
+    categories = {"pm-moltening"},
     energy_required = 9,
     enabled = false,
     allow_decomposition = false,
@@ -269,7 +273,7 @@ data:extend({
     },
     results =
     {
-      PM.product("pm-molten-nickel", 5, "fluid")
+      PM.product("pm-molten-nickel", "fluid"):amount(5):done()
     }
   },
   {
@@ -277,7 +281,7 @@ data:extend({
     name = "pm-nickel-plate-cooling",
     icon_size = 64,
     icon = "__periodic-madness__/graphics/icons/recipes/nickel-cooling.png",
-    category = "pm-coldening",
+    categories = {"pm-coldening"},
     subgroup = "pm-nickel-tm",
     order = "g",
     energy_required = 9,
@@ -290,8 +294,8 @@ data:extend({
     },
     results =
     {
-      PM.product("pm-nickel-plate", 10),
-      PM.product_chance("pm-crucible", 1, 0.8)
+      PM.product("pm-nickel-plate"):amount(10):done(),
+      PM.product("pm-crucible"):amount(1):chance(0.8):done()
     }
   },
 
@@ -306,7 +310,7 @@ data:extend({
   },
   enabled = false,
   energy_required = 2,
-  category = "pm-mixing",
+  categories = {"pm-mixing"},
   subgroup = "pm-advanced-nickel-tm",
   order = "a",
   main_product = "pm-nickel-froth",
@@ -318,8 +322,8 @@ data:extend({
   },
   results =
   {
-    PM.product("pm-nickel-froth", 10, "fluid"),
-    PM.product("pm-nickel-tailings", 15, "fluid")
+    PM.product("pm-nickel-froth", "fluid"):amount(10):done(),
+    PM.product("pm-nickel-tailings", "fluid"):amount(15):done()
   }
 },
 {
@@ -327,7 +331,7 @@ data:extend({
   name = "pm-matte-nickel",
   enabled = false,
   energy_required = 8,
-  category = "pm-reverberatory-smelting",
+  categories = {"pm-reverberatory-smelting"},
   subgroup = "pm-advanced-nickel-tm",
   order = "b",
   main_product = "pm-matte-nickel",
@@ -338,9 +342,9 @@ data:extend({
   },
   results =
   {
-    PM.product("pm-matte-nickel", 15, "fluid"),
-    PM.product_range("sulfur", 0, 4),
-    PM.product_range_chance("pm-patina", 0, 2, 0.33)
+    PM.product("pm-matte-nickel", "fluid"):amount(15):done(),
+    PM.product("sulfur"):amount(0, 4):done(),
+    PM.product("pm-patina"):amount(0, 2):chance(0.33):done()
   }
 },
 {
@@ -348,7 +352,7 @@ data:extend({
   name = "pm-mixed-nickel-concentrate",
   enabled = false,
   energy_required = 8,
-  category = "chemistry",
+  categories = {"chemistry"},
   subgroup = "pm-advanced-nickel-tm",
   order = "c",
   main_product = "pm-mixed-nickel-concentrate",
@@ -359,8 +363,8 @@ data:extend({
   },
   results =
   {
-    PM.product("pm-mixed-nickel-concentrate", 10, "fluid"),
-    PM.product_range("pm-ammonium-chloride", 5, 7)
+    PM.product("pm-mixed-nickel-concentrate", "fluid"):amount(10):done(),
+    PM.product("pm-ammonium-chloride"):amount(5, 7):done()
   }
 },
 {
@@ -368,7 +372,7 @@ data:extend({
   name = "pm-high-purity-nickel-powder",
   enabled = false,
   energy_required = 16,
-  category = "chemistry",
+  categories = {"chemistry"},
   subgroup = "pm-advanced-nickel-tm",
   order = "d",
   main_product = "pm-high-purity-nickel-powder",
@@ -380,8 +384,8 @@ data:extend({
   },
   results =
   {
-    PM.product("pm-high-purity-nickel-powder", 6),
-    PM.catalyst_range("pm-combined-ore-slab", 0, 2, 1)
+    PM.product("pm-high-purity-nickel-powder"):amount(6):done(),
+    PM.product("pm-combined-ore-slab"):amount(0, 2):catalyst(1):done()
   }
 },
 {
@@ -393,7 +397,7 @@ data:extend({
   },
   enabled = false,
   energy_required = 12,
-  category = "pm-mixing",
+  categories = {"pm-mixing"},
   subgroup = "pm-advanced-nickel-tm",
   order = "e",
   main_product = "pm-nickel-sulfate",
@@ -405,8 +409,8 @@ data:extend({
   },
   results =
   {
-    PM.product("pm-nickel-sulfate", 8),
-    PM.product("pm-cobalt-blue", 6),
+    PM.product("pm-nickel-sulfate"):amount(8):done(),
+    PM.product("pm-cobalt-blue"):amount(6):done(),
   }
 },
 {
@@ -414,7 +418,7 @@ data:extend({
   name = "pm-nickel-sulfate-seperation",
   enabled = false,
   energy_required = 6,
-  category = "chemistry",
+  categories = {"chemistry"},
   subgroup = "pm-advanced-nickel-tm",
   order = "f",
   main_product = "pm-nickel-ore",
@@ -426,10 +430,10 @@ data:extend({
   },
   results = 
   {
-    PM.catalyst_chance("pm-cobalt-catalyst", 2, 0.8, 1),
-    PM.catalyst_chance("pm-catalyst-container", 2, 0.2, 1),
-    PM.product("pm-nickel-ore", 12),
-    PM.product_range("pm-sulfur-dioxide", 2, 12, "fluid")
+    PM.product("pm-cobalt-catalyst"):amount(2):chance(0.2, 1):catalyst(1):done(),
+    PM.product("pm-catalyst-container"):amount(2):chance(0, 0.2):catalyst(1):done(),
+    PM.product("pm-nickel-ore"):amount(12):done(),
+    PM.product("pm-sulfur-dioxide", "fluid"):amount(2, 12):done()
   }
 }
 })

@@ -96,7 +96,7 @@ data:extend({
     name = "pm-seawater-evaporite",
     enabled = false,
     energy_required = 3,
-    category = "pm-evaporation",
+    categories = {"pm-evaporation"},
     subgroup = "pm-potassium-am",
     order = "a",
     main_product = "pm-sylvite",
@@ -107,9 +107,9 @@ data:extend({
     },
     results =
     {
-      PM.product_range("pm-calcite", 0, 4),
-      PM.product_range("pm-anhydrite", 3, 6),
-      PM.product_range("pm-sylvite", 4, 8)
+      PM.product("pm-calcite"):amount(0, 4):done(),
+      PM.product("pm-anhydrite"):amount(3, 6):done(),
+      PM.product("pm-sylvite"):amount(4, 8):done()
     }
   } --[[@as data.RecipePrototype]],
   {
@@ -117,7 +117,7 @@ data:extend({
     name = "pm-sylvite-seperation",
     enabled = false,
     energy_required = 3,
-    category = "pm-crushing",
+    categories = {"pm-crushing"},
     subgroup = "pm-potassium-am",
     order = "b",
     main_product = "pm-potash",
@@ -128,8 +128,8 @@ data:extend({
     },
     results =
     {
-      PM.product_range("pm-potash", 2, 4),
-      PM.product_chance("stone", 5, 0.85)
+      PM.product("pm-potash"):amount(2, 4):done(),
+      PM.product("stone"):amount(5):chance(0.85):done()
     }
   } --[[@as data.RecipePrototype]],
   {
@@ -137,7 +137,7 @@ data:extend({
     name = "pm-anhydrite-seperation",
     enabled = false,
     energy_required = 3,
-    category = "pm-crushing",
+    categories = {"pm-crushing"},
     subgroup = "pm-potassium-am",
     order = "c",
     main_product = "pm-calcium-sulfate",
@@ -148,9 +148,9 @@ data:extend({
     },
     results =
     {
-      PM.product_range_chance("pm-calcium-sulfate", 1, 5, 0.75),
-      PM.product("pm-potash", 3),
-      PM.product_range_chance("pm-sodium", 0, 3, 0.15)
+      PM.product("pm-calcium-sulfate"):amount(1, 5):chance(0.75):done(),
+      PM.product("pm-potash"):amount(3):done(),
+      PM.product("pm-sodium"):amount(0, 3):chance(0.15):done()
     }
   } --[[@as data.RecipePrototype]],
   {
@@ -165,7 +165,7 @@ data:extend({
     },
     enabled = false,
     energy_required = 2.5,
-    category = "chemistry",
+    categories = {"chemistry"},
     subgroup = "pm-potassium-am",
     order = "d",
     main_product = "pm-potassium",
@@ -176,8 +176,8 @@ data:extend({
     },
     results =
     {
-      PM.product("pm-sea-salt", 6),
-      PM.product("pm-potassium", 6)
+      PM.product("pm-sea-salt"):amount(6):done(),
+      PM.product("pm-potassium"):amount(6):done()
     }
   } --[[@as data.RecipePrototype]],
   {
@@ -185,7 +185,7 @@ data:extend({
     name = "pm-potassium-hydroxide",
     enabled = false,
     energy_required = 5,
-    category = "chemistry",
+    categories = {"chemistry"},
     allow_productivity = true,
     main_product = "pm-potassium-hydroxide",
     ingredients =
@@ -195,8 +195,8 @@ data:extend({
     },
     results = 
     {
-        PM.product("pm-potassium-hydroxide", 5, "fluid"),
-        PM.product_range("pm-hydrogen-gas", 0, 7.5, "fluid")
+        PM.product("pm-potassium-hydroxide", "fluid"):amount(5):done(),
+        PM.product("pm-hydrogen-gas", "fluid"):amount(0, 7.5):done()
     }
   },
   {
@@ -204,7 +204,7 @@ data:extend({
     name = "pm-potassium-permanganate",
     enabled = false,
     energy_required = 2.5,
-    category = "pm-electrolysis",
+    categories = {"pm-electrolysis"},
     allow_productivity = true,
     main_product = "pm-potassium-permanganate",
     ingredients =
@@ -215,8 +215,8 @@ data:extend({
     },
     results =
     {
-        PM.product("pm-potassium-permanganate", 5),
-        PM.product("pm-potassium-hydroxide", 5, "fluid")
+        PM.product("pm-potassium-permanganate"):amount(5):done(),
+        PM.product("pm-potassium-hydroxide", "fluid"):amount(5):done()
     }
   }
 })

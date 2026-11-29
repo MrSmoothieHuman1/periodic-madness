@@ -9,7 +9,7 @@ data:extend({
     enabled = true,
     hidden = true,
     hidden_in_factoriopedia = true,
-    category = "pm-steamed-hams",
+    categories = {"pm-steamed-hams"},
     allow_productivity = true,
     ingredients =
     {
@@ -17,7 +17,7 @@ data:extend({
     },
     results =
     {
-      PM.product("steam", 60, "fluid")
+      PM.product("steam", "fluid"):amount(60):temperature(165):done()
     }
   },
 })

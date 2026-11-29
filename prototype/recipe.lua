@@ -4,7 +4,7 @@ data:extend({
     type = "recipe",
     name = "pm-hydrogen-fuel",
     energy_required = 1,
-    category = "crafting-with-fluid",
+    categories = {"crafting-with-fluid"},
     enabled = false,
     ingredients =
     {
@@ -13,20 +13,24 @@ data:extend({
     },
     results = 
     {
-      PM.product("pm-hydrogen-fuel", 1)
+      PM.product("pm-hydrogen-fuel"):amount(1):done()
     },
   },
   {
     type = "recipe",
     name = "pm-carbon",
-    category = "pm-crushing",
+    categories = {"pm-crushing"},
     enabled = false,
     allow_productivity = true,
+    crafting_machine_tint = 
+    {
+        primary = {0.3, 0.3, 0.3}
+    },
     ingredients = {PM.ingredient("coal", 2)},
     energy_required = 2,
     results = 
     {
-      PM.product("pm-carbon", 10)
+      PM.product("pm-carbon"):amount(10):done()
     }
   },
   {
@@ -35,16 +39,20 @@ data:extend({
     energy_required = 4,
     allow_productivity = true,
     enabled = false,
+    crafting_machine_tint = 
+    {
+        primary = {0.569, 0.565, 0.325}
+    },
     ingredients =
     { 
       PM.ingredient("stone", 4)
     },
-    category = "pm-crushing",
+    categories = {"pm-crushing"},
     subgroup = "pm-glassing",
     order = "a",
     results =
     {
-      PM.product("pm-gravel", 6),
+      PM.product("pm-gravel"):amount(6):done(),
     }
   },
   {
@@ -55,18 +63,22 @@ data:extend({
     energy_required = 4,
     allow_productivity = true,
     enabled = false,
+    crafting_machine_tint = 
+    {
+        primary = {0.831, 0.824, 0.337}
+    },
     ingredients = 
     { 
       PM.ingredient("stone", 4)
     },
-    category = "pm-crushing",
+    categories = {"pm-crushing"},
     subgroup = "pm-glassing",
     order = "a",
     main_product = "pm-sand",
     results =
     {
-      PM.product("pm-sand", 8),
-      PM.product("pm-gravel", 2)
+      PM.product("pm-sand"):amount(8):done(),
+      PM.product("pm-gravel"):amount(2):done()
     }
   },
   {
@@ -76,14 +88,18 @@ data:extend({
     icon = "__periodic-madness__/graphics/icons/recipes/gravel-to-sand.png",
     energy_required = 2,
     enabled = false,
-    category = "pm-crushing",
+    categories = {"pm-crushing"},
+    crafting_machine_tint = 
+    {
+        primary = {0.71, 0.702, 0.337}
+    },
     ingredients = 
     {
       PM.ingredient("pm-gravel", 2)
     },
     results = 
     {
-      PM.product("pm-sand", 4)
+      PM.product("pm-sand"):amount(4):done()
     }
   },
 
@@ -98,8 +114,7 @@ data:extend({
         quaternary = tints.empty
     },
     energy_required = 2,
-    category = "crafting", 
-    additional_categories = {"pm-circuit-boards"},
+    categories = {"crafting", "pm-circuit-boards"},
     allow_productivity = true,
     enabled = false,
     ingredients =
@@ -108,14 +123,13 @@ data:extend({
     },
     results =
     {
-      PM.product("pm-electronic-breadboard", 2)
+      PM.product("pm-electronic-breadboard"):amount(2):done()
     }
   },
   {
     type = "recipe",
     name = "pm-electronic-integrated-circuits",
     energy_required = 0.25,
-    show_amount_in_title = true,
     allow_productivity = true,
     enabled = false,
     ingredients =
@@ -125,7 +139,7 @@ data:extend({
     },
     results = 
     {
-      PM.product("pm-electronic-integrated-circuits", 3)
+      PM.product("pm-electronic-integrated-circuits"):amount(3):done()
     }
   },
 
@@ -133,7 +147,7 @@ data:extend({
 
   {
     type = "recipe",
-    name = "pm-fluid-circuit-breadboard",
+    name = "pm-fluid-breadboard",
     crafting_machine_tint = 
     {
         primary = tints.fluid_resistant_breadboard,
@@ -142,8 +156,7 @@ data:extend({
         quaternary = tints.empty
     },
     energy_required = 3,
-    category = "crafting", 
-    additional_categories = {"pm-circuit-boards"},
+    categories = {"crafting", "pm-circuit-boards"},
     enabled = false,
     allow_productivity = true,
     ingredients =
@@ -153,7 +166,7 @@ data:extend({
     },
     results =
     {
-      PM.product("pm-fluid-breadboard", 1)
+      PM.product("pm-fluid-breadboard"):amount(1):done()
     }
   },
   {
@@ -170,14 +183,13 @@ data:extend({
     },
     results = 
     {
-      PM.product("pm-transistors", 2)
+      PM.product("pm-transistors"):amount(2):done()
     }
   },
   {
     type = "recipe",
     name = "pm-fluid-integrated-circuits",
     energy_required = 0.5,
-    show_amount_in_title = true,
     enabled = false,
     allow_productivity = true,
     ingredients =
@@ -187,7 +199,7 @@ data:extend({
     },
     results =
     {
-      PM.product("pm-fluid-integrated-circuits", 3)
+      PM.product("pm-fluid-integrated-circuits"):amount(3):done()
     }
   },
   {
@@ -200,7 +212,7 @@ data:extend({
     },
     energy_required = 1.5,
     enabled = false,
-    category = "pm-circuitry",
+    categories = {"pm-circuitry"},
     allow_productivity = true,
     ingredients =
     {
@@ -211,7 +223,7 @@ data:extend({
     },
     results =
     {
-      PM.product("pm-fluid-circuit", 1)
+      PM.product("pm-fluid-circuit"):amount(1):done()
     }
   },
   {
@@ -225,8 +237,7 @@ data:extend({
         quaternary = tints.empty
     },
     energy_required = 6,
-    category = "crafting", 
-    additional_categories = {"pm-circuit-boards"},
+    categories = {"crafting", "pm-circuit-boards"},
     enabled = false,
     allow_productivity = true,
     ingredients =
@@ -236,14 +247,13 @@ data:extend({
       PM.ingredient("pm-fluid-breadboard", 1),
     },
     results = {
-      PM.product("pm-advanced-circuit-breadboard", 1)
+      PM.product("pm-advanced-circuit-breadboard"):amount(1):done()
     },
   },
   {
     type = "recipe",
     name = "pm-advanced-integrated-circuits",
     energy_required = 0.5,
-    show_amount_in_title = true,
     enabled = false,
     allow_productivity = true,
     ingredients =
@@ -252,7 +262,7 @@ data:extend({
       PM.ingredient("pm-gold-wire", 2),
     },
     results = {
-      PM.product("pm-advanced-integrated-circuits", 3)
+      PM.product("pm-advanced-integrated-circuits"):amount(3):done()
     }
   },
 
@@ -267,8 +277,7 @@ data:extend({
         quaternary = tints.ferric_chloride
     },
     energy_required = 9,
-    category = "crafting-with-fluid", 
-    additional_categories = {"pm-circuit-boards"},
+    categories = {"crafting-with-fluid", "pm-circuit-boards"},
     enabled = false,
     allow_productivity = true,
     ingredients =
@@ -279,7 +288,7 @@ data:extend({
       PM.ingredient("pm-cobalt-blue", 6)
     },
     results = {
-      PM.product("pm-processing-breadboard", 1)
+      PM.product("pm-processing-breadboard"):amount(1):done()
     },
   },
   {
@@ -296,7 +305,7 @@ data:extend({
     },
     results =
     {
-      PM.product("pm-processing-integrated-circuits", 3)
+      PM.product("pm-processing-integrated-circuits"):amount(3):done()
     }
   },
   {
@@ -304,18 +313,18 @@ data:extend({
     name = "pm-semiconductor",
     enabled = false,
     energy_required = 3,
-    category = "crafting-with-fluid",
+    categories = {"crafting-with-fluid"},
     allow_productivity = true,
     ingredients =
     {
       PM.ingredient("pm-advanced-integrated-circuits", 3),
       PM.ingredient("pm-gold-plate", 6),
       PM.ingredient("pm-thallium-plate", 3),
-      PM.ingredient("pm-phosphoric-acid", 8, "fluid")
+      PM.ingredient("pm-nitric-acid", 6, "fluid")
     },
     results =
     {
-      PM.product("pm-semiconductor", 2)
+      PM.product("pm-semiconductor"):amount(2):done()
     }
   },
   {
@@ -331,7 +340,7 @@ data:extend({
     },
     results =
     {
-      PM.product("pm-indium-wire", 2)
+      PM.product("pm-indium-wire"):amount(2):done()
     }
   },
   {
@@ -343,7 +352,7 @@ data:extend({
     allow_productivity = true,
     ingredients = { PM.ingredient("pm-glass-pane", 4) },
     results = {
-      PM.product("pm-science-bottle", 1)
+      PM.product("pm-science-bottle"):amount(1):done()
     }
   },
   {
@@ -352,7 +361,6 @@ data:extend({
     energy_required = 1.5,
     subgroup = "pm-air-filters-rnm",
     order = "a",
-    show_amount_in_title = true,
     allow_productivity = true,
     ingredients =
     {
@@ -361,7 +369,7 @@ data:extend({
     },
     results = 
     {
-      PM.product("pm-air-filter", 2)
+      PM.product("pm-air-filter"):amount(2):done()
     }
   },
   {
@@ -370,7 +378,6 @@ data:extend({
     energy_required = 1,
     subgroup = "pm-air-filters-rnm",
     order = "ab",
-    show_amount_in_title = true,
     allow_productivity = true,
     enabled = false,
     ingredients =
@@ -381,7 +388,7 @@ data:extend({
     },
     results = 
     {
-      PM.product("pm-air-filter", 4)
+      PM.product("pm-air-filter"):amount(4):done()
     }
   },
   {
@@ -397,7 +404,7 @@ data:extend({
     },
     results =
     {
-      PM.product("pm-solder", 1)
+      PM.product("pm-solder"):amount(1):done()
     }
   },
   {
@@ -413,13 +420,13 @@ data:extend({
     },
     results =
     {
-      PM.product("pm-solder-case", 2)
+      PM.product("pm-solder-case"):amount(2):done()
     }
   },
   {
     type = "recipe",
     name = "pm-acidic-water",
-    category = "pm-acids",
+    categories = {"pm-acids"},
     enabled = false,
     crafting_machine_tint =
     {
@@ -436,7 +443,7 @@ data:extend({
     },
     results =
     {
-      PM.product("pm-acidic-water", 10, "fluid")
+      PM.product("pm-acidic-water", "fluid"):amount(10):done()
     }
   },
   {
@@ -452,7 +459,7 @@ data:extend({
     },
     results =
     {
-      PM.product("pm-wood-strips", 5)
+      PM.product("pm-wood-strips"):amount(5):done()
     }
   },
   {
@@ -460,7 +467,7 @@ data:extend({
     name = "pm-coke",
     enabled = false,
     energy_required = 2.4,
-    category = "pm-coking",
+    categories = {"pm-coking"},
     subgroup = "pm-coke",
     order = "a",
     allow_productivity = true,
@@ -470,7 +477,7 @@ data:extend({
     },
     results =
     {
-      PM.product("pm-coke", 4)
+      PM.product("pm-coke"):amount(4):done()
     }
   },
   {
@@ -478,7 +485,7 @@ data:extend({
     name = "pm-resin",
     energy_required = 2,
     subgroup = "pm-resin",
-    category = "crafting-with-fluid",
+    categories = {"crafting-with-fluid"},
     order = "b",
     enabled = false,
     ingredients =
@@ -488,7 +495,7 @@ data:extend({
     },
     results =
     {
-      PM.product("pm-resin", 25, "fluid")
+      PM.product("pm-resin", "fluid"):amount(25):done()
     }
   },
   {
@@ -496,7 +503,7 @@ data:extend({
     name = "pm-rubber-resin",
     energy_required = 1,
     subgroup = "pm-resin",
-    category = "pm-acids",
+    categories = {"pm-acids"},
     enabled = false,
     ingredients =
     {
@@ -505,7 +512,7 @@ data:extend({
     },
     results =
     {
-      PM.product("pm-rubber-resin", 50, "fluid")
+      PM.product("pm-rubber-resin", "fluid"):amount(50):done()
     }
 
   },
@@ -514,7 +521,7 @@ data:extend({
     name = "pm-pheonlic-resin",
     energy_required = 1,
     subgroup = "pm-resin",
-    category = "pm-acids",
+    categories = {"pm-acids"},
     enabled = false,
     ingredients =
     {
@@ -523,7 +530,7 @@ data:extend({
     },
     results =
     {
-      PM.product("pm-pheonlic-resin", 50, "fluid")
+      PM.product("pm-pheonlic-resin", "fluid"):amount(50):done()
     }
 
   },
@@ -532,7 +539,7 @@ data:extend({
     name = "pm-rubber",
     energy_required = 2,
     subgroup = "pm-resin",
-    category = "pm-molding",
+    categories = {"pm-molding"},
     order = "e",
     enabled = false,
     always_show_products = true,
@@ -542,7 +549,7 @@ data:extend({
     },
     results =
     {
-      PM.product("pm-rubber", 10)
+      PM.product("pm-rubber"):amount(10):done()
     }
   },
   {
@@ -551,7 +558,7 @@ data:extend({
     energy_required = 3,
     enabled = false,
     subgroup = "pm-resin",
-    category = "pm-acids",
+    categories = {"pm-acids"},
     order = "f",
     main_product = "pm-vulcanised-rubber",
     ingredients =
@@ -561,8 +568,8 @@ data:extend({
     },
     results =
     {
-      PM.product("pm-vulcanised-rubber", 5),
-      PM.product_range("pm-acidic-water", 5, 8, "fluid")
+      PM.product("pm-vulcanised-rubber"):amount(5):done(),
+      PM.product("pm-acidic-water", "fluid"):amount(5, 8):done()
     }
   },
   {
@@ -576,7 +583,7 @@ data:extend({
       PM.ingredient("pm-nickel-plate", 2)
     },
     results = {
-      PM.product("pm-basic-motor", 1)
+      PM.product("pm-basic-motor"):amount(1):done()
     }
   },
   {
@@ -589,7 +596,7 @@ data:extend({
     allow_productivity = true,
     ingredients = { PM.ingredient("pm-brass-plate", 2) },
     results = {
-      PM.product("pm-brass-cog", 1)
+      PM.product("pm-brass-cog"):amount(1):done()
     }
   },
   {
@@ -598,13 +605,12 @@ data:extend({
     energy_required = 0.5,
     subgroup = "pm-wires",
     order = "ba",
-    show_amount_in_title = true,
     enabled = false,
     allow_productivity = true,
     ingredients = { PM.ingredient("pm-gold-plate", 1) },
     results =
     {
-      PM.product("pm-gold-wire", 2)
+      PM.product("pm-gold-wire"):amount(2):done()
     }
   },
 
@@ -615,7 +621,6 @@ data:extend({
     order = "d",
     enabled = false,
     energy_required = 1,
-    show_amount_in_title = true,
     main_product = "pm-glass-fibers",
     allow_productivity = true,
     ingredients =
@@ -624,8 +629,7 @@ data:extend({
     },
     results =
     {
-      PM.product("pm-glass-fibers", 5),
-      PM.product_chance("pm-glass-shards", 2, 0.5),
+      PM.product("pm-glass-fibers"):amount(5):done(),
     }
   },
   {
@@ -633,7 +637,7 @@ data:extend({
     name = "pm-fiberoptic-cable",
     enabled = false,
     energy_required = 4,
-    category = "crafting-with-fluid",
+    categories = {"crafting-with-fluid"},
     subgroup = "pm-wires",
     order = "ca",
     allow_productivity = true,
@@ -645,7 +649,7 @@ data:extend({
     },
     results =
     {
-      PM.product("pm-fiberoptic-cable", 2)
+      PM.product("pm-fiberoptic-cable"):amount(2):done()
     }
   },
   {
@@ -660,14 +664,13 @@ data:extend({
     },
     results =
     {
-      PM.product("pm-solder-wire", 2)
+      PM.product("pm-solder-wire"):amount(2):done()
     }
   },
   {
     type = "recipe",
     name = "pm-solar-cell",
     energy_required = 5,
-    show_amount_in_title = true,
     enabled = false,
     allow_productivity = true,
     ingredients =
@@ -679,7 +682,7 @@ data:extend({
     },
     results =
     {
-      PM.product("pm-solar-cell", 2)
+      PM.product("pm-solar-cell"):amount(2):done()
     }
   },
   {
@@ -699,10 +702,9 @@ data:extend({
       },
     },
     energy_required = 4,
-    category = "crafting-with-fluid",
+    categories = {"crafting-with-fluid"},
     subgroup = "pm-lubricant",
     order = "e",
-    show_amount_in_title = true,
     enabled = false,
     allow_productivity = true,
     ingredients =
@@ -714,14 +716,14 @@ data:extend({
     },
     results =
     {
-      PM.product("pm-solar-cell", 3)
+      PM.product("pm-solar-cell"):amount(3):done()
     }
   },
   {
     type = "recipe",
     name = "pm-gallium-nitride",
     energy_required = (5 / 0.75) / 2,
-    category = "chemistry",
+    categories = {"chemistry"},
     enabled = false,
     allow_productivity = true,
     ingredients =
@@ -731,14 +733,14 @@ data:extend({
     },
     results =
     {
-      PM.product("pm-gallium-nitride", 6)
+      PM.product("pm-gallium-nitride"):amount(6):done()
     }
   },
   {
     type = "recipe",
     name = "pm-gallium-arsenide",
     energy_required = (5 / 0.75) / 2,
-    category = "pm-coldening",
+    categories = {"pm-coldening"},
     enabled = false,
     allow_productivity = true,
     ingredients =
@@ -748,14 +750,14 @@ data:extend({
     },
     results =
     {
-      PM.product("pm-gallium-arsenide", 6)
+      PM.product("pm-gallium-arsenide"):amount(6):done()
     }
   },
   {
     type = "recipe",
     name = "pm-aluminium-gallium-indium-phosphide",
     energy_required = (5 / 0.75) / 2,
-    category = "pm-crystallisation",
+    categories = {"pm-crystallisation"},
     enabled = false,
     main_product = "pm-aluminium-gallium-indium-phosphide",
     allow_productivity = true,
@@ -768,8 +770,8 @@ data:extend({
     },
     results =
     {
-      PM.product("pm-aluminium-gallium-indium-phosphide", 6),
-      PM.catalyst_chance("pm-gallium-arsenide", 1, 0.6, 1)
+      PM.product("pm-aluminium-gallium-indium-phosphide"):amount(6):done(),
+      PM.product("pm-gallium-arsenide"):amount(1):chance(0.6):done()
     }
   },
   {
@@ -786,7 +788,7 @@ data:extend({
     },
     results =
     {
-      PM.product("pm-speed-module-light", 1)
+      PM.product("pm-speed-module-light"):amount(1):done()
     }
   },
   {
@@ -803,7 +805,7 @@ data:extend({
     },
     results =
     {
-      PM.product("pm-efficiency-module-light", 1)
+      PM.product("pm-efficiency-module-light"):amount(1):done()
     }
   },
   {
@@ -820,7 +822,7 @@ data:extend({
     },
     results =
     {
-      PM.product("pm-productivity-module-light", 1)
+      PM.product("pm-productivity-module-light"):amount(1):done()
     }
   },
   {
@@ -828,7 +830,7 @@ data:extend({
     name = "pm-module-case",
     energy_required = 5,
     enabled = false,
-    category = "crafting-with-fluid",
+    categories = {"crafting-with-fluid"},
     subgroup = "pm-intermediates",
     allow_productivity = true,
     ingredients =
@@ -840,13 +842,13 @@ data:extend({
     },
     results =
     {
-      PM.product("pm-module-case", 1)
+      PM.product("pm-module-case"):amount(1):done()
     }
   },
   {
     type = "recipe",
     name = "pm-water-vapour-condensing",
-    category = "pm-acids",
+    categories = {"pm-acids"},
     subgroup = "pm-acidic-water",
     order = "g",
     allow_decomposition = false,
@@ -858,7 +860,7 @@ data:extend({
     },
     results =
     {
-      PM.product("water", 10, "fluid")
+      PM.product("water", "fluid"):amount(10):done()
     }
   },
 
@@ -867,7 +869,7 @@ data:extend({
     name = "pm-trace-acetonitrile",
     energy_required = 8,
     enabled = false,
-    category = "chemistry",
+    categories = {"chemistry"},
     subgroup = "pm-acetonitrile-rnm",
     order = "a",
     main_product = "pm-trace-acetonitrile",
@@ -878,9 +880,9 @@ data:extend({
     },
     results =
     {
-      PM.catalyst_chance("pm-palladium-catalyst", 1, 0.9, 1),
-      PM.catalyst_chance("pm-catalyst-container", 1, 0.1, 1),
-      PM.product("pm-trace-acetonitrile", 10, "fluid"),
+      PM.product("pm-palladium-catalyst"):amount(1):chance(0.1, 1):catalyst(1):done(),
+      PM.product("pm-catalyst-container"):amount(1):chance(0, 0.1):catalyst(1):done(),
+      PM.product("pm-trace-acetonitrile", "fluid"):amount(10):done(),
     }
   },
   {
@@ -889,7 +891,7 @@ data:extend({
     icon_size = 128,
     icon = "__periodic-madness__/graphics/icons/recipes/trace-acetonitrile-looping.png",
     energy_required = 24,
-    category = "pm-washing",
+    categories = {"pm-washing"},
     subgroup = "pm-acetonitrile-rnm",
     order = "b",
     enabled = false,
@@ -899,8 +901,8 @@ data:extend({
     },
     results =
     {
-      PM.product("pm-acetonitrile", 10, "fluid"),
-      PM.product("pm-trace-acetonitrile", 20, "fluid")
+      PM.product("pm-acetonitrile", "fluid"):amount(10):done(),
+      PM.product("pm-trace-acetonitrile", "fluid"):amount(20):done()
     }
   },
   {
@@ -908,7 +910,7 @@ data:extend({
     name = "pm-acetonitrile-to-phosphoramidite",
     energy_required = 4,
     enabled = false,
-    category = "chemistry",
+    categories = {"chemistry"},
     subgroup = "pm-acetonitrile-rnm",
     order = "c",
     main_product = "pm-phosphoramidite",
@@ -921,8 +923,8 @@ data:extend({
     },
     results =
     {
-      PM.product("pm-phosphoramidite", 2.4, "fluid"),
-      PM.product_range("pm-trace-acetonitrile", 2, 8, "fluid")
+      PM.product("pm-phosphoramidite", "fluid"):amount(2.4):done(),
+      PM.product("pm-trace-acetonitrile", "fluid"):amount(2, 8):done()
     }
   },
   {
@@ -930,7 +932,7 @@ data:extend({
     name = "pm-myostatin-structuring",
     energy_required = 12,
     enabled = false,
-    category = "chemistry",
+    categories = {"chemistry"},
     subgroup = "pm-myostatin-rnm",
     order = "a",
     main_product = "pm-common-myostatin",
@@ -941,9 +943,9 @@ data:extend({
     },
     results =
     {
-      PM.product("pm-common-myostatin", 10, "fluid"),
-      PM.product_chance("pm-vanadium-oxide-catalyst", 5, 0.8),
-      PM.product_chance("pm-catalyst-container", 5, 0.2)
+      PM.product("pm-common-myostatin", "fluid"):amount(10):done(),
+      PM.product("pm-vanadium-oxide-catalyst"):amount(5):chance(0.2, 1):done(),
+      PM.product("pm-catalyst-container"):amount(5):chance(0, 0.2):done()
     }
   },
   {
@@ -951,7 +953,7 @@ data:extend({
     name = "pm-myostatin-fixing",
     energy_required = 4,
     enabled = false,
-    category = "chemistry",
+    categories = {"chemistry"},
     subgroup = "pm-myostatin-rnm",
     order = "b",
     ingredients =
@@ -960,7 +962,7 @@ data:extend({
     },
     results =
     {
-      PM.product("pm-benzene", 40, "fluid")
+      PM.product("pm-benzene", "fluid"):amount(40):done()
     }
   },
   {
@@ -970,7 +972,7 @@ data:extend({
     icon = "__periodic-madness__/graphics/icons/recipes/myostatin-oxygenation.png",
     energy_required = 6,
     enabled = false,
-    category = "chemistry",
+    categories = {"chemistry"},
     subgroup = "pm-myostatin-rnm",
     order = "c",
     ingredients =
@@ -980,8 +982,8 @@ data:extend({
     },
     results =
     {
-      PM.product_chance("pm-rare-myostatin", 10, 0.4, "fluid"),
-      PM.product_chance("pm-broken-myostatin", 4, 0.4, "fluid")
+      PM.product("pm-rare-myostatin", "fluid"):amount(10):chance(0.4):done(),
+      PM.product("pm-broken-myostatin", "fluid"):amount(4):chance(0.4):done()
     }
   },
   {
@@ -991,7 +993,7 @@ data:extend({
     icon = "__periodic-madness__/graphics/icons/recipes/myostatin-nitrogenation.png",
     energy_required = 3,
     enabled = false,
-    category = "chemistry",
+    categories = {"chemistry"},
     subgroup = "pm-myostatin-rnm",
     order = "d",
     ingredients =
@@ -1001,8 +1003,8 @@ data:extend({
     },
     results =
     {
-      PM.product_chance("pm-legendary-myostatin", 10, 0.4, "fluid"),
-      PM.product_chance("pm-broken-myostatin", 4, 0.4, "fluid")
+      PM.product("pm-legendary-myostatin", "fluid"):amount(10):chance(0.4):done(),
+      PM.product("pm-broken-myostatin", "fluid"):amount(4):chance(0.4):done()
     }
   },
   {
@@ -1010,7 +1012,7 @@ data:extend({
     name = "pm-iron-sulfur-cluster",
     enabled = false,
     energy_required = 12,
-    category = "crafting-with-fluid",
+    categories = {"crafting-with-fluid"},
     subgroup = "pm-CISD2-rnm",
     order = "a",
     main_product = "pm-iron-sulfur-cluster",
@@ -1021,15 +1023,15 @@ data:extend({
     },
     results =
     {
-      PM.product("pm-iron-sulfur-cluster", 1),
-      PM.product_range_chance("sulfur", 1, 3, 0.24)
+      PM.product("pm-iron-sulfur-cluster"):amount(1):done(),
+      PM.product("sulfur"):amount(1, 3):chance(0.24):done()
     }
   },
   {
     type = "recipe",
     name = "pm-CISD2",
     enabled = false,
-    category = "chemistry",
+    categories = {"chemistry"},
     energy_required = 4,
     subgroup = "pm-CISD2-rnm",
     order = "b",
@@ -1042,9 +1044,9 @@ data:extend({
     },
     results =
     {
-      PM.product("pm-CISD2", 4, "fluid"),
-      PM.product_range_chance("pm-zinc-plate", 2, 4, 0.45),
-      PM.product_chance("pm-ferrum", 3, 0.4)
+      PM.product("pm-CISD2", "fluid"):amount(4):done(),
+      PM.product("pm-zinc-plate"):amount(2, 4):chance(0.45):done(),
+      PM.product("pm-ferrum"):amount(3):chance(0.4):done()
     }
   },
   {
@@ -1066,7 +1068,7 @@ data:extend({
     },
     energy_required = 8,
     enabled = false,
-    category = "crafting-with-fluid",
+    categories = {"crafting-with-fluid"},
     subgroup = "pm-lubricant",
     order = "g",
     allow_productivity = true,
@@ -1080,7 +1082,7 @@ data:extend({
     },
     results =
     {
-      PM.product("electric-engine-unit", 1)
+      PM.product("electric-engine-unit"):amount(1):done()
     }
   },
   {
@@ -1090,7 +1092,7 @@ data:extend({
     icon = "__periodic-madness__/graphics/icons/recipes/green-circuit-dipping.png",
     enabled = false,
     energy_required = 2.25,
-    category = "crafting-with-fluid",
+    categories = {"crafting-with-fluid"},
     subgroup = "pm-circuits",
     order = "fa",
     ingredients =
@@ -1101,9 +1103,9 @@ data:extend({
     },
     results =
     {
-      PM.product_range_chance("pm-fluid-circuit", 1, 3, 0.4),
-      PM.product_range_chance("electronic-circuit", 1, 3, 0.7),
-      PM.product_chance("copper-cable", 2, 0.2)
+      PM.product("pm-fluid-circuit"):amount(1, 3):chance(0.4):done(),
+      PM.product("electronic-circuit"):amount(1, 3):chance(0.7):done(),
+      PM.product("copper-cable"):amount(2):chance(0.2):done()
     }
   },
   {
@@ -1111,15 +1113,13 @@ data:extend({
     name = "pm-flux-container",
     energy_required = 1.5,
     enabled = false,
-    subgroup = "pm-catalysts",
-    order = "g",
     allow_productivity = true,
     ingredients =
     {
       PM.ingredient("pm-polyethylene-plastic", 4),
     },
     results = {
-      PM.product("pm-flux-container", 1)
+      PM.product("pm-flux-container"):amount(1):done()
     }
   },
   {
@@ -1127,8 +1127,6 @@ data:extend({
     name = "pm-filled-flux-container",
     energy_required = 3,
     enabled = false,
-    subgroup = "pm-catalysts",
-    order = "ga",
     ingredients =
     {
       PM.ingredient("pm-flux-container", 1),
@@ -1138,7 +1136,7 @@ data:extend({
     },
     results = 
     {
-      PM.product("pm-filled-flux-container", 1)
+      PM.product("pm-filled-flux-container"):amount(1):done()
     }
   },
   {
@@ -1146,7 +1144,7 @@ data:extend({
     name = "pm-ethylene-glycol",
     enabled = false,
     energy_required = 4,
-    category = "chemistry",
+    categories = {"chemistry"},
     subgroup = "pm-coolant",
     order = "a",
     main_product = "pm-ethylene-glycol",
@@ -1159,9 +1157,9 @@ data:extend({
     },
     results =
     {
-      PM.catalyst_chance("pm-palladium-catalyst", 1, 0.85, 1),
-      PM.catalyst_chance("pm-catalyst-container", 1, 0.15, 1),
-      PM.product("pm-ethylene-glycol", 10, "fluid"),
+      PM.product("pm-palladium-catalyst"):amount(1):chance(0.15, 1):catalyst(1):done(),
+      PM.product("pm-catalyst-container"):amount(1):chance(0, 0.15):catalyst(1):done(),
+      PM.product("pm-ethylene-glycol", "fluid"):amount(10):done(),
     }
   },
   {
@@ -1180,7 +1178,7 @@ data:extend({
     },
     results =
     {
-      PM.product("pm-solar-panel-equipment-2", 1)
+      PM.product("pm-solar-panel-equipment-2"):amount(1):done()
     }
   },
   {
@@ -1199,7 +1197,7 @@ data:extend({
     },
     results =
     {
-      PM.product("pm-solar-panel-equipment-3", 1)
+      PM.product("pm-solar-panel-equipment-3"):amount(1):done()
     }
   },
   {
@@ -1207,7 +1205,7 @@ data:extend({
     name = "pm-sand-creosote",
     enabled = false,
     energy_required = 2,
-    category = "crafting-with-fluid",
+    categories = {"crafting-with-fluid"},
     subgroup = "pm-zirconium-tm",
     order = "e",
     allow_productivity = true,
@@ -1219,14 +1217,14 @@ data:extend({
     },
     results =
     {
-      PM.product("pm-creosote", 40, "fluid")
+      PM.product("pm-creosote", "fluid"):amount(40):done()
     }
   },
   {
     type = "recipe",
     name = "pm-bitumen-creosote",
     enabled = false,
-    category = "crafting-with-fluid",
+    categories = {"crafting-with-fluid"},
     subgroup = "pm-zirconium-tm",
     order = "f",
     energy_required = 1,
@@ -1239,7 +1237,7 @@ data:extend({
     },
     results =
     {
-      PM.product("pm-creosote", 40, "fluid")
+      PM.product("pm-creosote", "fluid"):amount(40):done()
     }
   },
   {
@@ -1247,7 +1245,7 @@ data:extend({
     name = "pm-crucible",
     enabled = false,
     energy_required = 2.25,
-    category = "crafting-with-fluid",
+    categories = {"crafting-with-fluid"},
     subgroup = "pm-intermediates",
     order = "b",
     ingredients =
@@ -1258,7 +1256,7 @@ data:extend({
     },
     results =
     {
-      PM.product("pm-crucible", 2)
+      PM.product("pm-crucible"):amount(2):done()
     }
   },
   {
@@ -1275,7 +1273,7 @@ data:extend({
     },
     results =
     {
-      PM.product("pm-copper-zinc-aluminium-catalyst", 2)
+      PM.product("pm-copper-zinc-aluminium-catalyst"):amount(2):done()
     }
   },
   {
@@ -1283,7 +1281,7 @@ data:extend({
     name = "pm-methanol",
     energy_required = 3,
     enabled = false,
-    category = "chemistry",
+    categories = {"chemistry"},
     subgroup = "pm-plastics",
     order = "g",
     main_product = "pm-methanol",
@@ -1296,10 +1294,10 @@ data:extend({
     },
     results =
     {
-      PM.product("pm-methanol", 10, "fluid"),
-      PM.product("water", 10, "fluid"),
-      PM.catalyst_chance("pm-copper-zinc-aluminium-catalyst", 1, 0.95, 1),
-      PM.catalyst_chance("pm-catalyst-container", 1, 0.05, 1)
+      PM.product("pm-methanol", "fluid"):amount(10):done(),
+      PM.product("water", "fluid"):amount(10):done(),
+      PM.product("pm-copper-zinc-aluminium-catalyst"):amount(1):chance(0.05, 1):catalyst(1):done(),
+      PM.product("pm-catalyst-container"):amount(1):chance(0, 0.05):catalyst(1):done()
     }
   },
   {
@@ -1307,7 +1305,7 @@ data:extend({
     name = "pm-methyl-methacrylate",
     energy_required = 6,
     enabled = false,
-    category = "chemistry",
+    categories = {"chemistry"},
     subgroup = "pm-plastics",
     order = "h",
     main_product = "pm-methyl-methacrylate",
@@ -1320,9 +1318,9 @@ data:extend({
     },
     results =
     {
-      PM.product("pm-methyl-methacrylate", 15, "fluid"),
-      PM.catalyst_chance("pm-palladium-catalyst", 1, 0.8, 1),
-      PM.catalyst_chance("pm-catalyst-container", 1, 0.2, 1)
+      PM.product("pm-methyl-methacrylate", "fluid"):amount(15):done(),
+      PM.product("pm-palladium-catalyst"):amount(1):chance(0.2, 1):catalyst(1):done(),
+      PM.product("pm-catalyst-container"):amount(1):chance(0, 0.2):catalyst(1):done()
     }
   },
   {
@@ -1330,9 +1328,7 @@ data:extend({
     name = "pm-polymethyl-methacrylate",
     energy_required = 3,
     enabled = false,
-    category = "chemistry",
-    subgroup = "pm-plastics",
-    order = "i",
+    categories = {"chemistry"},
     allow_productivity = true,
     ingredients =
     {
@@ -1341,7 +1337,7 @@ data:extend({
     },
     results =
     {
-      PM.product("pm-polymethyl-methacrylate", 2)
+      PM.product("pm-polymethyl-methacrylate"):amount(2):done()
     }
   },
   {
@@ -1363,7 +1359,7 @@ data:extend({
     },
     energy_required = 3,
     enabled = false,
-    category = "chemistry",
+    categories = {"chemistry"},
     subgroup = "pm-plastics",
     order = "ia",
     main_product = "pm-polymethyl-methacrylate",
@@ -1376,8 +1372,8 @@ data:extend({
     },
     results =
     {
-      PM.product("pm-polymethyl-methacrylate", 4),
-      PM.product_chance("pm-hydrogen-gas", 5, 0.5, "fluid")
+      PM.product("pm-polymethyl-methacrylate"):amount(4):done(),
+      PM.product("pm-hydrogen-gas", "fluid"):amount(5):chance(0.5):done()
     }
   },
 
@@ -1386,9 +1382,7 @@ data:extend({
     name = "pm-chloronated-solution",
     enabled = false,
     energy_reqiured = 1,
-    category = "chemistry",
-    subgroup = "pm-plastics",
-    order = "j",
+    categories = {"chemistry"},
     main_product = "pm-chloronated-solution",
     ingredients =
     {
@@ -1397,8 +1391,8 @@ data:extend({
     },
     results =
     {
-      PM.product_range("pm-hydrochloric-acid", 2, 5, "fluid"),
-      PM.product("pm-chloronated-solution", 12, "fluid")
+      PM.product("pm-hydrochloric-acid", "fluid"):amount(2, 5):done(),
+      PM.product("pm-chloronated-solution", "fluid"):amount(12):done()
     }
   },
   {
@@ -1408,9 +1402,9 @@ data:extend({
     icon = "__periodic-madness__/graphics/icons/recipes/chloronated-solution-seperation.png",
     enabled = false,
     energy_required = 2,
-    category = "pm-electrolysis",
-    subgroup = "pm-plastics",
-    order = "k",
+    categories = {"pm-electrolysis"},
+    subgroup = "pm-PTFE-plastic",
+    order = "c",
     ingredients =
     {
       PM.ingredient("pm-chloronated-solution", 12, "fluid"),
@@ -1418,10 +1412,10 @@ data:extend({
     },
     results =
     {
-      PM.product_range("pm-chloroform", 7.5, 10, "fluid"),
-      PM.product_range("pm-carbon-tetrachloride", 3, 8, "fluid"),
-      PM.catalyst_chance("pm-vanadium-oxide-catalyst", 1, 0.85, 1),
-      PM.catalyst_chance("pm-catalyst-container", 1, 0.15, 1)
+      PM.product("pm-chloroform", "fluid"):amount(7.5, 10):done(),
+      PM.product("pm-carbon-tetrachloride", "fluid"):amount(3, 8):done(),
+      PM.product("pm-vanadium-oxide-catalyst"):amount(1):chance(0.15, 1):catalyst(1):done(),
+      PM.product("pm-catalyst-container"):amount(1):chance(0, 0.15):catalyst(1):done()
     }
   },
   {
@@ -1429,9 +1423,7 @@ data:extend({
     name = "pm-tetrafluoroethylene",
     energy_required = 6,
     enabled = false,
-    category = "pm-acids",
-    subgroup = "pm-plastics",
-    order = "k",
+    categories = {"pm-acids"},
     main_product = "pm-tetrafluoroethylene",
     ingredients =
     {
@@ -1440,7 +1432,7 @@ data:extend({
     },
     results =
     {
-      PM.product("pm-tetrafluoroethylene", 5, "fluid")
+      PM.product("pm-tetrafluoroethylene", "fluid"):amount(5):done()
     }
   },
   {
@@ -1448,9 +1440,7 @@ data:extend({
     name = "pm-polytetrafluoroethylene",
     energy_required = 9,
     enabled = false,
-    category = "chemistry",
-    subgroup = "pm-plastics",
-    order = "l",
+    categories = {"chemistry"},
     ingredients =
     {
       PM.ingredient("pm-tetrafluoroethylene", 5, "fluid"),
@@ -1458,7 +1448,7 @@ data:extend({
     },
     results =
     {
-      PM.product("pm-polytetrafluoroethylene", 2)
+      PM.product("pm-polytetrafluoroethylene"):amount(2):done()
     }
   },
 
@@ -1467,7 +1457,7 @@ data:extend({
     name = "pm-plaster-of-nauvis",
     enabled = false,
     energy_required = 4,
-    category = "chemistry",
+    categories = {"chemistry"},
     subgroup = "pm-plastic-science-process",
     order = "a",
     allow_productivity = true,
@@ -1479,14 +1469,14 @@ data:extend({
     },
     results =
     {
-      PM.product("pm-plaster-of-nauvis", 20, "fluid")
+      PM.product("pm-plaster-of-nauvis", "fluid"):amount(20):done()
     }
   },
   {
     type = "recipe",
     name = "pm-plastic-science-mold",
     energy_required = 2,
-    category = "pm-molding",
+    categories = {"pm-molding"},
     subgroup = "pm-plastic-science-process",
     order = "b",
     enabled = false,
@@ -1497,7 +1487,7 @@ data:extend({
     },
     results =
     {
-      PM.product("pm-plastic-science-mold", 2)
+      PM.product("pm-plastic-science-mold"):amount(2):done()
     }
   },
   {
@@ -1505,7 +1495,7 @@ data:extend({
     name = "pm-filled-plastic-science-mold",
     energy_required = 1,
     enabled = false,
-    category = "pm-advanced-molding",
+    categories = {"pm-advanced-molding"},
     subgroup = "pm-plastic-science-process",
     order = "c",
     ingredients =
@@ -1515,7 +1505,7 @@ data:extend({
     },
     results =
     {
-      PM.product("pm-filled-plastic-science-mold", 1)
+      PM.product("pm-filled-plastic-science-mold"):amount(1):done()
     }
   },
   {
@@ -1534,8 +1524,8 @@ data:extend({
     },
     results =
     {
-      PM.product("pm-plastic-science-bottle", 1),
-      PM.catalyst_chance("pm-plastic-science-mold", 1, 0.66, 1)
+      PM.product("pm-plastic-science-bottle"):amount(1):done(),
+      PM.product("pm-plastic-science-mold"):amount(1):chance(0.66):catalyst(1):done()
     }
   },
   {
@@ -1554,7 +1544,7 @@ data:extend({
     },
     enabled = false,
     energy_required = 3,
-    category = "pm-acids",
+    categories = {"pm-acids"},
     subgroup = "pm-processing-units",
     ingredients =
     {
@@ -1563,7 +1553,7 @@ data:extend({
     },
     results =
     {
-      PM.product("pm-ferric-chloride", 20, "fluid")
+      PM.product("pm-ferric-chloride", "fluid"):amount(20):done()
     }
   },
   {
@@ -1582,7 +1572,7 @@ data:extend({
     },
     enabled = false,
     energy_required = 3,
-    category = "pm-acids",
+    categories = {"pm-acids"},
     subgroup = "pm-processing-units",
     ingredients =
     {
@@ -1591,7 +1581,7 @@ data:extend({
     },
     results =
     {
-      PM.product("pm-ferric-chloride", 10, "fluid")
+      PM.product("pm-ferric-chloride", "fluid"):amount(10):done()
     }
   },
   {
@@ -1612,7 +1602,7 @@ data:extend({
     },
     results =
     {
-      PM.product("pm-transistors", 25)
+      PM.product("pm-transistors"):amount(25):done()
     }
   },
   {
@@ -1620,7 +1610,7 @@ data:extend({
     name = "pm-ammonium-chloride",
     enabled = false,
     energy_required = 3,
-    category = "chemistry",
+    categories = {"chemistry"},
     subgroup = "pm-platinum-tm",
     order = "ca",
     ingredients =
@@ -1630,7 +1620,7 @@ data:extend({
     },
     results =
     {
-      PM.product("pm-ammonium-chloride", 10)
+      PM.product("pm-ammonium-chloride"):amount(10):done()
     }
   },
   {
@@ -1638,7 +1628,6 @@ data:extend({
     name = "pm-better-air-filter",
     subgroup = "pm-air-filters-rnm",
     order = "b",
-    show_amount_in_title = true,
     enabled = false,
     allow_productivity = true,
     ingredients =
@@ -1650,13 +1639,13 @@ data:extend({
     },
     results =
     {
-      PM.product("pm-air-filter", 8)
+      PM.product("pm-air-filter"):amount(8):done()
     }
   },
   {
     type = "recipe",
     name = "pm-seed-crystal",
-    category = "crafting-with-fluid",
+    categories = {"crafting-with-fluid"},
     enabled = false,
     energy_required = 20,
     allow_productivity = true,
@@ -1668,7 +1657,7 @@ data:extend({
     },
     results =
     {
-      PM.product("pm-seed-crystal", 2)
+      PM.product("pm-seed-crystal"):amount(2):done()
     }
   },
   {
@@ -1685,7 +1674,7 @@ data:extend({
     },
     results =
     {
-      PM.product("pm-empty-reactor-cell", 10)
+      PM.product("pm-empty-reactor-cell"):amount(10):done()
     }
   },
   {
@@ -1705,7 +1694,7 @@ data:extend({
     },
     results =
     {
-      PM.product("pm-speed-module-4", 1)
+      PM.product("pm-speed-module-4"):amount(1):done()
     }
   },
   {
@@ -1725,7 +1714,7 @@ data:extend({
     },
     results =
     {
-      PM.product("pm-efficiency-module-4", 1)
+      PM.product("pm-efficiency-module-4"):amount(1):done()
     }
   },
   {
@@ -1745,7 +1734,7 @@ data:extend({
     },
     results =
     {
-      PM.product("pm-productivity-module-4", 1)
+      PM.product("pm-productivity-module-4"):amount(1):done()
     }
   },
   {
@@ -1764,7 +1753,7 @@ data:extend({
     },
     results =
     {
-      PM.product("pm-high-density-magazine", 1)
+      PM.product("pm-high-density-magazine"):amount(1):done()
     }
   },
   {
@@ -1783,14 +1772,14 @@ data:extend({
     },
     results =
     {
-      PM.product("pm-vacuum-tube", 1)
+      PM.product("pm-vacuum-tube"):amount(1):done()
     }
   },
   {
     type = "recipe",
     name = "pm-vacuum-tube-getter",
     enabled = false,
-    category = "crafting-with-fluid",
+    categories = {"crafting-with-fluid"},
     subgroup = "pm-intermediates",
     energy_required = 7,
     allow_productivity = true,
@@ -1804,8 +1793,8 @@ data:extend({
     },
     results =
     {
-      PM.product("pm-vacuum-tube-getter", 1),
-      PM.catalyst_chance("pm-empty-glass-ampule", 1, 0.8, 1)
+      PM.product("pm-vacuum-tube-getter"):amount(1):done(),
+      PM.product("pm-empty-glass-ampule"):amount(1):chance(0.8):catalyst(1):done()
     }
   },
   {
@@ -1823,7 +1812,7 @@ data:extend({
     },
     results =
     {
-      PM.product("pm-CRT", 1)
+      PM.product("pm-CRT"):amount(1):done()
     }
   },
   {
@@ -1842,7 +1831,7 @@ data:extend({
     },
     results =
     {
-      PM.product("pm-CRT-framing", 1)
+      PM.product("pm-CRT-framing"):amount(1):done()
     }
   },
   {
@@ -1859,14 +1848,14 @@ data:extend({
     },
     results =
     {
-      PM.product("pm-CRT-screen", 1)
+      PM.product("pm-CRT-screen"):amount(1):done()
     }
   },
   {
     type = "recipe",
     name = "pm-genevas-neglection-magazine",
     enabled = false,
-    category = "crafting-with-fluid",
+    categories = {"crafting-with-fluid"},
     subgroup = "ammo",
     order = "a[basic-clips]-ca",
     energy_required = 2,
@@ -1880,7 +1869,7 @@ data:extend({
     },
     results =
     {
-      PM.product("pm-genevas-neglection-magazine", 2)
+      PM.product("pm-genevas-neglection-magazine"):amount(2):done()
     }
   },
   {
@@ -1888,7 +1877,7 @@ data:extend({
     name = "pm-phosgene",
     enabled = false,
     energy_required = 1,
-    category = "pm-moltening",
+    categories = {"pm-moltening"},
     subgroup = "pm-chlorine-rnm",
     order = "x",
     allow_productivity = true,
@@ -1900,7 +1889,7 @@ data:extend({
     },
     results =
     {
-      PM.product("pm-phosgene", 20, "fluid")
+      PM.product("pm-phosgene", "fluid"):amount(20):done()
     }
   },
   {
@@ -1916,8 +1905,8 @@ data:extend({
     },
     results =
     {
-      PM.product("pm-lithium-logistic-robot", 1),
-      PM.product_range_chance("pm-vanadium-redox-battery", 1, 2, 0.66)
+      PM.product("pm-lithium-logistic-robot"):amount(1):done(),
+      PM.product("pm-vanadium-redox-battery"):amount(1, 2):chance(0.66):done()
     }
   },
   {
@@ -1933,14 +1922,14 @@ data:extend({
     },
     results =
     {
-      PM.product("pm-lithium-construction-robot", 1),
-      PM.product_range_chance("pm-vanadium-redox-battery", 1, 2, 0.66)
+      PM.product("pm-lithium-construction-robot"):amount(1):done(),
+      PM.product("pm-vanadium-redox-battery"):amount(1, 2):chance(0.66):done()
     }
   },
   {
     type = "recipe",
     name = "pm-advanced-air-filter",
-    category = "advanced-crafting",
+    categories = {"advanced-crafting"},
     subgroup = "pm-air-filters-rnm",
     order = "c",
     enabled = false,
@@ -1955,13 +1944,13 @@ data:extend({
     },
     results =
     {
-      PM.product("pm-advanced-air-filter", 2)
+      PM.product("pm-advanced-air-filter"):amount(2):done()
     }
   },
   {
     type = "recipe",
     name = "pm-advanced-trace-gas-air-filter",
-    category = "advanced-crafting",
+    categories = {"advanced-crafting"},
     subgroup = "pm-trace-gas-rnm",
     order = "b",
     energy_required = 4,
@@ -1976,7 +1965,7 @@ data:extend({
     },
     results =
     {
-      PM.product("pm-advanced-trace-gas-air-filter", 1)
+      PM.product("pm-advanced-trace-gas-air-filter"):amount(1):done()
     }
   },
   {
@@ -1994,7 +1983,7 @@ data:extend({
     },
     results =
     {
-      PM.product("pm-travelling-wave-amplifier-tube", 1)
+      PM.product("pm-travelling-wave-amplifier-tube"):amount(1):done()
     }
   },
   {
@@ -2023,7 +2012,7 @@ data:extend({
     },
     results =
     {
-      PM.product("pm-science-bottle", 4)
+      PM.product("pm-science-bottle"):amount(4):done()
     }
   },
   {
@@ -2031,7 +2020,7 @@ data:extend({
     name = "pm-sodium-grenade",
     enabled = false,
     energy_required = 2,
-    category = "crafting-with-fluid",
+    categories = {"crafting-with-fluid"},
     ingredients = 
     {
       PM.ingredient("pm-sodium", 6),
@@ -2040,7 +2029,7 @@ data:extend({
     },
     results = 
     {
-      PM.product("pm-sodium-grenade", 1)
+      PM.product("pm-sodium-grenade"):amount(1):done()
     }
   },
   {
@@ -2060,14 +2049,14 @@ data:extend({
     },
     results =
     {
-      PM.product("pm-high-density-shotgun-shell", 2)
+      PM.product("pm-high-density-shotgun-shell"):amount(2):done()
     }
   },
   {
     type = "recipe",
     name = "pm-genevas-neglection-shotgun-shell",
     enabled = false,
-    category = "crafting-with-fluid",
+    categories = {"crafting-with-fluid"},
     subgroup = "pm-shotgun-ammo",
     order = "d",
     energy_required = 2,
@@ -2081,7 +2070,7 @@ data:extend({
     },
     results =
     {
-      PM.product("pm-genevas-neglection-shotgun-shell", 2)
+      PM.product("pm-genevas-neglection-shotgun-shell"):amount(2):done()
     }
   },
   {
@@ -2098,7 +2087,7 @@ data:extend({
     },
     results = 
     {
-      PM.product("pm-shotgun-slug", 1)
+      PM.product("pm-shotgun-slug"):amount(1):done()
     }
   },
   {
@@ -2116,7 +2105,7 @@ data:extend({
     },
     results = 
     {
-      PM.product("pm-heavy-piercing-shotgun-slug", 2)
+      PM.product("pm-heavy-piercing-shotgun-slug"):amount(2):done()
     }
   },
   {
@@ -2136,14 +2125,14 @@ data:extend({
     },
     results =
     {
-      PM.product("pm-high-density-shotgun-slug", 1)
+      PM.product("pm-high-density-shotgun-slug"):amount(1):done()
     }
   },
   {
     type = "recipe",
     name = "pm-genevas-neglection-shotgun-slug",
     enabled = false,
-    category = "crafting-with-fluid",
+    categories = {"crafting-with-fluid"},
     subgroup = "pm-shotgun-ammo",
     order = "da",
     energy_required = 7,
@@ -2157,14 +2146,14 @@ data:extend({
     },
     results =
     {
-      PM.product("pm-genevas-neglection-shotgun-slug", 1)
+      PM.product("pm-genevas-neglection-shotgun-slug"):amount(1):done()
     }
   },
   {
     type = "recipe",
     name = "pm-empty-fuel-rod",
     enabled = false,
-    category = "crafting-with-fluid",
+    categories = {"crafting-with-fluid"},
     subgroup = "pm-fuel-rods",
     order = "a",
     energy_required = 10,
@@ -2178,7 +2167,7 @@ data:extend({
     },
     results = 
     {
-      PM.product("pm-empty-fuel-rod", 5)
+      PM.product("pm-empty-fuel-rod"):amount(5):done()
     }
   },
   {
@@ -2188,7 +2177,7 @@ data:extend({
     icon = "__periodic-madness__/graphics/icons/recipes/spent-fuel-rod-reprocessing.png",
     enabled = false,
     energy_required = 10,
-    category = "pm-advanced-crafting-with-fluid",
+    categories = {"pm-advanced-crafting-with-fluid"},
     subgroup = "pm-fuel-rods",
     order = "b",
     ingredients =
@@ -2198,9 +2187,9 @@ data:extend({
     },
     results =
     {
-      PM.product_range("pm-empty-fuel-rod", 1, 2),
-      PM.product_range("pm-helium-gas", 3, 6, "fluid"),
-      PM.product_range_chance("pm-carbon-dioxide-gas", 5, 9, 0.67, "fluid")
+      PM.product("pm-empty-fuel-rod"):amount(1, 2):done(),
+      PM.product("pm-helium-gas", "fluid"):amount(3, 6):done(),
+      PM.product("pm-carbon-dioxide-gas", "fluid"):amount(5, 9):chance(0.67):done()
     }
   },
   {
@@ -2220,7 +2209,7 @@ data:extend({
     },
     results = 
     {
-      PM.product("pm-lithium-sulfur-battery-equipment", 1)
+      PM.product("pm-lithium-sulfur-battery-equipment"):amount(1):done()
     }
   },
   {
@@ -2239,109 +2228,133 @@ data:extend({
     },
     results = 
     {
-      PM.product("pm-lithium-sulfur-battery-mk2-equipment", 1)
+      PM.product("pm-lithium-sulfur-battery-mk2-equipment"):amount(1):done()
     }
   },
   {
     type = "recipe",
     name = "pm-ruby-dust",
     energy_required = 5,
-    category = "pm-crushing",
+    categories = {"pm-crushing"},
     subgroup = "pm-ruby-ptm",
     order = "a",
     enabled = false,
+    crafting_machine_tint = 
+    {
+        primary = {1, 0.082, 0.267, 0.8}
+    },
     ingredients = 
     {
       PM.ingredient("pm-ruby", 5),
     },
     results = 
     {
-      PM.product("pm-ruby-dust", 10)
+      PM.product("pm-ruby-dust"):amount(10):done()
     }
   },
   {
     type = "recipe",
     name = "pm-citrine-dust",
     energy_required = 5,
-    category = "pm-crushing",
+    categories = {"pm-crushing"},
     subgroup = "pm-citrine-ptm",
     order = "a",
     enabled = false,
+    crafting_machine_tint = 
+    {
+        primary = {1, 0.667, 0.082, 0.8}
+    },
     ingredients = 
     {
       PM.ingredient("pm-citrine", 5),
     },
     results = 
     {
-      PM.product("pm-citrine-dust", 10)
+      PM.product("pm-citrine-dust"):amount(10):done()
     }
   },
   {
     type = "recipe",
     name = "pm-emerald-dust",
     energy_required = 5,
-    category = "pm-crushing",
+    categories = {"pm-crushing"},
     subgroup = "pm-emerald-ptm",
     order = "a",
     enabled = false,
+    crafting_machine_tint = 
+    {
+        primary = {0.086, 0.8, 0.133, 0.8}
+    },
     ingredients = 
     {
       PM.ingredient("pm-emerald", 5),
     },
     results = 
     {
-      PM.product("pm-emerald-dust", 10)
+      PM.product("pm-emerald-dust"):amount(10):done()
     }
   },
   {
     type = "recipe",
     name = "pm-sapphire-dust",
     energy_required = 5,
-    category = "pm-crushing",
+    categories = {"pm-crushing"},
     subgroup = "pm-sapphire-ptm",
     order = "a",
     enabled = false,
+    crafting_machine_tint = 
+    {
+        primary = {0.114, 0.902, 0.922, 0.8}
+    },
     ingredients = 
     {
       PM.ingredient("pm-sapphire", 5),
     },
     results = 
     {
-      PM.product("pm-sapphire-dust", 10)
+      PM.product("pm-sapphire-dust"):amount(10):done()
     }
   },
   {
     type = "recipe",
     name = "pm-lapis-lazuli-dust",
     energy_required = 5,
-    category = "pm-crushing",
+    categories = {"pm-crushing"},
     subgroup = "pm-lapis-lazuli-ptm",
     order = "a",
     enabled = false,
+    crafting_machine_tint = 
+    {
+        primary = {0.114, 0.392, 0.922, 0.8}
+    },
     ingredients = 
     {
       PM.ingredient("pm-lapis-lazuli", 5),
     },
     results = 
     {
-      PM.product("pm-lapis-lazuli-dust", 10)
+      PM.product("pm-lapis-lazuli-dust"):amount(10):done()
     }
   },
   {
     type = "recipe",
     name = "pm-garnet-dust",
     energy_required = 5,
-    category = "pm-crushing",
+    categories = {"pm-crushing"},
     subgroup = "pm-garnet-ptm",
     order = "a",
     enabled = false,
+    crafting_machine_tint = 
+    {
+        primary = {0.863, 0.114, 0.922, 0.8}
+    },
     ingredients = 
     {
       PM.ingredient("pm-garnet", 5),
     },
     results = 
     {
-      PM.product("pm-garnet-dust", 10)
+      PM.product("pm-garnet-dust"):amount(10):done()
     }
   },
 
@@ -2351,7 +2364,7 @@ data:extend({
     icon_size = 64,
     icon = "__periodic-madness__/graphics/icons/recipes/ruby-leeching.png",
     energy_required = 5,
-    category = "chemistry",
+    categories = {"chemistry"},
     subgroup = "pm-ruby-ptm",
     order = "b",
     enabled = false,
@@ -2362,8 +2375,8 @@ data:extend({
     },
     results = 
     {
-      PM.product_range("pm-aluminium-ore", 6, 14),
-      PM.product_range("pm-oxygen-gas", 10, 22, "fluid"),
+      PM.product("pm-aluminium-ore"):amount(6, 14):done(),
+      PM.product("pm-oxygen-gas", "fluid"):amount(10, 22):done(),
     }
   },
   {
@@ -2372,7 +2385,7 @@ data:extend({
     icon_size = 64,
     icon = "__periodic-madness__/graphics/icons/recipes/citrine-leeching.png",
     energy_required = 5,
-    category = "chemistry",
+    categories = {"chemistry"},
     subgroup = "pm-citrine-ptm",
     order = "b",
     enabled = false,
@@ -2383,9 +2396,9 @@ data:extend({
     },
     results = 
     {
-      PM.product_range_chance("pm-industrial-grade-silicon-ore", 1, 5, 0.75),
-      PM.product_range("pm-oxygen-gas", 5, 11, "fluid"),
-      PM.product_range_chance("iron-ore", 0, 3, 0.65)
+      PM.product("pm-industrial-grade-silicon-ore"):amount(1, 5):chance(0.75):done(),
+      PM.product("pm-oxygen-gas", "fluid"):amount(5, 11):done(),
+      PM.product("iron-ore"):amount(0, 3):chance(0.65):done()
     }
   },
   {
@@ -2394,7 +2407,7 @@ data:extend({
     icon_size = 64,
     icon = "__periodic-madness__/graphics/icons/recipes/emerald-leeching.png",
     energy_required = 5,
-    category = "chemistry",
+    categories = {"chemistry"},
     subgroup = "pm-emerald-ptm",
     order = "b",
     enabled = false,
@@ -2405,9 +2418,9 @@ data:extend({
     },
     results = 
     {
-      PM.product_range_chance("pm-chromium-ore", 2, 8, 0.7),
-      PM.product_range("pm-beryl", 0, 6),
-      PM.product_range("pm-oxygen-gas", 10, 22, "fluid"),
+      PM.product("pm-chromium-ore"):amount(2, 8):chance(0.7):done(),
+      PM.product("pm-beryl"):amount(0, 6):done(),
+      PM.product("pm-oxygen-gas", "fluid"):amount(10, 22):done(),
     }
   },
   {
@@ -2416,7 +2429,7 @@ data:extend({
     icon_size = 64,
     icon = "__periodic-madness__/graphics/icons/recipes/sapphire-leeching.png",
     energy_required = 5,
-    category = "chemistry",
+    categories = {"chemistry"},
     subgroup = "pm-sapphire-ptm",
     order = "b",
     enabled = false,
@@ -2427,9 +2440,9 @@ data:extend({
     },
     results = 
     {
-      PM.product_range("pm-aluminium-ore", 5, 12),
-      PM.product_range("pm-oxygen-gas", 12, 18, "fluid"),
-      PM.product_range_chance("pm-boron", 0, 2, 0.12, "fluid")
+      PM.product("pm-aluminium-ore"):amount(5, 12):done(),
+      PM.product("pm-oxygen-gas", "fluid"):amount(12, 18):done(),
+      PM.product("pm-boron", "fluid"):amount(0, 2):chance(0.12):done()
     }
   },
   {
@@ -2438,7 +2451,7 @@ data:extend({
     icon_size = 64,
     icon = "__periodic-madness__/graphics/icons/recipes/lapis-lazuli-leeching.png",
     energy_required = 5,
-    category = "chemistry",
+    categories = {"chemistry"},
     subgroup = "pm-lapis-lazuli-ptm",
     order = "b",
     enabled = false,
@@ -2449,9 +2462,9 @@ data:extend({
     },
     results = 
     {
-      PM.product_range("pm-sodium", 4, 8),
-      PM.product_range("sulfur", 2, 7),
-      PM.product_range_chance("pm-calcite", 0, 3, 0.6),
+      PM.product("pm-sodium"):amount(4, 8):done(),
+      PM.product("sulfur"):amount(2, 7):done(),
+      PM.product("pm-calcite"):amount(0, 3):chance(0.6):done(),
     }
   },
   {
@@ -2460,7 +2473,7 @@ data:extend({
     icon_size = 64,
     icon = "__periodic-madness__/graphics/icons/recipes/garnet-leeching.png",
     energy_required = 5,
-    category = "chemistry",
+    categories = {"chemistry"},
     subgroup = "pm-garnet-ptm",
     order = "b",
     enabled = false,
@@ -2471,9 +2484,9 @@ data:extend({
     },
     results = 
     {
-      PM.product_range("pm-manganese-ore", 6, 14),
-      PM.product_range_chance("pm-industrial-grade-silicon-ore", 1, 5, 0.55),
-      PM.product_range("pm-calcium-ore", 4, 8),
+      PM.product("pm-manganese-ore"):amount(6, 14):done(),
+      PM.product("pm-industrial-grade-silicon-ore"):amount(1, 5):chance(0.55):done(),
+      PM.product("pm-calcium-ore"):amount(4, 8):done(),
     }
   },
   {
@@ -2483,7 +2496,7 @@ data:extend({
     {
         primary = {0.902, 0.718, 0.718}
     },
-    category = "pm-mixing",
+    categories = {"pm-mixing"},
     subgroup = "pm-ruby-ptm",
     order = "ba",
     enabled = false,
@@ -2497,8 +2510,8 @@ data:extend({
     },
     results = 
     {
-      PM.ignored_range("pm-ruby-dust", 0, 4, 4),
-      PM.product_range("water", 10, 45, "fluid")
+      PM.product("pm-ruby-dust"):amount(0, 4):ignored(4):done(),
+      PM.product("water", "fluid"):amount(10, 45):done()
     }
   },
   {
@@ -2508,7 +2521,7 @@ data:extend({
     {
         primary = {0.902, 0.812, 0.718}
     },
-    category = "pm-mixing",
+    categories = {"pm-mixing"},
     subgroup = "pm-citrine-ptm",
     order = "ba",
     enabled = false,
@@ -2522,8 +2535,8 @@ data:extend({
     },
     results = 
     {
-      PM.ignored_range("pm-citrine-dust", 0, 4, 4),
-      PM.product_range("water", 10, 45, "fluid")
+      PM.product("pm-citrine-dust"):amount(0, 4):ignored(4):done(),
+      PM.product("water", "fluid"):amount(10, 45):done()
     }
   },
   {
@@ -2533,7 +2546,7 @@ data:extend({
     {
         primary = {0.718, 0.902, 0.718}
     },
-    category = "pm-mixing",
+    categories = {"pm-mixing"},
     subgroup = "pm-emerald-ptm",
     order = "ba",
     enabled = false,
@@ -2547,8 +2560,8 @@ data:extend({
     },
     results = 
     {
-      PM.ignored_range("pm-emerald-dust", 0, 4, 4),
-      PM.product_range("water", 10, 45, "fluid")
+      PM.product("pm-emerald-dust"):amount(0, 4):ignored(4):done(),
+      PM.product("water", "fluid"):amount(10, 45):done()
     }
   },
   {
@@ -2558,7 +2571,7 @@ data:extend({
     {
         primary = {0.718, 0.808, 0.902}
     },
-    category = "pm-mixing",
+    categories = {"pm-mixing"},
     subgroup = "pm-lapis-lazuli-ptm",
     order = "ba",
     enabled = false,
@@ -2572,8 +2585,8 @@ data:extend({
     },
     results = 
     {
-      PM.ignored_range("pm-lapis-lazuli-dust", 0, 4, 4),
-      PM.product_range("water", 10, 45, "fluid")
+      PM.product("pm-lapis-lazuli-dust"):amount(0, 4):ignored(4):done(),
+      PM.product("water", "fluid"):amount(10, 45):done()
     }
   },
   {
@@ -2583,7 +2596,7 @@ data:extend({
     {
         primary = {0.718, 0.902, 0.878}
     },
-    category = "pm-mixing",
+    categories = {"pm-mixing"},
     subgroup = "pm-sapphire-ptm",
     order = "ba",
     enabled = false,
@@ -2597,8 +2610,8 @@ data:extend({
     },
     results = 
     {
-      PM.ignored_range("pm-sapphire-dust", 0, 4, 4),
-      PM.product_range("water", 10, 45, "fluid")
+      PM.product("pm-sapphire-dust"):amount(0, 4):ignored(4):done(),
+      PM.product("water", "fluid"):amount(10, 45):done()
     }
   },
   {
@@ -2608,7 +2621,7 @@ data:extend({
     {
         primary = {0.89, 0.718, 0.902}
     },
-    category = "pm-mixing",
+    categories = {"pm-mixing"},
     subgroup = "pm-garnet-ptm",
     order = "ba",
     enabled = false,
@@ -2622,15 +2635,15 @@ data:extend({
     },
     results = 
     {
-      PM.ignored_range("pm-garnet-dust", 0, 4, 4),
-      PM.product_range("water", 10, 45, "fluid")
+      PM.product("pm-garnet-dust"):amount(0, 4):ignored(4):done(),
+      PM.product("water", "fluid"):amount(10, 45):done()
     }
   },
   {
     type = "recipe",
     name = "pm-garnet-saw",
     energy_required = 5,
-    category = "advanced-crafting",
+    categories = {"advanced-crafting"},
     subgroup = "pm-garnet-ptm",
     order = "d",
     enabled = false,
@@ -2643,7 +2656,7 @@ data:extend({
     },
     results = 
     {
-      PM.product("pm-saw", 1)
+      PM.product("pm-saw"):amount(1):done()
     }
   },
   {
@@ -2662,9 +2675,9 @@ data:extend({
     },
     results = 
     {
-      PM.product_range("pm-cut-ruby", 0, 4),
-      PM.catalyst_range_chance("pm-ruby", 2, 6, 0.9, 6),
-      PM.catalyst_chance("pm-saw", 1, 0.98, 1)
+      PM.product("pm-cut-ruby"):amount(0, 4):done(),
+      PM.product("pm-ruby"):amount(2, 6):chance(0.9):catalyst(6):done(),
+      PM.product("pm-saw"):amount(1):chance(0.98):catalyst(1):done()
     }
   },
   {
@@ -2683,9 +2696,9 @@ data:extend({
     },
     results = 
     {
-      PM.product_range("pm-cut-sapphire", 0, 4),
-      PM.catalyst_range_chance("pm-sapphire", 2, 6, 0.9, 6),
-      PM.catalyst_chance("pm-saw", 1, 0.98, 1)
+      PM.product("pm-cut-sapphire"):amount(0, 4):done(),
+      PM.product("pm-sapphire"):amount(2, 6):chance(0.9):catalyst(6):done(),
+      PM.product("pm-saw"):amount(1):chance(0.98):catalyst(1):done()
     }
   },
   {
@@ -2706,7 +2719,7 @@ data:extend({
     },
     results = 
     {
-      PM.product("pm-ruby-laser-head", 1)
+      PM.product("pm-ruby-laser-head"):amount(1):done()
     }
   },
   {
@@ -2727,14 +2740,14 @@ data:extend({
     },
     results = 
     {
-      PM.product("pm-sapphire-laser-head", 1)
+      PM.product("pm-sapphire-laser-head"):amount(1):done()
     }
   },
   {
     type = "recipe",
     name = "pm-lapis-lazuli-dye",
     energy_required = 12,
-    category = "pm-washing",
+    categories = {"pm-washing"},
     subgroup = "pm-lapis-lazuli-ptm",
     order = "c",
     enabled = false,
@@ -2746,8 +2759,8 @@ data:extend({
     },
     results = 
     {
-      PM.product_range("pm-cobalt-blue", 4, 10),
-      PM.product_range_chance("pm-sulfur-dioxide", 4, 8, 0.25, "fluid")
+      PM.product("pm-cobalt-blue"):amount(4, 10):done(),
+      PM.product("pm-sulfur-dioxide", "fluid"):amount(4, 8):chance(0.25):done()
     }
   },
   {
@@ -2757,7 +2770,7 @@ data:extend({
     icon = "__periodic-madness__/graphics/icons/recipes/water-desaltination.png",
     subgroup = "pm-garnet-ptm",
     order = "c",
-    category = "pm-evaporation",
+    categories = {"pm-evaporation"},
     hide_from_player_crafting = true,
     enabled = false,
     energy_required = 1.25,
@@ -2769,9 +2782,9 @@ data:extend({
     },
     results =
     {
-      PM.product_range("water", 100, 120, "fluid"),
-      PM.product_range("pm-sea-salt", 50, 95),
-      PM.catalyst_range("pm-garnet-dust", 1, 5, 5)
+      PM.product("water", "fluid"):amount(100, 120):done(),
+      PM.product("pm-sea-salt"):amount(50, 95):done(),
+      PM.product("pm-garnet-dust"):amount(1, 5):catalyst(5):done()
     }
   },
   {
@@ -2783,7 +2796,7 @@ data:extend({
     },
     enabled = false,
     energy_required = 6,
-    category = "pm-mixing",
+    categories = {"pm-mixing"},
     subgroup = "pm-ruby-ptm",
     order = "x",
     allow_productivity = true,
@@ -2795,7 +2808,7 @@ data:extend({
     },
     results = 
     {
-      PM.product("pm-crystal-slurry", 10, "fluid")
+      PM.product("pm-crystal-slurry", "fluid"):amount(10):done()
     }
   },
   {
@@ -2807,7 +2820,7 @@ data:extend({
     },
     enabled = false,
     energy_required = 6,
-    category = "pm-mixing",
+    categories = {"pm-mixing"},
     subgroup = "pm-citrine-ptm",
     order = "x",
     allow_productivity = true,
@@ -2819,7 +2832,7 @@ data:extend({
     },
     results = 
     {
-      PM.product("pm-crystal-slurry", 10, "fluid")
+      PM.product("pm-crystal-slurry", "fluid"):amount(10):done()
     }
   },
   {
@@ -2831,7 +2844,7 @@ data:extend({
     },
     enabled = false,
     energy_required = 6,
-    category = "pm-mixing",
+    categories = {"pm-mixing"},
     subgroup = "pm-emerald-ptm",
     order = "x",
     allow_productivity = true,
@@ -2843,7 +2856,7 @@ data:extend({
     },
     results = 
     {
-      PM.product("pm-crystal-slurry", 10, "fluid")
+      PM.product("pm-crystal-slurry", "fluid"):amount(10):done()
     }
   },
   {
@@ -2855,7 +2868,7 @@ data:extend({
     },
     enabled = false,
     energy_required = 6,
-    category = "pm-mixing",
+    categories = {"pm-mixing"},
     subgroup = "pm-sapphire-ptm",
     order = "x",
     allow_productivity = true,
@@ -2867,7 +2880,7 @@ data:extend({
     },
     results = 
     {
-      PM.product("pm-crystal-slurry", 10, "fluid")
+      PM.product("pm-crystal-slurry", "fluid"):amount(10):done()
     }
   },
   {
@@ -2879,7 +2892,7 @@ data:extend({
     },
     enabled = false,
     energy_required = 6,
-    category = "pm-mixing",
+    categories = {"pm-mixing"},
     subgroup = "pm-lapis-lazuli-ptm",
     order = "x",
     allow_productivity = true,
@@ -2891,7 +2904,7 @@ data:extend({
     },
     results = 
     {
-      PM.product("pm-crystal-slurry", 10, "fluid")
+      PM.product("pm-crystal-slurry", "fluid"):amount(10):done()
     }
   },
   {
@@ -2903,7 +2916,7 @@ data:extend({
     },
     enabled = false,
     energy_required = 6,
-    category = "pm-mixing",
+    categories = {"pm-mixing"},
     subgroup = "pm-garnet-ptm",
     order = "x",
     allow_productivity = true,
@@ -2915,7 +2928,7 @@ data:extend({
     },
     results = 
     {
-      PM.product("pm-crystal-slurry", 10, "fluid")
+      PM.product("pm-crystal-slurry", "fluid"):amount(10):done()
     }
   },
   {
@@ -2923,8 +2936,7 @@ data:extend({
     name = "pm-gunpowder",
     enabled = false,
     energy_required = 3,
-    category = "chemistry",
-    additional_categories = {"pm-acids"},
+    categories = {"chemistry", "pm-acids"},
     subgroup = "ammo",
     order = "A",
     allow_productivity = true,
@@ -2937,8 +2949,8 @@ data:extend({
     },
     results = 
     {
-      PM.product("pm-gunpowder", 2),
-      PM.product_range_chance("pm-acidic-water", 10, 15, 0.8, "fluid")
+      PM.product("pm-gunpowder"):amount(2):done(),
+      PM.product("pm-acidic-water", "fluid"):amount(10, 15):chance(0.8):done()
     }
   },
   {
@@ -2946,7 +2958,7 @@ data:extend({
     name = "pm-water-hydrogen-peroxide",
     enabled = false,
     energy_required = 10,
-    category = "pm-electrolysis",
+    categories = {"pm-electrolysis"},
     subgroup = "pm-rockets",
     order = "a",
     allow_productivity = true,
@@ -2958,8 +2970,8 @@ data:extend({
     },
     results = 
     {
-      PM.product_range_chance("pm-hydrogen-peroxide", 12, 25, 0.5, "fluid"),
-      PM.product_range_chance("water", 12, 25, 0.5, "fluid"),
+      PM.product("pm-hydrogen-peroxide", "fluid"):amount(12, 25):chance(0.5):done(),
+      PM.product("water", "fluid"):amount(12, 25):chance(0.5):done(),
     }
   },
   {
@@ -2978,8 +2990,8 @@ data:extend({
     },
     results = 
     {
-      PM.product("pm-silicon-wafer", 10),
-      PM.catalyst_chance("pm-saw", 1, 0.98, 1)
+      PM.product("pm-silicon-wafer"):amount(10):done(),
+      PM.product("pm-saw"):amount(1):chance(0.98):catalyst(1):done()
     }
   },
   {
@@ -2987,7 +2999,7 @@ data:extend({
     name = "pm-barely-etched-silicon-wafer",
     enabled = false,
     energy_required = 7.5,
-    category = "pm-advanced-crafting-with-fluid",
+    categories = {"pm-advanced-crafting-with-fluid"},
     subgroup = "pm-silicon-mt",
     order = "l",
     ingredients = 
@@ -2997,7 +3009,7 @@ data:extend({
     },
     results = 
     {
-      PM.product("pm-barely-etched-silicon-wafer", 1),
+      PM.product("pm-barely-etched-silicon-wafer"):amount(1):done(),
     }
   },
   {
@@ -3005,7 +3017,7 @@ data:extend({
     name = "pm-etched-silicon-wafer",
     enabled = false,
     energy_required = 7.5,
-    category = "pm-advanced-crafting-with-fluid",
+    categories = {"pm-advanced-crafting-with-fluid"},
     subgroup = "pm-silicon-mt",
     order = "la",
     ingredients = 
@@ -3015,7 +3027,7 @@ data:extend({
     },
     results = 
     {
-      PM.product("pm-etched-silicon-wafer", 1),
+      PM.product("pm-etched-silicon-wafer"):amount(1):done(),
     }
   },
   {
@@ -3043,12 +3055,10 @@ data:extend({
     },
     enabled = false,
     energy_required = 1,
-    category = "crafting", 
-    additional_categories = {"pm-circuit-boards"},
+    categories = {"crafting", "pm-circuit-boards"},
     subgroup = "pm-advanced-circuits",
     order = "a",
     allow_productivity = true,
-    show_amount_in_title = true,
     ingredients =
     {
       PM.ingredient("pm-germanium-ore", 2),
@@ -3057,7 +3067,7 @@ data:extend({
     },
     results = 
     {
-      PM.product("pm-electronic-breadboard", 6)
+      PM.product("pm-electronic-breadboard"):amount(6):done()
     }
   },
   {
@@ -3069,7 +3079,6 @@ data:extend({
     subgroup = "pm-advanced-circuits",
     order = "b",
     allow_productivity = true,
-    show_amount_in_title = true,
     ingredients =
     {
       PM.ingredient("pm-etched-silicon-wafer", 1),
@@ -3078,7 +3087,7 @@ data:extend({
     },
     results = 
     {
-      PM.product("pm-electronic-integrated-circuits", 9)
+      PM.product("pm-electronic-integrated-circuits"):amount(9):done()
     }
   },
   {
@@ -3105,13 +3114,11 @@ data:extend({
         quaternary = tints.empty --right pipe/container
     },
     energy_required = 1.5,
-    category = "crafting", 
-    additional_categories = {"pm-circuit-boards"},
+    categories = {"crafting", "pm-circuit-boards"},
     subgroup = "pm-advanced-circuits",
     order = "c",
     enabled = false,
     allow_productivity = true,
-    show_amount_in_title = true,
     ingredients =
     {
       PM.ingredient("pm-electronic-breadboard", 3),
@@ -3121,7 +3128,7 @@ data:extend({
     },
     results =
     {
-      PM.product("pm-fluid-breadboard", 6)
+      PM.product("pm-fluid-breadboard"):amount(6):done()
     }
   },
   {
@@ -3132,7 +3139,6 @@ data:extend({
     energy_required = 1,
     subgroup = "pm-advanced-circuits",
     order = "d",
-    show_amount_in_title = true,
     enabled = false, 
     allow_productivity = true,
     ingredients =
@@ -3144,7 +3150,7 @@ data:extend({
     },
     results =
     {
-      PM.product("pm-fluid-integrated-circuits", 9)
+      PM.product("pm-fluid-integrated-circuits"):amount(9):done()
     }
   },
   {
@@ -3171,13 +3177,11 @@ data:extend({
         quaternary = tints.empty --right pipe/container
     },
     energy_required = 3,
-    category = "crafting", 
-    additional_categories = {"pm-circuit-boards"},
+    categories = {"crafting", "pm-circuit-boards"},
     subgroup = "pm-advanced-circuits",
     order = "e",
     enabled = false,
     allow_productivity = true,
-    show_amount_in_title = true,
     ingredients =
     {
       PM.ingredient("pm-germanium-ore", 3),
@@ -3187,7 +3191,7 @@ data:extend({
     },
     results = 
     {
-      PM.product("pm-advanced-circuit-breadboard", 6)
+      PM.product("pm-advanced-circuit-breadboard"):amount(6):done()
     },
   },
   {
@@ -3198,7 +3202,6 @@ data:extend({
     energy_required = 1,
     subgroup = "pm-advanced-circuits",
     order = "f",
-    show_amount_in_title = true,
     enabled = false,
     allow_productivity = true,
     ingredients =
@@ -3210,7 +3213,7 @@ data:extend({
     },
     results = 
     {
-      PM.product("pm-advanced-integrated-circuits", 9)
+      PM.product("pm-advanced-integrated-circuits"):amount(9):done()
     }
   },
   {
@@ -3237,8 +3240,7 @@ data:extend({
         quaternary = tints.ferric_chloride --right pipe/container
     },
     energy_required = 4.5,
-    category = "pm-advanced-crafting-with-fluid",
-    additional_categories = {"pm-circuit-boards"},
+    categories = {"pm-advanced-crafting-with-fluid", "pm-circuit-boards"},
     subgroup = "pm-advanced-circuits",
     order = "g",
     enabled = false,
@@ -3254,7 +3256,7 @@ data:extend({
     },
     results = 
     {
-      PM.product("pm-processing-breadboard", 6)
+      PM.product("pm-processing-breadboard"):amount(6):done()
     },
   },
   {
@@ -3276,7 +3278,7 @@ data:extend({
     },
     results =
     {
-      PM.product("pm-processing-integrated-circuits", 9)
+      PM.product("pm-processing-integrated-circuits"):amount(9):done()
     }
   },
   {
@@ -3286,7 +3288,7 @@ data:extend({
     icon = "__periodic-madness__/graphics/icons/recipes/advanced-semiconfuctor.png",
     enabled = false,
     energy_required = 3,
-    category = "crafting-with-fluid",
+    categories = {"crafting-with-fluid"},
     subgroup = "pm-advanced-circuits",
     order = "i",
     allow_productivity = true,
@@ -3300,7 +3302,7 @@ data:extend({
     },
     results =
     {
-      PM.product("pm-semiconductor", 6)
+      PM.product("pm-semiconductor"):amount(6):done()
     }
   },
   {
@@ -3308,7 +3310,7 @@ data:extend({
     name = "pm-dimethyldichlorosilane",
     enabled = false,
     energy_required = 6,
-    category = "chemistry",
+    categories = {"chemistry"},
     subgroup = "pm-silicon-mt",
     order = "db",
     main_product = "pm-dimethyldichlorosilane",
@@ -3322,8 +3324,8 @@ data:extend({
     },
     results = 
     {
-      PM.product("pm-dimethyldichlorosilane", 4, "fluid"),
-      PM.product_range("pm-hydrochloric-acid", 2, 4, "fluid")
+      PM.product("pm-dimethyldichlorosilane", "fluid"):amount(4):done(),
+      PM.product("pm-hydrochloric-acid", "fluid"):amount(2, 4):done()
     }
   },
   {
@@ -3331,8 +3333,12 @@ data:extend({
     name = "pm-liquid-silicone",
     enabled = false,
     energy_required = 3,
-    category = "pm-washing",
+    categories = {"pm-washing"},
     allow_productivity = true,
+    crafting_machine_tint = 
+    {
+        primary = {r = 0.8, g = 0.7, b = 0.7}
+    },
     ingredients = 
     {
       PM.ingredient("pm-dimethyldichlorosilane", 4, "fluid"),
@@ -3340,7 +3346,7 @@ data:extend({
     },
     results = 
     {
-      PM.product("pm-liquid-silicone", 2, "fluid")
+      PM.product("pm-liquid-silicone", "fluid"):amount(2):done()
     }
   },
   {
@@ -3350,7 +3356,7 @@ data:extend({
     icon = "__periodic-madness__/graphics/icons/recipes/tri-to-dichlorosilane.png",
     energy_required = 2,
     enabled = false,
-    category = "chemistry",
+    categories = {"chemistry"},
     main_product = "pm-dichlorosilane",
     ingredients = 
     {
@@ -3359,8 +3365,8 @@ data:extend({
     },
     results =
     {
-      PM.product_range("pm-dichlorosilane", 2, 8, "fluid"),
-      PM.product_range("pm-hydrochloric-acid", 4, 10, "fluid")
+      PM.product("pm-dichlorosilane", "fluid"):amount(2, 8):done(),
+      PM.product("pm-hydrochloric-acid", "fluid"):amount(4, 10):done()
     }
   },
   {
@@ -3370,7 +3376,7 @@ data:extend({
     icon = "__periodic-madness__/graphics/icons/recipes/di-to-trichlorosilane.png",
     energy_required = 2,
     enabled = false,
-    category = "pm-moltening",
+    categories = {"pm-moltening"},
     main_product = "pm-trichlorosilane",
     ingredients = 
     {
@@ -3379,7 +3385,7 @@ data:extend({
     },
     results =
     {
-      PM.product_range("pm-trichlorosilane", 2, 8, "fluid"),
+      PM.product("pm-trichlorosilane", "fluid"):amount(2, 8):done(),
     }
   },
   {
@@ -3391,7 +3397,7 @@ data:extend({
     },
     enabled = false,
     energy_required = 10,
-    category = "pm-mixing",
+    categories = {"pm-mixing"},
     subgroup = "terrain",
     order = "A",
     allow_productivity = true,
@@ -3404,7 +3410,7 @@ data:extend({
     },
     results = 
     {
-      PM.product("pm-concrete-slurry", 50, "fluid")
+      PM.product("pm-concrete-slurry", "fluid"):amount(50):done()
     }
   },
   {
@@ -3412,7 +3418,7 @@ data:extend({
     name = "pm-polydimethylsiloxane",
     energy_required = 8,
     enabled = false,
-    category = "chemistry",
+    categories = {"chemistry"},
     subgroup = "pm-coolant",
     order = "d",
     allow_productivity = true,
@@ -3425,10 +3431,10 @@ data:extend({
     },
     results = 
     {
-      PM.product("pm-polydimethylsiloxane", 8, "fluid"),
-      PM.catalyst_chance("pm-cobalt-catalyst", 3, 0.8, 3),
-      PM.catalyst_chance("pm-catalyst-container", 3, 0.2, 3),
-      PM.product_range("pm-hydrochloric-acid", 8, 12, "fluid")
+      PM.product("pm-polydimethylsiloxane", "fluid"):amount(8):done(),
+      PM.product("pm-cobalt-catalyst"):amount(3):chance(0.2, 1):catalyst(3):done(),
+      PM.product("pm-catalyst-container"):amount(3):chance(0, 0.2):catalyst(3):done(),
+      PM.product("pm-hydrochloric-acid", "fluid"):amount(8, 12):done()
     }
   },
   {
@@ -3442,11 +3448,13 @@ data:extend({
       },
       {
         icon = "__periodic-madness__/graphics/icons/plates/aluminium-plate.png",
-        scale = 0.42,
+        scale = 0.38,
       },
     },
     energy_required = 15,
     enabled = false,
+    subgroup = "pm-density-structures", 
+    order = "c",
     allow_productivity = true,
     ingredients = 
     {
@@ -3457,7 +3465,7 @@ data:extend({
     },
     results = 
     {
-      PM.product("low-density-structure", 1)
+      PM.product("low-density-structure"):amount(1):done()
     }
   },
   {
@@ -3471,11 +3479,13 @@ data:extend({
       },
       {
         icon = "__periodic-madness__/graphics/icons/plates/tin-plate.png",
-        scale = 0.42,
+        scale = 0.38,
       },
     },
     energy_required = 15,
     enabled = false,
+    subgroup = "pm-density-structures", 
+    order = "d",
     allow_productivity = true,
     ingredients = 
     {
@@ -3486,7 +3496,7 @@ data:extend({
     },
     results = 
     {
-      PM.product("low-density-structure", 1)
+      PM.product("low-density-structure"):amount(1):done()
     }
   },
   {
@@ -3503,7 +3513,7 @@ data:extend({
     },
     results = 
     {
-      PM.product("pm-copper-heating-coil", 1)
+      PM.product("pm-copper-heating-coil"):amount(1):done()
     }
   },
   {
@@ -3520,7 +3530,7 @@ data:extend({
     },
     results = 
     {
-      PM.product("pm-aluminium-heating-coil", 1)
+      PM.product("pm-aluminium-heating-coil"):amount(1):done()
     }
   },
   {
@@ -3537,7 +3547,7 @@ data:extend({
     },
     results = 
     {
-      PM.product("pm-tungsten-heating-coil", 1)
+      PM.product("pm-tungsten-heating-coil"):amount(1):done()
     }
   },
   {
@@ -3554,7 +3564,7 @@ data:extend({
     },
     results =
     {
-      PM.product("pm-molybdenum-heating-coil", 1)
+      PM.product("pm-molybdenum-heating-coil"):amount(1):done()
     }
   },
   {
@@ -3571,7 +3581,7 @@ data:extend({
     },
     results = 
     {
-      PM.product("pm-gold-heating-coil", 1)
+      PM.product("pm-gold-heating-coil"):amount(1):done()
     }
   },
   {
@@ -3588,7 +3598,7 @@ data:extend({
     },
     results = 
     {
-      PM.product("pm-kasethal-heating-coil", 1)
+      PM.product("pm-kasethal-heating-coil"):amount(1):done()
     }
   },
   {
@@ -3605,7 +3615,7 @@ data:extend({
     },
     results = 
     {
-      PM.product("pm-inconel-625-heating-coil", 1)
+      PM.product("pm-inconel-625-heating-coil"):amount(1):done()
     }
   },
   {
@@ -3613,7 +3623,7 @@ data:extend({
     name = "pm-calcium-sulfate-concrete",
     energy_required = 2.5,
     enabled = false,
-    category = "crafting-with-fluid",
+    categories = {"crafting-with-fluid"},
     ingredients =
     {
       PM.ingredient("pm-concrete-slurry", 10, "fluid"),
@@ -3623,7 +3633,7 @@ data:extend({
     },
     results = 
     {
-      PM.product("concrete", 5)
+      PM.product("concrete"):amount(5):done()
     }
   },
   {
@@ -3631,7 +3641,7 @@ data:extend({
     name = "pm-calcium-sulfate-refined-concrete",
     energy_required = 5,
     enabled = false,
-    category = "crafting-with-fluid",
+    categories = {"crafting-with-fluid"},
     ingredients =
     {
       PM.ingredient("pm-concrete-slurry", 20, "fluid"),
@@ -3642,13 +3652,13 @@ data:extend({
     },
     results = 
     {
-      PM.product("refined-concrete", 5)
+      PM.product("refined-concrete"):amount(5):done()
     }
   },
   {
     type = "recipe",
     name = "pm-spiderling-issy",
-    category = "crafting-with-fluid",
+    categories = {"crafting-with-fluid"},
     energy_required = 45,
     enabled = false,
     ingredients =
@@ -3662,7 +3672,7 @@ data:extend({
     },
     results =
     {
-      PM.product("pm-spiderling-issy", 1)
+      PM.product("pm-spiderling-issy"):amount(1):done()
     }
   },
   {
@@ -3693,7 +3703,7 @@ data:extend({
     },
     results =
     {
-      PM.product("pm-speed-module-light", 1)
+      PM.product("pm-speed-module-light"):amount(1):done()
     }
   },
   {
@@ -3723,7 +3733,7 @@ data:extend({
     },
     results =
     {
-      PM.product("pm-efficiency-module-light", 1)
+      PM.product("pm-efficiency-module-light"):amount(1):done()
     }
   },
   {
@@ -3753,13 +3763,13 @@ data:extend({
     },
     results =
     {
-      PM.product("pm-productivity-module-light", 1)
+      PM.product("pm-productivity-module-light"):amount(1):done()
     }
   },
   {
     type = "recipe",
     name = "pm-empty-glass-ampule",
-    category = "crafting-with-fluid",
+    categories = {"crafting-with-fluid"},
     energy_required = 10,
     enabled = false,
     allow_productivity = true,
@@ -3770,7 +3780,7 @@ data:extend({
     },
     results =
     {
-      PM.product("pm-empty-glass-ampule", 1)
+      PM.product("pm-empty-glass-ampule"):amount(1):done()
     }
   },
   {
@@ -3790,7 +3800,7 @@ data:extend({
     energy_required = 10,
     enabled = false,
     allow_productivity = true,
-    category = "crafting-with-fluid",
+    categories = {"crafting-with-fluid"},
     subgroup = "pm-borosilicate-glassing",
     order = "d",
     ingredients =
@@ -3800,7 +3810,7 @@ data:extend({
     },
     results =
     {
-      PM.product("pm-empty-glass-ampule", 2)
+      PM.product("pm-empty-glass-ampule"):amount(2):done()
     }
   },
   {
@@ -3830,7 +3840,7 @@ data:extend({
     },
     results =
     {
-      PM.product("pm-travelling-wave-amplifier-tube", 1)
+      PM.product("pm-travelling-wave-amplifier-tube"):amount(1):done()
     }
   },
   {
@@ -3860,7 +3870,7 @@ data:extend({
     },
     results =
     {
-      PM.product("pm-empty-reactor-cell", 10)
+      PM.product("pm-empty-reactor-cell"):amount(10):done()
     }
   },
   {
@@ -3891,7 +3901,7 @@ data:extend({
     },
     results =
     {
-      PM.product("pm-vacuum-tube", 1)
+      PM.product("pm-vacuum-tube"):amount(1):done()
     }
   },
   {
@@ -3907,7 +3917,7 @@ data:extend({
     },
     results =
     {
-      PM.product("pm-incendiary-rocket", 1)
+      PM.product("pm-incendiary-rocket"):amount(1):done()
     }
   },
   {
@@ -3915,7 +3925,7 @@ data:extend({
     name = "pm-nitric-oxide",
     enabled = false,
     energy_required = 3,
-    category = "chemistry",
+    categories = {"chemistry"},
     allow_productivity = true,
     main_product = "pm-nitric-oxide",
     ingredients =
@@ -3926,9 +3936,9 @@ data:extend({
     },
     results =
     {
-      PM.catalyst_chance("pm-platinum-plate", 2, 0.85, 2),
-      PM.product("pm-nitric-oxide", 5, "fluid"),
-      PM.product("water", 7.5, "fluid")
+      PM.product("pm-platinum-plate"):amount(2):chance(0.85):catalyst(2):done(),
+      PM.product("pm-nitric-oxide", "fluid"):amount(5):done(),
+      PM.product("water", "fluid"):amount(7.5):done()
     }
   },
   {
@@ -3936,7 +3946,7 @@ data:extend({
     name = "pm-nitric-acid",
     enabled = false,
     energy_required = 6,
-    category = "pm-acids",
+    categories = {"pm-acids"},
     allow_productivity = true,
     main_product = "pm-nitric-acid",
     ingredients =
@@ -3946,8 +3956,8 @@ data:extend({
     },
     results =
     {
-      PM.product("pm-nitric-acid", 5, "fluid"),
-      PM.product_range("pm-hydrogen-gas", 6, 15, "fluid")
+      PM.product("pm-nitric-acid", "fluid"):amount(5):done(),
+      PM.product("pm-hydrogen-gas", "fluid"):amount(6, 15):done()
     }
   },
   {
@@ -3955,7 +3965,7 @@ data:extend({
     name = "pm-aqua-regia",
     enabled = false,
     energy_required = 6,
-    category = "oil-processing",
+    categories = {"oil-processing"},
     allow_productivity = true,
     main_product = "pm-aqua-regia",
     ingredients =
@@ -3965,9 +3975,9 @@ data:extend({
     },
     results =
     {
-      PM.product("pm-aqua-regia", 10, "fluid"),
-      PM.product("water", 7.5, "fluid"),
-      PM.product_range("pm-nitrosyl-chloride", 3, 5, "fluid")
+      PM.product("pm-aqua-regia", "fluid"):amount(10):done(),
+      PM.product("water", "fluid"):amount(7.5):done(),
+      PM.product("pm-nitrosyl-chloride", "fluid"):amount(3, 5):done()
     }
   },
   {
@@ -3977,7 +3987,7 @@ data:extend({
     icon = "__periodic-madness__/graphics/icons/recipes/nitrosyl-seperation.png",
     enabled = false,
     energy_required = 3,
-    category = "chemistry",
+    categories = {"chemistry"},
     subgroup = "pm-nitric-acid-rnm",
     order = "e",
     ingredients = 
@@ -3986,8 +3996,8 @@ data:extend({
     },
     results = 
     {
-        PM.product_range("pm-nitric-oxide", 0, 5, "fluid"),
-        PM.product_range("pm-chlorine", 0, 5, "fluid")
+        PM.product("pm-nitric-oxide", "fluid"):amount(0, 5):done(),
+        PM.product("pm-chlorine", "fluid"):amount(0, 5):done()
     }
   },
   {
@@ -4008,7 +4018,8 @@ data:extend({
     },
     enabled = false,
     energy_required = 10,
-    category = "crafting-with-fluid",
+    categories = {"crafting-with-fluid"},
+    allow_productivity = true,
     ingredients = 
     {
       PM.ingredient("electric-engine-unit", 1),
@@ -4020,7 +4031,7 @@ data:extend({
     },
     results =
     {
-      PM.product("pm-advanced-electric-engine-unit", 1)
+      PM.product("pm-advanced-electric-engine-unit"):amount(1):done()
     }
   },
   {
@@ -4041,7 +4052,8 @@ data:extend({
     },
     enabled = false,
     energy_required = 10,
-    category = "crafting-with-fluid",
+    categories = {"crafting-with-fluid"},
+    allow_productivity = true,
     ingredients = 
     {
       PM.ingredient("electric-engine-unit", 1),
@@ -4053,7 +4065,7 @@ data:extend({
     },
     results =
     {
-      PM.product("pm-advanced-electric-engine-unit", 1)
+      PM.product("pm-advanced-electric-engine-unit"):amount(1):done()
     }
   },
   {
@@ -4075,7 +4087,7 @@ data:extend({
     },
     energy_required = 5,
     enabled = false,
-    category = "crafting-with-fluid",
+    categories = {"crafting-with-fluid"},
     subgroup = "pm-lubricant",
     order = "h",
     allow_productivity = true,
@@ -4089,7 +4101,7 @@ data:extend({
     },
     results =
     {
-      PM.product("electric-engine-unit", 1)
+      PM.product("electric-engine-unit"):amount(1):done()
     }
   },
   {
@@ -4109,7 +4121,7 @@ data:extend({
     },
     results =
     {
-      PM.product("pm-selenium-sulfur-battery-equipment", 1)
+      PM.product("pm-selenium-sulfur-battery-equipment"):amount(1):done()
     }
   },
   {
@@ -4126,7 +4138,7 @@ data:extend({
     },
     results =
     {
-      PM.product("pm-RTG-equipment", 1)
+      PM.product("pm-RTG-equipment"):amount(1):done()
     }
   },
   {
@@ -4141,7 +4153,7 @@ data:extend({
       PM.ingredient("pm-catalyst-container", 1)
     },
     results = {
-      PM.product("pm-rhenium-platinum-catalyst", 1)
+      PM.product("pm-rhenium-platinum-catalyst"):amount(1):done()
     }
   },
   {
@@ -4163,7 +4175,7 @@ data:extend({
     },
     enabled = false,
     energy_required = 2.4,
-    category = "pm-coking",
+    categories = {"pm-coking"},
     subgroup = "pm-coke",
     order = "b",
     allow_productivity = true,
@@ -4174,7 +4186,7 @@ data:extend({
     },
     results =
     {
-      PM.product("pm-coke", 4)
+      PM.product("pm-coke"):amount(4):done()
     }
   },
   {
@@ -4196,7 +4208,7 @@ data:extend({
     },
     enabled = false,
     energy_required = 2.4,
-    category = "pm-coking",
+    categories = {"pm-coking"},
     subgroup = "pm-coke",
     order = "c",
     emissions_multiplier = 0.75,
@@ -4207,8 +4219,8 @@ data:extend({
     },
     results =
     {
-      PM.product("pm-coke", 4),
-      PM.product("pm-coal-tar", 2)
+      PM.product("pm-coke"):amount(4):done(),
+      PM.product("pm-coal-tar"):amount(2):done()
     }
   },
   {
@@ -4218,7 +4230,7 @@ data:extend({
     icon = "__periodic-madness__/graphics/icons/recipes/coal-tar-seperation.png",
     enabled = false,
     energy_required = 3,
-    category = "pm-washing",
+    categories = {"pm-washing"},
     subgroup = "pm-coke",
     order = "d",
     ingredients =
@@ -4228,8 +4240,8 @@ data:extend({
     },
     results =
     {
-      PM.product_chance("pm-coke", 2),
-      PM.product_chance("sulfur", 1, 0.66)
+      PM.product("pm-coke"):amount(2):done(),
+      PM.product("sulfur"):amount(1):chance(0.66):done()
     }
   },
   {
@@ -4251,7 +4263,7 @@ data:extend({
     },
     enabled = false,
     energy_required = 2.4,
-    category = "pm-coking-with-fluid",
+    categories = {"pm-coking-with-fluid"},
     subgroup = "pm-coke",
     order = "e",
     emissions_multiplier = 0.66,
@@ -4262,9 +4274,9 @@ data:extend({
     },
     results =
     {
-      PM.product("pm-coke", 4),
-      PM.product("pm-coal-tar", 2),
-      PM.product("pm-coal-gas", 5, "fluid")
+      PM.product("pm-coke"):amount(4):done(),
+      PM.product("pm-coal-tar"):amount(2):done(),
+      PM.product("pm-coal-gas", "fluid"):amount(5):done()
     }
   },
   {
@@ -4274,7 +4286,7 @@ data:extend({
     icon = "__periodic-madness__/graphics/icons/recipes/coal-gas-seperation.png",
     enabled = false,
     energy_required = 3,
-    category = "chemistry",
+    categories = {"chemistry"},
     subgroup = "pm-coke",
     order = "f",
     main_product = "pm-coke",
@@ -4285,15 +4297,15 @@ data:extend({
     },
     results =
     {
-      PM.product("pm-coke", 1),
-      PM.product_chance("pm-vanadium-oxide-catalyst", 1, 0.9),
-      PM.product_chance("pm-catalyst-container", 1, 0.1)
+      PM.product("pm-coke"):amount(1):done(),
+      PM.product("pm-vanadium-oxide-catalyst"):amount(1):chance(0.1, 1):done(),
+      PM.product("pm-catalyst-container"):amount(1):chance(0, 0.1):done()
     }
   },
   {
     type = "recipe",
     name = "pm-tantalum-contacts",
-    category = "crafting-with-fluid",
+    categories = {"crafting-with-fluid"},
     enabled = false,
     energy_required = 1,
     allow_productivity = true,
@@ -4304,13 +4316,13 @@ data:extend({
     },
     results =
     {
-      PM.product("pm-tantalum-contacts", 4)
+      PM.product("pm-tantalum-contacts"):amount(4):done()
     }
   },
   {
     type = "recipe",
     name = "pm-niobium-contacts",
-    category = "crafting-with-fluid",
+    categories = {"crafting-with-fluid"},
     enabled = false,
     energy_required = 1,
     allow_productivity = true,
@@ -4321,7 +4333,7 @@ data:extend({
     },
     results =
     {
-      PM.product("pm-niobium-contacts", 4)
+      PM.product("pm-niobium-contacts"):amount(4):done()
     }
   },
   {
@@ -4339,7 +4351,7 @@ data:extend({
     },
     results = 
     {
-      PM.product("pm-advanced-speed-module-light", 1)
+      PM.product("pm-advanced-speed-module-light"):amount(1):done()
     }
   },
   {
@@ -4357,7 +4369,7 @@ data:extend({
     },
     results = 
     {
-      PM.product("pm-advanced-efficiency-module-light", 1)
+      PM.product("pm-advanced-efficiency-module-light"):amount(1):done()
     }
   },
   {
@@ -4375,7 +4387,7 @@ data:extend({
     },
     results = 
     {
-      PM.product("pm-advanced-productivity-module-light", 1)
+      PM.product("pm-advanced-productivity-module-light"):amount(1):done()
     }
   },
   {
@@ -4383,7 +4395,7 @@ data:extend({
     name = "pm-cyclohexane-carboxaldehyde-solution",
     enabled = false,
     energy_required = 2,
-    category = "chemistry",
+    categories = {"chemistry"},
     allow_productivity = true,
     main_product = "pm-cyclohexane-carboxaldehyde-solution",
     ingredients =
@@ -4394,8 +4406,8 @@ data:extend({
     },
     results =
     {
-      PM.product("pm-cyclohexane-carboxaldehyde-solution", 10, "fluid"),
-      PM.catalyst_chance("pm-rhodium-plate", 2, 0.85, 2)
+      PM.product("pm-cyclohexane-carboxaldehyde-solution", "fluid"):amount(10):done(),
+      PM.product("pm-rhodium-plate"):amount(2):chance(0.85):catalyst(2):done()
     }
   },
   {
@@ -4403,7 +4415,7 @@ data:extend({
     name = "pm-cyclohexane-carboxaldehyde",
     enabled = false,
     energy_required = 4,
-    category = "chemistry",
+    categories = {"chemistry"},
     allow_productivity = true,
     main_product = "pm-cyclohexane-carboxaldehyde",
     ingredients =
@@ -4413,8 +4425,8 @@ data:extend({
     },
     results =
     {
-      PM.product_range("pm-syngas", 5, 12.5, "fluid"),
-      PM.product("pm-cyclohexane-carboxaldehyde", 5, "fluid")
+      PM.product("pm-syngas", "fluid"):amount(5, 12.5):done(),
+      PM.product("pm-cyclohexane-carboxaldehyde", "fluid"):amount(5):done()
     }
   },
   {
@@ -4426,7 +4438,7 @@ data:extend({
     },
     enabled = false,
     energy_required = 2,
-    category = "pm-mixing",
+    categories = {"pm-mixing"},
     allow_productivity = true,
     ingredients =
     {
@@ -4437,7 +4449,7 @@ data:extend({
     },
     results =
     {
-      PM.product("pm-phenylhydrazine-solution", 10, "fluid")
+      PM.product("pm-phenylhydrazine-solution", "fluid"):amount(10):done()
     }
   },
   {
@@ -4445,7 +4457,7 @@ data:extend({
     name = "pm-phenylhydrazine",
     enabled = false,
     energy_required = 4,
-    category = "pm-crystallisation",
+    categories = {"pm-crystallisation"},
     allow_productivity = true,
     main_product = "pm-phenylhydrazine",
     ingredients =
@@ -4457,11 +4469,11 @@ data:extend({
     },
     results =
     {
-      PM.catalyst("pm-hot-coolant", 10, 10, "fluid", 1),
-      PM.product("pm-phenylhydrazine", 5),
-      PM.catalyst("pm-palladium-catalyst", 2, 2),
-      PM.catalyst_chance("pm-cobalt-catalyst", 2, 0.8, 2),
-      PM.catalyst_chance("pm-catalyst-container", 2, 0.2, 2)
+      PM.product("pm-hot-coolant", "fluid"):amount(10):catalyst(10):index(1):done(),
+      PM.product("pm-phenylhydrazine"):amount(5):done(),
+      PM.product("pm-palladium-catalyst"):amount(2):catalyst(2):done(),
+      PM.product("pm-cobalt-catalyst"):amount(2):chance(0.2, 1):catalyst(2):done(),
+      PM.product("pm-catalyst-container"):amount(2):chance(0, 0.2):catalyst(2):done()
     }
   },
   {
@@ -4469,7 +4481,7 @@ data:extend({
     name = "pm-acetic-acid",
     enabled = false,
     energy_required = 5,
-    category = "chemistry",
+    categories = {"chemistry"},
     allow_productivity = true,
     main_product = "pm-acetic-acid",
     ingredients =
@@ -4480,8 +4492,8 @@ data:extend({
     },
     results =
     {
-      PM.product("pm-acetic-acid", 7.5, "fluid"),
-      PM.catalyst_chance("pm-rhodium-plate", 2, 0.85, 2)
+      PM.product("pm-acetic-acid", "fluid"):amount(7.5):done(),
+      PM.product("pm-rhodium-plate"):amount(2):chance(0.85):catalyst(2):done()
     }
   },
   {
@@ -4489,7 +4501,7 @@ data:extend({
     name = "pm-1-3-5-oxadiazine-NON-host",
     enabled = false,
     energy_required = 30,
-    category = "crafting-with-fluid",
+    categories = {"crafting-with-fluid"},
     allow_productivity = true,
     main_product = "pm-1-3-5-oxadiazine-NON-host",
     ingredients =
@@ -4500,8 +4512,8 @@ data:extend({
     },
     results =
     {
-      PM.product("pm-1-3-5-oxadiazine-NON-host", 1),
-      PM.catalyst_range("pm-acetic-acid", 0, 10, 10, "fluid")
+      PM.product("pm-1-3-5-oxadiazine-NON-host"):amount(1):done(),
+      PM.product("pm-acetic-acid", "fluid"):amount(0, 10):catalyst(10):done()
     }
   },
   {
@@ -4509,7 +4521,7 @@ data:extend({
     name = "pm-phenyllithium",
     enabled = false,
     energy_required = 2,
-    category = "chemistry",
+    categories = {"chemistry"},
     allow_productivity = true,
     ingredients =
     {
@@ -4519,7 +4531,7 @@ data:extend({
     },
     results =
     {
-      PM.product("pm-phenyllithium", 5)
+      PM.product("pm-phenyllithium"):amount(5):done()
     }
   },
   {
@@ -4527,7 +4539,7 @@ data:extend({
     name = "pm-2-phenylpyridine",
     enabled = false,
     energy_required = 4,
-    category = "pm-moltening",
+    categories = {"pm-moltening"},
     allow_productivity = true,
     ingredients =
     {
@@ -4537,7 +4549,7 @@ data:extend({
     },
     results =
     {
-      PM.product("pm-2-phenylpyridine", 10, "fluid"),
+      PM.product("pm-2-phenylpyridine", "fluid"):amount(10):done(),
     }
   },
   {
@@ -4545,7 +4557,7 @@ data:extend({
     name = "pm-iridium-trichloride",
     enabled = false,
     energy_required = 5,
-    category = "pm-acids",
+    categories = {"pm-acids"},
     allow_productivity = true,
     ingredients =
     {
@@ -4554,7 +4566,7 @@ data:extend({
     },
     results =
     {
-      PM.product("pm-iridium-trichloride", 6)
+      PM.product("pm-iridium-trichloride"):amount(6):done()
     }
   },
   {
@@ -4562,7 +4574,7 @@ data:extend({
     name = "pm-tris-2-phenylpyridine-iridium",
     enabled = false,
     energy_required = 30,
-    category = "crafting-with-fluid",
+    categories = {"crafting-with-fluid"},
     allow_productivity = true,
     ingredients =
     {
@@ -4571,7 +4583,7 @@ data:extend({
     },
     results =
     {
-      PM.product("pm-tris-2-phenylpyridine-iridium", 1)
+      PM.product("pm-tris-2-phenylpyridine-iridium"):amount(1):done()
     }
   },
   {
@@ -4579,7 +4591,7 @@ data:extend({
     name = "pm-ethyl-acetate",
     enabled = false,
     energy_required = 2,
-    category = "chemistry",
+    categories = {"chemistry"},
     allow_productivity = true,
     ingredients =
     {
@@ -4589,7 +4601,7 @@ data:extend({
     },
     results =
     {
-      PM.product("pm-ethyl-acetate", 10, "fluid")
+      PM.product("pm-ethyl-acetate", "fluid"):amount(10):done()
     }
   },
   {
@@ -4597,7 +4609,7 @@ data:extend({
     name = "pm-ir-piq-3-acetate-solution",
     enabled = false,
     energy_required = 4,
-    category = "chemistry",
+    categories = {"chemistry"},
     allow_productivity = true,
     ingredients =
     {
@@ -4606,7 +4618,7 @@ data:extend({
     },
     results =
     {
-      PM.product("pm-ir-piq-3-acetate-solution", 12.5, "fluid")
+      PM.product("pm-ir-piq-3-acetate-solution", "fluid"):amount(12.5):done()
     }
   },
   {
@@ -4614,7 +4626,7 @@ data:extend({
     name = "pm-ir-piq-3",
     enabled = false,
     energy_required = 30,
-    category = "crafting-with-fluid",
+    categories = {"crafting-with-fluid"},
     allow_productivity = true,
     main_product = "pm-ir-piq-3",
     ingredients =
@@ -4625,9 +4637,9 @@ data:extend({
     },
     results =
     {
-      PM.catalyst_chance("pm-vanadium-oxide-catalyst", 2, 0.75, 2),
-      PM.catalyst_chance("pm-catalyst-container", 2, 0.25, 2),
-      PM.product("pm-ir-piq-3", 1)
+      PM.product("pm-vanadium-oxide-catalyst"):amount(2):chance(0.25, 1):catalyst(2):done(),
+      PM.product("pm-catalyst-container"):amount(2):chance(0, 0.25):catalyst(2):done(),
+      PM.product("pm-ir-piq-3"):amount(1):done()
     }
   },
   {
@@ -4647,10 +4659,9 @@ data:extend({
       },
     },
     energy_required = 4,
-    category = "crafting-with-fluid",
+    categories = {"crafting-with-fluid"},
     subgroup = "pm-lubricant",
     order = "f",
-    show_amount_in_title = true,
     enabled = false,
     allow_productivity = true,
     ingredients =
@@ -4662,7 +4673,7 @@ data:extend({
     },
     results =
     {
-      PM.product("pm-solar-cell", 3)
+      PM.product("pm-solar-cell"):amount(3):done()
     }
   },
   {
@@ -4678,8 +4689,8 @@ data:extend({
     },
     results =
     {
-      PM.product("pm-selenium-logistic-robot", 1),
-      PM.product_range_chance("pm-lithium-ion-battery", 1, 2, 0.66)
+      PM.product("pm-selenium-logistic-robot"):amount(1):done(),
+      PM.product("pm-lithium-ion-battery"):amount(1, 2):chance(0.66):done()
     }
   },
   {
@@ -4695,8 +4706,8 @@ data:extend({
     },
     results =
     {
-      PM.product("pm-selenium-construction-robot", 1),
-      PM.product_range_chance("pm-lithium-ion-battery", 1, 2, 0.66)
+      PM.product("pm-selenium-construction-robot"):amount(1):done(),
+      PM.product("pm-lithium-ion-battery"):amount(1, 2):chance(0.66):done()
     }
   },
   {
@@ -4712,7 +4723,7 @@ data:extend({
     },
     results =
     {
-      PM.product("pm-sterling-silver-wire", 1)
+      PM.product("pm-sterling-silver-wire"):amount(1):done()
     }
   },
   {
@@ -4731,16 +4742,16 @@ data:extend({
     },
     results = 
     {
-      PM.product_range("pm-cut-garnet", 0, 4),
-      PM.catalyst_range_chance("pm-garnet", 2, 6, 0.9, 6),
-      PM.catalyst_chance("pm-saw", 1, 0.98, 1)
+      PM.product("pm-cut-garnet"):amount(0, 4):done(),
+      PM.product("pm-garnet"):amount(2, 6):chance(0.9):catalyst(6):done(),
+      PM.product("pm-saw"):amount(1):chance(0.98):catalyst(1):done()
     }
   },
   {
     type = "recipe",
     name = "pm-YAG-laser",
     energy_required = 10,
-    category = "pm-moltening",
+    categories = {"pm-moltening"},
     subgroup = "pm-garnet-ptm",
     order = "d",
     enabled = false,
@@ -4753,7 +4764,7 @@ data:extend({
     },
     results = 
     {
-      PM.product("pm-YAG-laser", 2),
+      PM.product("pm-YAG-laser"):amount(2):done(),
     }
   },
   {
@@ -4774,7 +4785,7 @@ data:extend({
     },
     results = 
     {
-      PM.product("pm-YAG-laser-head", 1)
+      PM.product("pm-YAG-laser-head"):amount(1):done()
     }
   },
   {
@@ -4782,19 +4793,19 @@ data:extend({
     name = "pm-space-processing-unit",
     enabled = false,
     energy_required = 12,
-    category = "pm-circuitry",
+    categories = {"pm-circuitry"},
     allow_productivity = true,
     ingredients = 
     {
         PM.ingredient("pm-advanced-processing-unit", 1),
         PM.ingredient("pm-fluid-circuit", 2),
         PM.ingredient("pm-aluminium-plate", 6),
-        PM.ingredient("pm-polyethylene-plastic", 6),
+        PM.ingredient("pm-polyethylene-plastic", 5),
         PM.ingredient("pm-space-hardened-shielding", 1)
     },
     results =
     {
-        PM.product("pm-space-processing-unit", 1)
+        PM.product("pm-space-processing-unit"):amount(1):done()
     }
   },
   {
@@ -4821,7 +4832,7 @@ data:extend({
         quaternary = tints.ferric_chloride --right pipe/container
     },
     energy_required = 9,
-    category = "pm-circuit-boards",
+    categories = {"pm-circuit-boards"},
     enabled = false,
     allow_productivity = true,
     ingredients =
@@ -4834,7 +4845,7 @@ data:extend({
       PM.ingredient("pm-tantalum-contacts", 6)
     },
     results = {
-      PM.product("pm-advanced-processing-breadboard", 1)
+      PM.product("pm-advanced-processing-breadboard"):amount(1):done()
     },
   },
   {
@@ -4861,7 +4872,7 @@ data:extend({
         quaternary = tints.ferric_chloride --right pipe/container
     },
     energy_required = 9,
-    category = "pm-circuit-boards",
+    categories = {"pm-circuit-boards"},
     enabled = false,
     allow_productivity = true,
     ingredients =
@@ -4874,7 +4885,7 @@ data:extend({
       PM.ingredient("pm-niobium-contacts", 6)
     },
     results = {
-      PM.product("pm-advanced-processing-breadboard", 1)
+      PM.product("pm-advanced-processing-breadboard"):amount(1):done()
     },
   },
   {
@@ -4882,7 +4893,7 @@ data:extend({
     name = "pm-advanced-processing-unit",
     enabled = false,
     energy_required = 12,
-    category = "pm-circuitry",
+    categories = {"pm-circuitry"},
     allow_productivity = true,
     ingredients =
     {
@@ -4896,7 +4907,7 @@ data:extend({
     },
     results =
     {
-        PM.product("pm-advanced-processing-unit", 1)
+        PM.product("pm-advanced-processing-unit"):amount(1):done()
     }
   },
   {
@@ -4904,7 +4915,7 @@ data:extend({
     name = "pm-gyroscope",
     enabled = false,
     energy_required = 20,
-    category = "crafting-with-fluid",
+    categories = {"crafting-with-fluid"},
     allow_productivity = true,
     ingredients = 
     {
@@ -4916,7 +4927,7 @@ data:extend({
     },
     results = 
     {
-        PM.product("pm-gyroscope", 1)
+        PM.product("pm-gyroscope"):amount(1):done()
     }
   },
   {
@@ -4935,7 +4946,7 @@ data:extend({
     },
     results =
     {
-      PM.product("pm-advanced-processing-integrated-circuits", 3)
+      PM.product("pm-advanced-processing-integrated-circuits"):amount(3):done()
     }
   },
   {
@@ -4955,7 +4966,7 @@ data:extend({
     },
     results =
     {
-      PM.product("pm-speed-module-5", 1)
+      PM.product("pm-speed-module-5"):amount(1):done()
     }
   },
   {
@@ -4975,7 +4986,7 @@ data:extend({
     },
     results =
     {
-      PM.product("pm-efficiency-module-5", 1)
+      PM.product("pm-efficiency-module-5"):amount(1):done()
     }
   },
   {
@@ -4995,7 +5006,7 @@ data:extend({
     },
     results =
     {
-      PM.product("pm-productivity-module-5", 1)
+      PM.product("pm-productivity-module-5"):amount(1):done()
     }
   },
   {
@@ -5003,7 +5014,7 @@ data:extend({
     name = "pm-supercapacitor",
     enabled = false,
     energy_required = 6,
-    category = "crafting-with-fluid",
+    categories = {"crafting-with-fluid"},
     allow_productivity = true,
     ingredients = 
     {
@@ -5016,7 +5027,7 @@ data:extend({
     },
     results =
     {
-        PM.product("pm-supercapacitor", 1)
+        PM.product("pm-supercapacitor"):amount(1):done()
     }
   },
   {
@@ -5024,7 +5035,7 @@ data:extend({
     name = "pm-cobalt-manganese-bromide-catalyst",
     enabled = false,
     energy_required = 3,
-    category = "crafting-with-fluid",
+    categories = {"crafting-with-fluid"},
     ingredients =
     {
         PM.ingredient("pm-catalyst-container", 1),
@@ -5034,7 +5045,7 @@ data:extend({
     },
     results = 
     {
-        PM.product("pm-cobalt-manganese-bromide-catalyst", 1)
+        PM.product("pm-cobalt-manganese-bromide-catalyst"):amount(1):done()
     }
   },
   {
@@ -5042,7 +5053,7 @@ data:extend({
     name = "pm-terephthaltic-acid",
     enabled = false,
     energy_required = 6,
-    category = "pm-acids",
+    categories = {"pm-acids"},
     allow_productivity = true,
     main_product = "pm-terephthaltic-acid",
     ingredients =
@@ -5053,8 +5064,8 @@ data:extend({
     },
     results = 
     {
-        PM.product("pm-terephthaltic-acid", 10, "fluid"),
-        PM.catalyst("pm-cobalt-manganese-bromide-catalyst", 2, 2),
+        PM.product("pm-terephthaltic-acid", "fluid"):amount(10):done(),
+        PM.product("pm-cobalt-manganese-bromide-catalyst"):amount(2):catalyst(2):done(),
     }
   },
   {
@@ -5062,7 +5073,7 @@ data:extend({
     name = "pm-dimethyl-terephthalate",
     enabled = false,
     energy_required = 6,
-    category = "chemistry",
+    categories = {"chemistry"},
     allow_productivity = true,
     main_product = "pm-dimethyl-terephthalate",
     ingredients =
@@ -5072,8 +5083,8 @@ data:extend({
     },
     results =
     {
-        PM.product("pm-dimethyl-terephthalate", 15, "fluid"),
-        PM.catalyst("pm-methanol", 15, 15, "fluid")
+        PM.product("pm-dimethyl-terephthalate", "fluid"):amount(15):done(),
+        PM.product("pm-methanol", "fluid"):amount(15):catalyst(15):done()
     }
   },
   {
@@ -5081,7 +5092,7 @@ data:extend({
     name = "pm-polyethylene-terephthalate",
     enabled = false,
     energy_required = 4.5,
-    category = "chemistry",
+    categories = {"chemistry"},
     allow_productivity = true,
     main_product = "pm-polyethylene-terephthalate",
     ingredients =
@@ -5092,10 +5103,10 @@ data:extend({
     },
     results =
     {
-        PM.product("pm-methanol", 10, "fluid"),
-        PM.product("pm-polyethylene-terephthalate", 5),
-        PM.catalyst_chance("pm-yttrium-catalyst", 2, 0.9, 2),
-        PM.catalyst_chance("pm-catalyst-container", 2, 0.1, 2)
+        PM.product("pm-methanol", "fluid"):amount(10):done(),
+        PM.product("pm-polyethylene-terephthalate"):amount(5):done(),
+        PM.product("pm-yttrium-catalyst"):amount(2):chance(0.1, 1):catalyst(2):done(),
+        PM.product("pm-catalyst-container"):amount(2):chance(0, 0.1):catalyst(2):done()
     }
   },
   {
@@ -5103,7 +5114,7 @@ data:extend({
     name = "pm-mylar",
     enabled = false,
     energy_required = 3,
-    category = "pm-molding",
+    categories = {"pm-molding"},
     allow_productivity = true,
     ingredients =
     {
@@ -5113,7 +5124,7 @@ data:extend({
     },
     results = 
     {
-        PM.product("pm-mylar", 4)
+        PM.product("pm-mylar"):amount(4):done()
     }
   },
   {
@@ -5121,7 +5132,7 @@ data:extend({
     name = "pm-silicon-carbide",
     enabled = false,
     energy_required = 18,
-    category = "pm-moltening",
+    categories = {"pm-moltening"},
     allow_productivity = true,
     ingredients =
     {
@@ -5131,7 +5142,7 @@ data:extend({
     },
     results = 
     {
-        PM.product("pm-silicon-carbide", 2)
+        PM.product("pm-silicon-carbide"):amount(2):done()
     }
   },
   {
@@ -5139,7 +5150,7 @@ data:extend({
     name = "pm-graphite",
     enabled = false,
     energy_required = 36,
-    category = "pm-moltening",
+    categories = {"pm-moltening"},
     allow_productivity = true,
     main_product = "pm-graphite",
     ingredients = 
@@ -5149,9 +5160,9 @@ data:extend({
     },
     results = 
     {
-        PM.product("pm-graphite", 4),
-        PM.catalyst("pm-molten-tungsten", 10, 10, "fluid"),
-        PM.catalyst_chance("pm-ferrosilicon", 2, 0.66, 1)
+        PM.product("pm-graphite"):amount(4):done(),
+        PM.product("pm-molten-tungsten", "fluid"):amount(10):catalyst(10):done(),
+        PM.product("pm-ferrosilicon"):amount(2):chance(0.66):catalyst(1):done()
     }
   },
   {
@@ -5159,7 +5170,7 @@ data:extend({
     name = "pm-graphene",
     enabled = false,
     energy_required = 9,
-    category = "pm-crystallisation",
+    categories = {"pm-crystallisation"},
     allow_productivity = true,
     main_product = "pm-graphene",
     ingredients =
@@ -5171,8 +5182,8 @@ data:extend({
     },
     results =
     {
-        PM.catalyst("pm-hot-light-coolant", 15, 15, "fluid", 1),
-        PM.product("pm-graphene", 3)
+        PM.product("pm-hot-light-coolant", "fluid"):amount(15):catalyst(15):index(1):done(),
+        PM.product("pm-graphene"):amount(3):done()
     }
   },
   {
@@ -5180,7 +5191,7 @@ data:extend({
     name = "pm-silicon-on-sapphire",
     enabled = false,
     energy_required = 6,
-    category = "pm-crystallisation",
+    categories = {"pm-crystallisation"},
     allow_productivity = true,
     main_product = "pm-silicon-on-sapphire",
     ingredients =
@@ -5193,8 +5204,8 @@ data:extend({
     },
     results =
     {
-        PM.catalyst("pm-hot-light-coolant", 15, 15, "fluid", 1),
-        PM.product("pm-silicon-on-sapphire", 3)
+        PM.product("pm-hot-light-coolant", "fluid"):amount(15):catalyst(15):index(1):done(),
+        PM.product("pm-silicon-on-sapphire"):amount(3):done()
     }
   },
   {
@@ -5202,7 +5213,7 @@ data:extend({
     name = "pm-space-hardened-shielding",
     enabled = false,
     energy_required = 9,
-    category = "crafting-with-fluid",
+    categories = {"crafting-with-fluid"},
     allow_productivity = true,
     ingredients =
     {
@@ -5213,7 +5224,7 @@ data:extend({
     },
     results =
     {
-        PM.product("pm-space-hardened-shielding", 2)
+        PM.product("pm-space-hardened-shielding"):amount(2):done()
     }
   },
   {
@@ -5231,7 +5242,7 @@ data:extend({
     },
     results =
     {
-        PM.product("pm-isogrid-crucible", 1)
+        PM.product("pm-isogrid-crucible"):amount(1):done()
     }
   },
   {
@@ -5239,7 +5250,7 @@ data:extend({
     name = "pm-high-density-structure",
     enabled = false,
     energy_required = 15,
-    category = "pm-advanced-crafting-with-fluid",
+    categories = {"pm-advanced-crafting-with-fluid"},
     allow_productivity = true,
     main_product = "pm-high-density-structure",
     ingredients =
@@ -5250,9 +5261,9 @@ data:extend({
     },
     results =
     {
-        PM.product("pm-high-density-structure", 2),
-        PM.catalyst_chance("pm-isogrid-crucible", 2, 0.85, 2),
-        PM.catalyst("pm-industrial-noble-gas", 15, 15, "fluid")
+        PM.product("pm-high-density-structure"):amount(2):done(),
+        PM.product("pm-isogrid-crucible"):amount(2):chance(0.85):catalyst(2):done(),
+        PM.product("pm-industrial-noble-gas", "fluid"):amount(15):catalyst(15):done()
     }
   },
   {
@@ -5270,7 +5281,7 @@ data:extend({
     },
     results =
     {
-      PM.product("pm-selenium-sulfur-battery-mk2-equipment", 1)
+      PM.product("pm-selenium-sulfur-battery-mk2-equipment"):amount(1):done()
     }
   },
   {
@@ -5278,7 +5289,7 @@ data:extend({
     name = "pm-geothermal-drilling-fluid",
     enabled = false,
     energy_required = 6,
-    category = "pm-mixing",
+    categories = {"pm-mixing"},
     ingredients =
     {
         PM.ingredient("water", 50, "fluid"),
@@ -5288,7 +5299,7 @@ data:extend({
     },
     results =
     {
-        PM.product("pm-geothermal-drilling-fluid", 45, "fluid")
+        PM.product("pm-geothermal-drilling-fluid", "fluid"):amount(45):done()
     }
   },
   {
@@ -5304,7 +5315,7 @@ data:extend({
     },
     results = 
     {
-        PM.product("pm-geothermal-bore-mk1", 1)
+        PM.product("pm-geothermal-bore-mk1"):amount(1):done()
     }
   },
   {
@@ -5312,7 +5323,7 @@ data:extend({
     name = "pm-geothermal-bore-mk2",
     enabled = false,
     energy_required = 3,
-    category = "crafting-with-fluid",
+    categories = {"crafting-with-fluid"},
     ingredients = 
     {
         PM.ingredient("pm-geothermal-bore-mk1", 1),
@@ -5322,7 +5333,7 @@ data:extend({
     },
     results = 
     {
-        PM.product("pm-geothermal-bore-mk2", 1)
+        PM.product("pm-geothermal-bore-mk2"):amount(1):done()
     }
   },
   {
@@ -5341,7 +5352,7 @@ data:extend({
     },
     results =
     {
-      PM.product("pm-speed-module-6", 1)
+      PM.product("pm-speed-module-6"):amount(1):done()
     }
   },
   {
@@ -5360,7 +5371,7 @@ data:extend({
     },
     results =
     {
-      PM.product("pm-efficiency-module-6", 1)
+      PM.product("pm-efficiency-module-6"):amount(1):done()
     }
   },
   {
@@ -5379,7 +5390,7 @@ data:extend({
     },
     results =
     {
-      PM.product("pm-productivity-module-6", 1)
+      PM.product("pm-productivity-module-6"):amount(1):done()
     }
   },
   {
@@ -5387,7 +5398,7 @@ data:extend({
     name = "pm-drilling-fluid",
     enabled = false,
     energy_required = 10,
-    category = "pm-mixing",
+    categories = {"pm-mixing"},
     allow_productivity = true,
     ingredients = 
     {
@@ -5403,7 +5414,7 @@ data:extend({
     },
     results = 
     {
-        PM.product("pm-drilling-fluid", 50, "fluid")
+        PM.product("pm-drilling-fluid", "fluid"):amount(50):done()
     }
   },
   {
@@ -5411,7 +5422,7 @@ data:extend({
     name = "pm-nitrobenzene-mixed-acid",
     enabled = false,
     energy_required = 6,
-    category = "pm-mixing",
+    categories = {"pm-mixing"},
     allow_productivity = true,
     ingredients =
     {
@@ -5421,7 +5432,7 @@ data:extend({
     },
     results =
     {
-        PM.product("pm-nitrobenzene-mixed-acid", 20, "fluid")
+        PM.product("pm-nitrobenzene-mixed-acid", "fluid"):amount(20):done()
     }
   },
   {
@@ -5433,7 +5444,7 @@ data:extend({
     },
     enabled = false,
     energy_required = 4,
-    category = "pm-mixing",
+    categories = {"pm-mixing"},
     allow_productivity = true,
     main_product = "pm-nitrobenzene",
     ingredients =
@@ -5445,8 +5456,8 @@ data:extend({
     },
     results =
     {
-        PM.product("pm-nitrobenzene", 40, "fluid"),
-        PM.catalyst_range("pm-iodine", 1, 3, 3)
+        PM.product("pm-nitrobenzene", "fluid"):amount(40):done(),
+        PM.product("pm-iodine"):amount(1, 3):catalyst(3):done()
     }
   },
   {
@@ -5474,7 +5485,7 @@ data:extend({
     },
     enabled = false,
     energy_required = 2,
-    category = "chemistry",
+    categories = {"chemistry"},
     subgroup = "pm-burning-oil",
     order = "h",
     allow_productivity = true,
@@ -5485,7 +5496,7 @@ data:extend({
     },
     results = 
     {
-        PM.product("pm-burning-oil", 7.5, "fluid")
+        PM.product("pm-burning-oil", "fluid"):amount(7.5):done()
     }
   },
   {
@@ -5493,7 +5504,7 @@ data:extend({
     name = "pm-ferrite-magnet",
     enabled = false,
     energy_required = 4,
-    category = "crafting-with-fluid",
+    categories = {"crafting-with-fluid"},
     allow_productivity = true,
     ingredients =
     {
@@ -5504,7 +5515,7 @@ data:extend({
     },
     results =
     {
-        PM.product("pm-ferrite-magnet", 1)
+        PM.product("pm-ferrite-magnet"):amount(1):done()
     }
   },
   {
@@ -5512,7 +5523,7 @@ data:extend({
     name = "pm-monazite-chunks",
     enabled = false,
     energy_required = 6,
-    category = "pm-acids",
+    categories = {"pm-acids"},
     allow_productivity = true,
     main_product = "pm-monazite-chunks",
     ingredients =
@@ -5522,9 +5533,9 @@ data:extend({
     },
     results =
     {
-        PM.product("pm-monazite-chunks", 12),
-        PM.product_chance("pm-holmium-fluoride", 1, 0.1),
-        PM.product_chance("pm-holmium-chloride", 1, 0.1)
+        PM.product("pm-monazite-chunks"):amount(12):done(),
+        PM.product("pm-holmium-fluoride"):amount(1):chance(0.1):done(),
+        PM.product("pm-holmium-chloride"):amount(1):chance(0.1):done()
     }
   },
   {
@@ -5532,15 +5543,19 @@ data:extend({
     name = "pm-crushed-monazite",
     enabled = false,
     energy_required = 4,
-    category = "pm-crushing",
+    categories = {"pm-crushing"},
     allow_productivity = true,
+    crafting_machine_tint = 
+    {
+        primary = {0.78, 0.725, 0.533}
+    },
     ingredients =
     {
         PM.ingredient("pm-monazite-chunks", 6)
     },
     results =
     {
-        PM.product_range("pm-crushed-monazite", 12, 18)
+        PM.product("pm-crushed-monazite"):amount(12, 18):done()
     }
   },
   {
@@ -5561,8 +5576,9 @@ data:extend({
     },
     enabled = false,
     energy_required = 6,
-    category = "centrifuging",
+    categories = {"centrifuging"},
     allow_productivity = true,
+    main_product = "pm-low-seperated-monazite",
     ingredients =
     {
         PM.ingredient("pm-crushed-monazite", 16),
@@ -5570,9 +5586,9 @@ data:extend({
     },
     results =
     {
-        PM.product("pm-low-seperated-monazite", 15),
-        PM.product_range("stone", 2, 6),
-        PM.catalyst_chance("pm-ferrite-magnet", 1, 0.6, 1)
+        PM.product("pm-low-seperated-monazite"):amount(15):done(),
+        PM.product("stone"):amount(2, 6):done(),
+        PM.product("pm-ferrite-magnet"):amount(1):chance(0.6):catalyst(1):done()
     }
   },
   {
@@ -5593,8 +5609,9 @@ data:extend({
     },
     enabled = false,
     energy_required = 8,
-    category = "centrifuging",
+    categories = {"centrifuging"},
     allow_productivity = true,
+    main_product = "pm-medium-seperated-monazite",
     ingredients =
     {
         PM.ingredient("pm-low-seperated-monazite", 15),
@@ -5602,8 +5619,8 @@ data:extend({
     },
     results =
     {
-        PM.product("pm-medium-seperated-monazite", 14),
-        PM.catalyst_chance("pm-ferrite-magnet", 2, 0.7, 2)
+        PM.product("pm-medium-seperated-monazite"):amount(14):done(),
+        PM.product("pm-ferrite-magnet"):amount(2):chance(0.7):catalyst(2):done()
     }
   },
   {
@@ -5624,8 +5641,9 @@ data:extend({
     },
     enabled = false,
     energy_required = 10,
-    category = "centrifuging",
+    categories = {"centrifuging"},
     allow_productivity = true,
+    main_product = "pm-high-seperated-monazite",
     ingredients =
     {
         PM.ingredient("pm-medium-seperated-monazite", 14),
@@ -5633,8 +5651,8 @@ data:extend({
     },
     results =
     {
-        PM.product("pm-high-seperated-monazite", 12),
-        PM.catalyst_chance("pm-ferrite-magnet", 3, 0.8, 3)
+        PM.product("pm-high-seperated-monazite"):amount(12):done(),
+        PM.product("pm-ferrite-magnet"):amount(3):chance(0.8):catalyst(3):done()
     }
   },
   {
@@ -5655,8 +5673,9 @@ data:extend({
     },
     enabled = false,
     energy_required = 12,
-    category = "centrifuging",
+    categories = {"centrifuging"},
     allow_productivity = true,
+    main_product = "pm-pure-monazite",
     ingredients =
     {
         PM.ingredient("pm-high-seperated-monazite", 12),
@@ -5664,8 +5683,8 @@ data:extend({
     },
     results =
     {
-        PM.product("pm-pure-monazite", 10),
-        PM.catalyst_chance("pm-ferrite-magnet", 4, 0.9, 4)
+        PM.product("pm-pure-monazite"):amount(10):done(),
+        PM.product("pm-ferrite-magnet"):amount(4):chance(0.9):catalyst(4):done()
     }
   },
   {
@@ -5686,7 +5705,7 @@ data:extend({
     },
     enabled = false,
     energy_required = 6,
-    category = "centrifuging",
+    categories = {"centrifuging"},
     subgroup = "pm-monazite-la",
     order = "ha",
     allow_productivity = true,
@@ -5697,10 +5716,10 @@ data:extend({
     },
     results = 
     {
-        PM.product("pm-low-seperated-monazite", 15),
-        PM.product_range("stone", 2, 6),
-        PM.product_range_chance("pm-yttrium-ore", 1, 3, 0.45),
-        PM.catalyst_chance("pm-neodymium-magnet", 1, 0.93, 1)
+        PM.product("pm-low-seperated-monazite"):amount(15):done(),
+        PM.product("stone"):amount(2, 6):done(),
+        PM.product("pm-yttrium-ore"):amount(1, 3):chance(0.45):done(),
+        PM.product("pm-neodymium-magnet"):amount(1):chance(0.93):catalyst(1):done()
     }
   },
   {
@@ -5721,7 +5740,7 @@ data:extend({
     },
     enabled = false,
     energy_required = 8,
-    category = "centrifuging",
+    categories = {"centrifuging"},
     subgroup = "pm-monazite-la",
     order = "hb",
     allow_productivity = true,
@@ -5732,8 +5751,8 @@ data:extend({
     },
     results =
     {
-        PM.product("pm-high-seperated-monazite", 14),
-        PM.catalyst_chance("pm-neodymium-magnet", 2, 0.96, 2)
+        PM.product("pm-high-seperated-monazite"):amount(14):done(),
+        PM.product("pm-neodymium-magnet"):amount(2):chance(0.96):catalyst(2):done()
     }
   },
   {
@@ -5754,7 +5773,7 @@ data:extend({
     },
     enabled = false,
     energy_required = 10,
-    category = "centrifuging",
+    categories = {"centrifuging"},
     subgroup = "pm-monazite-la",
     order = "hc",
     allow_productivity = true,
@@ -5765,16 +5784,17 @@ data:extend({
     },
     results =
     {
-        PM.product("pm-pure-monazite", 12),
-        PM.product_range_chance("pm-trace-thorium", 1, 2, 0.75),
-        PM.catalyst_chance("pm-neodymium-magnet", 3, 0.99, 3)
+        PM.product("pm-pure-monazite"):amount(12):done(),
+        PM.product("pm-trace-thorium"):amount(1, 2):chance(0.75):done(),
+        PM.product("pm-neodymium-magnet"):amount(3):chance(0.99):catalyst(3):done()
     }
   },
   {
     type = "recipe",
     name = "pm-pure-bastnasite",
     energy_required = 6,
-    category = "pm-acids",
+    enabled = false,
+    categories = {"pm-acids"},
     allow_productivity = true,
     ingredients =
     {
@@ -5784,14 +5804,15 @@ data:extend({
     },
     results =
     {
-        PM.product("pm-pure-bastnasite", 12)
+        PM.product("pm-pure-bastnasite"):amount(12):done()
     }
   },
   {
     type = "recipe",
     name = "pm-leached-bastnasite",
     energy_required = 12,
-    category = "pm-mixing",
+    enabled = false,
+    categories = {"pm-mixing"},
     allow_productivity = true,
     main_product = "pm-leached-bastnasite",
     ingredients =
@@ -5803,15 +5824,16 @@ data:extend({
     },
     results =
     {
-        PM.product("pm-leached-bastnasite", 10),
-        PM.product_range("pm-calcium-chloride", 0, 4),
+        PM.product("pm-leached-bastnasite"):amount(10):done(),
+        PM.product("pm-calcium-chloride"):amount(0, 4):done(),
     }
   },
   {
    type = "recipe",
    name = "pm-roasted-bastnasite",
    energy_required = 16,
-   category = "pm-moltening", --should be in one the new furnaces
+   enabled = false,
+   categories = {"pm-moltening"}, --should be in one the new furnaces
    allow_productivity = true,
    main_product = "pm-roasted-bastnasite",
    ingredients =
@@ -5821,9 +5843,9 @@ data:extend({
    },
    results =
    {
-       PM.product("pm-roasted-bastnasite", 8),
-       PM.product_range("pm-patina", 1, 3),
-       PM.product_chance("pm-ferrosilicon", 1, 0.66)
+       PM.product("pm-roasted-bastnasite"):amount(8):done(),
+       PM.product("pm-patina"):amount(1, 3):done(),
+       PM.product("pm-ferrosilicon"):amount(1):chance(0.66):done()
    }
   },
   {
@@ -5831,7 +5853,7 @@ data:extend({
     name = "pm-o-phenylenediamine",
     enabled = false,
     energy_required = 6,
-    category = "oil-processing",
+    categories = {"oil-processing"},
     allow_productivity = true,
     main_product = "pm-o-phenylenediamine",
     ingredients =
@@ -5842,10 +5864,10 @@ data:extend({
     },
     results = 
     {
-        PM.product("pm-o-phenylenediamine", 20, "fluid"),
-        PM.catalyst("pm-ammonia-gas", 15, 15, "fluid"),
-        PM.catalyst_chance("pm-yttrium-catalyst", 2, 0.75, 2),
-        PM.catalyst_chance("pm-catalyst-container", 2, 0.25, 2)
+        PM.product("pm-o-phenylenediamine", "fluid"):amount(20):done(),
+        PM.product("pm-ammonia-gas", "fluid"):amount(15):catalyst(15):done(),
+        PM.product("pm-yttrium-catalyst"):amount(2):chance(0.25, 1):catalyst(2):done(),
+        PM.product("pm-catalyst-container"):amount(2):chance(0, 0.25):catalyst(2):done()
     }
   },
   {
@@ -5853,7 +5875,7 @@ data:extend({
     name = "pm-1-10-phenanthroline",
     enabled = false,
     energy_required = 24,
-    category = "chemistry",
+    categories = {"chemistry"},
     allow_productivity = true,
     ingredients =
     {
@@ -5863,7 +5885,7 @@ data:extend({
     },
     results =
     {
-        PM.product("pm-1-10-phenanthroline", 30, "fluid")
+        PM.product("pm-1-10-phenanthroline", "fluid"):amount(30):done()
     }
   },
   {
@@ -5881,7 +5903,7 @@ data:extend({
     },
     results = 
     {
-      PM.product("pm-advanced-speed-module-light", 2)
+      PM.product("pm-advanced-speed-module-light"):amount(2):done()
     }
   },
   {
@@ -5899,7 +5921,7 @@ data:extend({
     },
     results = 
     {
-      PM.product("pm-advanced-efficiency-module-light", 2)
+      PM.product("pm-advanced-efficiency-module-light"):amount(2):done()
     }
   },
   {
@@ -5917,7 +5939,7 @@ data:extend({
     },
     results = 
     {
-      PM.product("pm-advanced-productivity-module-light", 2)
+      PM.product("pm-advanced-productivity-module-light"):amount(2):done()
     }
   },
   {
@@ -5949,7 +5971,7 @@ data:extend({
     },
     results =
     {
-      PM.product("pm-speed-module-light", 2)
+      PM.product("pm-speed-module-light"):amount(2):done()
     }
   },
   {
@@ -5980,7 +6002,7 @@ data:extend({
     },
     results =
     {
-      PM.product("pm-efficiency-module-light", 2)
+      PM.product("pm-efficiency-module-light"):amount(2):done()
     }
   },
   {
@@ -6011,7 +6033,7 @@ data:extend({
     },
     results =
     {
-      PM.product("pm-productivity-module-light", 2)
+      PM.product("pm-productivity-module-light"):amount(2):done()
     }
   },
   {
@@ -6019,7 +6041,7 @@ data:extend({
     name = "pm-asteroid-piledriver",
     enabled = false,
     energy_reqiured = 7.5,
-    category = "crafting-with-fluid",
+    categories = {"crafting-with-fluid"},
     ingredients =
     {
         PM.ingredient("pm-high-density-structure", 5),
@@ -6029,7 +6051,7 @@ data:extend({
     },
     results =
     {
-        PM.product("pm-asteroid-piledriver", 1)
+        PM.product("pm-asteroid-piledriver"):amount(1):done()
     }
   },
 --[[  {
@@ -6068,14 +6090,14 @@ data:extend({
     },
     results = 
     {
-        PM.product("pm-transition-metal-asteroid-miner", 1)
+        PM.product("pm-transition-metal-asteroid-miner"):amount(1):done()
     }
   }--]]
   {
     type = "recipe",
     name = "pm-advanced-YAG-laser",
     energy_required = 20,
-    category = "pm-moltening",
+    categories = {"pm-moltening"},
     enabled = false,
     allow_productivity = true,
     ingredients =
@@ -6087,14 +6109,14 @@ data:extend({
     },
     results =
     {
-      PM.product("pm-advanced-YAG-laser", 4),
+      PM.product("pm-advanced-YAG-laser"):amount(4):done(),
     }
   },
   {
     type = "recipe",
     name = "pm-advanced-YAG-laser-head",
     energy_required = 5,
-    category = "crafting-with-fluid",
+    categories = {"crafting-with-fluid"},
     enabled = false,
     allow_productivity = true,
     ingredients = 
@@ -6109,7 +6131,7 @@ data:extend({
     },
     results = 
     {
-      PM.product("pm-advanced-YAG-laser-head", 1)
+      PM.product("pm-advanced-YAG-laser-head"):amount(1):done()
     }
   },
   {
@@ -6117,7 +6139,7 @@ data:extend({
     name = "pm-light-noble-gas-mixture",
     energy_required = 12,
     enabled = false,
-    category = "pm-mixing",
+    categories = {"pm-mixing"},
     allow_productivity = true,
     ingredients =
     {
@@ -6127,7 +6149,7 @@ data:extend({
     },
     results =
     {
-        PM.product("pm-light-noble-gas-mixture", 40, "fluid")
+        PM.product("pm-light-noble-gas-mixture", "fluid"):amount(40):done()
     }
   },
   {
@@ -6135,7 +6157,7 @@ data:extend({
     name = "pm-heavy-noble-gas-mixture",
     energy_required = 12,
     enabled = false,
-    category = "pm-mixing",
+    categories = {"pm-mixing"},
     allow_productivity = true,
     ingredients =
     {
@@ -6145,7 +6167,7 @@ data:extend({
     },
     results =
     {
-        PM.product("pm-heavy-noble-gas-mixture", 40, "fluid")
+        PM.product("pm-heavy-noble-gas-mixture", "fluid"):amount(40):done()
     }
   },
   {
@@ -6153,7 +6175,7 @@ data:extend({
     name = "pm-cerium-sulfide-red",
     energy_required = 6,
     enabled = false,
-    category = "crafting-with-fluid",
+    categories = {"crafting-with-fluid"},
     ingredients =
     {
         PM.ingredient("pm-cadnium-red", 6),
@@ -6163,7 +6185,7 @@ data:extend({
     },
     results =
     {
-        PM.product("pm-cerium-sulfide-red", 8)
+        PM.product("pm-cerium-sulfide-red"):amount(8):done()
     }
   },
   {
@@ -6171,7 +6193,7 @@ data:extend({
     name = "pm-phthalo-green",
     energy_required = 6,
     enabled = false,
-    category = "crafting-with-fluid",
+    categories = {"crafting-with-fluid"},
     ingredients =
     {
         PM.ingredient("pm-chrome-green", 6),
@@ -6182,7 +6204,7 @@ data:extend({
     },
     results =
     {
-        PM.product("pm-phthalo-green", 8)
+        PM.product("pm-phthalo-green"):amount(8):done()
     }
   },
   {
@@ -6199,7 +6221,7 @@ data:extend({
     },
     results =
     {
-        PM.product("pm-YInMn-blue", 8)
+        PM.product("pm-YInMn-blue"):amount(8):done()
     }
   },
   {
@@ -6207,17 +6229,21 @@ data:extend({
     name = "pm-ReBCO-mixture",
     enabled = false,
     energy_required = 15,
-    category = "pm-crushing",
+    categories = {"pm-crushing"},
     allow_productivity = true,
+    crafting_machine_tint = 
+    {
+        primary = {0.471, 0.212, 0.098}
+    },
     ingredients = 
     {
-        PM.ingredient("pm-copper-powder", 12),
+        PM.ingredient("pm-copper-powder", 16),
         PM.ingredient("pm-barium-ore", 6),
         PM.ingredient("pm-yttrium-ore", 3)
     },
     results = 
     {
-        PM.product("pm-ReBCO-mixture", 15)
+        PM.product("pm-ReBCO-mixture"):amount(15):done()
     }
   },
   {
@@ -6225,15 +6251,17 @@ data:extend({
     name = "pm-superconducting-ReBCO",
     enabled = false,
     energy_required = 15,
-    category = "crafting-with-fluid",
+    categories = {"pm-cryogenics"},
+    allow_productivity = true,
     ingredients =
     {
         PM.ingredient("pm-ReBCO", 2),
-        PM.ingredient("pm-liquid-nitrogen", 30, "fluid")
+        PM.ingredient("pm-liquid-nitrogen", 15, "fluid"),
+        PM.ingredient("pm-polyethylene-plastic", 4)
     },
     results =
     {
-        PM.product("pm-superconducting-ReBCO", 2)
+        PM.product("pm-superconducting-ReBCO"):amount(2):done()
     }
   },
   {
@@ -6245,18 +6273,19 @@ data:extend({
     },
     enabled = false,
     energy_required = 18,
-    category = "pm-blast-smelting",
+    categories = {"pm-blast-smelting"},
     allow_productivity = true,
     ingredients =
     {
         PM.ingredient("pm-neodymium-plate", 6),
         PM.ingredient("iron-plate", 18),
         PM.ingredient("pm-samarium", 4),
+        PM.ingredient("pm-praseodymium", 4),
         PM.ingredient("pm-molten-cobalt", 7.5, "fluid")
     },
     results =
     {
-        PM.product("pm-molten-neodymium-magnet-alloy", 10, "fluid")
+        PM.product("pm-molten-neodymium-magnet-alloy", "fluid"):amount(10):done()
     }
     },
     {
@@ -6264,7 +6293,7 @@ data:extend({
         name = "pm-cooled-neodymium-magnet-block",
         enabled = false,
         energy_required = 18,
-        category = "pm-coldening",
+        categories = {"pm-coldening"},
         main_product = "pm-cooled-neodymium-magnet-block",
         ingredients =
         {
@@ -6274,8 +6303,8 @@ data:extend({
         },
         results =
         {
-            PM.product("pm-cooled-neodymium-magnet-block", 2),
-            PM.catalyst_chance("pm-flux-container", 3, 0.66, 3)
+            PM.product("pm-cooled-neodymium-magnet-block"):amount(2):done(),
+            PM.product("pm-flux-container"):amount(3):chance(0.66):catalyst(3):done()
         }
     },
     {
@@ -6283,7 +6312,7 @@ data:extend({
         name = "pm-neodymium-magnet-block",
         enabled = false,
         energy_required = 27,
-        category = "crafting-with-fluid",
+        categories = {"crafting-with-fluid"},
         main_product = "pm-neodymium-magnet-block",
         ingredients =
         {
@@ -6292,8 +6321,8 @@ data:extend({
         },
         results =
         {
-            PM.product("pm-neodymium-magnet-block", 4),
-            PM.product_chance("pm-crucible", 4, 0.75),
+            PM.product("pm-neodymium-magnet-block"):amount(4):done(),
+            PM.product("pm-crucible"):amount(4):chance(0.75):done(),
         }
     },
     {
@@ -6311,9 +6340,406 @@ data:extend({
         },
         results =
         {
-            PM.product("pm-neodymium-magnet", 4),
-            PM.catalyst_chance("pm-saw", 2, 0.9, 2),
-            PM.catalyst("pm-ferrite-magnet", 4, 4)
+            PM.product("pm-neodymium-magnet"):amount(4):done(),
+            PM.product("pm-saw"):amount(2):catalyst():chance(0.9):done(),
+            PM.product("pm-ferrite-magnet"):amount(4):catalyst(4):done()
         }
+    },
+    {
+    type = "recipe",
+    name = "pm-molten-low-density-structure",
+    enabled = false,
+    energy_required = 15,
+    categories = {"pm-advanced-crafting-with-fluid"},
+    subgroup = "pm-density-structures", 
+    order = "h",
+    allow_productivity = true,
+    main_product = "low-density-structure",
+    ingredients =
+    {
+        PM.ingredient("pm-isogrid-crucible", 2),
+        PM.ingredient("pm-molten-low-density-structure-mixture", 15, "fluid"),
+        PM.ingredient("pm-antimony-ore", 9),
+        PM.ingredient("pm-polytetrafluoroethylene", 8),
+        PM.ingredient("pm-industrial-noble-gas", 30, "fluid")
+    },
+    results =
+    {
+        PM.product("low-density-structure"):amount(2):done(),
+        PM.product("pm-isogrid-crucible"):amount(2):chance(0.85):catalyst(2):done(),
+        PM.product("pm-industrial-noble-gas", "fluid"):amount(15):catalyst(15):done()
     }
+  },
+  {
+    type = "recipe",
+    name = "pm-copper-heat-pump",
+    enabled = false,
+    energy_required = 15,
+    categories = {"crafting-with-fluid"},
+    ingredients =
+    {
+        PM.ingredient("pm-copper-heating-coil", 1),
+        PM.ingredient("pm-light-coolant", 2.5, "fluid"),
+        PM.ingredient("pm-helium-gas", 5, "fluid"),
+        PM.ingredient("pm-corrosion-resistant-tubing", 8),
+        PM.ingredient("pm-stainless-steel-alloy", 4),
+        PM.ingredient("pm-erbium-plate", 3),
+        PM.ingredient("pm-advanced-electric-engine-unit", 1)
+    },
+    results = 
+    {
+        PM.product("pm-copper-heat-pump"):amount(1):done();
+    }
+  },
+  {
+    type = "recipe",
+    name = "pm-aluminium-heat-pump",
+    enabled = false,
+    energy_required = 15,
+    categories = {"crafting-with-fluid"},
+    ingredients =
+    {
+        PM.ingredient("pm-aluminium-heating-coil", 1),
+        PM.ingredient("pm-light-coolant", 2.5, "fluid"),
+        PM.ingredient("pm-helium-gas", 5, "fluid"),
+        PM.ingredient("pm-corrosion-resistant-tubing", 8),
+        PM.ingredient("pm-stainless-steel-alloy", 4),
+        PM.ingredient("pm-erbium-plate", 3),
+        PM.ingredient("pm-advanced-electric-engine-unit", 1)
+    },
+    results = 
+    {
+        PM.product("pm-aluminium-heat-pump"):amount(1):done();
+    }
+  },
+  {
+    type = "recipe",
+    name = "pm-tungsten-heat-pump",
+    enabled = false,
+    energy_required = 15,
+    categories = {"crafting-with-fluid"},
+    ingredients =
+    {
+        PM.ingredient("pm-tungsten-heating-coil", 1),
+        PM.ingredient("pm-light-coolant", 2.5, "fluid"),
+        PM.ingredient("pm-helium-gas", 5, "fluid"),
+        PM.ingredient("pm-corrosion-resistant-tubing", 8),
+        PM.ingredient("pm-stainless-steel-alloy", 4),
+        PM.ingredient("pm-erbium-plate", 3),
+        PM.ingredient("pm-advanced-electric-engine-unit", 1)
+    },
+    results = 
+    {
+        PM.product("pm-tungsten-heat-pump"):amount(1):done();
+    }
+  },
+  {
+    type = "recipe",
+    name = "pm-molybdenum-heat-pump",
+    enabled = false,
+    energy_required = 15,
+    categories = {"crafting-with-fluid"},
+    ingredients =
+    {
+        PM.ingredient("pm-molybdenum-heating-coil", 1),
+        PM.ingredient("pm-light-coolant", 2.5, "fluid"),
+        PM.ingredient("pm-helium-gas", 5, "fluid"),
+        PM.ingredient("pm-corrosion-resistant-tubing", 8),
+        PM.ingredient("pm-stainless-steel-alloy", 4),
+        PM.ingredient("pm-erbium-plate", 3),
+        PM.ingredient("pm-advanced-electric-engine-unit", 1)
+    },
+    results = 
+    {
+        PM.product("pm-molybdenum-heat-pump"):amount(1):done();
+    }
+  },
+  {
+    type = "recipe",
+    name = "pm-gold-heat-pump",
+    enabled = false,
+    energy_required = 15,
+    categories = {"crafting-with-fluid"},
+    ingredients =
+    {
+        PM.ingredient("pm-gold-heating-coil", 1),
+        PM.ingredient("pm-light-coolant", 2.5, "fluid"),
+        PM.ingredient("pm-helium-gas", 5, "fluid"),
+        PM.ingredient("pm-corrosion-resistant-tubing", 8),
+        PM.ingredient("pm-stainless-steel-alloy", 4),
+        PM.ingredient("pm-erbium-plate", 3),
+        PM.ingredient("pm-advanced-electric-engine-unit", 1)
+    },
+    results = 
+    {
+        PM.product("pm-gold-heat-pump"):amount(1):done();
+    }
+  },
+  {
+    type = "recipe",
+    name = "pm-inconel-625-heat-pump",
+    enabled = false,
+    energy_required = 15,
+    categories = {"crafting-with-fluid"},
+    ingredients =
+    {
+        PM.ingredient("pm-inconel-625-heating-coil", 1),
+        PM.ingredient("pm-light-coolant", 2.5, "fluid"),
+        PM.ingredient("pm-helium-gas", 5, "fluid"),
+        PM.ingredient("pm-corrosion-resistant-tubing", 8),
+        PM.ingredient("pm-stainless-steel-alloy", 4),
+        PM.ingredient("pm-erbium-plate", 3),
+        PM.ingredient("pm-advanced-electric-engine-unit", 1)
+    },
+    results = 
+    {
+        PM.product("pm-inconel-625-heat-pump"):amount(1):done();
+    }
+  },
+  {
+    type = "recipe",
+    name = "pm-travelling-wave-erbium-amplifier-tube",
+    enabled = false,
+    energy_required = 20,
+    categories = {"crafting-with-fluid"},
+    ingredients = 
+    {
+        PM.ingredient("pm-travelling-wave-amplifier-tube", 1),
+        PM.ingredient("pm-erbium-doped-fiberglass", 15),
+        PM.ingredient("pm-industrial-noble-gas", 15, "fluid"),
+        PM.ingredient("pm-fluid-circuit", 3)
+    },
+    results = 
+    {
+        PM.product("pm-travelling-wave-erbium-amplifier-tube"):amount(1):done()
+    }
+  },
+  {
+    type = "recipe",
+    name = "pm-biomechanical-cortex",
+    enabled = false,
+    energy_required = 60,
+    categories = {"crafting-with-fluid"},
+    ingredients = 
+    {
+        PM.ingredient("pm-advanced-processing-unit", 3),
+        PM.ingredient("pm-agility-bio-module", 1),
+        PM.ingredient("pm-strength-bio-module", 1),
+        PM.ingredient("pm-health-bio-module", 1),
+        PM.ingredient("pm-anti-bacterial-tubing", 25),
+        PM.ingredient("pm-polytetrafluoroethylene", 8),
+        PM.ingredient("pm-polymethyl-methacrylate", 6),
+        PM.ingredient("pm-lightweight-panelling", 20),
+        PM.ingredient("pm-light-lubricant", 15, "fluid"),
+        PM.ingredient("pm-agar-solution", 60, "fluid"),
+    },
+    results = 
+    {
+        PM.product("pm-biomechanical-cortex"):amount(1):done()
+    }
+  },
+  {
+    type = "recipe",
+    name = "pm-used-flux-container-filling",
+    energy_required = 1.5,
+    enabled = false,
+    ingredients =
+    {
+      PM.ingredient("pm-used-flux-container", 1),
+      PM.ingredient("pm-sand", 2),
+      PM.ingredient("pm-coke", 1),
+      PM.ingredient("pm-flourine", 1)
+    },
+    results = 
+    {
+      PM.product("pm-filled-flux-container"):amount(1):done()
+    }
+  },
+  {
+    type = "recipe",
+    name = "pm-advanced-filled-flux-container",
+    icons = 
+    {
+      {
+        icon = "__periodic-madness__/graphics/icons/filled-flux-container.png",
+        icon_size = 64,
+      },
+      {
+        icon = "__periodic-madness__/graphics/icons/magnesium-oxide.png",
+        icon_size = 64,
+        shift = {8, -8},
+        scale = 0.33
+      },
+    },
+    energy_required = 3,
+    enabled = false,
+    subgroup = "pm-catalysts",
+    order = "gc",
+    ingredients =
+    {
+      PM.ingredient("pm-flux-container", 2),
+      PM.ingredient("pm-sand", 6),
+      PM.ingredient("pm-coke", 4),
+      PM.ingredient("pm-flourine", 3),
+      PM.ingredient("pm-magnesium-carbonate", 2)
+    },
+    results = 
+    {
+      PM.product("pm-filled-flux-container"):amount(2):done()
+    }
+  },
+  {
+    type = "recipe",
+    name = "pm-advanced-used-flux-container-filling",
+    energy_required = 1.5,
+    enabled = false,
+    subgroup = "pm-catalysts",
+    order = "gd",
+    ingredients =
+    {
+      PM.ingredient("pm-used-flux-container", 2),
+      PM.ingredient("pm-sand", 3),
+      PM.ingredient("pm-coke", 2),
+      PM.ingredient("pm-flourine", 2),
+      PM.ingredient("pm-magnesium-carbonate", 1)
+    },
+    results = 
+    {
+      PM.product("pm-filled-flux-container"):amount(2):done()
+    }
+  },
+    {
+        type = "recipe",
+        name = "pm-heullserloch-magnet-block",
+        enabled = false,
+        energy_required = 27,
+        categories = {"crafting-with-fluid"},
+        main_product = "pm-heullserloch-magnet-block",
+        ingredients =
+        {
+            PM.ingredient("pm-cooled-heullserloch-magnet-block", 4),
+            PM.ingredient("pm-boron", 45, "fluid")
+        },
+        results =
+        {
+            PM.product("pm-heullserloch-magnet-block"):amount(4):done(),
+            PM.product("pm-crucible"):amount(4):chance(0.66):done(),
+        }
+    },
+    {
+        type = "recipe",
+        name = "pm-heullserloch-magnet",
+        enabled = false,
+        energy_required = 27,
+        main_product = "pm-heullserloch-magnet",
+        allow_productivity = true,
+        ingredients =
+        {
+            PM.ingredient("pm-heullserloch-magnet-block", 2),
+            PM.ingredient("pm-neodymium-magnet", 6),
+            PM.ingredient("pm-saw", 2)
+        },
+        results =
+        {
+            PM.product("pm-heullserloch-magnet"):amount(4):done(),
+            PM.product("pm-saw"):amount(2):catalyst():chance(0.9):done(),
+            PM.product("pm-neodymium-magnet"):amount(6):catalyst(6):done()
+        }
+    },
+    {
+        type = "recipe",
+        name = "pm-particle-accelerator-section",
+        enabled = false,
+        categories = {"crafting-with-fluid"},
+        energy_required = 120,
+        allow_productivity = true,
+        ingredients = 
+        {
+            PM.ingredient("pm-heullserloch-magnet", 4),
+            PM.ingredient("pm-sterling-silver-wire", 24),
+            PM.ingredient("copper-cable", 48),
+            PM.ingredient("pm-superconducting-ReBCO", 6),
+            PM.ingredient("low-density-structure", 8),
+            PM.ingredient("pm-high-density-structure", 8),
+            PM.ingredient("pm-advanced-electric-engine-unit", 3),
+            PM.ingredient("pm-advanced-processing-unit", 10),
+            PM.ingredient("pm-heat-shielding", 16),
+            PM.ingredient("pm-liquid-silicone", 10, "fluid"),
+            PM.ingredient("pm-light-lubricant", 30, "fluid")
+        },
+        results = 
+        {
+            PM.product("pm-particle-accelerator-section"):amount(1):done()
+        }
+    },
+    {
+        type = "recipe",
+        name = "pm-heullserloch-alloy-precursor-scrap-seperation",
+        enabled = false,
+        categories = {"pm-reverberatory-smelting"},
+        energy_required = 40,
+        main_product = "pm-combined-ore-slab",
+        ingredients = 
+        {
+            PM.ingredient("pm-heullserloch-alloy-precursor-scrap", 5),
+            PM.ingredient("pm-chromic-acid", 50, "fluid")
+        },
+        results =
+        {
+            PM.product("pm-combined-ore-slab"):amount(1, 4):done(),
+            PM.product("pm-molten-bright-heullserloch-mixture", "fluid"):amount(0.5, 2):chance(0, 0.5):done(),
+            PM.product("pm-molten-dark-heullserloch-mixture", "fluid"):amount(0.5, 2):chance(0.5, 1):done(),
+        }
+    },
+    {
+      type = "recipe",
+      name = "pm-methyl-chloride",
+      crafting_machine_tint =
+      {
+        primary = {0.75, 0.6, 0.5},
+        secondary = {0.349, 0.89, 0.345},
+        tertiary = {0.349, 0.89, 0.345},
+        quarternary = {0.649, 0.89, 0.645}
+      },
+      enabled = false,
+      energy_required = 3,
+      categories = {"chemistry"},
+      ingredients =
+      {
+        PM.ingredient("pm-methanol", 5, "fluid"),
+        PM.ingredient("pm-hydrochloric-acid", 15, "fluid")
+      },
+      results =
+      {
+        PM.product("pm-methyl-chloride", "fluid"):amount(10):done()
+      }
+    } --[[@as data.RecipePrototype]],
+    {
+      type = "recipe",
+      name = "pm-carbon-tetrachloride-seperation",
+      icon_size = 64,
+      icon = "__periodic-madness__/graphics/icons/recipes/carbon-tetrachloride-seperation.png",
+      crafting_machine_tint = 
+      {
+        primary = {0.4, 0.6, 0.4},
+        secondary = {0.3, 0.3, 0.3},
+        tertiary = {0.5, 0.7, 0.5},
+        quaternary = {0.5, 0.7, 0.5}
+      },
+      enabled = false,
+      categories = {"chemistry"},
+      subgroup = "pm-PTFE-plastic",
+      order = "ca",
+      ingredients =
+      {
+        PM.ingredient("pm-hydrogen-gas", 10, "fluid"),
+        PM.ingredient("pm-carbon-tetrachloride", 20, "fluid"),
+        PM.ingredient("iron-plate", 6) --should be catalyst for hard mode
+      },
+      results =
+      {
+        PM.product("pm-chlorine", "fluid"):amount(8, 12):done(),
+        PM.product("pm-chloroform", "fluid"):amount(6, 12):done()
+      }
+    } --[[@as data.RecipePrototype]],
 } --[[@as data.RecipePrototype[] ]])

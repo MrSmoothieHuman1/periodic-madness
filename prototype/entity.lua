@@ -2,6 +2,7 @@ local hit_effects = require("__base__.prototypes.entity.hit-effects")
 local sounds = require("__base__.prototypes.entity.sounds")
 local fireutil = require("__base__.prototypes.fire-util")
 local tile_collision_masks = require("collision-mask")
+local asm2_pipe_pictures = require("__base__.prototypes.entity.assembler-pictures").assembler2pipepictures
 require("entity.pipe-pictures")
 
 function pm_diode_status_colors()
@@ -34,24 +35,6 @@ local pm_lab_inputs =
   "pm-alkaline-earth-metal-science-pack",
   "pm-advanced-advanced-advanced-transition-metal-science-pack",
   "pm-noble-gas-science-pack",
-  "production-science-pack",
-  "utility-science-pack",
-  "space-science-pack",
-  "pm-experimental-research-data"
-}
-local pm_advanced_lab_inputs =
-{
-  "automation-science-pack",
-  "logistic-science-pack",
-  "pm-advanced-advanced-transition-metal-science-pack",
-  "chemical-science-pack",
-  "pm-post-transition-metal-science-pack",
-  "pm-alkali-metal-science-pack",
-  "pm-metalloid-science-pack",
-  "pm-alkaline-earth-metal-science-pack",
-  "pm-advanced-advanced-advanced-transition-metal-science-pack",
-  "pm-noble-gas-science-pack",
-  "pm-lanthanide-science-pack",
   "production-science-pack",
   "utility-science-pack",
   "space-science-pack",
@@ -387,8 +370,8 @@ function fireutil.add_magnesium_fire_graphics_and_effects_definitions(fire)
   fire.light_size_modifier_maximum = 3
   fire.working_sound = fire.working_sound or
   {
-    sound = {category = "weapon", variations = sound_variations("__base__/sound/fire", 2, 0.7)},
-    activate_sound = {category = "weapon", variations = sound_variations("__base__/sound/fight/fire-impact", 5, 0.9)},
+    sound = {categories = {"weapon"}, variations = sound_variations("__base__/sound/fire", 2, 0.7)},
+    activate_sound = {categories = {"weapon"}, variations = sound_variations("__base__/sound/fight/fire-impact", 5, 0.9)},
   }
   return fire
 end
@@ -529,38 +512,8 @@ data:extend({
     fast_replaceable_group = "assembling-machine",
     next_upgrade = "assembling-machine-1",
     alert_icon_shift = util.by_pixel(-3, -12),
-    graphics_set = 
-  {
-    animation =
-    {
-      layers =
-      {
-        {
-          filename = "__periodic-madness__/graphics/entities/buildings/ass-machine-0/assembling-machine-0.png",
-          priority = "high",
-          width = 214,
-          height = 226,
-          frame_count = 32,
-          line_length = 8,
-          shift = util.by_pixel(0, 2),
-          scale = 0.5
-        },
-        {
-          filename = "__base__/graphics/entity/assembling-machine-1/assembling-machine-1-shadow.png",
-          priority = "high",
-          width = 190,
-          height = 165,
-          frame_count = 1,
-          line_length = 1,
-          repeat_count = 32,
-          draw_as_shadow = true,
-          shift = util.by_pixel(8.5, 5),
-          scale = 0.5
-        }
-      }
-    }
-  },
-    crafting_categories = {"crafting", "basic-crafting", "pm-circuitry"},
+    graphics_set = require("__base__.prototypes.entity.assembler-pictures").assembler1_graphics_set,
+    crafting_categories = {"crafting", "pm-circuitry"},
     crafting_speed = 0.25,
     energy_usage = "75kW",
     energy_source =
@@ -629,7 +582,7 @@ data:extend({
       {
         {
           position = {0, 0},
-          direction = defines.direction.south--[[@as int]],
+          direction = defines.direction.south,
           flow_direction = "output"
         }
       }
@@ -783,10 +736,10 @@ data:extend({
       max_pipeline_extent = 560,
       pipe_connections =
       {
-        { direction = defines.direction.north--[[@as int]], position = {-1, -1} },
-        { direction = defines.direction.east--[[@as int]], position = {1, 1} },
-        { direction = defines.direction.south--[[@as int]], position = {1, 1} },
-        { direction = defines.direction.west--[[@as int]], position = {-1, -1} }
+        { direction = defines.direction.north, position = {-1, -1} },
+        { direction = defines.direction.east, position = {1, 1} },
+        { direction = defines.direction.south, position = {1, 1} },
+        { direction = defines.direction.west, position = {-1, -1} }
       },
       hide_connection_info = true
     },
@@ -921,8 +874,8 @@ data:extend({
       pipe_covers = pipecoverspictures(),
       pipe_connections =
       {
-        {flow_direction = "input-output", direction = defines.direction.west--[[@as int]], position = {-1, 0.5}},
-        {flow_direction = "input-output", direction = defines.direction.east--[[@as int]], position = {1, 0.5}}
+        {flow_direction = "input-output", direction = defines.direction.west, position = {-1, 0.5}},
+        {flow_direction = "input-output", direction = defines.direction.east, position = {1, 0.5}}
       },
       production_type = "input",
       filter = "pm-seawater"
@@ -933,7 +886,7 @@ data:extend({
       pipe_covers = pipecoverspictures(),
       pipe_connections =
       {
-        {flow_direction = "output", direction = defines.direction.north--[[@as int]], position = {0, -0.5}}
+        {flow_direction = "output", direction = defines.direction.north, position = {0, -0.5}}
       },
       production_type = "output",
       filter = "steam"
@@ -1220,11 +1173,11 @@ data:extend({
       {
         volume = 1000,
         production_type = "input",
-        pipe_picture = assembler2pipepictures(),
+        pipe_picture = asm2_pipe_pictures,
         pipe_covers = pipecoverspictures(),
         pipe_connections = 
         {
-          {flow_direction = "input", direction = defines.direction.south--[[@as int]], position = {0, 1}}
+          {flow_direction = "input", direction = defines.direction.south, position = {0, 1}}
         }
       },
     },
@@ -1292,6 +1245,7 @@ data:extend({
     dying_explosion = "assembling-machine-1-explosion",
     next_upgrade = "pm-washing-plant-2",
     fast_replaceable_group = "pm-washers",
+   use_mirroring = true,
     resistances =
     {
       {
@@ -1305,30 +1259,91 @@ data:extend({
     circuit_wire_max_distance = assembling_machine_circuit_wire_max_distance,
     circuit_connector = circuit_connector_definitions["assembling-machine"],
     graphics_set = 
-  {
+    {
+    status_colors = pm_diode_status_colors(),
     animation =
     {
       layers =
       {
         {
-          filename = "__periodic-madness__/graphics/entities/buildings/washing-plant-1/washing-plant.png",
+          filename = "__periodic-madness__/graphics/entities/buildings/washing-plant-1/washing-plant-1-base.png",
           priority = "high",
-          width = 214,
-          height = 226,
-          shift = util.by_pixel(0, -4),
+          width = 192,
+          height = 216,
+          line_count = 1,
+          frame_count = 1,
+          repeat_count = 64,
+          shift = util.by_pixel(0, -8),
           scale = 0.5
         },
         {
-          filename = "__periodic-madness__/graphics/entities/buildings/washing-plant-1/washing-plant-shadow.png",
+          filename = "__periodic-madness__/graphics/entities/buildings/washing-plant-1/washing-plant-fins.png",
           priority = "high",
-          width = 226,
-          height = 214,
+          width = 192,
+          height = 216,
+          line_length = 8,
+          frame_count = 64,
+          shift = util.by_pixel(0, -8),
+          scale = 0.5
+        },
+        {
+          filename = "__periodic-madness__/graphics/entities/buildings/washing-plant-1/washing-plant-1-shadow.png",
+          priority = "high",
+          width = 192,
+          height = 216,
+          line_count = 1,
+          frame_count = 1,
+          repeat_count = 64,
           draw_as_shadow = true,
-          shift = util.by_pixel(40 - 10, -4),
+          shift = util.by_pixel(40, -8),
           scale = 0.5
         }
       }
     },
+    working_visualisations = 
+    {
+        {
+            always_draw = true,
+            apply_tint = "status",
+            animation =
+            {
+                layers =
+                {
+                    {
+                        filename = "__periodic-madness__/graphics/entities/buildings/washing-plant-1/washing-plant-diode.png",
+                        width = 192,
+                        height = 216,
+                        frame_count = 1,
+                        line_length = 1,
+                        repeat_count = 64,
+                        shift = util.by_pixel(0, -8),
+                        draw_as_glow = true,
+                        blend_mode = "additive",
+                        scale = 0.5
+                    },
+                }
+            }
+        },
+        {
+            always_draw = true,
+            apply_recipe_tint = "primary",
+            animation =
+            {
+                layers =
+                {
+                    {
+                        filename = "__periodic-madness__/graphics/entities/buildings/washing-plant-1/washing-plant-tint.png",
+                        width = 192,
+                        height = 216,
+                        frame_count = 64,
+                        line_length = 8,
+                        shift = util.by_pixel(0, -8),
+                        scale = 0.5
+                    },
+                }
+            }
+        }
+    }
   },
     crafting_categories = { "pm-washing" },
     crafting_speed = 0.5,
@@ -1357,29 +1372,29 @@ data:extend({
       {
         production_type = "input",
         pipe_covers = pipecoverspictures(),
-        volume = 2000,
-        pipe_connections = {{flow_direction="input", direction = defines.direction.north--[[@as int]], position = {0, -1}}},
+        volume = 250,
+        pipe_connections = {{flow_direction="input", direction = defines.direction.north, position = {0, -1}}},
         secondary_draw_orders = { north = -1 }
       },
       {
         production_type = "output",
         pipe_covers = pipecoverspictures(),
-        volume = 2000,
-        pipe_connections = {{flow_direction="output", direction = defines.direction.south--[[@as int]], position = {0, 1}}},
+        volume = 250,
+        pipe_connections = {{flow_direction="output", direction = defines.direction.south, position = {0, 1}}},
         secondary_draw_orders = { north = -1 }
       },
       {
         production_type = "input",
         pipe_covers = pipecoverspictures(),
-        volume = 2000,
-        pipe_connections = {{flow_direction="input", direction = defines.direction.west--[[@as int]], position = {-1, 0}}},
+        volume = 250,
+        pipe_connections = {{flow_direction="input", direction = defines.direction.west, position = {-1, 0}}},
         secondary_draw_orders = { north = -1 }
       },
       {
         production_type = "output",
         pipe_covers = pipecoverspictures(),
-        volume = 2000,
-        pipe_connections = {{flow_direction="output", direction = defines.direction.east--[[@as int]], position = {1, 0}}},
+        volume = 250,
+        pipe_connections = {{flow_direction="output", direction = defines.direction.east, position = {1, 0}}},
         secondary_draw_orders = { north = -1 }
       },
     },
@@ -1408,32 +1423,78 @@ data:extend({
     },
     crafting_categories = { "pm-crushing" },
     crafting_speed = 1,
-    graphics_set = 
-  {
+    graphics_set =
+    {
     animation =
     {
       layers =
       {
         {
-          filename = "__periodic-madness__/graphics/entities/buildings/burner-crusher/burner-crusher.png",
-          width = 177,
-          height = 183,
-          frame_count = 56,
-          line_length = 8,
-          shift = util.by_pixel(2.5, 0.5),
+          filename = "__periodic-madness__/graphics/entities/buildings/burner-crusher/burner-crusher-tray.png",
+          width = 128,
+          height = 128,
+          frame_count = 1,
+          line_length = 1,
+          repeat_count = 64,
+          secondary_draw_order = -1,
           scale = 0.5,
         },
         {
-          filename = "__periodic-madness__/graphics/entities/buildings/burner-crusher/burner-crusher-shadow.png",
-          width = 183,
-          height = 177,
-          frame_count = 56,
-          line_length = 7,
-          draw_as_shadow = true,
-          shift = util.by_pixel(14, 4),
+          filename = "__periodic-madness__/graphics/entities/buildings/burner-crusher/burner-crusher-base.png",
+          width = 128,
+          height = 128,
+          frame_count = 1,
+          line_length = 1,
+          repeat_count = 64,
+          animation_speed = 0.66,
           scale = 0.5,
-        }
+        },
+        {
+          filename = "__periodic-madness__/graphics/entities/buildings/burner-crusher/burner-crusher-generator.png",
+          width = 128,
+          height = 128,
+          frame_count = 64,
+          line_length = 8,
+          scale = 0.5,
+        },
+        {
+          filename = "__periodic-madness__/graphics/entities/buildings/burner-crusher/burner-crusher-crusher.png",
+          width = 128,
+          height = 128,
+          frame_count = 64,
+          line_length = 8,
+          scale = 0.5,
+        },
+        {
+          filename = "__periodic-madness__/graphics/entities/buildings/burner-crusher/burner-crusher-gears.png",
+          width = 128,
+          height = 128,
+          frame_count = 64,
+          line_length = 8,
+          scale = 0.5,
+        },
       }
+    },
+    working_visualisations = 
+    {
+        {
+            always_draw = true,
+            apply_recipe_tint = "primary",
+            animation =
+            {
+                layers =
+                {
+                    {
+                        filename = "__periodic-madness__/graphics/entities/buildings/burner-crusher/burner-crusher-rocks.png",
+                        width = 128,
+                        height = 128,
+                        frame_count = 64,
+                        line_length = 8,
+                        scale = 0.5
+                    },
+                }
+            }
+        }
     }
   }
   }--[[@as data.AssemblingMachinePrototype]],
@@ -1448,12 +1509,13 @@ data:extend({
     max_health = 550,
     corpse = "pm-fractional-distillator",
     dying_explosion = "oil-refinery-explosion",
-    collision_box = {{ -1.9, -1.9 }, { 1.9, 1.9 }},
-    selection_box = {{ -2, -2 }, { 2, 2 }},
+    collision_box = {{ -2.9, -2.9 }, { 2.9, 2.9 }},
+    selection_box = {{ -3, -3 }, { 3, 3 }},
     module_slots = 3,
     allowed_effects = PM.all_effects(),
     crafting_categories = { "pm-fractional-distillation" },
     crafting_speed = 1,
+    use_mirroring = true,
     energy_source =
     {
       type = "electric",
@@ -1462,102 +1524,387 @@ data:extend({
     },
     energy_usage = "500kW",
     graphics_set = 
-  {
-    animation =
     {
-      layers =
-      {
+        animation =
         {
-          filename =
-          "__periodic-madness__/graphics/entities/buildings/fractional-distillator/fractional-distillator.png",
-          width = 386,
-          height = 498,
-          shift = util.by_pixel(0, -30),
-          scale = 0.4
+            north =
+            {
+                layers =
+                {
+                  {
+                    filename =
+                    "__periodic-madness__/graphics/entities/buildings/fractional-distillator/fractional-distillator-north-base.png",
+                    width = 384,
+                    height = 550,
+                    frame_count = 1,
+                    line_length = 1,
+                    repeat_count = 64,
+                    shift = util.by_pixel(0, -42),
+                    scale = 0.5
+                  },
+                  {
+                    filename =
+                    "__periodic-madness__/graphics/entities/buildings/fractional-distillator/fractional-distillator-south-spinny.png",
+                    width = 384,
+                    height = 550,
+                    frame_count = 64,
+                    line_length = 8,
+                    shift = util.by_pixel(0, -42),
+                    scale = 0.5
+                  },
+                  {
+                    filename =
+                    "__periodic-madness__/graphics/entities/buildings/fractional-distillator/fractional-distillator-south-glass.png",
+                    width = 384,
+                    height = 550,
+                    frame_count = 1,
+                    line_length = 1,
+                    repeat_count = 64,
+                    shift = util.by_pixel(0, -42),
+                    scale = 0.5
+                  },
+                }
+            },
+            south =
+            {
+                layers =
+                {
+                  {
+                    filename =
+                    "__periodic-madness__/graphics/entities/buildings/fractional-distillator/fractional-distillator-south-base.png",
+                    width = 384,
+                    height = 550,
+                    frame_count = 1,
+                    line_length = 1,
+                    repeat_count = 64,
+                    shift = util.by_pixel(0, -42),
+                    scale = 0.5
+                  },
+                  {
+                    filename =
+                    "__periodic-madness__/graphics/entities/buildings/fractional-distillator/fractional-distillator-south-spinny.png",
+                    width = 384,
+                    height = 550,
+                    frame_count = 64,
+                    line_length = 8,
+                    shift = util.by_pixel(0, -42),
+                    scale = 0.5
+                  },
+                  {
+                    filename =
+                    "__periodic-madness__/graphics/entities/buildings/fractional-distillator/fractional-distillator-south-glass.png",
+                    width = 384,
+                    height = 550,
+                    frame_count = 1,
+                    line_length = 1,
+                    repeat_count = 64,
+                    shift = util.by_pixel(0, -42),
+                    scale = 0.5
+                  },
+                }
+            },
+            east =
+            {
+                layers =
+                {
+                  {
+                    filename =
+                    "__periodic-madness__/graphics/entities/buildings/fractional-distillator/fractional-distillator-south-base.png",
+                    width = 384,
+                    height = 550,
+                    frame_count = 1,
+                    line_length = 1,
+                    repeat_count = 64,
+                    shift = util.by_pixel(0, -42),
+                    scale = 0.5
+                  },
+                  {
+                    filename =
+                    "__periodic-madness__/graphics/entities/buildings/fractional-distillator/fractional-distillator-south-spinny.png",
+                    width = 384,
+                    height = 550,
+                    frame_count = 64,
+                    line_length = 8,
+                    shift = util.by_pixel(0, -42),
+                    scale = 0.5
+                  },
+                  {
+                    filename =
+                    "__periodic-madness__/graphics/entities/buildings/fractional-distillator/fractional-distillator-south-glass.png",
+                    width = 384,
+                    height = 550,
+                    frame_count = 1,
+                    line_length = 1,
+                    repeat_count = 64,
+                    shift = util.by_pixel(0, -42),
+                    scale = 0.5
+                  },
+                }
+            },
+            west =
+            {
+                layers =
+                {
+                  {
+                    filename =
+                    "__periodic-madness__/graphics/entities/buildings/fractional-distillator/fractional-distillator-south-base.png",
+                    width = 384,
+                    height = 550,
+                    frame_count = 1,
+                    line_length = 1,
+                    repeat_count = 64,
+                    shift = util.by_pixel(0, -42),
+                    scale = 0.5
+                  },
+                  {
+                    filename =
+                    "__periodic-madness__/graphics/entities/buildings/fractional-distillator/fractional-distillator-south-spinny.png",
+                    width = 384,
+                    height = 550,
+                    frame_count = 64,
+                    line_length = 8,
+                    shift = util.by_pixel(0, -42),
+                    scale = 0.5
+                  },
+                  {
+                    filename =
+                    "__periodic-madness__/graphics/entities/buildings/fractional-distillator/fractional-distillator-south-glass.png",
+                    width = 384,
+                    height = 550,
+                    frame_count = 1,
+                    line_length = 1,
+                    repeat_count = 64,
+                    shift = util.by_pixel(0, -42),
+                    scale = 0.5
+                  },
+                }
+            },
+        },
+    working_visualisations =
+    {
+        {
+            north_animation =
+            {
+                filename = "__periodic-madness__/graphics/entities/buildings/fractional-distillator/fractional-distillator-south-colours.png",
+                width = 384,
+                height = 550,
+                frame_count = 1,
+                line_length = 1,
+                repeat_count = 64,
+                shift = util.by_pixel(0, -42),
+                scale = 0.5
+            },
+            south_animation =
+            {
+                filename = "__periodic-madness__/graphics/entities/buildings/fractional-distillator/fractional-distillator-south-colours.png",
+                width = 384,
+                height = 550,
+                frame_count = 1,
+                line_length = 1,
+                repeat_count = 64,
+                shift = util.by_pixel(0, -42),
+                scale = 0.5
+            },
+            east_animation =
+            {
+                filename = "__periodic-madness__/graphics/entities/buildings/fractional-distillator/fractional-distillator-south-colours.png",
+                width = 384,
+                height = 550,
+                frame_count = 1,
+                line_length = 1,
+                repeat_count = 64,
+                shift = util.by_pixel(0, -42),
+                scale = 0.5
+            },
+            west_animation =
+            {
+                filename = "__periodic-madness__/graphics/entities/buildings/fractional-distillator/fractional-distillator-south-colours.png",
+                width = 384,
+                height = 550,
+                frame_count = 1,
+                line_length = 1,
+                repeat_count = 64,
+                shift = util.by_pixel(0, -42),
+                scale = 0.5
+            },
         },
         {
-          filename =
-          "__periodic-madness__/graphics/entities/buildings/fractional-distillator/fractional-distillator-shadow.png",
-          width = 338,
-          height = 249 + 7,
-          shift = util.by_pixel(70, 0),
-          draw_as_shadow = true,
-          scale = 0.56,
-        }
-      }
+            always_draw = true,
+            apply_tint = "status",
+            north_animation =
+            {
+                filename = "__periodic-madness__/graphics/entities/buildings/fractional-distillator/fractional-distillator-south-diode.png",
+                width = 384,
+                height = 550,
+                frame_count = 1,
+                line_length = 1,
+                repeat_count = 64,
+                shift = util.by_pixel(0, -42),
+                draw_as_glow = true,
+                blend_mode = "additive",
+                scale = 0.5
+            },
+            south_animation =
+            {
+                filename = "__periodic-madness__/graphics/entities/buildings/fractional-distillator/fractional-distillator-south-diode.png",
+                width = 384,
+                height = 550,
+                frame_count = 1,
+                line_length = 1,
+                repeat_count = 64,
+                shift = util.by_pixel(0, -42),
+                draw_as_glow = true,
+                blend_mode = "additive",
+                scale = 0.5
+            },
+            east_animation =
+            {
+                filename = "__periodic-madness__/graphics/entities/buildings/fractional-distillator/fractional-distillator-south-diode.png",
+                width = 384,
+                height = 550,
+                frame_count = 1,
+                line_length = 1,
+                repeat_count = 64,
+                shift = util.by_pixel(0, -42),
+                draw_as_glow = true,
+                blend_mode = "additive",
+                scale = 0.5
+            },
+            west_animation =
+            {
+                filename = "__periodic-madness__/graphics/entities/buildings/fractional-distillator/fractional-distillator-south-diode.png",
+                width = 384,
+                height = 550,
+                frame_count = 1,
+                line_length = 1,
+                repeat_count = 64,
+                shift = util.by_pixel(0, -42),
+                draw_as_glow = true,
+                blend_mode = "additive",
+                scale = 0.5
+            },
+        },
+        {
+            fadeout = true,
+            north_animation =
+            {
+                filename = "__periodic-madness__/graphics/entities/buildings/fractional-distillator/fractional-distillator-south-fire.png",
+                width = 384,
+                height = 550,
+                frame_count = 1,
+                line_length = 1,
+                repeat_count = 64,
+                shift = util.by_pixel(0, -42),
+                scale = 0.5
+            },
+            south_animation =
+            {
+                filename = "__periodic-madness__/graphics/entities/buildings/fractional-distillator/fractional-distillator-south-fire.png",
+                width = 384,
+                height = 550,
+                frame_count = 1,
+                line_length = 1,
+                repeat_count = 64,
+                shift = util.by_pixel(0, -42),
+                scale = 0.5
+            },
+            east_animation =
+            {
+                filename = "__periodic-madness__/graphics/entities/buildings/fractional-distillator/fractional-distillator-south-fire.png",
+                width = 384,
+                height = 550,
+                frame_count = 1,
+                line_length = 1,
+                repeat_count = 64,
+                shift = util.by_pixel(0, -42),
+                scale = 0.5
+            },
+            west_animation =
+            {
+                filename = "__periodic-madness__/graphics/entities/buildings/fractional-distillator/fractional-distillator-south-fire.png",
+                width = 384,
+                height = 550,
+                frame_count = 1,
+                line_length = 1,
+                repeat_count = 64,
+                shift = util.by_pixel(0, -42),
+                scale = 0.5
+            },
+        },
+    }
     },
-  },
     fluid_boxes =
     {
       {
         production_type = "input",
         pipe_covers = pipecoverspictures(),
-        volume = 5000,
+        volume = 1000,
         filter = "crude-oil",
-        pipe_connections = {{ flow_direction="input", direction = defines.direction.south--[[@as int]], position = {0.5, 1.5}}},
+        pipe_connections = {{ flow_direction="input", direction = defines.direction.south, position = {0.5, 2.5}}},
       },
       {
         production_type = "input",
         pipe_covers = pipecoverspictures(),
-        volume = 5000,
+        volume = 1000,
         filter = "crude-oil",
-        pipe_connections = {{ flow_direction="input", direction = defines.direction.south--[[@as int]], position = {-0.5, 1.5}}},
+        pipe_connections = {{ flow_direction="input", direction = defines.direction.south, position = {-0.5, 2.5}}},
       },
 
       {
         production_type = "output",
         pipe_covers = pipecoverspictures(),
-        volume = 5000,
-        pipe_connections = {{ flow_direction="output", direction = defines.direction.west--[[@as int]], position = {-1.5, 1.5}}},
+        volume = 500,
+        pipe_connections = {{ flow_direction="output", direction = defines.direction.west, position = {-2.5, 1.5}}},
       },
       {
         production_type = "output",
         pipe_covers = pipecoverspictures(),
-        volume = 5000,
-        pipe_connections = { { flow_direction="output", direction = defines.direction.west--[[@as int]], position = {-1.5, 0.5}}},
+        volume = 500,
+        pipe_connections = { { flow_direction="output", direction = defines.direction.west, position = {-2.5, 0.5}}},
       },
       {
         production_type = "output",
         pipe_covers = pipecoverspictures(),
-        volume = 5000,
-        pipe_connections = {{flow_direction="output", direction = defines.direction.west--[[@as int]], position = {-1.5, -0.5}}},
+        volume = 500,
+        pipe_connections = {{flow_direction="output", direction = defines.direction.west, position = {-2.5, -0.5}}},
       },
       {
         production_type = "output",
         pipe_covers = pipecoverspictures(),
-        volume = 5000,
-        pipe_connections = {{ flow_direction="output", direction = defines.direction.west--[[@as int]], position = {-1.5, -1.5}}},
+        volume = 500,
+        pipe_connections = {{ flow_direction="output", direction = defines.direction.west, position = {-2.5, -1.5}}},
       },
 
       {
         production_type = "output",
         pipe_covers = pipecoverspictures(),
-        volume = 5000,
-        pipe_connections = {{ flow_direction="output", direction = defines.direction.east--[[@as int]], position = {1.5, 1.5}}},
+        volume = 500,
+        pipe_connections = {{ flow_direction="output", direction = defines.direction.east, position = {2.5, 1.5}}},
       },
       {
         production_type = "output",
         pipe_covers = pipecoverspictures(),
-        volume = 5000,
-        pipe_connections = {{ flow_direction="output", direction = defines.direction.east--[[@as int]], position = {1.5, 0.5}}},
+        volume = 500,
+        pipe_connections = {{ flow_direction="output", direction = defines.direction.east, position = {2.5, 0.5}}},
       },
       {
         production_type = "output",
         pipe_covers = pipecoverspictures(),
-        volume = 5000,
-        pipe_connections = {{ flow_direction="output", direction = defines.direction.east--[[@as int]], position = {1.5, -0.5}}},
+        volume = 500,
+        pipe_connections = {{ flow_direction="output", direction = defines.direction.east, position = {2.5, -0.5}}},
       },
       {
         production_type = "output",
         pipe_covers = pipecoverspictures(),
-        volume = 5000,
-        pipe_connections = {{flow_direction="output", direction = defines.direction.east--[[@as int]], position = {1.5, -1.5}}},
+        volume = 500,
+        pipe_connections = {{flow_direction="output", direction = defines.direction.east, position = {2.5, -1.5}}},
       },
     },
     -- if ANYONE reads this, i hope you know i hate this. I hate fluid boxes and you should too.
     -- (27/11/23) I HATE FLUID BOXES IT JUST *HAD* TO BE SOMETHING I ALREADY TRIED, but they work now.
     --(14 + 1/02/24) i just HADDD to finish the update, so i've spent... the entire day remaking this ONE entity? fuck fluidboxes, please fix them in 2.0 i beg
-  }--[[@as data.AssemblingMachinePrototype]],
+    --(21/11/26) i had to come back here to make it 6x6 and AUGHHGHGHHG
+  },
 
   {
     type = "assembling-machine",
@@ -1567,8 +1914,8 @@ data:extend({
     flags = { "placeable-neutral", "placeable-player", "player-creation" },
     minable = { mining_time = 0.3, result = "pm-crusher-1" },
     max_health = 400,
-    collision_box = { { -1.2, -1.2 }, { 1.2, 1.2 } },
-    selection_box = { { -1.3, -1.3 }, { 1.3, 1.3 } },
+    collision_box = { { -1.4, -1.4 }, { 1.4, 1.4 } },
+    selection_box = { { -1.5, -1.5 }, { 1.5, 1.5 } },
     corpse = "pm-crusher-1",
     dying_explosion = "assembling-machine-1-explosion",
     crafting_categories = { "pm-crushing" },
@@ -1587,34 +1934,98 @@ data:extend({
     circuit_wire_max_distance = assembling_machine_circuit_wire_max_distance,
     circuit_connector = circuit_connector_definitions["assembling-machine"],
     graphics_set = 
-  {
-    animation =
     {
-      layers =
-      {
+    status_colors = pm_diode_status_colors(),
+        animation =
         {
-          filename = "__periodic-madness__/graphics/entities/buildings/crusher-1/crusher-1.png",
-          width = 214,
-          height = 226,
-          frame_count = 32,
-          line_length = 8,
-          shift = util.by_pixel(0, 2),
-          animation_speed = 0.5,
-          scale = 0.5
+          layers =
+          {
+            {
+              filename = "__periodic-madness__/graphics/entities/buildings/crusher-1/crusher-1-base.png",
+              width = 192,
+              height = 205,
+              frame_count = 1,
+              line_length = 1,
+              repeat_count = 48,
+              animation_speed = 0.4,
+              scale = 0.5
+            },
+            {
+              filename = "__periodic-madness__/graphics/entities/buildings/crusher-1/crusher-1-crushers.png",
+              width = 192,
+              height = 205,
+              frame_count = 48,
+              line_length = 8,
+              animation_speed = 0.4,
+              scale = 0.5
+            },
+            {
+              filename = "__periodic-madness__/graphics/entities/buildings/crusher-1/crusher-gears.png",
+              width = 192,
+              height = 205,
+              frame_count = 48,
+              line_length = 8,
+              animation_speed = 0.4,
+              scale = 0.5
+            },
+            {
+              filename = "__periodic-madness__/graphics/entities/buildings/crusher-1/crusher-top-gears.png",
+              width = 192,
+              height = 205,
+              frame_count = 48,
+              line_length = 8,
+              animation_speed = 0.4,
+              scale = 0.5
+            },
+            {
+              filename = "__periodic-madness__/graphics/entities/buildings/crusher-1/crusher-shadow.png",
+              width = 192,
+              height = 205,
+              frame_count = 1,
+              line_length = 1,
+              repeat_count = 48,
+              shift = util.by_pixel(60, 10),
+              draw_as_shadow = true,
+              animation_speed = 0.4,
+              scale = 0.5
+            },
+          }
         },
+        working_visualisations = 
         {
-          filename = "__periodic-madness__/graphics/entities/buildings/crusher-1/crusher-1-shadow.png",
-          width = 226,
-          height = 214,
-          frame_count = 32,
-          line_length = 4,
-          shift = util.by_pixel(20, 5),
-          animation_speed = 0.5,
-          draw_as_shadow = true,
-          scale = 0.5
+            {
+                always_draw = true,
+                apply_tint = "status",
+                animation =
+                {
+                    layers =
+                    {
+                        {
+                            filename = "__periodic-madness__/graphics/entities/buildings/crusher-1/crusher-light.png",
+                            width = 192,
+                            height = 205,
+                            frame_count = 1,
+                            line_length = 1,
+                            repeat_count = 48,
+                            draw_as_light = true,
+                            blend_mode = "additive",
+                            scale = 0.5
+                        },
+                        {
+                            filename = "__periodic-madness__/graphics/entities/buildings/crusher-1/crusher-diode.png",
+                            width = 192,
+                            height = 205,
+                            frame_count = 1,
+                            line_length = 1,
+                            repeat_count = 48,
+                            draw_as_glow = true,
+                            blend_mode = "additive",
+                            scale = 0.5
+                        },
+                    }
+                }
+            }
         }
-      }
-    }
   }
 }--[[@as data.AssemblingMachinePrototype]],
 
@@ -1626,8 +2037,8 @@ data:extend({
     flags = { "placeable-neutral", "placeable-player", "player-creation" },
     minable = { mining_time = 0.3, result = "pm-crusher-2" },
     max_health = 400,
-    collision_box = { { -1.2, -1.2 }, { 1.2, 1.2 } },
-    selection_box = { { -1.3, -1.3 }, { 1.3, 1.3 } },
+    collision_box = { { -1.4, -1.4 }, { 1.4, 1.4 } },
+    selection_box = { { -1.5, -1.5 }, { 1.5, 1.5 } },
     corpse = "pm-crusher-2",
     dying_explosion = "assembling-machine-1-explosion",
     crafting_categories = { "pm-crushing" },
@@ -1645,34 +2056,107 @@ data:extend({
     circuit_wire_max_distance = assembling_machine_circuit_wire_max_distance,
     circuit_connector = circuit_connector_definitions["assembling-machine"],
     graphics_set = 
-  {
-    animation =
     {
-      layers =
-      {
+    status_colors = pm_diode_status_colors(),
+        animation =
         {
-          filename = "__periodic-madness__/graphics/entities/buildings/crusher-2/crusher-2.png",
-          width = 214,
-          height = 226,
-          frame_count = 32,
-          line_length = 8,
-          shift = util.by_pixel(0, 2),
-          animation_speed = 0.5,
-          scale = 0.5
+          layers =
+          {
+            {
+              filename = "__periodic-madness__/graphics/entities/buildings/crusher-2/crusher-2-base.png",
+              width = 192,
+              height = 205,
+              frame_count = 1,
+              line_length = 1,
+              repeat_count = 48,
+              animation_speed = 0.4,
+              scale = 0.5
+            },
+            {
+              filename = "__periodic-madness__/graphics/entities/buildings/crusher-1/crusher-1-crushers.png",
+              width = 192,
+              height = 205,
+              frame_count = 48,
+              line_length = 8,
+              animation_speed = 0.4,
+              scale = 0.5
+            },
+            {
+              filename = "__periodic-madness__/graphics/entities/buildings/crusher-1/crusher-gears.png",
+              width = 192,
+              height = 205,
+              frame_count = 48,
+              line_length = 8,
+              animation_speed = 0.4,
+              scale = 0.5
+            },
+            {
+              filename = "__periodic-madness__/graphics/entities/buildings/crusher-1/crusher-top-gears.png",
+              width = 192,
+              height = 205,
+              frame_count = 48,
+              line_length = 8,
+              animation_speed = 0.4,
+              scale = 0.5
+            },
+            {
+              filename = "__periodic-madness__/graphics/entities/buildings/crusher-2/crusher-2-side-gears.png",
+              width = 192,
+              height = 205,
+              frame_count = 48,
+              line_length = 8,
+              animation_speed = 0.4,
+              scale = 0.5
+            },
+            {
+              filename = "__periodic-madness__/graphics/entities/buildings/crusher-1/crusher-shadow.png",
+              width = 192,
+              height = 205,
+              frame_count = 1,
+              line_length = 1,
+              repeat_count = 48,
+              draw_as_shadow = true,
+              shift = util.by_pixel(60, 10),
+              animation_speed = 0.4,
+              scale = 0.5
+            },
+          }
         },
+        working_visualisations =
         {
-          filename = "__periodic-madness__/graphics/entities/buildings/crusher-1/crusher-1-shadow.png",
-          width = 226,
-          height = 214,
-          frame_count = 32,
-          line_length = 4,
-          shift = util.by_pixel(20, 5),
-          animation_speed = 0.5,
-          draw_as_shadow = true,
-          scale = 0.5
+            {
+                always_draw = true,
+                apply_tint = "status",
+                animation =
+                {
+                    layers =
+                    {
+                        {
+                            filename = "__periodic-madness__/graphics/entities/buildings/crusher-1/crusher-light.png",
+                            width = 192,
+                            height = 205,
+                            frame_count = 1,
+                            line_length = 1,
+                            repeat_count = 48,
+                            draw_as_light = true,
+                            blend_mode = "additive",
+                            scale = 0.5
+                        },
+                        {
+                            filename = "__periodic-madness__/graphics/entities/buildings/crusher-1/crusher-diode.png",
+                            width = 192,
+                            height = 205,
+                            frame_count = 1,
+                            line_length = 1,
+                            repeat_count = 48,
+                            draw_as_glow = true,
+                            blend_mode = "additive",
+                            scale = 0.5
+                        },
+                    }
+                }
+            }
         }
-      }
-    }
   }
 }--[[@as data.AssemblingMachinePrototype]],
   {
@@ -1685,6 +2169,7 @@ data:extend({
     max_health = 450,
     collision_box = { { -2.4, -2.4 }, { 2.4, 2.4 } },
     selection_box = { { -2.4 + -0.1, -2.4 + -0.1 }, { 2.4 + 0.1, 2.4 + 0.1 } },
+    map_color = {127, 193, 208},
     corpse = "pm-atmospheric-condenser",
     dying_explosion = "assembling-machine-1-explosion",
     crafting_categories = {"pm-atmospheric-condensing"},
@@ -1692,6 +2177,9 @@ data:extend({
     allowed_effects = PM.all_effects_but("productivity"),
     crafting_speed = 1,
     icon_draw_specification = {shift = {0, -0.36}},
+    use_mirroring = true,
+    fast_replaceable_group = "pm-atmospheric-condenser",
+    next_upgrade = "pm-atmospheric-condenser-2",
     energy_source =
     {
       type = "electric",
@@ -1921,43 +2409,43 @@ data:extend({
         production_type = "input",
         pipe_covers = pipecoverspictures(),
         volume = 200,
-        pipe_connections = {{ flow_direction="input", direction = defines.direction.south--[[@as int]], position = {0, 2} }},
+        pipe_connections = {{ flow_direction="input", direction = defines.direction.south, position = {0, 2} }},
       },
       {
         production_type = "output",
         pipe_covers = pipecoverspictures(),
         volume = 100,
-        pipe_connections = {{ flow_direction="output", direction = defines.direction.north--[[@as int]], position = {1, -2} }},
+        pipe_connections = {{ flow_direction="output", direction = defines.direction.north, position = {1, -2} }},
       },
       {
         production_type = "output",
         pipe_covers = pipecoverspictures(),
         volume = 100,
-        pipe_connections = {{ flow_direction="output", direction = defines.direction.north--[[@as int]], position = {-1, -2} }},
+        pipe_connections = {{ flow_direction="output", direction = defines.direction.north, position = {-1, -2} }},
       },
       {
         production_type = "output",
         pipe_covers = pipecoverspictures(),
         volume = 100,
-        pipe_connections = {{ flow_direction="output", direction = defines.direction.west--[[@as int]], position = {-2, 1} }},
+        pipe_connections = {{ flow_direction="output", direction = defines.direction.west, position = {-2, 1} }},
       },
       {
         production_type = "output",
         pipe_covers = pipecoverspictures(),
         volume = 100,
-        pipe_connections = {{ flow_direction="output", direction = defines.direction.west--[[@as int]], position = {-2, -1} }},
+        pipe_connections = {{ flow_direction="output", direction = defines.direction.west, position = {-2, -1} }},
       },
       {
         production_type = "output",
         pipe_covers = pipecoverspictures(),
         volume = 100,
-        pipe_connections = {{ flow_direction="output", direction = defines.direction.east--[[@as int]], position = {2, 1} }},
+        pipe_connections = {{ flow_direction="output", direction = defines.direction.east, position = {2, 1} }},
       },
       {
         production_type = "output",
         pipe_covers = pipecoverspictures(),
         volume = 100,
-        pipe_connections = {{ flow_direction="output", direction = defines.direction.east--[[@as int]], position = {2, -1} }},
+        pipe_connections = {{ flow_direction="output", direction = defines.direction.east, position = {2, -1} }},
       },
     },
   }--[[@as data.AssemblingMachinePrototype]],
@@ -1979,6 +2467,7 @@ data:extend({
     allowed_effects = PM.all_effects(),
     circuit_wire_max_distance = assembling_machine_circuit_wire_max_distance * 2,
     circuit_connector = circuit_connector_definitions["catalyst-cracker"],
+    use_mirroring = true,
     energy_source =
     {
       type = "electric",
@@ -2018,7 +2507,7 @@ data:extend({
         volume = 1000,
         pipe_connections =
         {
-          {flow_direction = "input", direction = defines.direction.north--[[@as int]], position = {-1, -1}}
+          {flow_direction = "input", direction = defines.direction.north, position = {-1, -1}}
         }
       },
       {
@@ -2027,7 +2516,7 @@ data:extend({
         volume = 1000,
         pipe_connections =
         {
-          {flow_direction = "input", direction = defines.direction.north--[[@as int]], position = {1, -1}}
+          {flow_direction = "input", direction = defines.direction.north, position = {1, -1}}
         }
       },
       {
@@ -2036,7 +2525,7 @@ data:extend({
         volume = 1000,
         pipe_connections =
         {
-          {flow_direction = "output", direction = defines.direction.south--[[@as int]], position = {-1, 1}}
+          {flow_direction = "output", direction = defines.direction.south, position = {-1, 1}}
         }
       },
       {
@@ -2045,7 +2534,7 @@ data:extend({
         volume = 1000,
         pipe_connections =
         {
-          {flow_direction = "output", direction = defines.direction.south--[[@as int]], position = {1, 1}}
+          {flow_direction = "output", direction = defines.direction.south, position = {1, 1}}
         }
       }
     },
@@ -2060,7 +2549,7 @@ data:extend({
     max_health = 125,
     corpse = "pm-evaporator",
     dying_explosion = "assembling-machine-1-explosion",
-    forced_symmetry = "horizontal",
+    use_mirroring = true,
     fast_replaceable_group = "pm-evaporators",
     next_upgrade = "pm-evaporator-2",
     resistances =
@@ -2107,7 +2596,7 @@ data:extend({
         pipe_covers = pipecoverspictures(),
         priority = "medium",
         volume = 200,
-        pipe_connections = {{flow_direction = "input", direction = defines.direction.north--[[@as int]], position = {-0.5, -0.5}}},
+        pipe_connections = {{flow_direction = "input", direction = defines.direction.north, position = {-0.5, -0.5}}},
       },
       {
 
@@ -2115,7 +2604,7 @@ data:extend({
         pipe_covers = pipecoverspictures(),
         priority = "medium",
         volume = 200,
-        pipe_connections = {{flow_direction = "output", direction = defines.direction.south--[[@as int]], position = {0.5, 0.5}}},
+        pipe_connections = {{flow_direction = "output", direction = defines.direction.south, position = {0.5, 0.5}}},
       },
     },
     crafting_categories = {"pm-evaporation"},
@@ -2153,7 +2642,7 @@ data:extend({
     next_upgrade = "pm-molten-inator-2",
     circuit_wire_max_distance = assembling_machine_circuit_wire_max_distance,
     circuit_connector = circuit_connector_definitions["-inator"],
-    forced_symmetry = "horizontal",
+    use_mirroring = true,
     working_sound =
     {
       sound =
@@ -2225,7 +2714,7 @@ data:extend({
       pipe_covers = pipecoverspictures(),
       priority = "medium",
       volume = 2000,
-      pipe_connections = {{flow_direction = "input", direction = defines.direction.north--[[@as int]], position = {-0.5, -0.5}}},
+      pipe_connections = {{flow_direction = "input", direction = defines.direction.north, position = {-0.5, -0.5}}},
     },
     {
 
@@ -2233,7 +2722,7 @@ data:extend({
       pipe_covers = pipecoverspictures(),
       priority = "medium",
       volume = 2000,
-      pipe_connections = {{flow_direction = "output", direction = defines.direction.south--[[@as int]], position = {0.5, 0.5}}},
+      pipe_connections = {{flow_direction = "output", direction = defines.direction.south, position = {0.5, 0.5}}},
     },
   },
   }--[[@as data.AssemblingMachinePrototype]],
@@ -2253,7 +2742,7 @@ data:extend({
     next_upgrade = "pm-cold-inator-2",
     circuit_wire_max_distance = assembling_machine_circuit_wire_max_distance,
     circuit_connector = circuit_connector_definitions["-inator"],
-    forced_symmetry = "horizontal",
+    use_mirroring = true,
     working_sound =
     {
       sound =
@@ -2313,7 +2802,7 @@ data:extend({
         pipe_covers = pipecoverspictures(),
         priority = "medium",
         volume = 1000,
-        pipe_connections = {{flow_direction = "input", direction = defines.direction.north--[[@as int]], position = {-0.5, -0.5}}},
+        pipe_connections = {{flow_direction = "input", direction = defines.direction.north, position = {-0.5, -0.5}}},
       },
     },
     collision_box = {{-0.9, -0.9 }, { 0.9, 0.9 }},
@@ -2334,7 +2823,7 @@ data:extend({
         pipe_covers = pipecoverspictures(),
         volume = 1000,
         filter = "water",
-        pipe_connections = {{flow_direction = "input", direction = defines.direction.north--[[@as int]], position = {0.5, -0.5}}},
+        pipe_connections = {{flow_direction = "input", direction = defines.direction.north, position = {0.5, -0.5}}},
       },
     },
   }--[[@as data.AssemblingMachinePrototype]],
@@ -2355,7 +2844,7 @@ data:extend({
     circuit_wire_max_distance = assembling_machine_circuit_wire_max_distance,
     circuit_connector = circuit_connector_definitions["-inator"],
     module_slots = 1,
-    forced_symmetry = "horizontal",
+    use_mirroring = true,
     working_sound =
     {
       sound =
@@ -2427,7 +2916,7 @@ data:extend({
         pipe_covers = pipecoverspictures(),
         priority = "medium",
         volume = 2000,
-        pipe_connections = {{flow_direction = "input", direction = defines.direction.north--[[@as int]], position = {-0.5, -0.5}}},
+        pipe_connections = {{flow_direction = "input", direction = defines.direction.north, position = {-0.5, -0.5}}},
       },
       {
 
@@ -2435,7 +2924,7 @@ data:extend({
         pipe_covers = pipecoverspictures(),
         priority = "medium",
         volume = 2000,
-        pipe_connections = {{flow_direction = "output", direction = defines.direction.south--[[@as int]], position = {0.5, 0.5}}},
+        pipe_connections = {{flow_direction = "output", direction = defines.direction.south, position = {0.5, 0.5}}},
       },
     },
   }--[[@as data.AssemblingMachinePrototype]],
@@ -2456,7 +2945,7 @@ data:extend({
     next_upgrade = "pm-cold-inator-3",
     circuit_wire_max_distance = assembling_machine_circuit_wire_max_distance,
     circuit_connector = circuit_connector_definitions["-inator"],
-    forced_symmetry = "horizontal",
+    use_mirroring = true,
     working_sound =
     {
       sound =
@@ -2516,7 +3005,7 @@ data:extend({
         pipe_covers = pipecoverspictures(),
         priority = "medium",
         volume = 2000,
-        pipe_connections = {{flow_direction = "input", direction = defines.direction.north--[[@as int]], position = {-0.5, -0.5}}},
+        pipe_connections = {{flow_direction = "input", direction = defines.direction.north, position = {-0.5, -0.5}}},
       },
     },
     collision_box = {{-0.9, -0.9 }, { 0.9, 0.9 }},
@@ -2537,7 +3026,7 @@ data:extend({
         pipe_covers = pipecoverspictures(),
         volume = 2000,
         filter = "pm-coolant",
-        pipe_connections = {{flow_direction = "input", direction = defines.direction.north--[[@as int]], position = {0.5, -0.5}}},
+        pipe_connections = {{flow_direction = "input", direction = defines.direction.north, position = {0.5, -0.5}}},
       },
     },
   }--[[@as data.AssemblingMachinePrototype]],
@@ -2582,7 +3071,7 @@ data:extend({
         pipe_covers = pipecoverspictures(),
         volume = 1500,
         filter = "pm-heavy-lubricant",
-        pipe_connections = {{flow_direction = "input", direction = defines.direction.north--[[@as int]], position = {0, -3}}},
+        pipe_connections = {{flow_direction = "input", direction = defines.direction.north, position = {0, -3}}},
       },
       --TODO: ask factorio server why you cant have multiple fluid boxes for this.
     },
@@ -2922,9 +3411,11 @@ data:extend({
     icon_size = 128,
     icon = "__periodic-madness__/graphics/icons/buildings/science-center.png",
     flags = { "placeable-neutral", "placeable-player", "player-creation" },
+    max_health = 500,
     minable = { mining_time = 0.4, result = "pm-science-center" },
     collision_box = { { -2.9, -2.9 }, { 2.9, 2.9 } },
     selection_box = { { -3, -3 }, { 3, 3 } },
+    map_color = {0, 102, 191},
     module_slots = 4,
     energy_source =
     {
@@ -3116,30 +3607,31 @@ data:extend({
     crafting_categories = {"pm-CO2-nullifying"},
     source_inventory_size = 1,
     result_inventory_size = 1,
+    use_mirroring = true,
     fluid_boxes =
     {
       {
         production_type = "input",
-        pipe_picture = assembler3pipepictures(),
+        pipe_picture = require("__base__.prototypes.entity.assembler-pictures").assembler3pipepictures,
         pipe_covers = pipecoverspictures(),
         volume = 250,
-        pipe_connections = {{flow_direction="input", direction = defines.direction.north--[[@as int]], position = {0, -1}}},
+        pipe_connections = {{flow_direction="input", direction = defines.direction.north, position = {0, -1}}},
         secondary_draw_orders = { north = -1 }
       },
       {
         production_type = "output",
-        pipe_picture = assembler3pipepictures(),
+        pipe_picture = require("__base__.prototypes.entity.assembler-pictures").assembler3pipepictures,
         pipe_covers = pipecoverspictures(),
         volume = 250,
-        pipe_connections = {{flow_direction="output", direction = defines.direction.south--[[@as int]], position = {0, 1}}},
+        pipe_connections = {{flow_direction="output", direction = defines.direction.south, position = {0, 1}}},
         secondary_draw_orders = { north = -1 }
       },
       {
         production_type = "output",
-        pipe_picture = assembler3pipepictures(),
+        pipe_picture = require("__base__.prototypes.entity.assembler-pictures").assembler3pipepictures,
         pipe_covers = pipecoverspictures(),
         volume = 250,
-        pipe_connections = {{flow_direction="output", direction = defines.direction.west--[[@as int]], position = {-1, 0}}},
+        pipe_connections = {{flow_direction="output", direction = defines.direction.west, position = {-1, 0}}},
         secondary_draw_orders = { north = -1 }
       },
     },
@@ -3155,7 +3647,7 @@ data:extend({
         pipe_covers = pipecoverspictures(),
         volume = 500,
         filter = "water",
-        pipe_connections = {{flow_direction = "input", direction = defines.direction.east--[[@as int]], position = {1, 0}}},
+        pipe_connections = {{flow_direction = "input", direction = defines.direction.east, position = {1, 0}}},
       },
     },
     energy_usage = "400kW",
@@ -3213,11 +3705,11 @@ data:extend({
       {
         volume = 2000,
         production_type = "input",
-        pipe_picture = assembler2pipepictures(),
+        pipe_picture = asm2_pipe_pictures,
         pipe_covers = pipecoverspictures(),
         pipe_connections =
         {
-          {flow_direction = "input", direction = defines.direction.south--[[@as int]], position = {0, 1}}
+          {flow_direction = "input", direction = defines.direction.south, position = {0, 1}}
         }
       }
     },
@@ -3267,7 +3759,7 @@ data:extend({
         pipe_covers = pipecoverspictures(),
         volume = 1000,
         filter = "pm-argon-gas",
-        pipe_connections = {{flow_direction = "input", direction = defines.direction.north--[[@as int]], position = { 0, -1 } } },
+        pipe_connections = {{flow_direction = "input", direction = defines.direction.north, position = { 0, -1 } } },
       },
     },
     working_sound =
@@ -3388,6 +3880,8 @@ data:extend({
     corpse = "pm-washing-plant-2",
     dying_explosion = "assembling-machine-1-explosion",
     fast_replaceable_group = "pm-washers",
+    next_upgrade = "pm-washing-plant-3",
+    use_mirroring = true,
     resistances =
     {
       {
@@ -3401,29 +3895,90 @@ data:extend({
     circuit_wire_max_distance = assembling_machine_circuit_wire_max_distance,
     circuit_connector = circuit_connector_definitions["assembling-machine"],
     graphics_set = 
-  {
+    {
+    status_colors = pm_diode_status_colors(),
     animation =
     {
       layers =
       {
         {
-          filename = "__periodic-madness__/graphics/entities/buildings/washing-plant-2/washing-plant.png",
+          filename = "__periodic-madness__/graphics/entities/buildings/washing-plant-2/washing-plant-2-base.png",
           priority = "high",
-          width = 214,
-          height = 226,
-          shift = util.by_pixel(0, -4),
+          width = 192,
+          height = 216,
+          line_count = 1,
+          frame_count = 1,
+          repeat_count = 64,
+          shift = util.by_pixel(0, -8),
           scale = 0.5
         },
         {
-          filename = "__periodic-madness__/graphics/entities/buildings/washing-plant-1/washing-plant-shadow.png",
+          filename = "__periodic-madness__/graphics/entities/buildings/washing-plant-2/washing-plant-fins.png",
           priority = "high",
-          width = 226,
-          height = 214,
+          width = 192,
+          height = 216,
+          line_length = 8,
+          frame_count = 64,
+          shift = util.by_pixel(0, -8),
+          scale = 0.5
+        },
+        {
+          filename = "__periodic-madness__/graphics/entities/buildings/washing-plant-2/washing-plant-2-shadow.png",
+          priority = "high",
+          width = 192,
+          height = 216,
+          line_count = 1,
+          frame_count = 1,
+          repeat_count = 64,
           draw_as_shadow = true,
-          shift = util.by_pixel(40 - 10, -4),
+          shift = util.by_pixel(40, -8),
           scale = 0.5
         }
       }
+    },
+    working_visualisations = 
+    {
+        {
+            always_draw = true,
+            apply_tint = "status",
+            animation =
+            {
+                layers =
+                {
+                    {
+                        filename = "__periodic-madness__/graphics/entities/buildings/washing-plant-1/washing-plant-diode.png",
+                        width = 192,
+                        height = 216,
+                        frame_count = 1,
+                        line_length = 1,
+                        repeat_count = 64,
+                        shift = util.by_pixel(0, -8),
+                        draw_as_glow = true,
+                        blend_mode = "additive",
+                        scale = 0.5
+                    },
+                }
+            }
+        },
+        {
+            always_draw = true,
+            apply_recipe_tint = "primary",
+            animation =
+            {
+                layers =
+                {
+                    {
+                        filename = "__periodic-madness__/graphics/entities/buildings/washing-plant-2/washing-plant-tint.png",
+                        width = 192,
+                        height = 216,
+                        frame_count = 64,
+                        line_length = 8,
+                        shift = util.by_pixel(0, -8),
+                        scale = 0.5
+                    },
+                }
+            }
+        }
     }
   },
     crafting_categories = { "pm-washing" },
@@ -3455,29 +4010,29 @@ data:extend({
       {
         production_type = "input",
         pipe_covers = pipecoverspictures(),
-        volume = 2000,
-        pipe_connections = {{flow_direction="input", direction = defines.direction.north--[[@as int]], position = {0, -1}}},
+        volume = 500,
+        pipe_connections = {{flow_direction="input", direction = defines.direction.north, position = {0, -1}}},
         secondary_draw_orders = { north = -1 }
       },
       {
         production_type = "output",
         pipe_covers = pipecoverspictures(),
-        volume = 2000,
-        pipe_connections = {{flow_direction="output", direction = defines.direction.south--[[@as int]], position = {0, 1}}},
+        volume = 500,
+        pipe_connections = {{flow_direction="output", direction = defines.direction.south, position = {0, 1}}},
         secondary_draw_orders = { north = -1 }
       },
       {
         production_type = "input",
         pipe_covers = pipecoverspictures(),
-        volume = 2000,
-        pipe_connections = {{flow_direction="input", direction = defines.direction.west--[[@as int]], position = {-1, 0}}},
+        volume = 500,
+        pipe_connections = {{flow_direction="input", direction = defines.direction.west, position = {-1, 0}}},
         secondary_draw_orders = { north = -1 }
       },
       {
         production_type = "output",
         pipe_covers = pipecoverspictures(),
-        volume = 2000,
-        pipe_connections = {{flow_direction="output", direction = defines.direction.east--[[@as int]], position = {1, 0}}},
+        volume = 500,
+        pipe_connections = {{flow_direction="output", direction = defines.direction.east, position = {1, 0}}},
         secondary_draw_orders = { north = -1 }
       },
     },
@@ -3499,6 +4054,7 @@ data:extend({
     allowed_effects = PM.all_effects(),
     crafting_speed = 1,
     energy_usage = "650kW",
+    use_mirroring = true,
     energy_source =
     {
       type = "electric",
@@ -3535,31 +4091,31 @@ data:extend({
     {
       {
         production_type = "input",
-        pipe_picture = assembler3pipepictures(),
+        pipe_picture = require("__base__.prototypes.entity.assembler-pictures").assembler3pipepictures,
         pipe_covers = pipecoverspictures(),
         volume = 1500,
-        pipe_connections = {{ flow_direction="input", direction = defines.direction.south--[[@as int]], position = {0, 2} }},
+        pipe_connections = {{ flow_direction="input", direction = defines.direction.south, position = {0, 2} }},
       },
       {
         production_type = "input",
-        pipe_picture = assembler3pipepictures(),
+        pipe_picture = require("__base__.prototypes.entity.assembler-pictures").assembler3pipepictures,
         pipe_covers = pipecoverspictures(),
         volume = 1500,
-        pipe_connections = {{ flow_direction="input", direction = defines.direction.north--[[@as int]], position = {0, -2} }},
+        pipe_connections = {{ flow_direction="input", direction = defines.direction.north, position = {0, -2} }},
       },
       {
         production_type = "input",
-        pipe_picture = assembler3pipepictures(),
+        pipe_picture = require("__base__.prototypes.entity.assembler-pictures").assembler3pipepictures,
         pipe_covers = pipecoverspictures(),
         volume = 1500,
-        pipe_connections = {{ flow_direction="input", direction = defines.direction.west--[[@as int]], position = {-2, 0} }},
+        pipe_connections = {{ flow_direction="input", direction = defines.direction.west, position = {-2, 0} }},
       },
       {
         production_type = "output",
-        pipe_picture = assembler3pipepictures(),
+        pipe_picture = require("__base__.prototypes.entity.assembler-pictures").assembler3pipepictures,
         pipe_covers = pipecoverspictures(),
         volume = 1500,
-        pipe_connections = {{ flow_direction="output", direction = defines.direction.east--[[@as int]], position = {2, 0} }},
+        pipe_connections = {{ flow_direction="output", direction = defines.direction.east, position = {2, 0} }},
       },
     },
   }--[[@as data.AssemblingMachinePrototype]],
@@ -3579,6 +4135,7 @@ data:extend({
     crafting_speed = 1.25,
     source_inventory_size = 1,
     result_inventory_size = 1,
+    use_mirroring = true,
     energy_source =
     {
       type = "fluid",
@@ -3591,7 +4148,7 @@ data:extend({
         pipe_covers = pipecoverspictures(),
         volume = 500,
         filter = "pm-agar-solution",
-        pipe_connections = {{flow_direction = "input", direction = defines.direction.east--[[@as int]], position = {2, 0}}},
+        pipe_connections = {{flow_direction = "input", direction = defines.direction.east, position = {2, 0}}},
       },
     },
     energy_usage = "500kW",
@@ -3627,43 +4184,43 @@ data:extend({
           production_type = "input",
           pipe_covers = pipecoverspictures(),
           volume = 100,
-          pipe_connections = {{flow_direction = "input", direction = defines.direction.north--[[@as int]], position = {1, -2}}},
+          pipe_connections = {{flow_direction = "input", direction = defines.direction.north, position = {1, -2}}},
         },
         {
           production_type = "input",
           pipe_covers = pipecoverspictures(),
           volume = 100,
-          pipe_connections = {{flow_direction = "input", direction = defines.direction.north--[[@as int]], position = {-1, -2}}},
+          pipe_connections = {{flow_direction = "input", direction = defines.direction.north, position = {-1, -2}}},
         },
         {
           production_type = "input",
           pipe_covers = pipecoverspictures(),
           volume = 100,
-          pipe_connections = {{flow_direction = "input", direction = defines.direction.south--[[@as int]], position = {1, 2}}},
+          pipe_connections = {{flow_direction = "input", direction = defines.direction.south, position = {1, 2}}},
         },
         {
           production_type = "input",
           pipe_covers = pipecoverspictures(),
           volume = 100,
-          pipe_connections = {{flow_direction = "input", direction = defines.direction.south--[[@as int]], position = {-1, 2}}},
+          pipe_connections = {{flow_direction = "input", direction = defines.direction.south, position = {-1, 2}}},
         },
         {
           production_type = "output",
           pipe_covers = pipecoverspictures(),
           volume = 100,
-          pipe_connections = {{flow_direction = "output", direction = defines.direction.west--[[@as int]], position = {-2, 2}}},
+          pipe_connections = {{flow_direction = "output", direction = defines.direction.west, position = {-2, 2}}},
         },
         {
           production_type = "output",
           pipe_covers = pipecoverspictures(),
           volume = 100,
-          pipe_connections = {{flow_direction = "output", direction = defines.direction.west--[[@as int]], position = {-2, 0}}},
+          pipe_connections = {{flow_direction = "output", direction = defines.direction.west, position = {-2, 0}}},
         },
         {
           production_type = "output",
           pipe_covers = pipecoverspictures(),
           volume = 100,
-          pipe_connections = {{flow_direction = "output", direction = defines.direction.west--[[@as int]], position = {-2, -2}}},
+          pipe_connections = {{flow_direction = "output", direction = defines.direction.west, position = {-2, -2}}},
         },
       }
   }--[[@as data.FurnacePrototype]],
@@ -3820,6 +4377,7 @@ data:extend({
     dying_explosion = "assembling-machine-1-explosion",
     fast_replaceable_group = "pm-electrolysis",
     next_upgrade = "pm-electrolysis-plant-2",
+    use_mirroring = true,
     resistances =
     {
       {
@@ -3893,28 +4451,28 @@ data:extend({
         production_type = "input",
         pipe_covers = pipecoverspictures(),
         volume = 1000,
-        pipe_connections = {{flow_direction="input", direction = defines.direction.north--[[@as int]], position = {0, -1}}},
+        pipe_connections = {{flow_direction="input", direction = defines.direction.north, position = {0, -1}}},
         secondary_draw_orders = { north = -1 }
       },
       {
         production_type = "output",
         pipe_covers = pipecoverspictures(),
         volume = 1000,
-        pipe_connections = {{flow_direction="output", direction = defines.direction.south--[[@as int]], position = {0, 1}}},
+        pipe_connections = {{flow_direction="output", direction = defines.direction.south, position = {0, 1}}},
         secondary_draw_orders = { north = -1 }
       },
       {
         production_type = "input",
         pipe_covers = pipecoverspictures(),
         volume = 1000,
-        pipe_connections = {{flow_direction="input", direction = defines.direction.west--[[@as int]], position = {-1, 0}}},
+        pipe_connections = {{flow_direction="input", direction = defines.direction.west, position = {-1, 0}}},
         secondary_draw_orders = { north = -1 }
       },
       {
         production_type = "output",
         pipe_covers = pipecoverspictures(),
         volume = 1000,
-        pipe_connections = {{flow_direction="output", direction = defines.direction.east--[[@as int]], position = {1, 0}}},
+        pipe_connections = {{flow_direction="output", direction = defines.direction.east, position = {1, 0}}},
         secondary_draw_orders = { north = -1 }
       },
     },
@@ -3938,6 +4496,7 @@ data:extend({
     energy_usage = "200kW",
     circuit_wire_max_distance = assembling_machine_circuit_wire_max_distance * 1.5,
     circuit_connector = circuit_connector_definitions["crystallizer"],
+    use_mirroring = true,
     graphics_set = 
   {
     animation =
@@ -3965,64 +4524,64 @@ data:extend({
     {
       {
         production_type = "input",
-        pipe_picture = assembler2pipepictures(),
+        pipe_picture = asm2_pipe_pictures,
         pipe_covers = pipecoverspictures(),
         volume = 500,
         pipe_connections =
         {
-          { flow_direction = "input-output", direction = defines.direction.east--[[@as int]], position = { 2, 0 }}, --correct
-          { flow_direction = "input-output", direction = defines.direction.west--[[@as int]], position = { -2, 0 }} --correct
+          { flow_direction = "input-output", direction = defines.direction.east, position = { 2, 0 }}, --correct
+          { flow_direction = "input-output", direction = defines.direction.west, position = { -2, 0 }} --correct
         },
       },
       {
         production_type = "output",
-        pipe_picture = assembler2pipepictures(),
+        pipe_picture = asm2_pipe_pictures,
         pipe_covers = pipecoverspictures(),
         volume = 500,
-        pipe_connections = 
+        pipe_connections =
         {
-          { flow_direction = "input-output", direction = defines.direction.south--[[@as int]], position = { 0, 2 }}, --correct
-          { flow_direction = "input-output", direction = defines.direction.north--[[@as int]], position = { 0, -2 }} --correct
+          { flow_direction = "input-output", direction = defines.direction.south, position = { 0, 2 }}, --correct
+          { flow_direction = "input-output", direction = defines.direction.north, position = { 0, -2 }} --correct
         },
       },
       {
         production_type = "input",
-        pipe_picture = assembler2pipepictures(),
+        pipe_picture = asm2_pipe_pictures,
         pipe_covers = pipecoverspictures(),
         volume = 250,
         pipe_connections =
         {
-          { flow_direction = "input", direction = defines.direction.west--[[@as int]], position = { -2, 1 }} --correct
+          { flow_direction = "input", direction = defines.direction.west, position = { -2, 1 }} --correct
         },
       },
       {
         production_type = "input",
-        pipe_picture = assembler2pipepictures(),
+        pipe_picture = asm2_pipe_pictures,
         pipe_covers = pipecoverspictures(),
         volume = 250,
         pipe_connections = 
         {
-          { flow_direction = "input", direction = defines.direction.west--[[@as int]], position = { -2, -1 }} --correct
+          { flow_direction = "input", direction = defines.direction.west, position = { -2, -1 }} --correct
         },
       },
       {
         production_type = "output",
-        pipe_picture = assembler2pipepictures(),
+        pipe_picture = asm2_pipe_pictures,
         pipe_covers = pipecoverspictures(),
         volume = 250,
         pipe_connections = 
         {
-          { flow_direction = "output", direction = defines.direction.east--[[@as int]], position = { 2, 1 }} --correct
+          { flow_direction = "output", direction = defines.direction.east, position = { 2, 1 }} --correct
         },
       },
       {
         production_type = "output",
-        pipe_picture = assembler2pipepictures(),
+        pipe_picture = asm2_pipe_pictures,
         pipe_covers = pipecoverspictures(),
         volume = 250,
         pipe_connections = 
         {
-          { flow_direction = "output", direction = defines.direction.east--[[@as int]], position = { 2, -1 }} --correct
+          { flow_direction = "output", direction = defines.direction.east, position = { 2, -1 }} --correct
         },
       },
     },
@@ -4044,7 +4603,7 @@ data:extend({
     max_health = 400 + 1,
     corpse = "pm-solar-panel-2-remnants",
     dying_explosion = "solar-panel-explosion",
-    collision_box = { { -1.4, -1.4 }, { 1.4, 1.4 } },
+    collision_box = {{-1.35, -1.35}, {1.35, 1.35}},
     selection_box = { { -1.5, -1.5 }, { 1.5, 1.5 } },
     fast_replaceable_group = "solar-panel",
     next_upgrade = "pm-solar-panel-3",
@@ -4112,6 +4671,7 @@ data:extend({
     energy_usage = "800kW",
     circuit_wire_max_distance = assembling_machine_circuit_wire_max_distance,
     circuit_connector = circuit_connector_definitions["cyclotron"],
+    use_mirroring = true,
     graphics_set =
     {
       animation =
@@ -4146,19 +4706,19 @@ data:extend({
         production_type = "input",
         pipe_covers = pipecoverspictures(),
         volume = 1000,
-        pipe_connections = {{ flow_direction="input", direction = defines.direction.south--[[@as int]], position = {0, 3}}},
+        pipe_connections = {{ flow_direction="input", direction = defines.direction.south, position = {0, 3}}},
       },
       {
         production_type = "input",
         pipe_covers = pipecoverspictures(),
         volume = 1000,
-        pipe_connections = {{ flow_direction="input", direction = defines.direction.north--[[@as int]], position = {0, -3}}},
+        pipe_connections = {{ flow_direction="input", direction = defines.direction.north, position = {0, -3}}},
       },
       {
         production_type = "output",
         pipe_covers = pipecoverspictures(),
         volume = 1000,
-        pipe_connections = {{ flow_direction="output", direction = defines.direction.west--[[@as int]], position = {-3, 0}}},
+        pipe_connections = {{ flow_direction="output", direction = defines.direction.west, position = {-3, 0}}},
       },
     },
     energy_source =
@@ -4174,7 +4734,7 @@ data:extend({
         pipe_covers = pipecoverspictures(),
         volume = 1000,
         filter = "pm-proton-beam",
-        pipe_connections = {{ flow_direction="input", direction = defines.direction.east--[[@as int]], position = {3, 0}}},
+        pipe_connections = {{ flow_direction="input", direction = defines.direction.east, position = {3, 0}}},
       },
     },
   }--[[@as data.AssemblingMachinePrototype]],
@@ -4200,6 +4760,7 @@ data:extend({
     energy_usage = "800kW",
     circuit_wire_max_distance = assembling_machine_circuit_wire_max_distance,
     circuit_connector = circuit_connector_definitions["burn-inator"],
+    use_mirroring = true,
     energy_source =
     {
       type = "electric",
@@ -4242,21 +4803,21 @@ data:extend({
         pipe_covers = pipecoverspictures(),
         volume = 2000,
         pipe_connections = 
-        {{flow_direction="input", direction = defines.direction.north--[[@as int]], position = {0, -1}}},
+        {{flow_direction="input", direction = defines.direction.north, position = {0, -1}}},
         secondary_draw_orders = { north = -1 }
       },
       {
         production_type = "output",
         pipe_covers = pipecoverspictures(),
         volume = 2000,
-        pipe_connections = {{flow_direction="output", direction = defines.direction.south--[[@as int]], position = {0, 1}}},
+        pipe_connections = {{flow_direction="output", direction = defines.direction.south, position = {0, 1}}},
         secondary_draw_orders = { north = -1 }
       },
       {
         production_type = "output",
         pipe_covers = pipecoverspictures(),
         volume = 2000,
-        pipe_connections = {{flow_direction="output", direction = defines.direction.east--[[@as int]], position = {1, 0}}},
+        pipe_connections = {{flow_direction="output", direction = defines.direction.east, position = {1, 0}}},
         secondary_draw_orders = { north = -1 }
       },
     },
@@ -4320,13 +4881,13 @@ data:extend({
         production_type = "input",
         pipe_covers = pipecoverspictures(),
         volume = 2500,
-        pipe_connections = {{ flow_direction="input", direction = defines.direction.south--[[@as int]], position = {0, 2}}},
+        pipe_connections = {{ flow_direction="input", direction = defines.direction.south, position = {0, 2}}},
       },
       {
         production_type = "output",
         pipe_covers = pipecoverspictures(),
         volume = 2500,
-        pipe_connections = {{ flow_direction="output", direction = defines.direction.west--[[@as int]], position = {-2, 0}}},
+        pipe_connections = {{ flow_direction="output", direction = defines.direction.west, position = {-2, 0}}},
       },
     },
   }--[[@as data.AssemblingMachinePrototype]],
@@ -4342,7 +4903,7 @@ data:extend({
     dying_explosion = "assembling-machine-1-explosion",
     allowed_effects = PM.all_effects(),
     module_slots = 2,
-    forced_symmetry = "horizontal",
+    use_mirroring = true,
     fast_replaceable_group = "pm-evaporators",
     next_upgrade = "pm-evaporator-2",
     resistances =
@@ -4389,7 +4950,7 @@ data:extend({
         pipe_covers = pipecoverspictures(),
         priority = "medium",
         volume = 200,
-        pipe_connections = {{flow_direction = "input", direction = defines.direction.north--[[@as int]], position = {-0.5, -0.5}}},
+        pipe_connections = {{flow_direction = "input", direction = defines.direction.north, position = {-0.5, -0.5}}},
       },
       {
 
@@ -4397,7 +4958,7 @@ data:extend({
         pipe_covers = pipecoverspictures(),
         priority = "medium",
         volume = 200,
-        pipe_connections = {{flow_direction = "output", direction = defines.direction.south--[[@as int]], position = {0.5, 0.5}}},
+        pipe_connections = {{flow_direction = "output", direction = defines.direction.south, position = {0.5, 0.5}}},
       },
     },
     crafting_categories = {"pm-evaporation"},
@@ -4443,6 +5004,7 @@ data:extend({
     selection_box = { { -3, -3 }, { 3, 3 } },
     allowed_effects = PM.all_effects(),
     module_slots = 2,
+    use_mirroring = true,
     graphics_set = 
   {
     animation =
@@ -4473,59 +5035,59 @@ data:extend({
     {
       {
         production_type = "input",
-        pipe_picture = assembler2pipepictures(),
+        pipe_picture = asm2_pipe_pictures,
         pipe_covers = pipecoverspictures(),
         volume = 750,
-        pipe_connections = {{flow_direction = "input", direction = defines.direction.east--[[@as int]], position = {2.5, -0.5}}}
+        pipe_connections = {{flow_direction = "input", direction = defines.direction.east, position = {2.5, -0.5}}}
       },
       {
         production_type = "output",
-        pipe_picture = assembler2pipepictures(),
+        pipe_picture = asm2_pipe_pictures,
         pipe_covers = pipecoverspictures(),
         volume = 750,
-        pipe_connections = {{flow_direction = "output", direction = defines.direction.east--[[@as int]], position = {2.5, 0.5}}},
+        pipe_connections = {{flow_direction = "output", direction = defines.direction.east, position = {2.5, 0.5}}},
       },
       {
         production_type = "input",
-        pipe_picture = assembler2pipepictures(),
+        pipe_picture = asm2_pipe_pictures,
         pipe_covers = pipecoverspictures(),
         volume = 750,
-        pipe_connections = {{flow_direction = "input", direction = defines.direction.west--[[@as int]], position = {-2.5, -0.5}}}
+        pipe_connections = {{flow_direction = "input", direction = defines.direction.west, position = {-2.5, -0.5}}}
       },
       {
         production_type = "output",
-        pipe_picture = assembler2pipepictures(),
+        pipe_picture = asm2_pipe_pictures,
         pipe_covers = pipecoverspictures(),
         volume = 750,
-        pipe_connections = {{flow_direction = "output", direction = defines.direction.west--[[@as int]], position = {-2.5, 0.5}}},
+        pipe_connections = {{flow_direction = "output", direction = defines.direction.west, position = {-2.5, 0.5}}},
       },
       {
         production_type = "input",
-        pipe_picture = assembler2pipepictures(),
+        pipe_picture = asm2_pipe_pictures,
         pipe_covers = pipecoverspictures(),
         volume = 750,
-        pipe_connections = {{flow_direction = "input", direction = defines.direction.north--[[@as int]], position = {-0.5, -2.5}}}
+        pipe_connections = {{flow_direction = "input", direction = defines.direction.north, position = {-0.5, -2.5}}}
       },
       {
         production_type = "output",
-        pipe_picture = assembler2pipepictures(),
+        pipe_picture = asm2_pipe_pictures,
         pipe_covers = pipecoverspictures(),
         volume = 750,
-        pipe_connections = {{flow_direction = "output", direction = defines.direction.north--[[@as int]], position = {0.5, -2.5}}},
+        pipe_connections = {{flow_direction = "output", direction = defines.direction.north, position = {0.5, -2.5}}},
       },
       {
         production_type = "input",
-        pipe_picture = assembler2pipepictures(),
+        pipe_picture = asm2_pipe_pictures,
         pipe_covers = pipecoverspictures(),
         volume = 750,
-        pipe_connections = {{flow_direction = "input", direction = defines.direction.south--[[@as int]], position = {-0.5, 2.5}}}
+        pipe_connections = {{flow_direction = "input", direction = defines.direction.south, position = {-0.5, 2.5}}}
       },
       {
         production_type = "output",
-        pipe_picture = assembler2pipepictures(),
+        pipe_picture = asm2_pipe_pictures,
         pipe_covers = pipecoverspictures(),
         volume = 750,
-        pipe_connections = {{flow_direction = "output", direction = defines.direction.south--[[@as int]], position = {0.5, 2.5}}},
+        pipe_connections = {{flow_direction = "output", direction = defines.direction.south, position = {0.5, 2.5}}},
       },
     }
   }--[[@as data.AssemblingMachinePrototype]],
@@ -4540,6 +5102,7 @@ data:extend({
     corpse = "pm-electrolysis-plant-2",
     dying_explosion = "assembling-machine-1-explosion",
     fast_replaceable_group = "pm-electrolysis",
+    use_mirroring = true,
     resistances =
     {
       {
@@ -4613,28 +5176,28 @@ data:extend({
         production_type = "input",
         pipe_covers = pipecoverspictures(),
         volume = 2000,
-        pipe_connections = {{flow_direction="input", direction = defines.direction.north--[[@as int]], position = {0, -1}}},
+        pipe_connections = {{flow_direction="input", direction = defines.direction.north, position = {0, -1}}},
         secondary_draw_orders = { north = -1 }
       },
       {
         production_type = "output",
         pipe_covers = pipecoverspictures(),
         volume = 2000,
-        pipe_connections = {{flow_direction="output", direction = defines.direction.south--[[@as int]], position = {0, 1}}},
+        pipe_connections = {{flow_direction="output", direction = defines.direction.south, position = {0, 1}}},
         secondary_draw_orders = { north = -1 }
       },
       {
         production_type = "input",
         pipe_covers = pipecoverspictures(),
         volume = 2000,
-        pipe_connections = {{flow_direction="input", direction = defines.direction.west--[[@as int]], position = {-1, 0}}},
+        pipe_connections = {{flow_direction="input", direction = defines.direction.west, position = {-1, 0}}},
         secondary_draw_orders = { north = -1 }
       },
       {
         production_type = "output",
         pipe_covers = pipecoverspictures(),
         volume = 2000,
-        pipe_connections = {{flow_direction="output", direction = defines.direction.east--[[@as int]], position = {1, 0}}},
+        pipe_connections = {{flow_direction="output", direction = defines.direction.east, position = {1, 0}}},
         secondary_draw_orders = { north = -1 }
       },
     },
@@ -4767,6 +5330,7 @@ data:extend({
     allowed_effects = PM.all_effects(),
     circuit_wire_max_distance = assembling_machine_circuit_wire_max_distance,
     circuit_connector = circuit_connector_definitions["chemical-plant"],
+    use_mirroring = true,
     graphics_set = 
     {
     animation = make_4way_animation_from_spritesheet({
@@ -4925,7 +5489,7 @@ data:extend({
       }
     },
   },
-    impact_category = "metal-large",
+    impact_categories = {"metal-large"},
     open_sound = sounds.machine_open,
     close_sound = sounds.machine_close,
     working_sound =
@@ -4970,7 +5534,7 @@ data:extend({
         {
           {
             flow_direction="input",
-            direction = defines.direction.north--[[@as int]],
+            direction = defines.direction.north,
             position = {-1, -1}
           }
         }
@@ -4983,7 +5547,7 @@ data:extend({
         {
           {
             flow_direction="input",
-            direction = defines.direction.north--[[@as int]],
+            direction = defines.direction.north,
             position = {1, -1}
           }
         }
@@ -4996,7 +5560,7 @@ data:extend({
         {
           {
             flow_direction = "output",
-            direction = defines.direction.south--[[@as int]],
+            direction = defines.direction.south,
             position = {-1, 1}
           }
         }
@@ -5009,7 +5573,7 @@ data:extend({
         {
           {
             flow_direction = "output",
-            direction = defines.direction.south--[[@as int]],
+            direction = defines.direction.south,
             position = {1, 1}
           }
         }
@@ -5055,7 +5619,7 @@ data:extend({
     module_slots = 8,
     icon_draw_specification = {shift = {0, -0.1}},
     {
-      {inventory_index = defines.inventory.furnace_modules, shift = {0, 1.1}, multi_row_initial_height_modifier = -0.3, max_icons_per_row = 4, scale = 0.42}
+      {inventory_index = defines.inventory.crafter_modules, shift = {0, 1.1}, multi_row_initial_height_modifier = -0.3, max_icons_per_row = 4, scale = 0.42}
     },
     allowed_effects = PM.all_effects(),
     allowed_module_categories = {"pm-heating-coils"},
@@ -5070,30 +5634,30 @@ data:extend({
       type = "heat",
       default_temperature = 15,
       max_temperature = 1500,
-      min_working_temperature = 750,
+      min_working_temperature = 650,
       specific_heat = "1MJ",
       max_transfer = "10MJ",
       connections =
       {
         {
           position = {0, 1},
-          direction = defines.direction.south--[[@as int]] --[[@as int]]
+          direction = defines.direction.south --[[@as int]]
         },
         {
           position = {0, -1},
-          direction = defines.direction.north--[[@as int]] --[[@as int]]
+          direction = defines.direction.north --[[@as int]]
         },
         {
           position = {1, 0},
-          direction = defines.direction.east--[[@as int]] --[[@as int]]
+          direction = defines.direction.east --[[@as int]]
         },
         {
           position = {-1, 0},
-          direction = defines.direction.west--[[@as int]] --[[@as int]]
+          direction = defines.direction.west --[[@as int]]
         },
       },
     },
-    impact_category = "metal",
+    impact_categories = {"metal"},
     open_sound = sounds.electric_large_open,
     close_sound = sounds.electric_large_close,
     working_sound =
@@ -5250,12 +5814,10 @@ data:extend({
     selection_box = {{-1.5, -1.5}, {1.5, 1.5}},
     damaged_trigger_effect = hit_effects.entity(),
     module_slots = 10,
-    ----quality_affects_module_slots = true,
-    ----module_slots_quality_bonus =  {["uncommon"] = 1, ["rare"] = 2, ["epic"] = 3, ["legendary"] = 4},
     icon_draw_specification = {shift = {0, -0.1}},
     icons_positioning =
     {
-      {inventory_index = defines.inventory.furnace_modules, shift = {0, 1}, multi_row_initial_height_modifier = -0.3, max_icons_per_row = 5, scale = 0.42}
+      {inventory_index = defines.inventory.crafter_modules, shift = {0, 1}, multi_row_initial_height_modifier = -0.3, max_icons_per_row = 5, scale = 0.42}
     },
     allowed_effects = PM.all_effects(),
     allowed_module_categories = {"pm-heating-coils"},
@@ -5271,7 +5833,7 @@ data:extend({
       emissions_per_minute = {pollution = 0.5},
       drain = "20kW",
     },
-    impact_category = "metal",
+    impact_categories = {"metal"},
     open_sound = sounds.electric_large_open,
     close_sound = sounds.electric_large_close,
     working_sound =
@@ -5487,13 +6049,23 @@ data:extend({
         filter = "pm-burning-oil",
         pipe_connections = 
         {
-            {flow_direction="input-output", direction = defines.direction.north--[[@as int]], position = {0, -1}},
-            {flow_direction="input-output", direction = defines.direction.south--[[@as int]], position = {0, 1}},
-            {flow_direction="input-output", direction = defines.direction.east--[[@as int]], position = {1, 0}},
-            {flow_direction="input-output", direction = defines.direction.west--[[@as int]], position = {-1, 0}},
+            {flow_direction="input-output", direction = defines.direction.north, position = {0, -1}},
+            {flow_direction="input-output", direction = defines.direction.south, position = {0, 1}},
+            {flow_direction="input-output", direction = defines.direction.east, position = {1, 0}},
+            {flow_direction="input-output", direction = defines.direction.west, position = {-1, 0}},
         },
         secondary_draw_orders = { north = -1 }
       }
+    },
+    neighbour_connectable= 
+    {
+        connections = 
+        {
+            {location = {position = {0, -1}, direction = defines.direction.north}, category = "pm-fluid-turbine", neighbour_category = {"pm-fluid-turbine"}},
+            {location = {position = {0, 1}, direction = defines.direction.south}, category = "pm-fluid-turbine", neighbour_category = {"pm-fluid-turbine"}},
+            {location = {position = {1, 0}, direction = defines.direction.east}, category = "pm-fluid-turbine", neighbour_category = {"pm-fluid-turbine"}},
+            {location = {position = {-1, 0}, direction = defines.direction.west}, category = "pm-fluid-turbine", neighbour_category = {"pm-fluid-turbine"}},
+        }
     },
     heat_buffer =
     {
@@ -5506,19 +6078,19 @@ data:extend({
       {
         {
           position = {0, -1},
-          direction = defines.direction.north--[[@as int]] --[[@as int]]
+          direction = defines.direction.north --[[@as int]]
         },
         {
           position = { 0, 1 },
-          direction = defines.direction.south--[[@as int]] --[[@as int]]
+          direction = defines.direction.south --[[@as int]]
         },
         {
           position = { -1, 0 },
-          direction = defines.direction.west--[[@as int]] --[[@as int]]
+          direction = defines.direction.west --[[@as int]]
         },
         {
           position = { 1, 0 },
-          direction = defines.direction.east--[[@as int]] --[[@as int]]
+          direction = defines.direction.east --[[@as int]]
         },
       },
 
@@ -5565,71 +6137,152 @@ data:extend({
     },
     collision_box = { { -1.9, -1.9 }, { 1.9, 1.9 } },
     selection_box = { { -2, -2 }, { 2, 2 } },
-    horizontal_animation =
+    pictures =
     {
-        layers =
+        north = 
         {
+            animation = 
             {
-                filename = "__periodic-madness__/graphics/entities/buildings/fluid-generator/fluid-generator-horizontal.png",
-                width = 256,
-                height = 256,
-                frame_count = 1,
-                repeat_count = 48,
-                animation_speed = 0.5,
-                scale = 0.5,
-            },
-            {
-                filename = "__periodic-madness__/graphics/entities/buildings/fluid-generator/fluid-generator-spinnys.png",
-                width = 256,
-                height = 256,
-                frame_count = 48,
-                line_length = 8,
-                scale = 0.5,
-            },
-            {
-                filename = "__periodic-madness__/graphics/entities/buildings/fluid-generator/fluid-generator-shadow.png",
-                width = 256,
-                height = 256,
-                frame_count = 1,
-                repeat_count = 48,
-                draw_as_shadow = true,
-                shift = util.by_pixel(104, 0),
-                scale = 0.5,
-            },
-        }
-    },
-    vertical_animation =
-    {
-        layers =
+                layers =
+                {
+                    {
+                        filename = "__periodic-madness__/graphics/entities/buildings/fluid-generator/fluid-generator-vertical.png",
+                        width = 256,
+                        height = 256,
+                        frame_count = 1,
+                        repeat_count = 48,
+                        animation_speed = 0.5,
+                        scale = 0.5,
+                    },
+                    {
+                        filename = "__periodic-madness__/graphics/entities/buildings/fluid-generator/fluid-generator-spinnys.png",
+                        width = 256,
+                        height = 256,
+                        frame_count = 48,
+                        line_length = 8,
+                        scale = 0.5,
+                    },
+                    {
+                        filename = "__periodic-madness__/graphics/entities/buildings/fluid-generator/fluid-generator-shadow.png",
+                        width = 256,
+                        height = 256,
+                        frame_count = 1,
+                        repeat_count = 48,
+                        draw_as_shadow = true,
+                        shift = util.by_pixel(104, 0),
+                        scale = 0.5,
+                    },
+                }
+            }
+        },
+        south = 
         {
+            animation = 
             {
-                filename = "__periodic-madness__/graphics/entities/buildings/fluid-generator/fluid-generator-vertical.png",
-                width = 256,
-                height = 256,
-                frame_count = 1,
-                repeat_count = 48,
-                animation_speed = 0.5,
-                scale = 0.5,
-            },
+                layers =
+                {
+                    {
+                        filename = "__periodic-madness__/graphics/entities/buildings/fluid-generator/fluid-generator-vertical.png",
+                        width = 256,
+                        height = 256,
+                        frame_count = 1,
+                        repeat_count = 48,
+                        animation_speed = 0.5,
+                        scale = 0.5,
+                    },
+                    {
+                        filename = "__periodic-madness__/graphics/entities/buildings/fluid-generator/fluid-generator-spinnys.png",
+                        width = 256,
+                        height = 256,
+                        frame_count = 48,
+                        line_length = 8,
+                        scale = 0.5,
+                    },
+                    {
+                        filename = "__periodic-madness__/graphics/entities/buildings/fluid-generator/fluid-generator-shadow.png",
+                        width = 256,
+                        height = 256,
+                        frame_count = 1,
+                        repeat_count = 48,
+                        draw_as_shadow = true,
+                        shift = util.by_pixel(104, 0),
+                        scale = 0.5,
+                    },
+                }
+            }
+        },
+        east = 
+        {
+            animation = 
             {
-                filename = "__periodic-madness__/graphics/entities/buildings/fluid-generator/fluid-generator-spinnys.png",
-                width = 256,
-                height = 256,
-                frame_count = 48,
-                line_length = 8,
-                scale = 0.5,
-            },
+                layers =
+                {
+                    {
+                        filename = "__periodic-madness__/graphics/entities/buildings/fluid-generator/fluid-generator-horizontal.png",
+                        width = 256,
+                        height = 256,
+                        frame_count = 1,
+                        repeat_count = 48,
+                        animation_speed = 0.5,
+                        scale = 0.5,
+                    },
+                    {
+                        filename = "__periodic-madness__/graphics/entities/buildings/fluid-generator/fluid-generator-spinnys.png",
+                        width = 256,
+                        height = 256,
+                        frame_count = 48,
+                        line_length = 8,
+                        scale = 0.5,
+                    },
+                    {
+                        filename = "__periodic-madness__/graphics/entities/buildings/fluid-generator/fluid-generator-shadow.png",
+                        width = 256,
+                        height = 256,
+                        frame_count = 1,
+                        repeat_count = 48,
+                        draw_as_shadow = true,
+                        shift = util.by_pixel(104, 0),
+                        scale = 0.5,
+                    },
+                }
+            }
+        },
+        west = 
+        {
+            animation = 
             {
-                filename = "__periodic-madness__/graphics/entities/buildings/fluid-generator/fluid-generator-shadow.png",
-                width = 256,
-                height = 256,
-                frame_count = 1,
-                repeat_count = 48,
-                draw_as_shadow = true,
-                shift = util.by_pixel(104, 0),
-                scale = 0.5,
-            },
-        }
+                layers =
+                {
+                    {
+                        filename = "__periodic-madness__/graphics/entities/buildings/fluid-generator/fluid-generator-horizontal.png",
+                        width = 256,
+                        height = 256,
+                        frame_count = 1,
+                        repeat_count = 48,
+                        animation_speed = 0.5,
+                        scale = 0.5,
+                    },
+                    {
+                        filename = "__periodic-madness__/graphics/entities/buildings/fluid-generator/fluid-generator-spinnys.png",
+                        width = 256,
+                        height = 256,
+                        frame_count = 48,
+                        line_length = 8,
+                        scale = 0.5,
+                    },
+                    {
+                        filename = "__periodic-madness__/graphics/entities/buildings/fluid-generator/fluid-generator-shadow.png",
+                        width = 256,
+                        height = 256,
+                        frame_count = 1,
+                        repeat_count = 48,
+                        draw_as_shadow = true,
+                        shift = util.by_pixel(104, 0),
+                        scale = 0.5,
+                    },
+                }
+            }
+        },
     },
     energy_source =
     {
@@ -5650,14 +6303,14 @@ data:extend({
       filter = "pm-burning-oil",
       pipe_connections = 
       {
-        {flow_direction="input-output", direction = defines.direction.north--[[@as int]], position = {-1.5, -1.5}},
-        {flow_direction="input-output", direction = defines.direction.north--[[@as int]], position = {1.5, -1.5}},
+        {flow_direction="input-output", direction = defines.direction.north, position = {-1.5, -1.5}},
+        {flow_direction="input-output", direction = defines.direction.north, position = {1.5, -1.5}},
 
-        {flow_direction="input-output", direction = defines.direction.south--[[@as int]], position = {-1.5, 1.5}},
-        {flow_direction="input-output", direction = defines.direction.south--[[@as int]], position = {1.5, 1.5}},
+        {flow_direction="input-output", direction = defines.direction.south, position = {-1.5, 1.5}},
+        {flow_direction="input-output", direction = defines.direction.south, position = {1.5, 1.5}},
 
-        {flow_direction="input-output", direction = defines.direction.east--[[@as int]], position = {1.5, 1.5}},
-        {flow_direction="input-output", direction = defines.direction.west--[[@as int]], position = {-1.5, -1.5}},
+        {flow_direction="input-output", direction = defines.direction.east, position = {1.5, 1.5}},
+        {flow_direction="input-output", direction = defines.direction.west, position = {-1.5, -1.5}},
       },
       secondary_draw_orders = { north = -1 }
     }
@@ -5680,7 +6333,7 @@ data:extend({
   mined_sound = sounds.deconstruct_bricks(0.8),
   open_sound = sounds.machine_open,
   close_sound = sounds.machine_close,
-  impact_category = "stone",
+  impact_categories = {"stone"},
   hide_resistances = false,
   connected_gate_visualization =
   {
@@ -6104,7 +6757,7 @@ data:extend({
   mined_sound = sounds.deconstruct_bricks(0.8),
   open_sound = sounds.machine_open,
   close_sound = sounds.machine_close,
-  impact_category = "stone",
+  impact_categories = {"stone"},
   healing_per_tick = 0.01,
   hide_resistances = false,
   connected_gate_visualization =
@@ -6609,7 +7262,7 @@ data:extend({
   max_health = 400 + 2,
   corpse = "pm-solar-panel-2-remnants",
   dying_explosion = "solar-panel-explosion",
-  collision_box = { { -1.4, -1.4 }, { 1.4, 1.4 } },
+  collision_box = {{-1.35, -1.35}, {1.35, 1.35}},
   selection_box = { { -1.5, -1.5 }, { 1.5, 1.5 } },
   fast_replaceable_group = "solar-panel",
   map_color = {r = 0.537, g = 0.341, b = 0.63},
@@ -6673,7 +7326,7 @@ data:extend({
   fast_replaceable_group = "pm-molteninator",
   circuit_wire_max_distance = assembling_machine_circuit_wire_max_distance,
   circuit_connector = circuit_connector_definitions["-inator"],
-  forced_symmetry = "horizontal",
+  use_mirroring = true,
   working_sound =
   {
     sound =
@@ -6745,7 +7398,7 @@ data:extend({
       pipe_covers = pipecoverspictures(),
       priority = "medium",
       volume = 3500,
-      pipe_connections = {{flow_direction = "input", direction = defines.direction.north--[[@as int]], position = {-0.5, -0.5}}},
+      pipe_connections = {{flow_direction = "input", direction = defines.direction.north, position = {-0.5, -0.5}}},
     },
     {
 
@@ -6753,7 +7406,7 @@ data:extend({
       pipe_covers = pipecoverspictures(),
       priority = "medium",
       volume = 3500,
-      pipe_connections = {{flow_direction = "output", direction = defines.direction.south--[[@as int]], position = {0.5, 0.5}}},
+      pipe_connections = {{flow_direction = "output", direction = defines.direction.south, position = {0.5, 0.5}}},
     },
 
     {
@@ -6761,14 +7414,14 @@ data:extend({
       pipe_covers = pipecoverspictures(),
       priority = "medium",
       volume = 3500,
-      pipe_connections = {{flow_direction = "output", direction = defines.direction.east--[[@as int]], position = {0.5, -0.5}}},
+      pipe_connections = {{flow_direction = "output", direction = defines.direction.east, position = {0.5, -0.5}}},
     },
     {
       production_type = "input",
       pipe_covers = pipecoverspictures(),
       priority = "medium",
       volume = 3500,
-      pipe_connections = {{flow_direction = "input", direction = defines.direction.west--[[@as int]], position = {-0.5, 0.5}}},
+      pipe_connections = {{flow_direction = "input", direction = defines.direction.west, position = {-0.5, 0.5}}},
     },
   },
 }--[[@as data.AssemblingMachinePrototype]],
@@ -6789,7 +7442,7 @@ data:extend({
   next_upgrade = "pm-cold-inator-3",
   circuit_wire_max_distance = assembling_machine_circuit_wire_max_distance,
   circuit_connector = circuit_connector_definitions["-inator"],
-  forced_symmetry = "horizontal",
+  use_mirroring = true,
   working_sound =
   {
     sound =
@@ -6849,7 +7502,7 @@ data:extend({
       pipe_covers = pipecoverspictures(),
       priority = "medium",
       volume = 3500,
-      pipe_connections = {{flow_direction = "input", direction = defines.direction.north--[[@as int]], position = {-0.5, -0.5}}},
+      pipe_connections = {{flow_direction = "input", direction = defines.direction.north, position = {-0.5, -0.5}}},
     },
 
     {
@@ -6857,7 +7510,7 @@ data:extend({
       pipe_covers = pipecoverspictures(),
       priority = "medium",
       volume = 3500,
-      pipe_connections = {{flow_direction = "output", direction = defines.direction.south--[[@as int]], position = {0.5, 0.5}}},
+      pipe_connections = {{flow_direction = "output", direction = defines.direction.south, position = {0.5, 0.5}}},
     },
   },
   collision_box = {{-0.9, -0.9 }, { 0.9, 0.9 }},
@@ -6878,7 +7531,7 @@ data:extend({
       pipe_covers = pipecoverspictures(),
       volume = 2000,
       filter = "pm-light-coolant",
-      pipe_connections = {{flow_direction = "input", direction = defines.direction.north--[[@as int]], position = {0.5, -0.5}}},
+      pipe_connections = {{flow_direction = "input", direction = defines.direction.north, position = {0.5, -0.5}}},
     },
   },
 }--[[@as data.AssemblingMachinePrototype]],
@@ -6902,6 +7555,7 @@ data:extend({
   circuit_connector = circuit_connector_definitions["mixing-tank"],
   fast_replaceable_group = "pm-mixing-tanks",
   next_upgrade = "pm-mixing-tank-2",
+ use_mirroring = true,
   energy_source =
   {
     type = "electric",
@@ -7267,37 +7921,37 @@ fluid_boxes =
     production_type = "input",
     pipe_covers = pipecoverspictures(),
     volume = 1500,
-    pipe_connections = {{ flow_direction="input", direction = defines.direction.south--[[@as int]], position = {1, 2} }},
+    pipe_connections = {{ flow_direction="input", direction = defines.direction.south, position = {1, 2} }},
   },
   {
     production_type = "input",
     pipe_covers = pipecoverspictures(),
     volume = 1500,
-    pipe_connections = {{ flow_direction="input", direction = defines.direction.south--[[@as int]], position = {-1, 2} }},
+    pipe_connections = {{ flow_direction="input", direction = defines.direction.south, position = {-1, 2} }},
   },
   {
     production_type = "input",
     pipe_covers = pipecoverspictures(),
     volume = 1500,
-    pipe_connections = {{ flow_direction="input", direction = defines.direction.north--[[@as int]], position = {1, -2} }},
+    pipe_connections = {{ flow_direction="input", direction = defines.direction.north, position = {1, -2} }},
   },
   {
     production_type = "input",
     pipe_covers = pipecoverspictures(),
     volume = 1500,
-    pipe_connections = {{ flow_direction="input", direction = defines.direction.north--[[@as int]], position = {-1, -2} }},
+    pipe_connections = {{ flow_direction="input", direction = defines.direction.north, position = {-1, -2} }},
   },
   {
     production_type = "output",
     pipe_covers = pipecoverspictures(),
     volume = 1500,
-    pipe_connections = {{ flow_direction="output", direction = defines.direction.west--[[@as int]], position = {-2, 0} }},
+    pipe_connections = {{ flow_direction="output", direction = defines.direction.west, position = {-2, 0} }},
   },
   {
     production_type = "output",
     pipe_covers = pipecoverspictures(),
     volume = 1500,
-    pipe_connections = {{ flow_direction="output", direction = defines.direction.east--[[@as int]], position = {2, 0} }},
+    pipe_connections = {{ flow_direction="output", direction = defines.direction.east, position = {2, 0} }},
   },
 },
 }--[[@as data.AssemblingMachinePrototype]],
@@ -7321,6 +7975,7 @@ fluid_boxes =
   circuit_connector = circuit_connector_definitions["mixing-tank"],
   fast_replaceable_group = "pm-mixing-tanks",
   next_upgrade = "pm-mixing-tank-3",
+ use_mirroring = true,
   energy_source =
   {
     type = "electric",
@@ -7686,37 +8341,37 @@ fluid_boxes =
     production_type = "input",
     pipe_covers = pipecoverspictures(),
     volume = 1500,
-    pipe_connections = {{ flow_direction="input", direction = defines.direction.south--[[@as int]], position = {1, 2} }},
+    pipe_connections = {{ flow_direction="input", direction = defines.direction.south, position = {1, 2} }},
   },
   {
     production_type = "input",
     pipe_covers = pipecoverspictures(),
     volume = 1500,
-    pipe_connections = {{ flow_direction="input", direction = defines.direction.south--[[@as int]], position = {-1, 2} }},
+    pipe_connections = {{ flow_direction="input", direction = defines.direction.south, position = {-1, 2} }},
   },
   {
     production_type = "input",
     pipe_covers = pipecoverspictures(),
     volume = 1500,
-    pipe_connections = {{ flow_direction="input", direction = defines.direction.north--[[@as int]], position = {1, -2} }},
+    pipe_connections = {{ flow_direction="input", direction = defines.direction.north, position = {1, -2} }},
   },
   {
     production_type = "input",
     pipe_covers = pipecoverspictures(),
     volume = 1500,
-    pipe_connections = {{ flow_direction="input", direction = defines.direction.north--[[@as int]], position = {-1, -2} }},
+    pipe_connections = {{ flow_direction="input", direction = defines.direction.north, position = {-1, -2} }},
   },
   {
     production_type = "output",
     pipe_covers = pipecoverspictures(),
     volume = 1500,
-    pipe_connections = {{ flow_direction="output", direction = defines.direction.west--[[@as int]], position = {-2, 0} }},
+    pipe_connections = {{ flow_direction="output", direction = defines.direction.west, position = {-2, 0} }},
   },
   {
     production_type = "output",
     pipe_covers = pipecoverspictures(),
     volume = 1500,
-    pipe_connections = {{ flow_direction="output", direction = defines.direction.east--[[@as int]], position = {2, 0} }},
+    pipe_connections = {{ flow_direction="output", direction = defines.direction.east, position = {2, 0} }},
   },
 },
 }--[[@as data.AssemblingMachinePrototype]],
@@ -7765,8 +8420,8 @@ fluid_boxes =
       pipe_covers = pipecoverspictures(),
       pipe_connections =
       {
-        {flow_direction = "input-output", direction = defines.direction.west--[[@as int]], position = {-1, 0.5}},
-        {flow_direction = "input-output", direction = defines.direction.east--[[@as int]], position = {1, 0.5}}
+        {flow_direction = "input-output", direction = defines.direction.west, position = {-1, 0.5}},
+        {flow_direction = "input-output", direction = defines.direction.east, position = {1, 0.5}}
       },
       production_type = "input",
     },
@@ -7775,7 +8430,7 @@ fluid_boxes =
       pipe_covers = pipecoverspictures(),
       pipe_connections =
       {
-        {flow_direction = "output", direction = defines.direction.north--[[@as int]], position = {0, -0.5}}
+        {flow_direction = "output", direction = defines.direction.north, position = {0, -0.5}}
       },
       production_type = "output",
       filter = "steam"
@@ -7954,8 +8609,8 @@ fluid_boxes =
       pipe_covers = pipecoverspictures(),
       pipe_connections =
       {
-        {flow_direction = "input-output", direction = defines.direction.west--[[@as int]], position = {-1, 0.5}},
-        {flow_direction = "input-output", direction = defines.direction.east--[[@as int]], position = {1, 0.5}}
+        {flow_direction = "input-output", direction = defines.direction.west, position = {-1, 0.5}},
+        {flow_direction = "input-output", direction = defines.direction.east, position = {1, 0.5}}
       },
       production_type = "input",
     },
@@ -7964,7 +8619,7 @@ fluid_boxes =
       pipe_covers = pipecoverspictures(),
       pipe_connections =
       {
-        {flow_direction = "output", direction = defines.direction.north--[[@as int]], position = {0, -0.5}}
+        {flow_direction = "output", direction = defines.direction.north, position = {0, -0.5}}
       },
       production_type = "output",
       filter = "steam"
@@ -8109,6 +8764,7 @@ fluid_boxes =
   corpse = "assembling-machine-1-remnants",
   dying_explosion = "assembling-machine-1-explosion",
   fast_replaceable_group = "pm-coolers",
+  use_mirroring = true,
   resistances =
   {
     {
@@ -8265,21 +8921,21 @@ fluid_boxes =
       production_type = "output",
       pipe_covers = pipecoverspictures(),
       volume = 1000,
-      pipe_connections = {{flow_direction="output", direction = defines.direction.south--[[@as int]], position = {0, 1}}},
+      pipe_connections = {{flow_direction="output", direction = defines.direction.south, position = {0, 1}}},
       secondary_draw_orders = { north = -1 }
     },
     {
       production_type = "input",
       pipe_covers = pipecoverspictures(),
       volume = 1000,
-      pipe_connections = {{flow_direction="input", direction = defines.direction.north--[[@as int]], position = {-1, -1}}},
+      pipe_connections = {{flow_direction="input", direction = defines.direction.north, position = {-1, -1}}},
       secondary_draw_orders = { north = -1 }
     },
     {
       production_type = "input",
       pipe_covers = pipecoverspictures(),
       volume = 1000,
-      pipe_connections = {{flow_direction="input", direction = defines.direction.north--[[@as int]], position = {1, -1}}},
+      pipe_connections = {{flow_direction="input", direction = defines.direction.north, position = {1, -1}}},
       secondary_draw_orders = { north = -1 }
     },
   },
@@ -8292,9 +8948,10 @@ fluid_boxes =
   flags = { "placeable-neutral", "placeable-player", "player-creation" },
   minable = { mining_time = 0.6, result = "pm-washing-plant-3" },
   max_health = 850,
-  corpse = "pm-washing-plant-2",
+  corpse = "pm-washing-plant-3",
   dying_explosion = "assembling-machine-1-explosion",
   fast_replaceable_group = "pm-washers",
+  use_mirroring = true,
   resistances =
   {
     {
@@ -8307,32 +8964,93 @@ fluid_boxes =
   alert_icon_shift = util.by_pixel(-3, -12),
   circuit_wire_max_distance = assembling_machine_circuit_wire_max_distance,
   circuit_connector = circuit_connector_definitions["assembling-machine"],
-  graphics_set = 
-{
-  animation =
-  {
-    layers =
+    graphics_set = 
     {
+    status_colors = pm_diode_status_colors(),
+    animation =
+    {
+      layers =
       {
-        filename = "__periodic-madness__/graphics/entities/buildings/washing-plant-3/washing-plant.png",
-        priority = "high",
-        width = 214,
-        height = 226,
-        shift = util.by_pixel(0, -4),
-        scale = 0.5
-      },
-      {
-        filename = "__periodic-madness__/graphics/entities/buildings/washing-plant-1/washing-plant-shadow.png",
-        priority = "high",
-        width = 226,
-        height = 214,
-        draw_as_shadow = true,
-        shift = util.by_pixel(40 - 10, -4),
-        scale = 0.5
+        {
+          filename = "__periodic-madness__/graphics/entities/buildings/washing-plant-3/washing-plant-3-base.png",
+          priority = "high",
+          width = 192,
+          height = 216,
+          line_count = 1,
+          frame_count = 1,
+          repeat_count = 64,
+          shift = util.by_pixel(0, -8),
+          scale = 0.5
+        },
+        {
+          filename = "__periodic-madness__/graphics/entities/buildings/washing-plant-2/washing-plant-fins.png",
+          priority = "high",
+          width = 192,
+          height = 216,
+          line_length = 8,
+          frame_count = 64,
+          shift = util.by_pixel(0, -8),
+          scale = 0.5
+        },
+        {
+          filename = "__periodic-madness__/graphics/entities/buildings/washing-plant-3/washing-plant-3-shadow.png",
+          priority = "high",
+          width = 192,
+          height = 216,
+          line_count = 1,
+          frame_count = 1,
+          repeat_count = 64,
+          draw_as_shadow = true,
+          shift = util.by_pixel(40, -8),
+          scale = 0.5
+        }
       }
+    },
+    working_visualisations = 
+    {
+        {
+            always_draw = true,
+            apply_tint = "status",
+            animation =
+            {
+                layers =
+                {
+                    {
+                        filename = "__periodic-madness__/graphics/entities/buildings/washing-plant-1/washing-plant-diode.png",
+                        width = 192,
+                        height = 216,
+                        frame_count = 1,
+                        line_length = 1,
+                        repeat_count = 64,
+                        shift = util.by_pixel(0, -8),
+                        draw_as_glow = true,
+                        blend_mode = "additive",
+                        scale = 0.5
+                    },
+                }
+            }
+        },
+        {
+            always_draw = true,
+            apply_recipe_tint = "primary",
+            animation =
+            {
+                layers =
+                {
+                    {
+                        filename = "__periodic-madness__/graphics/entities/buildings/washing-plant-2/washing-plant-tint.png",
+                        width = 192,
+                        height = 216,
+                        frame_count = 64,
+                        line_length = 8,
+                        shift = util.by_pixel(0, -8),
+                        scale = 0.5
+                    },
+                }
+            }
+        }
     }
-  }
-},
+  },
   crafting_categories = { "pm-washing" },
   crafting_speed = 2,
   energy_usage = "360kW",
@@ -8362,29 +9080,29 @@ fluid_boxes =
     {
       production_type = "input",
       pipe_covers = pipecoverspictures(),
-      volume = 2000,
-      pipe_connections = {{flow_direction="input", direction = defines.direction.north--[[@as int]], position = {0, -1}}},
+      volume = 750,
+      pipe_connections = {{flow_direction="input", direction = defines.direction.north, position = {0, -1}}},
       secondary_draw_orders = { north = -1 }
     },
     {
       production_type = "output",
       pipe_covers = pipecoverspictures(),
-      volume = 2000,
-      pipe_connections = {{flow_direction="output", direction = defines.direction.south--[[@as int]], position = {0, 1}}},
+      volume = 750,
+      pipe_connections = {{flow_direction="output", direction = defines.direction.south, position = {0, 1}}},
       secondary_draw_orders = { north = -1 }
     },
     {
       production_type = "input",
       pipe_covers = pipecoverspictures(),
-      volume = 2000,
-      pipe_connections = {{flow_direction="input", direction = defines.direction.west--[[@as int]], position = {-1, 0}}},
+      volume = 750,
+      pipe_connections = {{flow_direction="input", direction = defines.direction.west, position = {-1, 0}}},
       secondary_draw_orders = { north = -1 }
     },
     {
       production_type = "output",
       pipe_covers = pipecoverspictures(),
-      volume = 2000,
-      pipe_connections = {{flow_direction="output", direction = defines.direction.east--[[@as int]], position = {1, 0}}},
+      volume = 750,
+      pipe_connections = {{flow_direction="output", direction = defines.direction.east, position = {1, 0}}},
       secondary_draw_orders = { north = -1 }
     },
   },
@@ -8411,43 +9129,43 @@ fluid_boxes =
     },
     fluid_boxes =
     {
-    {
-      production_type = "input",
-      pipe_picture = pm_assembler4pipepictures(),
-      pipe_covers = pipecoverspictures(),
-      volume = 2000,
-      pipe_connections = {{flow_direction="input-output", direction = defines.direction.north--[[@as int]], position = {0, -1}}},
-      secondary_draw_orders = { north = -1 }
-    },
-    {
-      production_type = "output",
-      pipe_picture = pm_assembler4pipepictures(),
-      pipe_covers = pipecoverspictures(),
-      volume = 2000,
-      pipe_connections = {{flow_direction="output", direction = defines.direction.south--[[@as int]], position = {0, 1}}},
-      secondary_draw_orders = { north = -1 }
-    },
-    {
-      production_type = "input",
-      pipe_picture = pm_assembler4pipepictures(),
-      pipe_covers = pipecoverspictures(),
-      volume = 2000,
-      pipe_connections = {{flow_direction="input-output", direction = defines.direction.west--[[@as int]], position = {-1, 0}}},
-      secondary_draw_orders = { north = -1 }
-    },
-    {
-        production_type = "output",
-        pipe_picture = pm_assembler4pipepictures(),
-        pipe_covers = pipecoverspictures(),
-        volume = 2000,
-        pipe_connections = {{flow_direction="output", direction = defines.direction.east--[[@as int]], position = {1, 0}}},
-        secondary_draw_orders = { north = -1 }
-    },
+        {
+          production_type = "input",
+          pipe_picture = pm_assembler4pipepictures(),
+          pipe_covers = pipecoverspictures(),
+          volume = 1000,
+          pipe_connections = {{flow_direction="input-output", direction = defines.direction.north, position = {0, -1}}},
+          secondary_draw_orders = { north = -1 }
+        },
+        {
+          production_type = "output",
+          pipe_picture = pm_assembler4pipepictures(),
+          pipe_covers = pipecoverspictures(),
+          volume = 1000,
+          pipe_connections = {{flow_direction="output", direction = defines.direction.south, position = {0, 1}}},
+          secondary_draw_orders = { north = -1 }
+        },
+        {
+          production_type = "input",
+          pipe_picture = pm_assembler4pipepictures(),
+          pipe_covers = pipecoverspictures(),
+          volume = 1000,
+          pipe_connections = {{flow_direction="input-output", direction = defines.direction.west, position = {-1, 0}}},
+          secondary_draw_orders = { north = -1 }
+        },
+        {
+          production_type = "output",
+          pipe_picture = pm_assembler4pipepictures(),
+          pipe_covers = pipecoverspictures(),
+          volume = 1000,
+          pipe_connections = {{flow_direction="output", direction = defines.direction.east, position = {1, 0}}},
+          secondary_draw_orders = { north = -1 }
+        },
     },
     fluid_boxes_off_when_no_fluid_recipe = true,
     open_sound = sounds.machine_open,
     close_sound = sounds.machine_close,
-    impact_category = "metal",
+    impact_categories = {"metal"},
     working_sound =
     {
       sound = {filename = "__base__/sound/assembling-machine-t3-1.ogg", volume = 0.45, audible_distance_modifier = 0.5},
@@ -8459,8 +9177,8 @@ fluid_boxes =
     damaged_trigger_effect = hit_effects.entity(),
     drawing_box_vertical_extension = 0.2,
     fast_replaceable_group = "assembling-machine",
-    graphics_set =
-    {
+    graphics_set = require("__base__.prototypes.entity.assembler-pictures").assembler3_graphics_set,
+   --[[ {
       animation_progress = 0.5,
       animation =
       {
@@ -8489,8 +9207,8 @@ fluid_boxes =
           }
         }
       }
-    },
-    crafting_categories = {"basic-crafting", "crafting", "advanced-crafting", "crafting-with-fluid", "pm-advanced-crafting-with-fluid", "pm-circuitry"},
+    },--]]
+    crafting_categories = {"crafting", "advanced-crafting", "crafting-with-fluid", "pm-advanced-crafting-with-fluid", "pm-circuitry"},
     crafting_speed = 1.75,
     energy_source =
     {
@@ -8500,7 +9218,7 @@ fluid_boxes =
     },
     energy_usage = "450kW",
     module_slots = 6,
-    allowed_effects = {"consumption", "speed", "productivity", "pollution", "quality"}
+    allowed_effects = {"consumption", "speed", "productivity"}
   },
   {
     type = "assembling-machine",
@@ -8540,11 +9258,11 @@ fluid_boxes =
       fluid_box =
       {
         production_type = "input",
-        --pipe_picture = assembler2pipepictures(),
+        --pipe_picture = asm2_pipe_pictures,
         pipe_covers = pipecoverspictures(),
         volume = 1750,
         filter = "pm-light-lubricant",
-        pipe_connections = {{flow_direction = "input", direction = defines.direction.north--[[@as int]], position = {0, -3}}},
+        pipe_connections = {{flow_direction = "input", direction = defines.direction.north, position = {0, -3}}},
       },
       --TODO: ask factorio server why you cant have multiple fluid boxes for this.
     },
@@ -9184,6 +9902,7 @@ fluid_boxes =
   alert_icon_shift = util.by_pixel(0, -12),
   circuit_wire_max_distance = assembling_machine_circuit_wire_max_distance,
   circuit_connector = circuit_connector_definitions["assembling-machine"],
+ use_mirroring = true,
   graphics_set =
 {
   animation =
@@ -9575,9 +10294,10 @@ fluid_boxes =
     {
         {area = {{-1.4, -1.4}, {1.4, 1.4}},  required_tiles = {layers = {water_tile = true}},  colliding_tiles = {layers = {ground_tile = true}}, remove_on_collision = true},
     },
-    production = "250kW",
+    production = "150kW",
     performance_at_day = 1,
     performance_at_night = 1,
+    draw_stateless_visualisation_in_ghost = true,
     energy_source =
     {
       type = "electric",
@@ -9717,10 +10437,10 @@ fluid_boxes =
     flags = {"placeable-neutral", "placeable-player", "player-creation"},
     minable = {mining_time = 0.2, result = "pm-solar-panel-2"},
     max_health = 350,
-    impact_category = "metal",
+    impact_categories = {"metal"},
     corpse = "pm-geothermal-generator",
     dying_explosion = "assembling-machine-1-explosion",
-    forced_symmetry = "horizontal",
+    use_mirroring = true,
     -- alert_icon_shift = util.by_pixel(0, -12),
     resistances =
     {
@@ -9734,7 +10454,7 @@ fluid_boxes =
     damaged_trigger_effect = hit_effects.entity(),
     fast_replaceable_group = "pm-geothermal-generator",
     perceived_performance = {minimum = 0.25, performance_to_activity_rate = 2.0},
-    vehicle_impact_sound = sounds.generic_impact,
+    impact_category = "metal-large",
     energy_source =
     {
       type = "electric",
@@ -9810,7 +10530,7 @@ fluid_boxes =
       volume_reservation_fraction = 0.5,
       pipe_connections =
       {
-        {flow_direction = "input", direction = defines.direction.north--[[@as int]], position = {-0.5, -0.5}}
+        {flow_direction = "input", direction = defines.direction.north, position = {-0.5, -0.5}}
       },
     },
     output_fluid_box =
@@ -9821,7 +10541,7 @@ fluid_boxes =
       filter = "pm-acidic-water",
       pipe_connections =
       {
-        {flow_direction = "output", direction = defines.direction.south--[[@as int]], position = {0.5, 0.5}},
+        {flow_direction = "output", direction = defines.direction.south, position = {0.5, 0.5}},
       }
     }
   },
@@ -9835,13 +10555,16 @@ fluid_boxes =
     max_health = 700,
     collision_box = { { -2.4, -2.4 }, { 2.4, 2.4 } },
     selection_box = { { -2.4 + -0.1, -2.4 + -0.1 }, { 2.4 + 0.1, 2.4 + 0.1 } },
-    corpse = "pm-atmospheric-condenser",
+    map_color = {127, 193, 208},
+    corpse = "pm-atmospheric-condenser-2",
     dying_explosion = "assembling-machine-1-explosion",
     crafting_categories = {"pm-atmospheric-condensing"},
     module_slots = 4,
     allowed_effects = PM.all_effects_but("productivity"),
     crafting_speed = 2,
     icon_draw_specification = {shift = {0, -0.36}},
+    use_mirroring = true,
+    fast_replaceable_group = "pm-atmospheric-condenser",
     energy_source =
     {
       type = "electric",
@@ -10073,43 +10796,43 @@ fluid_boxes =
         production_type = "input",
         pipe_covers = pipecoverspictures(),
         volume = 200,
-        pipe_connections = {{ flow_direction="input", direction = defines.direction.south--[[@as int]], position = {0, 2} }},
+        pipe_connections = {{ flow_direction="input", direction = defines.direction.south, position = {0, 2} }},
       },
       {
         production_type = "output",
         pipe_covers = pipecoverspictures(),
         volume = 100,
-        pipe_connections = {{ flow_direction="output", direction = defines.direction.north--[[@as int]], position = {1, -2} }},
+        pipe_connections = {{ flow_direction="output", direction = defines.direction.north, position = {1, -2} }},
       },
       {
         production_type = "output",
         pipe_covers = pipecoverspictures(),
         volume = 100,
-        pipe_connections = {{ flow_direction="output", direction = defines.direction.north--[[@as int]], position = {-1, -2} }},
+        pipe_connections = {{ flow_direction="output", direction = defines.direction.north, position = {-1, -2} }},
       },
       {
         production_type = "output",
         pipe_covers = pipecoverspictures(),
         volume = 100,
-        pipe_connections = {{ flow_direction="output", direction = defines.direction.west--[[@as int]], position = {-2, 1} }},
+        pipe_connections = {{ flow_direction="output", direction = defines.direction.west, position = {-2, 1} }},
       },
       {
         production_type = "output",
         pipe_covers = pipecoverspictures(),
         volume = 100,
-        pipe_connections = {{ flow_direction="output", direction = defines.direction.west--[[@as int]], position = {-2, -1} }},
+        pipe_connections = {{ flow_direction="output", direction = defines.direction.west, position = {-2, -1} }},
       },
       {
         production_type = "output",
         pipe_covers = pipecoverspictures(),
         volume = 100,
-        pipe_connections = {{ flow_direction="output", direction = defines.direction.east--[[@as int]], position = {2, 1} }},
+        pipe_connections = {{ flow_direction="output", direction = defines.direction.east, position = {2, 1} }},
       },
       {
         production_type = "output",
         pipe_covers = pipecoverspictures(),
         volume = 100,
-        pipe_connections = {{ flow_direction="output", direction = defines.direction.east--[[@as int]], position = {2, -1} }},
+        pipe_connections = {{ flow_direction="output", direction = defines.direction.east, position = {2, -1} }},
       },
     },
   }--[[@as data.AssemblingMachinePrototype]],
@@ -10132,6 +10855,7 @@ fluid_boxes =
   circuit_wire_max_distance = assembling_machine_circuit_wire_max_distance,
   circuit_connector = circuit_connector_definitions["mixing-tank"],
   fast_replaceable_group = "pm-mixing-tanks",
+ use_mirroring = true,
   energy_source =
   {
     type = "electric",
@@ -10497,116 +11221,51 @@ fluid_boxes =
     production_type = "input",
     pipe_covers = pipecoverspictures(),
     volume = 1500,
-    pipe_connections = {{ flow_direction="input", direction = defines.direction.south--[[@as int]], position = {1, 2} }},
+    pipe_connections = {{ flow_direction="input", direction = defines.direction.south, position = {1, 2} }},
   },
   {
     production_type = "input",
     pipe_covers = pipecoverspictures(),
     volume = 1500,
-    pipe_connections = {{ flow_direction="input", direction = defines.direction.south--[[@as int]], position = {-1, 2} }},
+    pipe_connections = {{ flow_direction="input", direction = defines.direction.south, position = {-1, 2} }},
   },
   {
     production_type = "input",
     pipe_covers = pipecoverspictures(),
     volume = 1500,
-    pipe_connections = {{ flow_direction="input", direction = defines.direction.north--[[@as int]], position = {1, -2} }},
+    pipe_connections = {{ flow_direction="input", direction = defines.direction.north, position = {1, -2} }},
   },
   {
     production_type = "input",
     pipe_covers = pipecoverspictures(),
     volume = 1500,
-    pipe_connections = {{ flow_direction="input", direction = defines.direction.north--[[@as int]], position = {-1, -2} }},
+    pipe_connections = {{ flow_direction="input", direction = defines.direction.north, position = {-1, -2} }},
   },
   {
     production_type = "output",
     pipe_covers = pipecoverspictures(),
     volume = 1500,
-    pipe_connections = {{ flow_direction="output", direction = defines.direction.west--[[@as int]], position = {-2, 0} }},
+    pipe_connections = {{ flow_direction="output", direction = defines.direction.west, position = {-2, 0} }},
   },
   {
     production_type = "output",
     pipe_covers = pipecoverspictures(),
     volume = 1500,
-    pipe_connections = {{ flow_direction="output", direction = defines.direction.east--[[@as int]], position = {2, 0} }},
+    pipe_connections = {{ flow_direction="output", direction = defines.direction.east, position = {2, 0} }},
   },
 },
 }--[[@as data.AssemblingMachinePrototype]],
   {
-    type = "lab",
-    name = "pm-betterer-lab",
-    icon_size = 128,
-    icon = "__periodic-madness__/graphics/icons/buildings/science-center.png",
-    flags = { "placeable-neutral", "placeable-player", "player-creation" },
-    minable = { mining_time = 0.75, result = "pm-science-center" },
-    collision_box = { { -2.9, -2.9 }, { 2.9, 2.9 } },
-    selection_box = { { -3, -3 }, { 3, 3 } },
-    module_slots = 4,
-    energy_source =
-    {
-      type = "electric",
-      usage_priority = "secondary-input",
-    },
-    energy_usage = "1MW",
-    researching_speed = 2,
-    allowed_module_categories = {"speed", "productivity", "efficiency"},
-    inputs = pm_advanced_lab_inputs,
-    icons_positioning =
-    {
-      {inventory_index = defines.inventory.lab_modules, shift = {0, 1}},
-      {inventory_index = defines.inventory.lab_input, shift = {0, 0.0}, max_icons_per_row = 6, separation_multiplier = 0.9}
-    },
-    on_animation =
-    {
-      layers =
-      {
-        {
-          filename = "__periodic-madness__/graphics/entities/buildings/betterer-lab/big-fucking-lab.png",
-          width = 384,
-          height = 416,
-          animation_speed = 0.2,
-          scale = 0.5,
-        },
-        {
-          filename = "__periodic-madness__/graphics/entities/buildings/science-center/science-center-shadow.png",
-          width = 320,
-          height = 320,
-          draw_as_shadow = true,
-          shift = util.by_pixel(10, 0),
-          scale = 0.625,
-        },
-      }
-    },
-    off_animation =
-    {
-      layers =
-      {
-        {
-          filename = "__periodic-madness__/graphics/entities/buildings/betterer-lab/big-fucking-lab.png",
-          width = 384,
-          height = 416,
-          scale = 0.5,
-        },
-        {
-          filename = "__periodic-madness__/graphics/entities/buildings/science-center/science-center-shadow.png",
-          width = 320,
-          height = 320,
-          shift = util.by_pixel(10, 0),
-          draw_as_shadow = true,
-          scale = 0.5,
-        }
-      }
-    }
-  }--[[@as data.LabPrototype]],
-  {
     type = "furnace",
     name = "pm-alpha-inator",
-    icon = "__periodic-madness__/graphics/icons/buildings/electronic-laser-etcher.png",
+    icon = "__periodic-madness__/graphics/icons/buildings/alpha-inator.png",
     icon_size = 64,
     flags = { "placeable-neutral", "placeable-player", "player-creation" },
-    minable = { mining_time = 0.33, result = "pm-electronic-laser-etcher" },
+    minable = { mining_time = 0.33, result = "pm-alpha-inator" },
     max_health = 800,
-    corpse = "pm-electronic-laser-etcher",
+    corpse = "pm-alpha-inator",
     dying_explosion = "assembling-machine-1-explosion",
+    use_mirroring = true,
     resistances =
     {
       {
@@ -10631,66 +11290,21 @@ fluid_boxes =
       layers =
       {
         {
-          filename = "__periodic-madness__/graphics/entities/buildings/electronic-laser-etcher/electronic-laser-etcher-base.png",
+          filename = "__periodic-madness__/graphics/entities/buildings/alpha-inator/alpha-inator.png",
           width = 256,
-          height = 278,
+          height = 256,
           frame_count = 1,
           line_length = 1,
           repeat_count = 48,
           animation_speed = 0.4,
           scale = 0.5
         },
-        {
-          filename = "__periodic-madness__/graphics/entities/buildings/electronic-laser-etcher/electronic-laser-etcher-glass.png",
-          width = 256,
-          height = 278,
-          frame_count = 1,
-          line_length = 1,
-          repeat_count = 48,
-          tint = {0, 0, 0, 0.45},
-          scale = 0.5
-        },
-        {
-          filename = "__periodic-madness__/graphics/entities/buildings/electronic-laser-etcher/electronic-laser-etcher-fans.png",
-          width = 256,
-          height = 278,
-          frame_count = 48,
-          line_length = 8,
-          scale = 0.5
-        },
-        {
-          filename = "__periodic-madness__/graphics/entities/buildings/electronic-laser-etcher/electronic-laser-etcher-platform.png",
-          width = 256,
-          height = 278,
-          frame_count = 48,
-          line_length = 8,
-          scale = 0.5
-        },
-        {
-          filename = "__periodic-madness__/graphics/entities/buildings/electronic-laser-etcher/electronic-laser-etcher-lasers.png",
-          width = 256,
-          height = 278,
-          frame_count = 48,
-          line_length = 8,
-          scale = 0.5
-        },
-        {
-          filename = "__periodic-madness__/graphics/entities/buildings/electric-coke-oven/electric-coke-oven-shadow.png",
-          width = 256,
-          height = 278,
-          frame_count = 1,
-          line_length = 1,
-          repeat_count = 48,
-          draw_as_shadow = true,
-          shift = util.by_pixel(110, 0),
-          scale = 0.5
-        }
       }
     },
     },
     crafting_categories = {"pm-alpha-decay"},
     allowed_effects = PM.all_effects(),
-    allowed_module_categories = {"speed", "efficiency"},
+    allowed_module_categories = {"speed", "efficiency", "productivity"},
     module_slots = 2,
     crafting_speed = 1,
     result_inventory_size = 2,
@@ -10707,21 +11321,19 @@ fluid_boxes =
       {
         production_type = "output",
         pipe_covers = pipecoverspictures(),
-        volume = 500,
+        volume = 250,
         pipe_connections =
         {
-          {flow_direction="input-output", direction = defines.direction.north --[[@as int]], position = {1.5, -1.5}},
-          {flow_direction="input-output", direction = defines.direction.north --[[@as int]], position = {-1.5, -1.5}}
+          {flow_direction="output", direction = defines.direction.east --[[@as int]], position = {1.5, 0.5}},
         },
       },
       {
         production_type = "input",
         pipe_covers = pipecoverspictures(),
-        volume = 500,
+        volume = 250,
         pipe_connections =
         {
-          {flow_direction="input", direction = defines.direction.south --[[@as int]], position = {1.5, 1.5}},
-          {flow_direction="input", direction = defines.direction.south --[[@as int]], position = {-1.5, 1.5}},
+          {flow_direction="input", direction = defines.direction.west --[[@as int]], position = {-1.5, -0.5}},
         },
       },
     },
@@ -10742,13 +11354,14 @@ fluid_boxes =
   {
     type = "furnace",
     name = "pm-beta-inator",
-    icon = "__periodic-madness__/graphics/icons/buildings/electronic-laser-etcher.png",
+    icon = "__periodic-madness__/graphics/icons/buildings/beta-inator.png",
     icon_size = 64,
     flags = { "placeable-neutral", "placeable-player", "player-creation" },
-    minable = { mining_time = 0.33, result = "pm-electronic-laser-etcher" },
+    minable = { mining_time = 0.33, result = "pm-beta-inator" },
     max_health = 800,
-    corpse = "pm-electronic-laser-etcher",
+    corpse = "pm-beta-inator",
     dying_explosion = "assembling-machine-1-explosion",
+    use_mirroring = true,
     resistances =
     {
       {
@@ -10773,66 +11386,18 @@ fluid_boxes =
       layers =
       {
         {
-          filename = "__periodic-madness__/graphics/entities/buildings/electronic-laser-etcher/electronic-laser-etcher-base.png",
+          filename = "__periodic-madness__/graphics/entities/buildings/beta-inator/beta-inator.png",
           width = 256,
-          height = 278,
-          frame_count = 1,
-          line_length = 1,
-          repeat_count = 48,
+          height = 256,
           animation_speed = 0.4,
           scale = 0.5
         },
-        {
-          filename = "__periodic-madness__/graphics/entities/buildings/electronic-laser-etcher/electronic-laser-etcher-glass.png",
-          width = 256,
-          height = 278,
-          frame_count = 1,
-          line_length = 1,
-          repeat_count = 48,
-          tint = {0, 0, 0, 0.45},
-          scale = 0.5
-        },
-        {
-          filename = "__periodic-madness__/graphics/entities/buildings/electronic-laser-etcher/electronic-laser-etcher-fans.png",
-          width = 256,
-          height = 278,
-          frame_count = 48,
-          line_length = 8,
-          scale = 0.5
-        },
-        {
-          filename = "__periodic-madness__/graphics/entities/buildings/electronic-laser-etcher/electronic-laser-etcher-platform.png",
-          width = 256,
-          height = 278,
-          frame_count = 48,
-          line_length = 8,
-          scale = 0.5
-        },
-        {
-          filename = "__periodic-madness__/graphics/entities/buildings/electronic-laser-etcher/electronic-laser-etcher-lasers.png",
-          width = 256,
-          height = 278,
-          frame_count = 48,
-          line_length = 8,
-          scale = 0.5
-        },
-        {
-          filename = "__periodic-madness__/graphics/entities/buildings/electric-coke-oven/electric-coke-oven-shadow.png",
-          width = 256,
-          height = 278,
-          frame_count = 1,
-          line_length = 1,
-          repeat_count = 48,
-          draw_as_shadow = true,
-          shift = util.by_pixel(110, 0),
-          scale = 0.5
-        }
       }
     },
     },
     crafting_categories = {"pm-beta-decay"},
     allowed_effects = PM.all_effects(),
-    allowed_module_categories = {"speed", "efficiency"},
+    allowed_module_categories = {"speed", "efficiency", "productivity"},
     module_slots = 2,
     crafting_speed = 1,
     result_inventory_size = 2,
@@ -10849,21 +11414,19 @@ fluid_boxes =
       {
         production_type = "output",
         pipe_covers = pipecoverspictures(),
-        volume = 500,
+        volume = 250,
         pipe_connections =
         {
-          {flow_direction="input-output", direction = defines.direction.north --[[@as int]], position = {1.5, -1.5}},
-          {flow_direction="input-output", direction = defines.direction.north --[[@as int]], position = {-1.5, -1.5}}
+          {flow_direction="output", direction = defines.direction.east --[[@as int]], position = {1.5, 0.5}},
         },
       },
       {
         production_type = "input",
         pipe_covers = pipecoverspictures(),
-        volume = 500,
+        volume = 250,
         pipe_connections =
         {
-          {flow_direction="input", direction = defines.direction.south --[[@as int]], position = {1.5, 1.5}},
-          {flow_direction="input", direction = defines.direction.south --[[@as int]], position = {-1.5, 1.5}},
+          {flow_direction="input", direction = defines.direction.west --[[@as int]], position = {-1.5, -0.5}},
         },
       },
     },
@@ -10884,9 +11447,9 @@ fluid_boxes =
   {
     type = "assembling-machine",
     name = "pm-cryogenic-plant",
-    icon_size = 128,
-    icon = "__periodic-madness__/graphics/icons/buildings/FUCK.png",
-    minable = { mining_time = 1, result = "pm-francium-ultracool-centrifugal-kabbalism" },
+    icon_size = 64,
+    icon = "__periodic-madness__/graphics/icons/buildings/cryogenic-plant.png",
+    minable = { mining_time = 1, result = "pm-cryogenic-plant" },
     flags = { "placeable-neutral", "placeable-player", "player-creation" },
     max_health = 1000,
     corpse = "assembling-machine-1-remnants",
@@ -10894,19 +11457,21 @@ fluid_boxes =
     collision_box = { { -2.4, -2.4 }, { 2.4, 2.4 } },
     selection_box = { { -2.5, -2.5 }, { 2.5, 2.5 } },
     alert_icon_shift = util.by_pixel(0, -12),
-    crafting_speed = 0.5,
+    crafting_speed = 1,
     crafting_categories = { "pm-cryogenics" },
     module_slots = 8,
     allowed_effects = PM.all_effects(),
     allowed_module_categories = {"pm-heat-pumps"},
+    use_mirroring = true,
     icons_positioning = 
     {
       {inventory_index = defines.inventory.crafter_modules, shift = {0, 1}, multi_row_initial_height_modifier = -0.3, max_icons_per_row = 8, scale = 0.35}
     },
-    energy_usage = "100kW",
+    energy_usage = "150kW",
     energy_source =
     {
       type = "electric",
+      drain = "10kW",
       usage_priority = "secondary-input",
       emissions_per_minute = {pollution = 1},
     },
@@ -10918,12 +11483,256 @@ fluid_boxes =
             layers =
             {
                 {
-                  filename = "__periodic-madness__/graphics/entities/buildings/cryogenic-plant/cryogenic-plant.png",
+                  filename = "__periodic-madness__/graphics/entities/buildings/cryogenic-plant/cryogenic-plant-base.png",
                   width = 320,
-                  height = 320,
+                  height = 325,
+                  scale = 0.5
+                },
+                {
+                  filename = "__periodic-madness__/graphics/entities/buildings/cryogenic-plant/cryogenic-plant-glass.png",
+                  width = 320,
+                  height = 325,
                   scale = 0.5
                 },
             }
+        },
+        working_visualisations =
+        {
+            {
+              always_draw = true,
+              apply_recipe_tint = "primary",
+              north_animation =
+              {
+                layers =
+                {
+                    {
+                        filename = "__periodic-madness__/graphics/entities/buildings/cryogenic-plant/cryogenic-plant-primary-tint.png",                
+                        width = 320,
+                        height = 325,
+                        --frame_count = 32,
+                        --line_length = 8,
+                        animation_speed = 0.5,
+                        scale = 0.5,
+                    },
+                },
+              },
+              south_animation =
+              {
+                layers = 
+                {
+                    {
+                        filename = "__periodic-madness__/graphics/entities/buildings/cryogenic-plant/cryogenic-plant-primary-tint.png",
+                        width = 320,
+                        height = 325,
+                        --frame_count = 32,
+                        --line_length = 8,
+                        animation_speed = 0.5,
+                        scale = 0.5,
+                    },
+                },
+              },
+              east_animation =
+              {
+                layers = 
+                {
+                    {
+                        filename = "__periodic-madness__/graphics/entities/buildings/cryogenic-plant/cryogenic-plant-primary-tint.png",
+                        width = 320,
+                        height = 325,
+                        --frame_count = 32,
+                        --line_length = 8,
+                        animation_speed = 0.85,
+                        scale = 0.5,
+                    },
+                },
+              },
+              west_animation =
+              {
+                layers = 
+                {
+                    {
+                        filename = "__periodic-madness__/graphics/entities/buildings/cryogenic-plant/cryogenic-plant-primary-tint.png",
+                        width = 320,
+                        height = 325,
+                        --frame_count = 32,
+                        --line_length = 8,
+                        animation_speed = 0.5,
+                        scale = 0.5,
+                    },
+                },
+              },
+            },
+            {
+                apply_recipe_tint = "secondary",
+                north_animation =
+                {
+                  layers =
+                  {
+                      {
+                          filename = "__periodic-madness__/graphics/entities/buildings/cryogenic-plant/cryogenic-plant-secondary-tint.png",
+                          width = 320,
+                          height = 325,
+                          --frame_count = 32,
+                          --line_length = 8,
+                          animation_speed = 0.5,
+                          scale = 0.5,
+                      },
+                  },
+                },
+                south_animation =
+                {
+                  layers = 
+                  {
+                      {
+                          filename = "__periodic-madness__/graphics/entities/buildings/cryogenic-plant/cryogenic-plant-secondary-tint.png",
+                          width = 320,
+                          height = 325,
+                          --frame_count = 32,
+                          --line_length = 8,
+                          animation_speed = 0.5,
+                          scale = 0.5,
+                      },
+                  },
+                },
+                east_animation =
+                {
+                  layers = 
+                  {
+                      {
+                          filename = "__periodic-madness__/graphics/entities/buildings/cryogenic-plant/cryogenic-plant-secondary-tint.png",
+                          width = 320,
+                          height = 325,
+                          --frame_count = 32,
+                          --line_length = 8,
+                          animation_speed = 0.85,
+                          scale = 0.5,
+                      },
+                  },
+                },
+                west_animation =
+                {
+                  layers = 
+                  {
+                      {
+                          filename = "__periodic-madness__/graphics/entities/buildings/cryogenic-plant/cryogenic-plant-secondary-tint.png",
+                          width = 320,
+                          height = 325,
+                          --frame_count = 32,
+                          --line_length = 8,
+                          animation_speed = 0.5,
+                          scale = 0.5,
+                      },
+                  },
+                },
+            },
+            {
+                always_draw = true,
+                apply_tint = "status",
+                north_animation =
+                {
+                    layers = 
+                    {
+                        {
+                            filename = "__periodic-madness__/graphics/entities/buildings/cryogenic-plant/cryogenic-plant-diode.png",
+                            width = 320,
+                            height = 325,
+                            --repeat_count = 64,
+                            --line_length = 1,
+                            draw_as_glow = true,
+                            blend_mode = "additive",
+                            scale = 0.5,
+                        },
+                        {
+                            filename = "__periodic-madness__/graphics/entities/buildings/cryogenic-plant/cryogenic-plant-diode-light.png",
+                            width = 320,
+                            height = 325,
+                            --repeat_count = 64,
+                            --line_length = 1,
+                            draw_as_light = true,
+                            blend_mode = "additive",
+                            scale = 0.5,
+                        },
+                    },
+                },
+                south_animation =
+                {
+                    layers = 
+                    {
+                        {
+                            filename = "__periodic-madness__/graphics/entities/buildings/cryogenic-plant/cryogenic-plant-diode.png",
+                            width = 320,
+                            height = 325,
+                            --repeat_count = 64,
+                            --line_length = 1,
+                            draw_as_glow = true,
+                            blend_mode = "additive",
+                            scale = 0.5,
+                        },
+                        {
+                            filename = "__periodic-madness__/graphics/entities/buildings/cryogenic-plant/cryogenic-plant-diode-light.png",
+                            width = 320,
+                            height = 325,
+                            --repeat_count = 64,
+                            --line_length = 1,
+                            draw_as_light = true,
+                            blend_mode = "additive",
+                            scale = 0.5,
+                        },
+                    },
+                },
+                east_animation =
+                {
+                    layers = 
+                    {
+                        {
+                            filename = "__periodic-madness__/graphics/entities/buildings/cryogenic-plant/cryogenic-plant-diode.png",
+                            width = 320,
+                            height = 325,
+                            --repeat_count = 64,
+                            --line_length = 1,
+                            draw_as_glow = true,
+                            blend_mode = "additive",
+                            scale = 0.5,
+                        },
+                        {
+                            filename = "__periodic-madness__/graphics/entities/buildings/cryogenic-plant/cryogenic-plant-diode-light.png",
+                            width = 320,
+                            height = 325,
+                            --repeat_count = 64,
+                            --line_length = 1,
+                            draw_as_light = true,
+                            blend_mode = "additive",
+                            scale = 0.5,
+                        },
+                    },
+                },
+                west_animation =
+                {
+                    layers = 
+                    {
+                        {
+                            filename = "__periodic-madness__/graphics/entities/buildings/cryogenic-plant/cryogenic-plant-diode.png",
+                            width = 320,
+                            height = 325,
+                            --repeat_count = 64,
+                            --line_length = 1,
+                            draw_as_glow = true,
+                            blend_mode = "additive",
+                            scale = 0.5,
+                        },
+                        {
+                            filename = "__periodic-madness__/graphics/entities/buildings/cryogenic-plant/cryogenic-plant-diode-light.png",
+                            width = 320,
+                            height = 325,
+                            --repeat_count = 64,
+                            --line_length = 1,
+                            draw_as_light = true,
+                            blend_mode = "additive",
+                            scale = 0.5,
+                        },
+                    },
+                },
+            },
         }
     },
     fluid_boxes =
@@ -10932,59 +11741,59 @@ fluid_boxes =
         production_type = "input",
         pipe_covers = pipecoverspictures(),
         volume = 100,
-        pipe_connections = {{ flow_direction="input", direction = defines.direction.south--[[@as int]], position = {1, 2}}},
+        pipe_connections = {{ flow_direction="input", direction = defines.direction.south, position = {1, 2}}},
       },
       {
         production_type = "output",
         pipe_covers = pipecoverspictures(),
         volume = 100,
-        pipe_connections = {{ flow_direction="output", direction = defines.direction.south--[[@as int]], position = {-1, 2}}},
+        pipe_connections = {{ flow_direction="output", direction = defines.direction.south, position = {-1, 2}}},
       },
       {
         production_type = "output",
         pipe_covers = pipecoverspictures(),
         volume = 100,
-        pipe_connections = {{ flow_direction="output", direction = defines.direction.north--[[@as int]], position = {1, -2}}},
+        pipe_connections = {{ flow_direction="output", direction = defines.direction.north, position = {1, -2}}},
       },
       {
         production_type = "input",
         pipe_covers = pipecoverspictures(),
         volume = 100,
-        pipe_connections = {{ flow_direction="input", direction = defines.direction.north--[[@as int]], position = {-1, -2}}},
+        pipe_connections = {{ flow_direction="input", direction = defines.direction.north, position = {-1, -2}}},
       },
 
       {
         production_type = "input",
         pipe_covers = pipecoverspictures(),
         volume = 100,
-        pipe_connections = {{ flow_direction="input", direction = defines.direction.east--[[@as int]], position = {2, 1}}},
+        pipe_connections = {{ flow_direction="input", direction = defines.direction.east, position = {2, 1}}},
       },
       {
         production_type = "output",
         pipe_covers = pipecoverspictures(),
         volume = 100,
-        pipe_connections = {{ flow_direction="output", direction = defines.direction.east--[[@as int]], position = {2, -1}}},
+        pipe_connections = {{ flow_direction="output", direction = defines.direction.east, position = {2, -1}}},
       },
       {
         production_type = "output",
         pipe_covers = pipecoverspictures(),
         volume = 100,
-        pipe_connections = {{ flow_direction="output", direction = defines.direction.west--[[@as int]], position = {-2, 1}}},
+        pipe_connections = {{ flow_direction="output", direction = defines.direction.west, position = {-2, 1}}},
       },
       {
         production_type = "input",
         pipe_covers = pipecoverspictures(),
         volume = 100,
-        pipe_connections = {{ flow_direction="input", direction = defines.direction.west--[[@as int]], position = {-2, -1}}},
+        pipe_connections = {{ flow_direction="input", direction = defines.direction.west, position = {-2, -1}}},
       },
     },
   }--[[@as data.AssemblingMachinePrototype]],
     {
     type = "generator",
     name = "pm-advanced-steam-turbine",
-    icon = "__base__/graphics/icons/steam-turbine.png",
+    icon = "__periodic-madness__/graphics/icons/buildings/advanced-steam-turbine.png",
     flags = {"placeable-neutral","player-creation"},
-    minable = {mining_time = 0.66, result = "steam-turbine"},
+    minable = {mining_time = 0.66, result = "pm-advanced-steam-turbine"},
     max_health = 750,
     corpse = "steam-turbine-remnants",
     dying_explosion = "steam-turbine-explosion",
@@ -10992,6 +11801,7 @@ fluid_boxes =
     effectivity = 1.5,
     fluid_usage_per_tick = 1,
     maximum_temperature = 750,
+    minimum_input_temperature = 165,
     burns_fluid = false,
     resistances =
     {
@@ -11006,7 +11816,7 @@ fluid_boxes =
     damaged_trigger_effect = hit_effects.entity(),
     fluid_box =
     {
-      volume = 250,
+      volume = 300,
       pipe_covers = pipecoverspictures(),
       pipe_connections =
       {
@@ -11015,64 +11825,73 @@ fluid_boxes =
       },
       production_type = "input",
       filter = "steam",
-      minimum_temperature = 100.0
     },
     energy_source =
     {
       type = "electric",
       usage_priority = "secondary-output"
     },
-    horizontal_animation =
+    two_direction_only = true,
+    pictures =
     {
-      layers =
+      north =
       {
+        animation =
         {
-          filename = "__base__/graphics/entity/steam-turbine/steam-turbine-H.png",
-          width = 320,
-          height = 245,
-          frame_count = 8,
-          line_length = 4,
-          shift = util.by_pixel(0, -2.75),
-          run_mode = "backward",
-          scale = 0.5
-        },
-        {
-          filename = "__base__/graphics/entity/steam-turbine/steam-turbine-H-shadow.png",
-          width = 435,
-          height = 150,
-          repeat_count = 8,
-          line_length = 1,
-          draw_as_shadow = true,
-          shift = util.by_pixel(28.5, 18),
-          run_mode = "backward",
-          scale = 0.5
+          layers =
+          {
+            {
+              filename = "__periodic-madness__/graphics/entities/buildings/advanced-steam-turbine/advanced-steam-turbine-V.png",
+              width = 217,
+              height = 374,
+              frame_count = 8,
+              line_length = 4,
+              shift = util.by_pixel(4.75, 0.0),
+              run_mode = "backward",
+              scale = 0.5
+            },
+            {
+              filename = "__base__/graphics/entity/steam-turbine/steam-turbine-V-shadow.png",
+              width = 302,
+              height = 260,
+              repeat_count = 8,
+              line_length = 1,
+              draw_as_shadow = true,
+              shift = util.by_pixel(39.5, 24.5),
+              run_mode = "backward",
+              scale = 0.5
+            }
+          }
         }
-      }
-    },
-    vertical_animation =
-    {
-     layers =
-     {
+      },
+      east =
+      {
+        animation =
         {
-          filename = "__base__/graphics/entity/steam-turbine/steam-turbine-V.png",
-          width = 217,
-          height = 374,
-          frame_count = 8,
-          line_length = 4,
-          shift = util.by_pixel(4.75, 0.0),
-          run_mode = "backward",
-          scale = 0.5
-        },
-        {
-          filename = "__base__/graphics/entity/steam-turbine/steam-turbine-V-shadow.png",
-          width = 302,
-          height = 260,
-          repeat_count = 8,
-          line_length = 1,
-          draw_as_shadow = true,
-          shift = util.by_pixel(39.5, 24.5),
-          run_mode = "backward",
-          scale = 0.5
+          layers =
+          {
+            {
+              filename = "__periodic-madness__/graphics/entities/buildings/advanced-steam-turbine/advanced-steam-turbine-H.png",
+              width = 320,
+              height = 245,
+              frame_count = 8,
+              line_length = 4,
+              shift = util.by_pixel(0, -2.75),
+              run_mode = "backward",
+              scale = 0.5
+            },
+            {
+              filename = "__base__/graphics/entity/steam-turbine/steam-turbine-H-shadow.png",
+              width = 435,
+              height = 150,
+              repeat_count = 8,
+              line_length = 1,
+              draw_as_shadow = true,
+              shift = util.by_pixel(28.5, 18),
+              run_mode = "backward",
+              scale = 0.5
+            }
+          }
         }
       }
     },
@@ -11087,7 +11906,7 @@ fluid_boxes =
         starting_frame_deviation = 60
       }
     },
-    impact_category = "metal-large",
+    impact_categories = {"metal-large"},
     open_sound = sounds.machine_open,
     close_sound = sounds.machine_close,
     working_sound =
@@ -11149,7 +11968,7 @@ fluid_boxes =
   selection_box = { { -2, -2 }, { 2, 2 } },
   alert_icon_shift = util.by_pixel(0, -12),
   icon_draw_specification = {shift = {0, -0.5}, scale = 1, scale_for_many = 0.5, render_layer = "entity-info-icon"},
-  --forced_symmetry = "horizontal", graphics break, not sure what to do about it
+  --use_mirroring = true, needs new graphics
   circuit_wire_max_distance = assembling_machine_circuit_wire_max_distance * 1.5,
   circuit_connector = circuit_connector_definitions["assembling-machine"],
   graphics_set =
@@ -11479,69 +12298,760 @@ fluid_boxes =
     fade_out_ticks = 20
   },
 }--[[@as data.AssemblingMachinePrototype]],
-
+{
+  type = "assembling-machine",
+  name = "pm-reverberatory-furnace",
+  icon = "__periodic-madness__/graphics/icons/buildings/reverberatory-furnace.png",
+  icon_size = 64,
+  flags = { "placeable-neutral", "placeable-player", "player-creation", "not-rotatable"},
+  minable = { mining_time = 0.5, result = "pm-reverberatory-furnace" },
+  max_health = 800,
+  corpse = "pm-blast-furnace",
+  dying_explosion = "assembling-machine-1-explosion",
+  resistances =
   {
-    type = "assembling-machine",
-    name = "pm-chicken-coop",
-    icon_size = 64,
-    icon = "__periodic-madness__/graphics/icons/buildings/FUCK.png",
-    minable = { mining_time = 0.9, result = "pm-francium-ultracool-centrifugal-kabbalism" },
-    flags = { "placeable-neutral", "placeable-player", "player-creation" },
-    max_health = 500,
-    corpse = "assembling-machine-1-remnants",
-    dying_explosion = "assembling-machine-1-explosion",
-    collision_box = { { -0.45, -0.45 }, { 0.45, 0.45 } },
-    selection_box = { { -0.5, -0.5 }, { 0.5, 0.5 } },
-    alert_icon_shift = util.by_pixel(-3, -12),
-    crafting_speed = 1,
-    crafting_categories = { "pm-franciuming" },
-    module_slots = 6,
-    allowed_effects = PM.all_effects(),
-    energy_usage = "1.17MW",
-    energy_source =
     {
-      type = "electric",
-      usage_priority = "secondary-input",
-      emissions_per_minute = {pollution = 4},
+      type = "impact",
+      percent = 65
     },
-    graphics_set =
     {
+      type = "fire",
+      percent = 95
+    }
+  },
+  collision_box = { { -1.85, -1.85 }, { 1.85, 1.85 } },
+  selection_box = { { -2, -2 }, { 2, 2 } },
+  alert_icon_shift = util.by_pixel(0, -12),
+  icon_draw_specification = {shift = {0, -0.5}, scale = 1, scale_for_many = 0.5, render_layer = "entity-info-icon"},
+  circuit_wire_max_distance = assembling_machine_circuit_wire_max_distance * 1.5,
+  circuit_connector = circuit_connector_definitions["assembling-machine"],
+  use_mirroring = true,
+  graphics_set =
+  {
+  status_colors = pm_diode_status_colors(),
+  animation =
+  {
+    north =
+    {
+        layers =
+        {
+            {
+                filename = "__periodic-madness__/graphics/entities/buildings/reverberatory-furnace/reverberatory-furnace.png",
+                width = 256,
+                height = 256,
+                frame_count = 1,
+                repeat_count = 64,
+                animation_speed = 0.43,
+                scale = 0.5
+            },
+            {
+                filename = "__periodic-madness__/graphics/entities/buildings/reverberatory-furnace/reverberatory-furnace-shadow.png",
+                width = 256,
+                height = 256,
+                frame_count = 1,
+                repeat_count = 64,
+                animation_speed = 0.43,
+                draw_as_shadow = true,
+                shift = util.by_pixel(32, 0),
+                scale = 0.5
+            },
+        }
+    },
+    south =
+    {
+        layers =
+        {
+            {
+                filename = "__periodic-madness__/graphics/entities/buildings/reverberatory-furnace/reverberatory-furnace.png",
+                width = 256,
+                height = 256,
+                frame_count = 1,
+                repeat_count = 64,
+                animation_speed = 0.43,
+                scale = 0.5
+            },
+        }
+    },
+    east =
+    {
+        layers =
+        {
+            {
+                filename = "__periodic-madness__/graphics/entities/buildings/reverberatory-furnace/reverberatory-furnace.png",
+                width = 256,
+                height = 256,
+                frame_count = 1,
+                repeat_count = 64,
+                animation_speed = 0.43,
+                scale = 0.5
+            },
+        }
+    },
+    west =
+    {
+        layers =
+        {
+            {
+                filename = "__periodic-madness__/graphics/entities/buildings/reverberatory-furnace/reverberatory-furnace.png",
+                width = 256,
+                height = 256,
+                frame_count = 1,
+                repeat_count = 64,
+                animation_speed = 0.43,
+                scale = 0.5
+            },
+        }
+    },
+  },
+  working_visualisations =
+  {
+    {
+      fadeout = true,
       animation =
       {
+        filename = "__periodic-madness__/graphics/entities/buildings/reverberatory-furnace/reverberatory-furnace-on.png",
+        width = 256,
+        height = 256,
+        line_count = 8,
+        line_length = 64,
+        scale = 0.5,
+        animation_speed = 0.46
+      }
+    },
+  },
+  },
+  crafting_categories = {"pm-reverberatory-smelting"},
+  allowed_effects = PM.all_effects(),
+  module_slots = 5,
+  icons_positioning = 
+  {
+    {inventory_index = defines.inventory.crafter_modules, shift = {0, 0.5}, multi_row_initial_height_modifier = -0.3, max_icons_per_row = 5, scale = 0.4}
+  },
+  allowed_module_categories = {"pm-heating-coils"},
+  crafting_speed = 1.5,
+  energy_usage = "1MW",
+  energy_source =
+  {
+    type = "heat",
+    emissions_per_minute = {pollution = 2},
+    max_temperature = 1500,
+    min_working_temperature = 650,
+    specific_heat = "1MJ",
+    max_transfer = "10MJ",
+    connections =
+    {
+      {
+        position = {-1.5, 1.5},
+        direction = defines.direction.south --[[@as int]]
+      },
+      {
+        position = {-1.5, 1.5},
+        direction = defines.direction.west --[[@as int]]
+      },
+      {
+        position = {-1.5, -1.5},
+        direction = defines.direction.north --[[@as int]]
+      },
+      {
+        position = {-1.5, -1.5},
+        direction = defines.direction.west --[[@as int]]
+      },
+
+      {
+        position = {1.5, 1.5},
+        direction = defines.direction.south --[[@as int]]
+      },
+      {
+        position = {1.5, 1.5},
+        direction = defines.direction.east --[[@as int]]
+      },
+      {
+        position = {1.5, -1.5},
+        direction = defines.direction.north --[[@as int]]
+      },
+      {
+        position = {1.5, -1.5},
+        direction = defines.direction.east --[[@as int]]
+      },
+    },
+  },
+  fluid_boxes =
+  {
+    {
+      production_type = "output",
+      pipe_covers = pipecoverspictures(),
+      volume = 250,
+      pipe_connections =
+      {
+        {flow_direction="input-output", direction = defines.direction.east, position = {1.5, 0.5}},
+      },
+    },
+    {
+      production_type = "input",
+      pipe_covers = pipecoverspictures(),
+      volume = 300,
+      pipe_connections =
+      {
+        {flow_direction="input-output", direction = defines.direction.east, position = {1.5, -0.5}},
+      },
+    },
+    {
+      production_type = "output",
+      pipe_covers = pipecoverspictures(),
+      volume = 250,
+      pipe_connections =
+      {
+        {flow_direction="input-output", direction = defines.direction.west, position = {-1.5, 0-.5}},
+      },
+    },
+    {
+      production_type = "input",
+      pipe_covers = pipecoverspictures(),
+      volume = 300,
+      pipe_connections =
+      {
+        {flow_direction="input-output", direction = defines.direction.west, position = {-1.5, 0.5}},
+      },
+    },
+  },
+  working_sound =
+    {
+      sound =
+      {
+        {
+          filename = "__base__/sound/steel-furnace.ogg",
+          volume = 0.5
+        }
+      },
+    audible_distance_modifier = 0.5,
+    fade_in_ticks = 4,
+    fade_out_ticks = 20
+  },
+},
+{
+  type = "assembling-machine",
+  name = "pm-liquid-science-plant",
+  icon_size = 64,
+  icon = "__periodic-madness__/graphics/icons/buildings/liquid-science-plant.png",
+  flags = { "placeable-neutral", "placeable-player", "player-creation" },
+  minable = { mining_time = 1.5, result = "pm-liquid-science-plant" },
+  max_health = 750,
+  collision_box = { { -2.9, -2.9 }, { 2.9, 2.9 } },
+  selection_box = { { -3, -3 }, { 3, 3 } },
+  corpse = "assembling-machine-1-remnants",
+  dying_explosion = "assembling-machine-1-explosion",
+  crafting_categories = { "pm-liquid-science" },
+  module_slots = 1,
+  allowed_effects = PM.all_effects(),
+  crafting_speed = 0.5,
+  circuit_wire_max_distance = assembling_machine_circuit_wire_max_distance,
+  circuit_connector = circuit_connector_definitions["mixing-tank"],
+ use_mirroring = true,
+  energy_source =
+  {
+    type = "electric",
+    usage_priority = "secondary-input",
+    emissions_per_minute = {pollution = 2}
+  },
+  energy_usage = "900kW",
+  graphics_set =
+  {
+  status_colors = pm_diode_status_colors(),
+  animation =
+  {
+    north =
+    {
         layers =
         {
           {
-            filename = "__periodic-madness__/graphics/entities/buildings/chicken-coop/nuclear-block-base.png",
-            width = 64,
-            height = 67,
-            frame_count = 1,
+            filename = "__periodic-madness__/graphics/entities/buildings/liquid-science-plant/liquid-science-plant-north-south.png",
+            width = 384,
+            height = 384,
             line_length = 1,
-            scale = 0.5
+            repeat_count = 64,
+            animation_speed = 0.85,
+            scale = 0.5,
           },
           {
-            filename = "__periodic-madness__/graphics/entities/buildings/chicken-coop/nuclear-block-tint.png",
-            width = 64,
-            height = 67,
-            frame_count = 1,
+            filename = "__periodic-madness__/graphics/entities/buildings/liquid-science-plant/liquid-science-plant-glass.png",
+            width = 384,
+            height = 384,
             line_length = 1,
-            tint = {r = 1, b = 1, g = 0},
-            scale = 0.5
+            repeat_count = 64,
+            animation_speed = 0.85,
+            scale = 0.5,
           },
           {
-            filename = "__periodic-madness__/graphics/entities/buildings/chicken-coop/nuclear-block-shadow.png",
-            width = 64,
-            height = 67,
+            filename = "__periodic-madness__/graphics/entities/buildings/liquid-science-plant/liquid-science-plant-fan.png",
+            width = 384,
+            height = 384,
+            line_length = 8,
+            frame_count = 64,
+            animation_speed = 0.85,
+            scale = 0.5,
+          },
+          {
+            filename = "__periodic-madness__/graphics/entities/buildings/liquid-science-plant/liquid-science-plant-spinny-tubes.png",
+            width = 384,
+            height = 384,
+            line_length = 8,
+            frame_count = 64,
+            animation_speed = 0.85,
+            scale = 0.5,
+          },
+        }
+    },
+    south =
+    {
+        layers =
+        {
+          {
+            filename = "__periodic-madness__/graphics/entities/buildings/liquid-science-plant/liquid-science-plant-north-south.png",
+            width = 384,
+            height = 384,
+            line_length = 1,
+            repeat_count = 64,
+            animation_speed = 0.85,
+            scale = 0.5,
+          },
+          {
+            filename = "__periodic-madness__/graphics/entities/buildings/liquid-science-plant/liquid-science-plant-glass.png",
+            width = 384,
+            height = 384,
+            line_length = 1,
+            repeat_count = 64,
+            animation_speed = 0.85,
+            scale = 0.5,
+          },
+          {
+            filename = "__periodic-madness__/graphics/entities/buildings/liquid-science-plant/liquid-science-plant-fan.png",
+            width = 384,
+            height = 384,
+            line_length = 8,
+            frame_count = 64,
+            animation_speed = 0.85,
+            scale = 0.5,
+          },
+          {
+            filename = "__periodic-madness__/graphics/entities/buildings/liquid-science-plant/liquid-science-plant-spinny-tubes.png",
+            width = 384,
+            height = 384,
+            line_length = 8,
+            frame_count = 64,
+            animation_speed = 0.85,
+            scale = 0.5,
+          },
+        }
+    },
+    east =
+    {
+        layers =
+        {
+          {
+            filename = "__periodic-madness__/graphics/entities/buildings/liquid-science-plant/liquid-science-plant-east-west.png",
+            width = 384,
+            height = 384,
+            line_length = 1,
+            repeat_count = 64,
+            animation_speed = 0.85,
+            scale = 0.5,
+          },
+          {
+            filename = "__periodic-madness__/graphics/entities/buildings/liquid-science-plant/liquid-science-plant-glass.png",
+            width = 384,
+            height = 384,
+            line_length = 1,
+            repeat_count = 64,
+            animation_speed = 0.85,
+            scale = 0.5,
+          },
+          {
+            filename = "__periodic-madness__/graphics/entities/buildings/liquid-science-plant/liquid-science-plant-fan.png",
+            width = 384,
+            height = 384,
+            line_length = 8,
+            frame_count = 64,
+            animation_speed = 0.85,
+            scale = 0.5,
+          },
+          {
+            filename = "__periodic-madness__/graphics/entities/buildings/liquid-science-plant/liquid-science-plant-spinny-tubes.png",
+            width = 384,
+            height = 384,
+            line_length = 8,
+            frame_count = 64,
+            animation_speed = 0.85,
+            scale = 0.5,
+          },
+        }
+    },
+    west =
+    {
+        layers =
+        {
+          {
+            filename = "__periodic-madness__/graphics/entities/buildings/liquid-science-plant/liquid-science-plant-east-west.png",
+            width = 384,
+            height = 384,
+            line_length = 1,
+            repeat_count = 64,
+            animation_speed = 0.85,
+            scale = 0.5,
+          },
+          {
+            filename = "__periodic-madness__/graphics/entities/buildings/liquid-science-plant/liquid-science-plant-glass.png",
+            width = 384,
+            height = 384,
+            line_length = 1,
+            repeat_count = 64,
+            animation_speed = 0.85,
+            scale = 0.5,
+          },
+          {
+            filename = "__periodic-madness__/graphics/entities/buildings/liquid-science-plant/liquid-science-plant-fan.png",
+            width = 384,
+            height = 384,
+            line_length = 8,
+            frame_count = 64,
+            animation_speed = 0.85,
+            scale = 0.5,
+          },
+          {
+            filename = "__periodic-madness__/graphics/entities/buildings/liquid-science-plant/liquid-science-plant-spinny-tubes.png",
+            width = 384,
+            height = 384,
+            line_length = 8,
+            frame_count = 64,
+            animation_speed = 0.85,
+            scale = 0.5,
+          },
+        }
+    },
+  },
+  working_visualisations =
+  {
+       {
+          apply_tint = "status",
+          always_draw = true,
+          north_animation =
+          {
+            filename = "__periodic-madness__/graphics/entities/buildings/liquid-science-plant/liquid-science-plant-diode.png",
+            width = 384,
+            height = 384,
             frame_count = 1,
             line_length = 1,
-            draw_as_shadow = true,
-            shift = util.by_pixel(16, 8),
-            scale = 0.5
+            repeat_count = 64,
+            blend_mode = "additive",
+            draw_as_glow = true,
+            scale = 0.5,
           },
-        },
+          south_animation =
+          {
+            filename = "__periodic-madness__/graphics/entities/buildings/liquid-science-plant/liquid-science-plant-diode.png",
+            width = 384,
+            height = 384,
+            frame_count = 1,
+            line_length = 1,
+            repeat_count = 64,
+            blend_mode = "additive",
+            draw_as_glow = true,
+            scale = 0.5,
+          },
+          east_animation =
+          {
+            filename = "__periodic-madness__/graphics/entities/buildings/liquid-science-plant/liquid-science-plant-diode.png",
+            width = 384,
+            height = 384,
+            frame_count = 1,
+            line_length = 1,
+            repeat_count = 64,
+            blend_mode = "additive",
+            draw_as_glow = true,
+            scale = 0.5,
+          },
+          west_animation =
+          {
+            filename = "__periodic-madness__/graphics/entities/buildings/liquid-science-plant/liquid-science-plant-diode.png",
+            width = 384,
+            height = 384,
+            frame_count = 1,
+            line_length = 1,
+            repeat_count = 64,
+            blend_mode = "additive",
+            draw_as_glow = true,
+            scale = 0.5,
+          },
+       },
+       {
+          apply_recipe_tint = "primary",
+          north_animation =
+          {
+            filename = "__periodic-madness__/graphics/entities/buildings/liquid-science-plant/liquid-science-plant-liquid.png",
+            width = 384,
+            height = 384,
+            frame_count = 1,
+            line_length = 1,
+            repeat_count = 64,
+            scale = 0.5,
+          },
+          south_animation =
+          {
+            filename = "__periodic-madness__/graphics/entities/buildings/liquid-science-plant/liquid-science-plant-liquid.png",
+            width = 384,
+            height = 384,
+            frame_count = 1,
+            line_length = 1,
+            repeat_count = 64,
+            scale = 0.5,
+          },
+          east_animation =
+          {
+            filename = "__periodic-madness__/graphics/entities/buildings/liquid-science-plant/liquid-science-plant-liquid.png",
+            width = 384,
+            height = 384,
+            frame_count = 1,
+            line_length = 1,
+            repeat_count = 64,
+            scale = 0.5,
+          },
+          west_animation =
+          {
+            filename = "__periodic-madness__/graphics/entities/buildings/liquid-science-plant/liquid-science-plant-liquid.png",
+            width = 384,
+            height = 384,
+            frame_count = 1,
+            line_length = 1,
+            repeat_count = 64,
+            scale = 0.5,
+          },
+       }
+  }
+},
+fluid_boxes =
+{
+  {
+    production_type = "input",
+    pipe_covers = pipecoverspictures(),
+    volume = 1000,
+    pipe_connections = {{ flow_direction="input", direction = defines.direction.south, position = {-2.5, 2.5} }},
+  },
+  {
+    production_type = "input",
+    pipe_covers = pipecoverspictures(),
+    volume = 1000,
+    pipe_connections = {{ flow_direction="input", direction = defines.direction.south, position = {-1.5, 2.5} }},
+  },
+  {
+    production_type = "input",
+    pipe_covers = pipecoverspictures(),
+    volume = 1000,
+    pipe_connections = {{ flow_direction="input", direction = defines.direction.south, position = {1.5, 2.5} }},
+  },
+  {
+    production_type = "input",
+    pipe_covers = pipecoverspictures(),
+    volume = 1000,
+    pipe_connections = {{ flow_direction="input", direction = defines.direction.south, position = {2.5, 2.5} }},
+  },
+  {
+    production_type = "input",
+    pipe_covers = pipecoverspictures(),
+    volume = 1000,
+    pipe_connections = {{ flow_direction="input", direction = defines.direction.north, position = {2.5, -2.5} }},
+  },
+  {
+    production_type = "input",
+    pipe_covers = pipecoverspictures(),
+    volume = 1000,
+    pipe_connections = {{ flow_direction="input", direction = defines.direction.north, position = {1.5, -2.5} }},
+  },
+  {
+    production_type = "input",
+    pipe_covers = pipecoverspictures(),
+    volume = 1000,
+    pipe_connections = {{ flow_direction="input", direction = defines.direction.north, position = {-1.5, -2.5} }},
+  },
+  {
+    production_type = "input",
+    pipe_covers = pipecoverspictures(),
+    volume = 1000,
+    pipe_connections = {{ flow_direction="input", direction = defines.direction.north, position = {-2.5, -2.5} }},
+  },
+
+  {
+    production_type = "output",
+    pipe_covers = pipecoverspictures(),
+    volume = 500,
+    pipe_connections = {{ flow_direction="input-output", direction = defines.direction.west, position = {-2.5, 0.5} }},
+  },
+  {
+    production_type = "output",
+    pipe_covers = pipecoverspictures(),
+    volume = 500,
+    pipe_connections = {{ flow_direction="input-output", direction = defines.direction.west, position = {-2.5, -0.5} }},
+  },
+  {
+    production_type = "output",
+    pipe_covers = pipecoverspictures(),
+    volume = 500,
+    pipe_connections = {{ flow_direction="input-output", direction = defines.direction.east, position = {2.5, 0.5} }},
+  },
+  {
+    production_type = "output",
+    pipe_covers = pipecoverspictures(),
+    volume = 500,
+    pipe_connections = {{ flow_direction="input-output", direction = defines.direction.east, position = {2.5, -0.5} }},
+  },
+},
+}--[[@as data.AssemblingMachinePrototype]],
+  {
+    type = "electric-pole",
+    name = "pm-superconductive-substation",
+    icon = "__periodic-madness__/graphics/icons/buildings/superconductive-substation.png",
+    flags = {"placeable-neutral", "player-creation"},
+    minable = {mining_time = 0.2, result = "pm-superconductive-substation"},
+    fast_replaceable_group = "substation",
+    max_health = 800,
+    corpse = "substation-remnants",
+    dying_explosion = "substation-explosion",
+    resistances =
+    {
+      {
+        type = "fire",
+        percent = 90
       }
     },
-  }--[[@as data.AssemblingMachinePrototype]],
-}--[[@as data.EntityPrototype[] ]])
+    collision_box = {{-0.7, -0.7}, {0.7, 0.7}},
+    selection_box = {{-1, -1}, {1, 1}},
+    damaged_trigger_effect = hit_effects.entity({{-0.5, -2.5}, {0.5, 0.5}}),
+    drawing_box_vertical_extension = 2,
+    maximum_wire_distance = 32,
+    supply_area_distance = 16,
+    pictures =
+    {
+      layers =
+      {
+
+        {
+          filename = "__base__/graphics/entity/substation/substation.png",
+          priority = "high",
+          width = 138,
+          height = 270,
+          direction_count = 4,
+          shift = util.by_pixel(0, 1-32),
+          scale = 0.5
+        },
+        {
+          filename = "__base__/graphics/entity/substation/substation-shadow.png",
+          priority = "high",
+          width = 370,
+          height = 104,
+          direction_count = 4,
+          shift = util.by_pixel(62, 42-32),
+          draw_as_shadow = true,
+          scale = 0.5
+        }
+      }
+    },
+    impact_category = "metal",
+    open_sound = sounds.electric_network_open,
+    close_sound = sounds.electric_network_close,
+    working_sound =
+    {
+      sound =
+      {
+        filename = "__base__/sound/substation.ogg",
+        volume = 0.4,
+        audible_distance_modifier = 0.32,
+      },
+      max_sounds_per_prototype = 3,
+      fade_in_ticks = 30,
+      fade_out_ticks = 40,
+      use_doppler_shift = false
+    },
+    connection_points =
+    {
+      {
+        shadow =
+        {
+          copper = util.by_pixel(136, 8),
+          green = util.by_pixel(124, 8),
+          red = util.by_pixel(151, 9)
+        },
+        wire =
+        {
+          copper = util.by_pixel(0, -86),
+          green = util.by_pixel(-21, -82),
+          red = util.by_pixel(22, -81)
+        }
+      },
+      {
+        shadow =
+        {
+          copper = util.by_pixel(133, 9),
+          red = util.by_pixel(144, 21),
+          green = util.by_pixel(110, -3)
+        },
+        wire =
+        {
+          copper = util.by_pixel(0, -85),
+          red = util.by_pixel(15, -70),
+          green = util.by_pixel(-15, -92)
+        }
+      },
+      {
+        shadow =
+        {
+          copper = util.by_pixel(133, 9),
+          red = util.by_pixel(127, 26),
+          green = util.by_pixel(127, -8)
+        },
+        wire =
+        {
+          copper = util.by_pixel(0, -85),
+          red = util.by_pixel(0, -66),
+          green = util.by_pixel(0, -97)
+        }
+      },
+      {
+        shadow =
+        {
+          copper = util.by_pixel(133, 9),
+          red = util.by_pixel(111, 20),
+          green = util.by_pixel(144, -3)
+        },
+        wire =
+        {
+          copper = util.by_pixel(0, -86),
+          red = util.by_pixel(-15, -71),
+          green = util.by_pixel(15, -92)
+        }
+      }
+    },
+    radius_visualisation_picture =
+    {
+      filename = "__base__/graphics/entity/small-electric-pole/electric-pole-radius-visualization.png",
+      width = 12,
+      height = 12,
+      priority = "extra-high-no-scale"
+    },
+    water_reflection =
+    {
+      pictures =
+      {
+        filename = "__base__/graphics/entity/substation/substation-reflection.png",
+        priority = "extra-high",
+        width = 20,
+        height = 28,
+        shift = util.by_pixel(0, 55),
+        variation_count = 1,
+        scale = 5
+      },
+      rotate = false,
+      orientation_to_variation = false
+    }
+  },
+})
 data:extend({
 fireutil.add_magnesium_fire_graphics_and_effects_definitions
 {
@@ -11579,52 +13089,63 @@ ShorePumpBanishment.order = "b"
 
 table.insert(data.raw["assembling-machine"]["assembling-machine-1"].crafting_categories, "crafting-with-fluid")
 table.insert(data.raw["assembling-machine"]["assembling-machine-1"].crafting_categories, "pm-circuitry")
+
 data.raw["assembling-machine"]["assembling-machine-1"].fluid_boxes =
 {
   {
     production_type = "input",
-    pipe_picture = assembler2pipepictures(),
+    pipe_picture = asm2_pipe_pictures,
     pipe_covers = pipecoverspictures(),
     volume = 500,
-    pipe_connections = {{flow_direction="input", direction = defines.direction.north--[[@as int]], position = {0, -1}}},
+    pipe_connections = {{flow_direction="input", direction = defines.direction.north, position = {0, -1}}},
     secondary_draw_orders = { north = -1 }
   },
   {
     production_type = "output",
-    pipe_picture = assembler2pipepictures(),
+    pipe_picture = asm2_pipe_pictures,
     pipe_covers = pipecoverspictures(),
     volume = 500,
-    pipe_connections = {{flow_direction="output", direction = defines.direction.south--[[@as int]], position = {0, 1}}},
+    pipe_connections = {{flow_direction="output", direction = defines.direction.south, position = {0, 1}}},
     secondary_draw_orders = { north = -1 }
   },
 }
 data.raw["assembling-machine"]["assembling-machine-1"].fluid_boxes_off_when_no_fluid_recipe = true
+
+---@type data.FluidBox
+local tmp = {
+    production_type = "input",
+    pipe_picture = asm2_pipe_pictures,
+    pipe_covers = pipecoverspictures(),
+    volume = 2000,
+    pipe_connections = {{flow_direction="input-output", direction = defines.direction.north, position = {0, -1}}},
+    secondary_draw_orders = { north = -1 }
+  }
 
 table.insert(data.raw["assembling-machine"]["assembling-machine-2"].crafting_categories, "pm-circuitry")
 data.raw["assembling-machine"]["assembling-machine-2"].fluid_boxes = 
 {
   {
     production_type = "input",
-    pipe_picture = assembler2pipepictures(),
+    pipe_picture = asm2_pipe_pictures,
     pipe_covers = pipecoverspictures(),
     volume = 2000,
-    pipe_connections = {{flow_direction="input-output", direction = defines.direction.north--[[@as int]], position = {0, -1}}},
+    pipe_connections = {{flow_direction="input-output", direction = defines.direction.north, position = {0, -1}}},
     secondary_draw_orders = { north = -1 }
   },
   {
     production_type = "output",
-    pipe_picture = assembler2pipepictures(),
+    pipe_picture = asm2_pipe_pictures,
     pipe_covers = pipecoverspictures(),
     volume = 2000,
-    pipe_connections = {{flow_direction="output", direction = defines.direction.south--[[@as int]], position = {0, 1}}},
+    pipe_connections = {{flow_direction="output", direction = defines.direction.south, position = {0, 1}}},
     secondary_draw_orders = { north = -1 }
   },
   {
     production_type = "input",
-    pipe_picture = assembler2pipepictures(),
+    pipe_picture = asm2_pipe_pictures,
     pipe_covers = pipecoverspictures(),
     volume = 2000,
-    pipe_connections = {{flow_direction="input-output", direction = defines.direction.west--[[@as int]], position = {-1, 0}}},
+    pipe_connections = {{flow_direction="input-output", direction = defines.direction.west, position = {-1, 0}}},
     secondary_draw_orders = { north = -1 }
   },
 }
@@ -11635,34 +13156,34 @@ data.raw["assembling-machine"]["assembling-machine-3"].fluid_boxes =
 {
   {
     production_type = "input",
-    pipe_picture = assembler3pipepictures(),
+    pipe_picture = require("__base__.prototypes.entity.assembler-pictures").assembler3pipepictures,
     pipe_covers = pipecoverspictures(),
     volume = 2000,
-    pipe_connections = {{flow_direction="input-output", direction = defines.direction.north--[[@as int]], position = {0, -1}}},
+    pipe_connections = {{flow_direction="input-output", direction = defines.direction.north, position = {0, -1}}},
     secondary_draw_orders = { north = -1 }
   },
   {
     production_type = "output",
-    pipe_picture = assembler3pipepictures(),
+    pipe_picture = require("__base__.prototypes.entity.assembler-pictures").assembler3pipepictures,
     pipe_covers = pipecoverspictures(),
     volume = 2000,
-    pipe_connections = {{flow_direction="output", direction = defines.direction.south--[[@as int]], position = {0, 1}}},
+    pipe_connections = {{flow_direction="output", direction = defines.direction.south, position = {0, 1}}},
     secondary_draw_orders = { north = -1 }
   },
   {
     production_type = "input",
-    pipe_picture = assembler3pipepictures(),
+    pipe_picture = require("__base__.prototypes.entity.assembler-pictures").assembler3pipepictures,
     pipe_covers = pipecoverspictures(),
     volume = 2000,
-    pipe_connections = {{flow_direction="input-output", direction = defines.direction.west--[[@as int]], position = {-1, 0}}},
+    pipe_connections = {{flow_direction="input-output", direction = defines.direction.west, position = {-1, 0}}},
     secondary_draw_orders = { north = -1 }
   },
   {
     production_type = "output",
-    pipe_picture = assembler3pipepictures(),
+    pipe_picture = require("__base__.prototypes.entity.assembler-pictures").assembler3pipepictures,
     pipe_covers = pipecoverspictures(),
     volume = 2000,
-    pipe_connections = {{flow_direction="output", direction = defines.direction.east--[[@as int]], position = {1, 0}}},
+    pipe_connections = {{flow_direction="output", direction = defines.direction.east, position = {1, 0}}},
     secondary_draw_orders = { north = -1 }
   },
 }
@@ -11682,7 +13203,7 @@ data.raw["fluid-turret"]["flamethrower-turret"].attacking_speed = 0.75
 data.raw["fluid-turret"]["flamethrower-turret"].max_health = 1000
 data.raw["fluid-turret"]["flamethrower-turret"].prepare_range = 30
 data.raw["fluid-turret"]["flamethrower-turret"].attack_parameters.range = 25
-data.raw["stream"]["flamethrower-fire-stream"].action.radius = 2
+-- data.raw["stream"]["flamethrower-fire-stream"].action.radius = 2
 data.raw["stream"]["flamethrower-fire-stream"].action =
 {
   {
@@ -11733,6 +13254,7 @@ data.raw["storage-tank"]["storage-tank"].fast_replaceable_group = "pm-storage-ta
 data.raw["container"]["steel-chest"].next_upgrade = "pm-stainless-steel-chest"
 
 data.raw["lab"]["lab"].inputs = {"automation-science-pack", "logistic-science-pack", "pm-advanced-advanced-transition-metal-science-pack" }
+data.raw["lab"]["lab"].map_color = {0, 118, 176}
 
 data.raw["solar-panel"]["solar-panel"].production = "120kW"
 data.raw["solar-panel"]["solar-panel"].fast_replaceable_group = "solar-panel"
@@ -11795,9 +13317,13 @@ data.raw["wall"]["stone-wall"].resistances =
   }
 }
 
-data.raw["tile"]["refined-concrete"].walking_speed_modifier = 1.65
+--data.raw["tile"]["stone-brick"].walking_speed_modifier = 1.5
+
+data.raw["tile"]["concrete"].walking_speed_modifier = 1.75
+
+data.raw["tile"]["refined-concrete"].walking_speed_modifier = 2
 data.raw["tile"]["refined-concrete"].collision_mask = tile_collision_masks.pm_refined_concrete()
-data.raw["tile"]["concrete"].collision_mask = tile_collision_masks.pm_concrete()
+
 
 
 data.raw["locomotive"]["locomotive"].energy_source.burnt_inventory_size = 3
@@ -11814,8 +13340,7 @@ data.raw["furnace"]["electric-furnace"].crafting_speed = 1
 data.raw["furnace"]["electric-furnace"].energy_usage = "100kW"
 data.raw["furnace"]["electric-furnace"].energy_source.drain = "0kW"
 data.raw["furnace"]["electric-furnace"].energy_source.emissions_per_minute = {pollution = 0.5}
---data.raw["furnace"]["electric-furnace"].quality_affects_module_slots = true
---data.raw["furnace"]["electric-furnace"].module_slots_quality_bonus =  {["uncommon"] = 1, ["rare"] = 2, ["epic"] = 3, ["legendary"] = 4}
+data.raw["furnace"]["electric-furnace"].result_inventory_size = 2
 
 data.raw["electric-pole"]["medium-electric-pole"].supply_area_distance = 4.5
 data.raw["electric-pole"]["medium-electric-pole"].maximum_wire_distance = 10
@@ -11839,6 +13364,7 @@ data.raw["rocket-silo"]["rocket-silo"].module_slots = 5
 data.raw["rocket-silo"]["rocket-silo"].energy_usage = "8MW"
 data.raw["rocket-silo"]["rocket-silo"].active_energy_usage = "2MW"
 data.raw["rocket-silo"]["rocket-silo"].lamp_energy_usage = "250kW"
+data.raw["rocket-silo"]["rocket-silo"].fixed_recipe = nil
 data.raw["rocket-silo"]["rocket-silo"].tile_buildability_rules = {{area = {{-4.2, -4.2}, {4.2, 4.2}}, required_tiles = {layers = {pm_concrete = true, pm_refined_concrete = true}}, remove_on_collision = true}}
 data.raw["rocket-silo"]["rocket-silo"].custom_tooltip_fields =
 {
@@ -11851,37 +13377,39 @@ data.raw["assembling-machine"]["centrifuge"].fluid_boxes =
 {
   {
     production_type = "input",
-    pipe_picture = assembler3pipepictures(),
+    pipe_picture = require("__base__.prototypes.entity.assembler-pictures").assembler3pipepictures,
     pipe_covers = pipecoverspictures(),
     volume = 250,
-    pipe_connections = {{flow_direction="input-output", direction = defines.direction.north--[[@as int]], position = {0, -1}}},
+    pipe_connections = {{flow_direction="input-output", direction = defines.direction.north, position = {0, -1}}},
     secondary_draw_orders = { north = -1 }
   },
   {
     production_type = "input",
-    pipe_picture = assembler3pipepictures(),
+    pipe_picture = require("__base__.prototypes.entity.assembler-pictures").assembler3pipepictures,
     pipe_covers = pipecoverspictures(),
     volume = 250,
-    pipe_connections = {{flow_direction="input-output", direction = defines.direction.south--[[@as int]], position = {0, 1}}},
+    pipe_connections = {{flow_direction="input-output", direction = defines.direction.south, position = {0, 1}}},
     secondary_draw_orders = { north = -1 }
   },
   {
     production_type = "output",
-    pipe_picture = assembler3pipepictures(),
+    pipe_picture = require("__base__.prototypes.entity.assembler-pictures").assembler3pipepictures,
     pipe_covers = pipecoverspictures(),
     volume = 250,
-    pipe_connections = {{flow_direction="output", direction = defines.direction.west--[[@as int]], position = {-1, 0}}},
+    pipe_connections = {{flow_direction="output", direction = defines.direction.west, position = {-1, 0}}},
     secondary_draw_orders = { north = -1 }
   },
   {
     production_type = "output",
-    pipe_picture = assembler3pipepictures(),
+    pipe_picture = require("__base__.prototypes.entity.assembler-pictures").assembler3pipepictures,
     pipe_covers = pipecoverspictures(),
     volume = 250,
-    pipe_connections = {{flow_direction="output", direction = defines.direction.east--[[@as int]], position = {1, 0}}},
+    pipe_connections = {{flow_direction="output", direction = defines.direction.east, position = {1, 0}}},
     secondary_draw_orders = { north = -1 }
   },
 }
 data.raw["assembling-machine"]["centrifuge"].fluid_boxes_off_when_no_fluid_recipe = true
 data.raw["rocket-silo"]["rocket-silo"].circuit_wire_max_distance = default_circuit_wire_max_distance * 3
 data.raw["rocket-silo"]["rocket-silo"].circuit_connector = circuit_connector_definitions["rocket-silo"]
+
+data.raw["generator"]["steam-turbine"].next_upgrade = "pm-advanced-steam-turbine"

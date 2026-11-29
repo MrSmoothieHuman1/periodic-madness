@@ -8,7 +8,7 @@ data:extend({
     order = "a",
     default_temperature = 15,
     base_color = {r = 1, g = 0.675, b = 0.2},
-    flow_color = {r = 1, g = 0.675, b = 0.2},
+    flow_color = {r = 0.8, g = 0.475, b = 0.05},
     auto_barrel = false,
   },
   {
@@ -57,11 +57,15 @@ data:extend({
     icon = "__periodic-madness__/graphics/icons/recipes/hydrogen-bromide-leeching.png",
     enabled = false,
     energy_required = 10,
-    category = "pm-washing",
+    categories = {"pm-washing"},
     subgroup = "pm-bromine-rnm",
     order = "a",
     allow_productivity = true,
     main_product = "pm-hydrogen-bromide",
+    crafting_machine_tint = 
+    {
+        primary = {r = 1, g = 0.675, b = 0.2}
+    },
     ingredients =
     {
       PM.ingredient("pm-seawater", 100, "fluid"),
@@ -69,8 +73,8 @@ data:extend({
     },
     results =
     {
-      PM.product_range("pm-hydrogen-bromide", 14, 28, "fluid"),
-      PM.product("pm-trace-gas", 5, "fluid")
+      PM.product("pm-hydrogen-bromide", "fluid"):amount(14, 28):done(),
+      PM.product("pm-trace-gas", "fluid"):amount(5):done()
     }
   } --[[@as data.RecipePrototype]],
   {
@@ -80,7 +84,7 @@ data:extend({
     icon = "__periodic-madness__/graphics/icons/recipes/hydrogen-bromide-seperation.png",
     enabled = false,
     energy_required = 5,
-    category = "pm-electrolysis",
+    categories = {"pm-electrolysis"},
     subgroup = "pm-bromine-rnm",
     order = "b",
     allow_productivity = true,
@@ -91,10 +95,10 @@ data:extend({
     },
     results =
     {
-      PM.product("pm-bromine-ions", 8, "fluid"),
-      PM.product("pm-hydrogen-gas", 8, "fluid"),
-      PM.catalyst_chance("pm-palladium-catalyst", 2, 0.85, 1),
-      PM.catalyst_chance("pm-catalyst-container", 2, 0.15, 1)
+      PM.product("pm-bromine-ions", "fluid"):amount(8):done(),
+      PM.product("pm-hydrogen-gas", "fluid"):amount(8):done(),
+      PM.product("pm-palladium-catalyst"):amount(2):chance(0.15, 1):catalyst(1):done(),
+      PM.product("pm-catalyst-container"):amount(2):chance(0, 0.15):catalyst(1):done()
     }
   } --[[@as data.RecipePrototype]],
   {
@@ -103,7 +107,7 @@ data:extend({
     icon_size = 64,
     enabled = false,
     energy_required = 6,
-    category = "chemistry",
+    categories = {"chemistry"},
     subgroup = "pm-bromine-rnm",
     order = "c",
     ingredients =
@@ -113,7 +117,7 @@ data:extend({
     },
     results =
     {
-      PM.product("pm-trace-bromine", 8, "fluid")
+      PM.product("pm-trace-bromine", "fluid"):amount(8):done()
     }
   } --[[@as data.RecipePrototype]],
   {
@@ -121,7 +125,7 @@ data:extend({
     name = "pm-bromine",
     enabled = false,
     energy_required = 3,
-    category = "pm-atmospheric-condensing",
+    categories = {"pm-atmospheric-condensing"},
     subgroup = "pm-bromine-rnm",
     order = "d",
     ingredients =
@@ -130,7 +134,7 @@ data:extend({
     },
     results =
     {
-      PM.product("pm-bromine", 4, "fluid")
+      PM.product("pm-bromine", "fluid"):amount(4):done()
     }
   } --[[@as data.RecipePrototype]],
   {
@@ -138,7 +142,7 @@ data:extend({
     name = "pm-vinyl-bromide",
     enabled = false,
     energy_required = 4,
-    category = "chemistry",
+    categories = {"chemistry"},
     subgroup = "pm-bromine-rnm",
     order = "e",
     main_product = "pm-vinyl-bromide",
@@ -149,8 +153,8 @@ data:extend({
     },
     results =
     {
-      PM.product("pm-vinyl-bromide", 10, "fluid"),
-      PM.product_range("pm-hydrogen-bromide", 1, 3, "fluid")
+      PM.product("pm-vinyl-bromide", "fluid"):amount(10):done(),
+      PM.product("pm-hydrogen-bromide", "fluid"):amount(1, 3):done()
     }
   } --[[@as data.RecipePrototype]],
 
@@ -159,7 +163,7 @@ data:extend({
     name = "pm-bromine-leeching",
     enabled = false,
     energy_required = 45,
-    category = "pm-leaching",
+    categories = {"pm-leaching"},
     subgroup = "pm-bromine-rnm",
     order = "f",
     ingredients =
@@ -170,7 +174,7 @@ data:extend({
     },
     results =
     {
-      PM.product_range("pm-bromine-ions", 20, 40, "fluid")
+      PM.product("pm-bromine-ions", "fluid"):amount(20, 40):done()
     }
   } --[[@as data.RecipePrototype]]
 })

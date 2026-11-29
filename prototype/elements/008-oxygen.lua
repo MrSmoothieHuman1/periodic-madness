@@ -25,11 +25,26 @@ data:extend({
       base_color = {r = 1, g = 0.25, b = 0.25},
       flow_color = {r = 0.75, g = 0.25, b = 0.25}
     },
+    {
+      type = "fluid",
+      name = "pm-oxygen-18",
+      icon_size = 64,
+      icon = "__periodic-madness__/graphics/icons/fluids/oxygen-gas.png",
+      subgroup = "pm-oxygen-rnm",
+      order = "h",
+      protons = 8,
+      neutrons = 8,
+      default_temperature = 15,
+      gas_temperature = 15,
+      fuel_value = "1MJ",
+      base_color = {r = 1, g = 0, b = 0},
+      flow_color = {r = 0.75, g = 0, b = 0}
+    },
 
     {
         type = "recipe",
         name = "pm-oxygen-air-filter",
-        category = "advanced-crafting",
+        categories = {"advanced-crafting"},
         subgroup = "pm-oxygen-rnm",
         order = "a",
         energy_required = 4,
@@ -42,13 +57,13 @@ data:extend({
         },
         results =
         {
-          PM.product("pm-oxygen-air-filter", 1)
+          PM.product("pm-oxygen-air-filter"):amount(1):done()
         }
     },
     {
         type = "recipe",
         name = "pm-advanced-oxygen-air-filter",
-        category = "advanced-crafting",
+        categories = {"advanced-crafting"},
         subgroup = "pm-oxygen-rnm",
         order = "b",
         energy_required = 4,
@@ -63,13 +78,13 @@ data:extend({
         },
         results =
         {
-          PM.product("pm-advanced-oxygen-air-filter", 1)
+          PM.product("pm-advanced-oxygen-air-filter"):amount(1):done()
         }
       },
     {
         type = "recipe",
         name = "pm-oxygen-gas",
-        category = "pm-atmospheric-condensing",
+        categories = {"pm-atmospheric-condensing"},
         subgroup = "pm-oxygen-rnm",
         order = "c",
         enabled = false,
@@ -82,7 +97,7 @@ data:extend({
         },
         results =
         {
-          PM.product("pm-oxygen-gas", 25, "fluid")
+          PM.product("pm-oxygen-gas", "fluid"):amount(25):done()
         }
     },
     {
@@ -90,7 +105,7 @@ data:extend({
         name = "pm-advanced-oxygen-atmosphere-filtering",
         icon_size = 128,
         icon = "__periodic-madness__/graphics/icons/recipes/oxygen-condensation.png",
-        category = "pm-atmospheric-condensing",
+        categories = {"pm-atmospheric-condensing"},
         subgroup = "pm-oxygen-rnm",
         order = "d",
         enabled = false,
@@ -103,7 +118,7 @@ data:extend({
         },
         results =
         {
-          PM.product("pm-oxygen-gas", 50, "fluid")
+          PM.product("pm-oxygen-gas", "fluid"):amount(50):done()
         }
       },
     {
@@ -111,7 +126,7 @@ data:extend({
         name = "pm-oxygen-atmospheric-voiding",
         icon_size = 128,
         icon = "__periodic-madness__/graphics/icons/recipes/oxygen-voiding.png",
-        category = "pm-atmospheric-condensing",
+        categories = {"pm-atmospheric-condensing"},
         subgroup = "pm-oxygen-rnm",
         order = "e",
         enabled = false,
@@ -128,14 +143,33 @@ data:extend({
         name = "pm-liquid-oxygen",
         enabled = false,
         energy_required = 10,
-        category = "pm-cryogenics",
+        categories = {"pm-cryogenics"},
+        allow_productivity = true,
         ingredients =
         {
             PM.ingredient("pm-oxygen-gas", 10, "fluid")
         },
         results =
         {
-            PM.product("pm-liquid-oxygen", 1, "fluid")
+            PM.product("pm-liquid-oxygen", "fluid"):amount(1):done()
+        }
+    },
+    {
+        type = "recipe",
+        name = "pm-oxygen-18",
+        enabled = false,
+        energy_required = 15,
+        categories = {"pm-beta-decay"},
+        main_product = "pm-oxygen-18",
+        allow_productivity = true,
+        ingredients =
+        {
+            PM.ingredient("pm-fluorine-18", 4)
+        },
+        results =
+        {
+            PM.product("pm-fluorine-18"):amount(2):chance(0, 0.5):catalyst(2):done(),
+            PM.product("pm-oxygen-18", "fluid"):amount(2):chance(0.5, 1):done(),
         }
     },
 
@@ -146,7 +180,7 @@ data:extend({
         icon = "__periodic-madness__/graphics/icons/recipes/solid-sodium-hydroxide-mixing.png",
         enabled = false,
         energy_required = 2,
-        category = "pm-acids",
+        categories = {"pm-acids"},
         subgroup = "pm-oxygen-rnm",
         order = "f",
         main_product = "pm-oxygen-gas",
@@ -158,8 +192,8 @@ data:extend({
         },
         results =
         {
-            PM.product("pm-seawater", 12.5, "fluid"),
-            PM.product("pm-oxygen-gas", 10, "fluid")
+            PM.product("pm-seawater", "fluid"):amount(12.5):done(),
+            PM.product("pm-oxygen-gas", "fluid"):amount(10):done()
         }
     }
 })

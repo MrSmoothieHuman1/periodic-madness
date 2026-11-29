@@ -11,7 +11,7 @@ data:extend({
         { filename = "__periodic-madness__/graphics/icons/carbon-3.png", size = 64, scale = 0.5 },
       },
       subgroup = "pm-carbon-rnm",
-      category = "pm-nonassembling-gases",
+      categories = {"pm-nonassembling-gases"},
       protons = 6,
       neutrons = 6,
       order = "a",
@@ -21,7 +21,7 @@ data:extend({
     {
         type = "recipe",
         name = "pm-carbon-dioxide-air-filter",
-        category = "advanced-crafting",
+        categories = {"advanced-crafting"},
         subgroup = "pm-carbon-rnm",
         order = "a",
         energy_required = 4,
@@ -34,13 +34,13 @@ data:extend({
         },
         results =
         {
-          PM.product("pm-carbon-dioxide-air-filter", 1)
+          PM.product("pm-carbon-dioxide-air-filter"):amount(1):done()
         }
     },
     {
         type = "recipe",
         name = "pm-advanced-carbon-dioxide-air-filter",
-        category = "advanced-crafting",
+        categories = {"advanced-crafting"},
         subgroup = "pm-carbon-rnm",
         order = "b",
         energy_required = 4,
@@ -55,13 +55,13 @@ data:extend({
         },
         results =
         {
-          PM.product("pm-advanced-carbon-dioxide-air-filter", 1)
+          PM.product("pm-advanced-carbon-dioxide-air-filter"):amount(1):done()
         }
       },
     {
         type = "recipe",
         name = "pm-carbon-dioxide-gas",
-        category = "pm-atmospheric-condensing",
+        categories = {"pm-atmospheric-condensing"},
         subgroup = "pm-carbon-rnm",
         order = "c",
         enabled = false,
@@ -74,7 +74,7 @@ data:extend({
         },
         results =
         {
-          PM.product("pm-carbon-dioxide-gas", 25, "fluid")
+          PM.product("pm-carbon-dioxide-gas", "fluid"):amount(25):done()
         }
     },
     {
@@ -82,7 +82,7 @@ data:extend({
         name = "pm-advanced-carbon-dioxide-atmosphere-filtering",
         icon_size = 64,
         icon = "__periodic-madness__/graphics/icons/recipes/carbon-dioxide-condensation.png",
-        category = "pm-atmospheric-condensing",
+        categories = {"pm-atmospheric-condensing"},
         subgroup = "pm-carbon-rnm",
         order = "d",
         enabled = false,
@@ -95,7 +95,7 @@ data:extend({
         },
         results =
         {
-          PM.product("pm-carbon-dioxide-gas", 50, "fluid")
+          PM.product("pm-carbon-dioxide-gas", "fluid"):amount(50):done()
         }
     },
     {
@@ -103,7 +103,7 @@ data:extend({
         name = "pm-carbon-dioxide-atmospheric-voiding",
         icon_size = 128,
         icon = "__periodic-madness__/graphics/icons/recipes/carbon-dioxide-voiding.png",
-        category = "pm-atmospheric-condensing",
+        categories = {"pm-atmospheric-condensing"},
         subgroup = "pm-carbon-rnm",
         order = "e",
         enabled = false,
@@ -120,7 +120,7 @@ data:extend({
       name = "pm-carbon-monoxide-atmospheric-voiding",
       icon_size = 128,
       icon = "__periodic-madness__/graphics/icons/recipes/carbon-monoxide-voiding.png",
-      category = "pm-atmospheric-condensing",
+      categories = {"pm-atmospheric-condensing"},
       subgroup = "pm-carbon-rnm",
       order = "ea",
       enabled = false,
@@ -137,7 +137,7 @@ data:extend({
         name = "pm-CO2-nullifying",
         icon_size = 64,
         icon = "__periodic-madness__/graphics/icons/fluids/carbon-dioxide.png",
-        category = "pm-CO2-nullifying",
+        categories = {"pm-CO2-nullifying"},
         subgroup = "pm-carbon-rnm",
         order = "f",
         energy_required = 3,
@@ -148,8 +148,8 @@ data:extend({
         },
         results =
         {
-          PM.product("pm-oxygen-gas", 20, "fluid", 1),
-          PM.product("pm-carbon", 10)
+          PM.product("pm-oxygen-gas", "fluid"):amount(20):index(1):done(),
+          PM.product("pm-carbon"):amount(10):done()
         }
     },
     {
@@ -157,7 +157,7 @@ data:extend({
         name = "pm-CO3-nullifying",
         icon_size = 64,
         icon = "__periodic-madness__/graphics/icons/fluids/carbon-trioxide.png",
-        category = "pm-CO2-nullifying",
+        categories = {"pm-CO2-nullifying"},
         subgroup = "pm-carbon-rnm",
         order = "g",
         enabled = false,
@@ -168,8 +168,8 @@ data:extend({
         },
         results =
         {
-          PM.product("pm-oxygen-gas", 20, "fluid", 1),
-          PM.product("pm-carbon-dioxide-gas", 10, "fluid", 2)
+          PM.product("pm-oxygen-gas", "fluid"):amount(20):index(1):done(),
+          PM.product("pm-carbon-dioxide-gas", "fluid"):amount(10):index(2):done()
         }
     },
     {
@@ -179,7 +179,7 @@ data:extend({
     {
         primary = {0.33, 0.33, 0.33}
     },
-      category = "pm-mixing",
+      categories = {"pm-mixing"},
       subgroup = "pm-carbon-rnm",
       order = "h",
       enabled = false,
@@ -192,7 +192,7 @@ data:extend({
       },
       results = 
       {
-        PM.product_range("pm-carbon-dioxide-gas", 8, 10, "fluid"),
+        PM.product("pm-carbon-dioxide-gas", "fluid"):amount(8, 10):done(),
       }
     }
 })

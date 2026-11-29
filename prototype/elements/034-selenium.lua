@@ -58,10 +58,14 @@ data:extend({
         name = "pm-selenium-filtered-anode-sludge",
         enabled = false,
         energy_required = 15,
-        category = "pm-washing",
+        categories = {"pm-washing"},
         subgroup = "pm-selenium-rnm",
         order = "a",
-        ingredients = 
+        crafting_machine_tint =
+        {
+            primary = {r = 0.6, g = 0.3, b = 0.34}
+        },
+        ingredients =
         {
             PM.ingredient("pm-filtered-anode-sludge", 10, "fluid"),
             PM.ingredient("copper-ore", 6),
@@ -69,7 +73,7 @@ data:extend({
         },
         results = 
         {
-            PM.product("pm-selenium-filtered-anode-sludge", 12, "fluid")
+            PM.product("pm-selenium-filtered-anode-sludge", "fluid"):amount(12):done()
         }
     },
     {
@@ -77,7 +81,7 @@ data:extend({
         name = "pm-selenium-dioxide",
         enabled = false,
         energy_required = 15,
-        category = "chemistry",
+        categories = {"chemistry"},
         subgroup = "pm-selenium-rnm",
         order = "b",
         main_product = "pm-selenium-dioxide",
@@ -89,9 +93,9 @@ data:extend({
         },
         results =
         {
-            PM.product_chance("pm-yttrium-catalyst", 1, 0.9),
-            PM.product_chance("pm-catalyst-container", 1, 0.1),
-            PM.product("pm-selenium-dioxide", 8)
+            PM.product("pm-yttrium-catalyst"):amount(1):chance(0.1, 1):done(),
+            PM.product("pm-catalyst-container"):amount(1):chance(0, 0.1):done(),
+            PM.product("pm-selenium-dioxide"):amount(8):done()
         }
     },
     {
@@ -103,7 +107,7 @@ data:extend({
         },
         enabled = false,
         energy_required = 12.5,
-        category = "pm-mixing",
+        categories = {"pm-mixing"},
         subgroup = "pm-selenium-rnm",
         order = "c",
         main_product = "pm-selenous-acid",
@@ -115,8 +119,8 @@ data:extend({
         },
         results =
         {
-            PM.product("pm-selenous-acid", 25, "fluid"),
-            PM.product("pm-acidic-water", 12.5, "fluid")
+            PM.product("pm-selenous-acid", "fluid"):amount(25):done(),
+            PM.product("pm-acidic-water", "fluid"):amount(12.5):done()
         }
     },
     {
@@ -124,7 +128,7 @@ data:extend({
         name = "pm-selenium-ore",
         enabled = false,
         energy_required = 10,
-        category = "chemistry",
+        categories = {"chemistry"},
         subgroup = "pm-selenium-rnm",
         order = "d",
         main_product = "pm-selenium-ore",
@@ -135,8 +139,8 @@ data:extend({
         },
         results =
         {
-            PM.product("pm-selenium-ore", 6),
-            PM.product("pm-oxygen-gas", 10, "fluid")
+            PM.product("pm-selenium-ore"):amount(6):done(),
+            PM.product("pm-oxygen-gas", "fluid"):amount(10):done()
         }
     },
     {
@@ -144,7 +148,7 @@ data:extend({
         name = "pm-selenium-plate",
         enabled = false,
         energy_required = 6.4,
-        category = "smelting",
+        categories = {"smelting"},
         subgroup = "pm-selenium-rnm",
         order = "e",
         allow_productivity = true,
@@ -154,7 +158,7 @@ data:extend({
         },
         results = 
         {
-            PM.product("pm-selenium-plate", 1)
+            PM.product("pm-selenium-plate"):amount(1):done()
         }
     }
 })

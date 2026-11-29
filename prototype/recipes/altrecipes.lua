@@ -5,7 +5,7 @@ data:extend({
     type = "recipe",
     name = "pm-circuit-mold",
     energy_required = 3,
-    category = "pm-molding",
+    categories = {"pm-molding"},
     subgroup = "pm-molded-circuits",
     order = "a",
     enabled = false,
@@ -16,7 +16,7 @@ data:extend({
     },
     results =
     {
-      PM.product("pm-circuit-mold", 2)
+      PM.product("pm-circuit-mold"):amount(2):done()
     }
   },
   {
@@ -25,7 +25,7 @@ data:extend({
     icon_size = 64,
     icon = "__periodic-madness__/graphics/icons/green-circuitboard-molding.png",
     energy_required = 1,
-    category = "pm-molding",
+    categories = {"pm-molding"},
     subgroup = "pm-molded-circuits",
     order = "c",
     enabled = false,
@@ -38,8 +38,8 @@ data:extend({
     },
     results =
     {
-      PM.product("pm-electronic-breadboard-mold", 1),
-      PM.product("pm-electronic-breadboard", 1)
+      PM.product("pm-electronic-breadboard-mold"):amount(1):done(),
+      PM.product("pm-electronic-breadboard"):amount(1):done()
     }
   },
   {
@@ -60,8 +60,8 @@ data:extend({
     },
     results =
     {
-      PM.product_chance("pm-electronic-breadboard-mold", 1, 0.7),
-      PM.product("pm-electronic-breadboard", 2)
+      PM.product("pm-electronic-breadboard-mold"):amount(1):chance(0.7):done(),
+      PM.product("pm-electronic-breadboard"):amount(2):done()
     },
   },
   {
@@ -70,7 +70,7 @@ data:extend({
     icon_size = 64,
     icon = "__periodic-madness__/graphics/icons/fluid-circuitboard-molding.png",
     energy_required = 1,
-    category = "pm-molding",
+    categories = {"pm-molding"},
     subgroup = "pm-molded-circuits",
     order = "g",
     enabled = false,
@@ -83,8 +83,8 @@ data:extend({
     },
     results =
     {
-      PM.product("pm-fluid-breadboard-mold", 1),
-      PM.product("pm-fluid-breadboard", 1)
+      PM.product("pm-fluid-breadboard-mold"):amount(1):done(),
+      PM.product("pm-fluid-breadboard"):amount(1):done()
     }
   },
   {
@@ -105,8 +105,8 @@ data:extend({
     },
     results =
     {
-      PM.product_chance("pm-fluid-breadboard-mold", 1, 0.6),
-      PM.product("pm-fluid-breadboard", 2)
+      PM.product("pm-fluid-breadboard-mold"):amount(1):chance(0.6):done(),
+      PM.product("pm-fluid-breadboard"):amount(2):done()
     },
   },
   {
@@ -115,7 +115,7 @@ data:extend({
     icon_size = 64,
     icon = "__periodic-madness__/graphics/icons/advanced-circuitboard-molding.png",
     energy_required = 1,
-    category = "pm-molding",
+    categories = {"pm-molding"},
     subgroup = "pm-molded-circuits",
     order = "k",
     enabled = false,
@@ -128,8 +128,8 @@ data:extend({
     },
     results =
     {
-      PM.product("pm-advanced-breadboard-mold", 1),
-      PM.product("pm-advanced-circuit-breadboard", 1)
+      PM.product("pm-advanced-breadboard-mold"):amount(1):done(),
+      PM.product("pm-advanced-circuit-breadboard"):amount(1):done()
     }
   },
   {
@@ -151,8 +151,8 @@ data:extend({
     },
     results =
     {
-      PM.product_chance("pm-advanced-breadboard-mold", 1, 0.5),
-      PM.product("pm-advanced-circuit-breadboard", 2)
+      PM.product("pm-advanced-breadboard-mold"):amount(1):chance(0.5):done(),
+      PM.product("pm-advanced-circuit-breadboard"):amount(2):done()
     },
   },
   {
@@ -161,7 +161,7 @@ data:extend({
     icon_size = 64,
     icon = "__periodic-madness__/graphics/icons/processing-circuitboard-molding.png",
     energy_required = 1,
-    category = "pm-molding",
+    categories = {"pm-molding"},
     subgroup = "pm-molded-circuits",
     order = "n",
     enabled = false,
@@ -174,8 +174,8 @@ data:extend({
     },
     results =
     {
-      PM.product("pm-processing-breadboard-mold", 1),
-      PM.product("pm-processing-breadboard", 1)
+      PM.product("pm-processing-breadboard-mold"):amount(1):done(),
+      PM.product("pm-processing-breadboard"):amount(1):done()
     }
   },
   {
@@ -183,7 +183,7 @@ data:extend({
     name = "pm-processing-breadboard-molding",
     icon_size = 64,
     icon = "__periodic-madness__/graphics/icons/processing-circuitboard-mold.png",
-    category = "crafting-with-fluid",
+    categories = {"crafting-with-fluid"},
     subgroup = "pm-molded-circuits",
     order = "na",
     energy_required = 1,
@@ -199,8 +199,8 @@ data:extend({
     },
     results =
     {
-      PM.product_chance("pm-processing-breadboard-mold", 1, 0.4),
-      PM.product("pm-processing-breadboard", 2)
+      PM.product("pm-processing-breadboard-mold"):amount(1):chance(0.4):done(),
+      PM.product("pm-processing-breadboard"):amount(2):done()
     },
   },
   
@@ -210,10 +210,14 @@ data:extend({
     icon_size = 64,
     icon = "__periodic-madness__/graphics/icons/recipes/sulfuric-acid-to-acidic-water.png",
     energy_required = 4,
-    category = "pm-washing",
+    categories = {"pm-washing"},
     subgroup = "pm-sulfur-rnm",
     order = "ia",
     enabled = false,
+    crafting_machine_tint = 
+    {
+        primary = {0.859, 0.922, 0.365}
+    },
     ingredients =
     {
       PM.ingredient("sulfuric-acid", 10, "fluid"),
@@ -221,14 +225,14 @@ data:extend({
     },
     results =
     {
-      PM.product("pm-acidic-water", 50, "fluid"),
-      PM.product_range("sulfur", 2, 5)
+      PM.product("pm-acidic-water", "fluid"):amount(50):done(),
+      PM.product("sulfur"):amount(2, 5):done()
     }
   },
   {
     type = "recipe",
     name = "pm-water-deacifying",
-    category = "pm-acids",
+    categories = {"pm-acids"},
     subgroup = "pm-sulfur-rnm",
     order = "ib",
     main_product = "water",
@@ -248,8 +252,8 @@ data:extend({
     },
     results =
     {
-      PM.product("water", 50, "fluid"),
-      PM.product_range("sulfur", 2, 5)
+      PM.product("water", "fluid"):amount(50):done(),
+      PM.product("sulfur"):amount(2, 5):done()
     }
   },
 
@@ -259,7 +263,7 @@ data:extend({
     icon_size = 64,
     icon = "__periodic-madness__/graphics/icons/integrated-circuit-mold.png",
     energy_required = 4,
-    category = "pm-advanced-molding",
+    categories = {"pm-advanced-molding"},
     subgroup = "pm-molded-circuits",
     order = "b",
     enabled = false,
@@ -270,7 +274,7 @@ data:extend({
     },
     results =
     {
-      PM.product("pm-integrated-circuit-mold", 3)
+      PM.product("pm-integrated-circuit-mold"):amount(3):done()
     }
   },
   {
@@ -279,7 +283,7 @@ data:extend({
     icon_size = 64,
     icon = "__periodic-madness__/graphics/icons/recipes/basic-integrated-circuit-molding.png",
     energy_required = 2,
-    category = "pm-advanced-molding",
+    categories = {"pm-advanced-molding"},
     subgroup = "pm-molded-circuits",
     order = "e",
     enabled = false,
@@ -291,8 +295,8 @@ data:extend({
     },
     results =
     {
-      PM.product("pm-electronic-integrated-circuit-mold", 3),
-      PM.product_range("pm-electronic-integrated-circuits", 2, 3)
+      PM.product("pm-electronic-integrated-circuit-mold"):amount(3):done(),
+      PM.product("pm-electronic-integrated-circuits"):amount(2, 3):done()
     }
   },
   {
@@ -313,8 +317,8 @@ data:extend({
     },
     results =
     {
-      PM.product_chance("pm-electronic-integrated-circuit-mold", 3, 0.6),
-      PM.product("pm-electronic-integrated-circuits", 3)
+      PM.product("pm-electronic-integrated-circuit-mold"):amount(3):chance(0.6):done(),
+      PM.product("pm-electronic-integrated-circuits"):amount(3):done()
     },
   },
   {
@@ -323,7 +327,7 @@ data:extend({
     icon_size = 64,
     icon = "__periodic-madness__/graphics/icons/recipes/fluid-integrated-circuit-molding.png",
     energy_required = 2,
-    category = "pm-advanced-molding",
+    categories = {"pm-advanced-molding"},
     subgroup = "pm-molded-circuits",
     order = "i",
     enabled = false,
@@ -335,8 +339,8 @@ data:extend({
     },
     results =
     {
-      PM.product("pm-fluid-integrated-circuit-mold", 3),
-      PM.product_range("pm-fluid-integrated-circuits", 2, 3)
+      PM.product("pm-fluid-integrated-circuit-mold"):amount(3):done(),
+      PM.product("pm-fluid-integrated-circuits"):amount(2, 3):done()
     }
   },
   {
@@ -349,7 +353,6 @@ data:extend({
     energy_required = 2,
     enabled = false,
     allow_decomposition = false,
-    always_show_made_in = true,
     ingredients =
     {
       PM.ingredient("pm-fluid-integrated-circuit-mold", 3),
@@ -357,8 +360,8 @@ data:extend({
     },
     results =
     {
-      PM.product_chance("pm-fluid-integrated-circuit-mold", 3, 0.5),
-      PM.product("pm-fluid-integrated-circuits", 3)
+      PM.product("pm-fluid-integrated-circuit-mold"):amount(3):chance(0.5):done(),
+      PM.product("pm-fluid-integrated-circuits"):amount(3):done()
     },
   },
   {
@@ -367,7 +370,7 @@ data:extend({
     icon_size = 64,
     icon = "__periodic-madness__/graphics/icons/recipes/advanced-integrated-circuit-molding.png",
     energy_required = 2,
-    category = "pm-advanced-molding",
+    categories = {"pm-advanced-molding"},
     subgroup = "pm-molded-circuits",
     order = "m",
     enabled = false,
@@ -379,8 +382,8 @@ data:extend({
     },
     results =
     {
-      PM.product("pm-advanced-integrated-circuit-mold", 3),
-      PM.product_range("pm-advanced-integrated-circuits", 2, 3)
+      PM.product("pm-advanced-integrated-circuit-mold"):amount(3):done(),
+      PM.product("pm-advanced-integrated-circuits"):amount(2, 3):done()
     }
   },
   {
@@ -401,8 +404,8 @@ data:extend({
     },
     results =
     {
-      PM.product_chance("pm-advanced-integrated-circuit-mold", 3, 0.4),
-      PM.product("pm-advanced-integrated-circuits", 3)
+      PM.product("pm-advanced-integrated-circuit-mold"):amount(3):chance(0.4):done(),
+      PM.product("pm-advanced-integrated-circuits"):amount(3):done()
     },
   },
   {
@@ -411,7 +414,7 @@ data:extend({
     icon_size = 64,
     icon = "__periodic-madness__/graphics/icons/recipes/processing-integrated-circuit-molding.png",
     energy_required = 2,
-    category = "pm-advanced-molding",
+    categories = {"pm-advanced-molding"},
     subgroup = "pm-molded-circuits",
     order = "o",
     enabled = false,
@@ -423,8 +426,8 @@ data:extend({
     },
     results =
     {
-      PM.product("pm-processing-integrated-circuit-mold", 3),
-      PM.product_range("pm-processing-integrated-circuits", 2, 3)
+      PM.product("pm-processing-integrated-circuit-mold"):amount(3):done(),
+      PM.product("pm-processing-integrated-circuits"):amount(2, 3):done()
     }
   },
   {
@@ -445,8 +448,8 @@ data:extend({
     },
     results =
     {
-      PM.product_chance("pm-processing-integrated-circuit-mold", 3, 0.3),
-      PM.product("pm-processing-integrated-circuits", 3)
+      PM.product("pm-processing-integrated-circuit-mold"):amount(3):chance(0.3):done(),
+      PM.product("pm-processing-integrated-circuits"):amount(3):done()
     },
   },
   {
@@ -456,7 +459,7 @@ data:extend({
     icon = "__periodic-madness__/graphics/icons/recipes/bismuth-CO2-electroylsis.png",
     energy_required = 3,
     enabled = false,
-    category = "pm-electrolysis",
+    categories = {"pm-electrolysis"},
     main_product = "pm-carbon-monoxide",
     ingredients =
     {
@@ -466,10 +469,10 @@ data:extend({
     },
     results =
     {
-      PM.product("pm-carbon-monoxide", 40, "fluid"),
-      PM.catalyst("pm-zirconia", 2, 2),
-      PM.catalyst("pm-bismuth-ore", 2, 2), 
-      PM.product("pm-oxygen-gas", 20, "fluid")
+      PM.product("pm-carbon-monoxide", "fluid"):amount(40):done(),
+      PM.product("pm-zirconia"):amount(2):catalyst(2):done(),
+      PM.product("pm-bismuth-ore"):amount(2):catalyst(2):done(), 
+      PM.product("pm-oxygen-gas", "fluid"):amount(20):done()
     }
   },
 } --[[@as data.RecipePrototype[] ]])

@@ -27,6 +27,13 @@ data:extend({
         },
        subgroup = "pm-promethium-la",
        order = "b",
+       custom_tooltip_fields =
+       {
+           {
+             name = {"pm-tooltips.beta-decay"},
+             value = {"", "[img=item.pm-promethium-147] ", {"item-name.pm-promethium-147"}}
+           },
+       },
        stack_size = 200
     },
     {
@@ -51,7 +58,7 @@ data:extend({
         name = "pm-neodymium-146",
         enabled = false,
         energy_required = 4,
-        category = "centrifuging",
+        categories = {"centrifuging"},
         allow_productivity = true,
         main_product = "pm-neodymium-146",
         ingredients =
@@ -61,10 +68,10 @@ data:extend({
         },
         results =
         {
-            PM.catalyst("pm-roasted-bastnasite", 2, 2),
-            PM.catalyst("pm-ion-exchange-beads", 3, 3),
-            PM.catalyst_chance("pm-mixed-praseodymium-deposit", 2, 0.1, 2),
-            PM.product_chance("pm-neodymium-146", 2, 0.032)
+            PM.product("pm-roasted-bastnasite"):amount(2):catalyst(2):done(),
+            PM.product("pm-ion-exchange-beads"):amount(3, 4):catalyst(4):done(),
+            PM.product("pm-mixed-praseodymium-deposit"):amount(1, 2):chance(0.08):catalyst(2):done(),
+            PM.product("pm-neodymium-146"):amount(2):chance(0.032):done()
         }
     },
     {
@@ -72,7 +79,7 @@ data:extend({
         name = "pm-neodymium-147",
         enabled = false,
         energy_required = 12,
-        category = "pm-cyclotroning",
+        categories = {"pm-cyclotroning"},
         allow_productivity = true,
         ingredients =
         {
@@ -80,7 +87,7 @@ data:extend({
         },
         results =
         {
-            PM.product("pm-neodymium-147", 2)
+            PM.product("pm-neodymium-147"):amount(2):done()
         }
     },
     {
@@ -88,7 +95,7 @@ data:extend({
         name = "pm-promethium-147",
         enabled = false,
         energy_required = 10,
-        category = "pm-beta-decay",
+        categories = {"pm-beta-decay"},
         main_product = "pm-promethium-147",
         ingredients =
         {
@@ -96,8 +103,8 @@ data:extend({
         },
         results =
         {
-            PM.product("pm-promethium-147", 2),
-            PM.product("pm-neodymium-147", 2)
+            PM.product("pm-promethium-147"):amount(2):done(),
+            PM.product("pm-neodymium-147"):amount(2):done()
         }
     },
 
@@ -106,7 +113,7 @@ data:extend({
         name = "pm-pennyjim-neodymium-146-enrichment-process",
         enabled = false,
         energy_required = 30,
-        category = "centrifuging",
+        categories = {"centrifuging"},
         subgroup = "pm-promethium-la",
         order = "d",
         allow_productivity = true,
@@ -119,8 +126,8 @@ data:extend({
         },
         results =
         {
-            PM.catalyst("pm-neodymium-146", 24, 20),
-            PM.catalyst("pm-trace-astatine-211", 1, 1)
+            PM.product("pm-neodymium-146"):amount(24):catalyst(20):done(),
+            PM.product("pm-trace-astatine-211"):amount(1):catalyst(1):done()
         }
     },
     {
@@ -128,7 +135,7 @@ data:extend({
         name = "pm-akip-neodymium-147-enrichment-process",
         enabled = false,
         energy_required = 30,
-        category = "centrifuging",
+        categories = {"centrifuging"},
         subgroup = "pm-promethium-la",
         order = "e",
         allow_productivity = true,
@@ -141,9 +148,9 @@ data:extend({
         },
         results =
         {
-            PM.catalyst("pm-neodymium-147", 24, 20),
-            PM.catalyst("pm-neodymium-146", 1),
-            PM.catalyst("pm-trace-astatine-211", 1, 1)
+            PM.product("pm-neodymium-147"):amount(24):catalyst(20):done(),
+            PM.product("pm-neodymium-146"):amount(1):catalyst(1):done(),
+            PM.product("pm-trace-astatine-211"):amount(1):catalyst(1):done()
         }
     },
 })

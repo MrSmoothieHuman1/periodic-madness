@@ -27,17 +27,60 @@ data:extend({
     neutrons = 10,
     stack_size = 200
   },
+  {
+    type = "item",
+    name = "pm-fluorine-18",
+    icon_size = 64,
+    icon = "__periodic-madness__/graphics/icons/ores/flourine.png",
+    subgroup = "pm-flourine-rnm",
+    order = "f",
+    custom_tooltip_fields =
+    {
+        {
+          name = {"pm-tooltips.beta-decay"},
+          value = {"", "[img=item.pm-polonium-210]", {"fluid-name.pm-oxygen-18"}}
+        },
+    },
+    stack_size = 200
+  },
+
+  {
+    type = "fluid",
+    name = "pm-hydrogen-flouride",
+    subgroup = "pm-flourine-rnm",
+    order = "a",
+    icon_size = 64,
+    icon = "__periodic-madness__/graphics/icons/fluids/hydrogen-flouride.png",
+    default_temperature = 15,
+    base_color = {0.098, 0.922, 0.835},
+    flow_color = {0.098, 0.922, 0.835},
+  },
+  {
+    type = "fluid",
+    name = "pm-hydroflouric-acid",
+    subgroup = "pm-flourine-rnm",
+    order = "b",
+    icon_size = 64,
+    icon = "__periodic-madness__/graphics/icons/fluids/hydroflouric-acid.png",
+    default_temperature = 15,
+    base_color = {0.369, 0.78, 0.922},
+    flow_color = {0.369, 0.78, 0.922},
+  },
 
   {
     type = "recipe",
     name = "pm-flourite-crystallisation",
     enabled = false,
     energy_required = 24,
-    category = "pm-washing",
+    categories = {"pm-washing"},
     subgroup = "pm-flourine-rnm",
     order = "a",
     main_product = "pm-flourite",
     allow_productivity = true,
+    crafting_machine_tint = 
+    {
+        primary = {r = 0.267, g = 0.624, b = 0.839}
+    },
     ingredients =
     {
       PM.ingredient("stone", 20),
@@ -47,8 +90,8 @@ data:extend({
     },
     results =
     {
-      PM.product("pm-flourite", 8),
-      PM.product_range_chance("stone", 10, 15, 0.8),
+      PM.product("pm-flourite"):amount(8):done(),
+      PM.product("stone"):amount(10, 15):chance(0.8):done(),
     }
   } --[[@as data.RecipePrototype]],
   {
@@ -63,7 +106,7 @@ data:extend({
     },
     enabled = false,
     energy_required = 3,
-    category = "pm-acids",
+    categories = {"pm-acids"},
     subgroup = "pm-flourine-rnm",
     order = "c",
     main_product = "pm-hydrogen-flouride",
@@ -74,8 +117,8 @@ data:extend({
     },
     results =
     {
-      PM.product_range("pm-calcium-sulfate", 2, 5),
-      PM.product("pm-hydrogen-flouride", 8, "fluid")
+      PM.product("pm-calcium-sulfate"):amount(2, 5):done(),
+      PM.product("pm-hydrogen-flouride", "fluid"):amount(8):done()
     }
   } --[[@as data.RecipePrototype]],
   {
@@ -90,7 +133,7 @@ data:extend({
     },
     enabled = false,
     energy_required = 3,
-    category = "chemistry",
+    categories = {"chemistry"},
     subgroup = "pm-flourine-rnm",
     order = "d",
     main_product = "pm-hydroflouric-acid",
@@ -102,14 +145,14 @@ data:extend({
     },
     results =
     {
-      PM.product("pm-hydroflouric-acid", 20, "fluid"),
-      PM.catalyst_chance("pm-palladium-catalyst", 2, 0.8, 2),
-      PM.catalyst_chance("pm-catalyst-container", 2, 0.2, 2)
+      PM.product("pm-hydroflouric-acid", "fluid"):amount(20):done(),
+      PM.product("pm-palladium-catalyst"):amount(2):chance(0.2, 1):catalyst(2):done(),
+      PM.product("pm-catalyst-container"):amount(2):chance(0, 0.2):catalyst(2):done()
     }
   } --[[@as data.RecipePrototype]],
   {
     type = "recipe",
-    name = "pm-hydroflouric-acid-filtering",
+    name = "pm-flourine",
     crafting_machine_tint =
     {
         primary = {0.098, 0.922, 0.835},
@@ -119,24 +162,25 @@ data:extend({
     },
     enabled = false,
     energy_required = 6,
-    category = "chemistry",
+    categories = {"pm-electrolysis"},
     subgroup = "pm-flourine-rnm",
     order = "e",
     main_product = "pm-flourine",
+    allow_productivity = true,
     ingredients =
     {
       PM.ingredient("pm-hydroflouric-acid", 10, "fluid"),
     },
     results =
     {
-      PM.product("pm-flourine", 3),
-      PM.product_range("pm-sulfur-dioxide", 2, 5, "fluid")
+      PM.product("pm-flourine"):amount(3):done(),
+      PM.product("pm-sulfur-dioxide", "fluid"):amount(2, 5):catalyst(3):done()
     },
   } --[[@as data.RecipePrototype]],
 
   {
     type = "recipe",
-    name = "pm-better-flourite-crystallisation",
+    name = "pm-coolant-flourite-crystallisation",
     icons = 
     {
       {
@@ -152,7 +196,7 @@ data:extend({
     },
     enabled = false,
     energy_required = 12,
-    category = "pm-crystallisation",
+    categories = {"pm-crystallisation"},
     subgroup = "pm-flourine-rnm",
     order = "b",
     main_product = "pm-flourite",
@@ -167,8 +211,8 @@ data:extend({
     },
     results =
     {
-      PM.product("pm-flourite", 16),
-      PM.product("pm-hot-coolant", 7.5, "fluid", 1)
+      PM.product("pm-flourite"):amount(16):done(),
+      PM.product("pm-hot-coolant", "fluid"):amount(7.5):index(1):done()
     }
   } --[[@as data.RecipePrototype]],
   {
@@ -189,7 +233,7 @@ data:extend({
     },
     enabled = false,
     energy_required = 8,
-    category = "pm-crystallisation",
+    categories = {"pm-crystallisation"},
     subgroup = "pm-flourine-rnm",
     order = "ba",
     main_product = "pm-flourite",
@@ -204,8 +248,24 @@ data:extend({
     },
     results =
     {
-      PM.product("pm-flourite", 16),
-      PM.catalyst("pm-hot-coolant", 5, 5, "fluid", 1)
+      PM.product("pm-flourite"):amount(16):done(),
+      PM.product("pm-hot-light-coolant", "fluid"):amount(5):catalyst(5):index(1):done()
     }
   } --[[@as data.RecipePrototype]],
+  {
+    type = "recipe",
+    name = "pm-fluorine-18",
+    enabled = false,
+    energy_required = 15,
+    categories = {"pm-cyclotroning"},
+    ingredients = 
+    {
+        PM.ingredient("pm-liquid-nitrogen", 2, "fluid"),
+        PM.ingredient("pm-helium-gas", 20, "fluid")
+    },
+    results =
+    {
+        PM.product("pm-fluorine-18"):amount(10):done()
+    }
+  },
 })

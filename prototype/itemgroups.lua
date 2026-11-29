@@ -162,6 +162,14 @@ data:extend({
     type = "recipe-category",
     name = "pm-reverberatory-smelting"
   },
+  {
+    type = "recipe-category",
+    name = "pm-liquid-science"
+  },
+  {
+    type = "recipe-category",
+    name = "ENOUGHISNEVER"
+  },
 
   -- For the consumption of reactor coolant
 	{
@@ -192,64 +200,64 @@ data:extend({
   {
     type = "item-group",
     name = "pm-transition-metals",
-    icon_size = 128,
-    icon = "__periodic-madness__/graphics/icons/groups/transition-metals.jpeg",
+    icon_size = 256,
+    icon = "__periodic-madness__/graphics/icons/groups/transition-metals.png",
     order = "e"
   },
   {
     type = "item-group",
-    name = "pm-post-transition-metals",
-    icon_size = 128,
-    icon = "__periodic-madness__/graphics/icons/groups/post-transition-metals.jpeg",
+    name = "pm-reactive-non-metals",
+    icon_size = 256,
+    icon = "__periodic-madness__/graphics/icons/groups/reactive-non-metals.png",
     order = "ea"
   },
   {
     type = "item-group",
-    name = "pm-reactive-non-metals",
-    icon_size = 128,
-    icon = "__periodic-madness__/graphics/icons/groups/reactive-non-metals.jpeg",
-    order = "ec"
-  },
-  {
-    type = "item-group",
-    name = "pm-metalloids",
-    icon_size = 128,
-    icon = "__periodic-madness__/graphics/icons/groups/metalloids.jpeg",
+    name = "pm-post-transition-metals",
+    icon_size = 256,
+    icon = "__periodic-madness__/graphics/icons/groups/post-transition-metals.png",
     order = "eb"
   },
   {
     type = "item-group",
-    name = "pm-alkali-metals",
-    icon_size = 128,
-    icon = "__periodic-madness__/graphics/icons/groups/alkali-metals.jpeg",
+    name = "pm-metalloids",
+    icon_size = 256,
+    icon = "__periodic-madness__/graphics/icons/groups/metalloids.png",
     order = "ed"
   },
   {
     type = "item-group",
+    name = "pm-alkali-metals",
+    icon_size = 256,
+    icon = "__periodic-madness__/graphics/icons/groups/alkali-metals.png",
+    order = "ec"
+  },
+  {
+    type = "item-group",
     name = "pm-alkaline-earth-metals",
-    icon_size = 128,
-    icon = "__periodic-madness__/graphics/icons/groups/alkali-earth-metals.jpeg",
+    icon_size = 256,
+    icon = "__periodic-madness__/graphics/icons/groups/alkaline-earth-metals.png",
     order = "ee"
   },
   {
     type = "item-group",
     name = "pm-noble-gases",
-    icon_size = 128,
-    icon = "__periodic-madness__/graphics/icons/groups/noble-gases.jpeg",
+    icon_size = 256,
+    icon = "__periodic-madness__/graphics/icons/groups/noble-gasses.png",
     order = "ef"
   },
   {
     type = "item-group",
-    name = "pm-actinides",
-    icon_size = 128,
-    icon = "__periodic-madness__/graphics/icons/groups/actinides.jpeg",
+    name = "pm-lanthanides",
+    icon_size = 256,
+    icon = "__periodic-madness__/graphics/icons/groups/lanthanides.png",
     order = "eg"
   },
   {
     type = "item-group",
-    name = "pm-lanthanides",
-    icon_size = 128,
-    icon = "__periodic-madness__/graphics/icons/groups/lathanides.jpeg",
+    name = "pm-actinides",
+    icon_size = 256,
+    icon = "__periodic-madness__/graphics/technology/actinide-science-pack.png",
     order = "eh"
   },
   {
@@ -372,9 +380,15 @@ data:extend({
   },
   {
     type = "item-subgroup",
-    name = "pm-high-density-structure",
+    name = "pm-density-structures",
     group = "intermediate-products",
     order = "ce",
+  },
+  {
+    type = "item-subgroup",
+    name = "pm-heullserloch",
+    group = "intermediate-products",
+    order = "cf",
   },
   {
     type = "item-subgroup",
@@ -423,6 +437,24 @@ data:extend({
     name = "pm-plastics",
     group = "intermediate-products",
     order = "i"
+  },
+  {
+    type = "item-subgroup",
+    name = "pm-PMMA-plastic",
+    group = "intermediate-products",
+    order = "ia"
+  },
+  {
+    type = "item-subgroup",
+    name = "pm-PTFE-plastic",
+    group = "intermediate-products",
+    order = "ib"
+  },
+  {
+    type = "item-subgroup",
+    name = "pm-mylar-plastic",
+    group = "intermediate-products",
+    order = "ic"
   },
   {
     type = "item-subgroup",
@@ -569,6 +601,12 @@ data:extend({
   },
   {
     type = "item-subgroup",
+    name = "pm-heat-pumps",
+    group = "production",
+    order = "f"
+  },
+  {
+    type = "item-subgroup",
     name = "pm-speed",
     group = "production",
     order = "g",
@@ -670,49 +708,55 @@ data:extend({
     type = "item-subgroup",
     name = "pm-selenium-rnm",
     group = "pm-reactive-non-metals",
-    order = "ja"
+    order = "k"
   },
-{
+  {
+    type = "item-subgroup",
+    name = "pm-tennessine-rnm",
+    group = "pm-reactive-non-metals",
+    order = "l"
+  },
+  {
     type = "item-subgroup",
     name = "pm-nitric-acid-rnm",
     group = "pm-reactive-non-metals",
-    order = "jb"
+    order = "xa"
   },
   {
     type = "item-subgroup",
     name = "pm-air-filters-rnm",
     group = "pm-reactive-non-metals",
-    order = "jc"
+    order = "xb"
   },
   {
     type = "item-subgroup",
     name = "pm-biostuff-rnm",
     group = "pm-reactive-non-metals",
-    order = "k"
+    order = "xc"
   },
   {
     type = "item-subgroup",
     name = "pm-greenhousing-rnm",
     group = "pm-reactive-non-metals",
-    order = "m"
+    order = "xd"
   },
   {
     type  = "item-subgroup",
     name  = "pm-acetonitrile-rnm",
     group = "pm-reactive-non-metals",
-    order = "n",
+    order = "xe",
   },
   {
     type  = "item-subgroup",
     name  = "pm-myostatin-rnm",
     group = "pm-reactive-non-metals",
-    order = "o",
+    order = "xf",
   },
   {
     type  = "item-subgroup",
     name  = "pm-CISD2-rnm",
     group = "pm-reactive-non-metals",
-    order = "p",
+    order = "xg",
   },
 
   --MARK: Alkali Metals
@@ -988,6 +1032,48 @@ data:extend({
     group = "pm-transition-metals",
     order = "zg"
   },
+  {
+    type = "item-subgroup",
+    name = "pm-seaborgium-tm",
+    group = "pm-transition-metals",
+    order = "zh"
+  },
+  {
+    type = "item-subgroup",
+    name = "pm-bohrium-tm",
+    group = "pm-transition-metals",
+    order = "zi"
+  },
+  {
+    type = "item-subgroup",
+    name = "pm-hassium-tm",
+    group = "pm-transition-metals",
+    order = "zj"
+  },
+  {
+    type = "item-subgroup",
+    name = "pm-meitnerium-tm",
+    group = "pm-transition-metals",
+    order = "zk"
+  },
+  {
+    type = "item-subgroup",
+    name = "pm-darmstadium-tm",
+    group = "pm-transition-metals",
+    order = "zl"
+  },
+  {
+    type = "item-subgroup",
+    name = "pm-roetgenium-tm",
+    group = "pm-transition-metals",
+    order = "zm"
+  },
+  {
+    type = "item-subgroup",
+    name = "pm-copernicium-tm",
+    group = "pm-transition-metals",
+    order = "zn"
+  },
 
   --MARK: Post Transition
   {
@@ -1054,43 +1140,73 @@ data:extend({
     type = "item-subgroup",
     name = "pm-astatine-ptm",
     group = "pm-post-transition-metals",
-    order = "ka"
-  },
-  {
-    type = "item-subgroup",
-    name = "pm-ruby-ptm",
-    group = "pm-post-transition-metals",
     order = "l"
   },
   {
     type = "item-subgroup",
-    name = "pm-citrine-ptm",
+    name = "pm-nihonium-ptm",
     group = "pm-post-transition-metals",
     order = "m"
   },
   {
     type = "item-subgroup",
-    name = "pm-emerald-ptm",
+    name = "pm-flevorium-ptm",
     group = "pm-post-transition-metals",
     order = "n"
   },
   {
     type = "item-subgroup",
-    name = "pm-sapphire-ptm",
+    name = "pm-nihonium-ptm",
     group = "pm-post-transition-metals",
     order = "o"
   },
   {
     type = "item-subgroup",
-    name = "pm-lapis-lazuli-ptm",
+    name = "pm-livermorium-ptm",
     group = "pm-post-transition-metals",
     order = "p"
   },
   {
     type = "item-subgroup",
-    name = "pm-garnet-ptm",
+    name = "pm-moscovium-ptm",
     group = "pm-post-transition-metals",
     order = "q"
+  },
+  {
+    type = "item-subgroup",
+    name = "pm-ruby-ptm",
+    group = "pm-post-transition-metals",
+    order = "x"
+  },
+  {
+    type = "item-subgroup",
+    name = "pm-citrine-ptm",
+    group = "pm-post-transition-metals",
+    order = "xa"
+  },
+  {
+    type = "item-subgroup",
+    name = "pm-emerald-ptm",
+    group = "pm-post-transition-metals",
+    order = "xb"
+  },
+  {
+    type = "item-subgroup",
+    name = "pm-sapphire-ptm",
+    group = "pm-post-transition-metals",
+    order = "xc"
+  },
+  {
+    type = "item-subgroup",
+    name = "pm-lapis-lazuli-ptm",
+    group = "pm-post-transition-metals",
+    order = "xd"
+  },
+  {
+    type = "item-subgroup",
+    name = "pm-garnet-ptm",
+    group = "pm-post-transition-metals",
+    order = "xe"
   },
 
   --MARK: Alkaline
@@ -1232,7 +1348,7 @@ data:extend({
   },
   {
     type = "item-subgroup",
-    name = "pm-oganneson-nb",
+    name = "pm-oganesson-nb",
     group = "pm-noble-gases",
     order = "g"
   },
@@ -1343,7 +1459,7 @@ data:extend({
   --MARK: Actinides
   {
     type = "item-subgroup",
-    name = "pm-actinium-ac",
+    name = "pm-ac-ac",
     group = "pm-actinides",
     order = "a"
   },
@@ -1650,15 +1766,27 @@ data:extend({
   },
   {
     type = "item-subgroup",
-    name = "pm-research-data",
+    name = "pm-liquid-science",
     group = "pm-science",
     order = "e"
   },
   {
     type = "item-subgroup",
-    name = "pm-bio-modules-rnm",
+    name = "pm-liquid-science-bottling",
     group = "pm-science",
     order = "f"
+  },
+  {
+    type = "item-subgroup",
+    name = "pm-research-data",
+    group = "pm-science",
+    order = "g"
+  },
+  {
+    type = "item-subgroup",
+    name = "pm-bio-modules-rnm",
+    group = "pm-science",
+    order = "h"
   },
 
 --MARK: Rocket tab
@@ -1673,6 +1801,18 @@ data:extend({
     name = "pm-liquid-rocket-fuels",
     group = "pm-rockets",
     order = "aa"
+  },
+  {
+    type = "item-subgroup",
+    name = "pm-ion-rocket-fuels",
+    group = "pm-rockets",
+    order = "ab"
+  },
+  {
+    type = "item-subgroup",
+    name = "pm-nuclear-rocket-fuels",
+    group = "pm-rockets",
+    order = "ab"
   },
   {
     type = "item-subgroup",

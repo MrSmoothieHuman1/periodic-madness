@@ -76,8 +76,6 @@ data:extend({
     name = "pm-glass-shards",
     icon_size = 64,
     icon = "__periodic-madness__/graphics/icons/glass-shards.png",
-    subgroup = "pm-glassing",
-    order = "c",
     stack_size = 100
   },
   {
@@ -86,7 +84,7 @@ data:extend({
     icon_size = 64,
     icon = "__periodic-madness__/graphics/icons/glass-fibers.png",
     subgroup = "pm-glassing",
-    order = "d",
+    order = "c",
     stack_size = 200
   },
 
@@ -190,25 +188,11 @@ data:extend({
   },
   {
     type = "item",
-    name = "pm-palladium-hydride",
-    icon_size = 128,
-    icon = "__periodic-madness__/graphics/icons/ores/palladium-hydride.png",
-    pictures =
-    {
-      { filename = "__periodic-madness__/graphics/icons/ores/palladium-hydride.png",   size = 128, scale = 0.25 },
-      { filename = "__periodic-madness__/graphics/icons/ores/palladium-hydride-1.png", size = 128, scale = 0.25 },
-      { filename = "__periodic-madness__/graphics/icons/ores/palladium-hydride-2.png", size = 128, scale = 0.25 }
-    },
-    subgroup = "pm-palladium-tm",
-    order = "x",
-    stack_size = 100
-  },
-  {
-    type = "item",
     name = "pm-solder-wire",
-    icon_size = 128,
-    icon = "__periodic-madness__/graphics/icons/tin-wire.png",
-    subgroup = "pm-intermediates",
+    icon_size = 64,
+    icon = "__periodic-madness__/graphics/icons/solder-wire.png",
+    subgroup = "pm-wires",
+    order = "ca",
     stack_size = 250
   },
   {
@@ -278,7 +262,7 @@ data:extend({
     subgroup = "pm-biostuff-rnm",
     order = "a",
     fuel_value = "2MJ",
-    fuel_category = "chemical",
+    fuel_categories = {"chemical"},
     stack_size = 200
   },
   {
@@ -295,7 +279,7 @@ data:extend({
     },
     subgroup = "raw-resource",
     order = "d",
-    fuel_category = "chemical",
+    fuel_categories = {"chemical"},
     fuel_value = "6MJ",
     stack_size = 100
   },
@@ -545,7 +529,7 @@ data:extend({
     },
     subgroup = "pm-biostuff-rnm",
     order = "A",
-    fuel_category = "chemical",
+    fuel_categories = {"chemical"},
     fuel_value = "18MJ",
     fuel_acceleration_multiplier = 0.8,
     fuel_top_speed_multiplier = 0.4,
@@ -1307,7 +1291,8 @@ data:extend({
     name = "pm-strontium-glass",
     icon_size = 64,
     icon = "__periodic-madness__/graphics/icons/strontium-glass-pane.png",
-    subgroup = "pm-intermediates",
+    subgroup = "pm-glassing",
+    order = "k",
     stack_size = 75
   },
   {
@@ -1713,8 +1698,8 @@ data:extend({
     name = "pm-high-density-structure",
     icon_size = 64,
     icon = "__periodic-madness__/graphics/icons/high-density-structure.png",
-    subgroup = "pm-high-density-structure",
-    order = "e",
+    subgroup = "pm-density-structures",
+    order = "l",
     stack_size = 25
   },
   {
@@ -1722,8 +1707,8 @@ data:extend({
     name = "pm-isogrid-crucible",
     icon_size = 64,
     icon = "__periodic-madness__/graphics/icons/isogrid-crucible.png",
-    subgroup = "pm-high-density-structure",
-    order = "d",
+    subgroup = "pm-density-structures",
+    order = "m",
     stack_size = 150
   },
   {
@@ -1734,7 +1719,7 @@ data:extend({
     subgroup = "pm-geothermal-intermediates",
     order = "c",
     fuel_value = "30MJ",
-    fuel_category = "pm-geothermal-bore",
+    fuel_categories = {"pm-geothermal-bore"},
     stack_size = 100
   },
   {
@@ -1745,7 +1730,7 @@ data:extend({
     subgroup = "pm-geothermal-intermediates",
     order = "d",
     fuel_value = "60MJ",
-    fuel_category = "pm-geothermal-bore",
+    fuel_categories = {"pm-geothermal-bore"},
     stack_size = 100
   },
   {
@@ -1971,7 +1956,7 @@ data:extend({
     send_to_orbit_mode = "automated",
     rocket_launch_products =
     {
-        PM.product("pm-reusable-rocket-part", 3)
+        PM.product("pm-reusable-rocket-part"):amount(3):done()
     },
     subgroup = "pm-rocket-launchables",
     order = "b",
@@ -1997,12 +1982,12 @@ data:extend({
     type = "item",
     name = "pm-speed-beamcon-satellite",
     icon_size = 64,
-    icon = "__periodic-madness__/graphics/icons/rocket-control-unit.png",
+    icon = "__periodic-madness__/graphics/icons/speed-beamcon-satellite.png",
     send_to_orbit_mode = "automated",
     rocket_launch_products =
     {
-        PM.product("pm-speed-beamcon-platform", 1),
-        PM.product("pm-speed-beamcon-reciever", 1)
+        PM.product("pm-beamcon-platform"):amount(1):done(),
+        PM.product("pm-speed-beamcon-reciever"):amount(1):done()
     },
     subgroup = "pm-rocket-launchables",
     order = "c",
@@ -2016,12 +2001,12 @@ data:extend({
     type = "item",
     name = "pm-efficiency-beamcon-satellite",
     icon_size = 64,
-    icon = "__periodic-madness__/graphics/icons/rocket-control-unit.png",
+    icon = "__periodic-madness__/graphics/icons/efficiency-beamcon-satellite.png",
     send_to_orbit_mode = "automated",
     rocket_launch_products =
     {
-        PM.product("pm-efficiency-beamcon-platform", 1),
-        PM.product("pm-efficiency-beamcon-reciever", 1)
+        PM.product("pm-beamcon-platform"):amount(1):done(),
+        PM.product("pm-efficiency-beamcon-reciever"):amount(1):done()
     },
     subgroup = "pm-rocket-launchables",
     order = "d",
@@ -2033,28 +2018,20 @@ data:extend({
   },
   {
     type = "item",
-    name = "pm-speed-beamcon-platform",
+    name = "pm-beamcon-platform",
     icon_size = 64,
-    icon = "__periodic-madness__/graphics/icons/buildings/hub-beacon.png",
+    icon = "__periodic-madness__/graphics/icons/buildings/beamcon-platform.png",
     subgroup = "module",
     order = "e",
-    stack_size = 5,
-  },
-  {
-    type = "item",
-    name = "pm-efficiency-beamcon-platform",
-    icon_size = 64,
-    icon = "__periodic-madness__/graphics/icons/buildings/hub-beacon.png",
-    subgroup = "module",
-    order = "f",
+    place_result = "pm-beamcon-platform",
     stack_size = 5,
   },
   {
     type = "module",
     name = "pm-speed-beamcon-reciever",
     icon_size = 64,
-    icon = "__periodic-madness__/graphics/icons/buildings/hub-beacon.png",
-    effect = { speed = 1, consumption = 1.5 },
+    icon = "__periodic-madness__/graphics/icons/speed-beamcon-reciever.png",
+    effect = { speed = 1 / 100, consumption = 1.5 / 100 },
     tier = 1,
     category = "pm-beamcon-speed",
     subgroup = "pm-speed",
@@ -2065,8 +2042,8 @@ data:extend({
     type = "module",
     name = "pm-efficiency-beamcon-reciever",
     icon_size = 64,
-    icon = "__periodic-madness__/graphics/icons/buildings/hub-beacon.png",
-    effect = {consumption = -1, speed = 0.5},
+    icon = "__periodic-madness__/graphics/icons/efficiency-beamcon-reciever.png",
+    effect = {consumption = -1 / 100, speed = 0.5 / 100},
     tier = 1,
     category = "pm-beamcon-efficiency",
     subgroup = "pm-efficiency",
@@ -2087,6 +2064,8 @@ data:extend({
     name = "pm-cerium-sulfide-red",
     icon_size = 64,
     icon = "__periodic-madness__/graphics/icons/cerium-sulfide-red.png",
+    subgroup = "pm-cadmium-tm",
+    order = "da",
     stack_size = 50
   },
   {
@@ -2094,6 +2073,8 @@ data:extend({
     name = "pm-phthalo-green",
     icon_size = 64,
     icon = "__periodic-madness__/graphics/icons/phthalo-green.png",
+    subgroup = "pm-chrominum-tm",
+    order = "ca",
     stack_size = 50
   },
   {
@@ -2101,6 +2082,8 @@ data:extend({
     name = "pm-YInMn-blue",
     icon_size = 64,
     icon = "__periodic-madness__/graphics/icons/YInMn-blue.png",
+    subgroup = "pm-yttrium-tm",
+    order = "x",
     stack_size = 50
   },
   {
@@ -2139,7 +2122,7 @@ data:extend({
     type = "item",
     name = "pm-superconducting-ReBCO",
     icon_size = 64,
-    icon = "__periodic-madness__/graphics/icons/inconel-625-precursor-billet.png",
+    icon = "__periodic-madness__/graphics/icons/superconducting-ReBCO.png",
     subgroup = "pm-inconel-625",
     order = "b",
     stack_size = 20
@@ -2161,6 +2144,46 @@ data:extend({
     subgroup = "pm-inconel-625",
     order = "b",
     stack_size = 20
+  },
+  {
+    type = "item",
+    name = "pm-erbium-doped-fiberglass",
+    icon_size = 64,
+    icon = "__periodic-madness__/graphics/icons/erbium-doped-fiberglass.png",
+    subgroup = "pm-glassing",
+    order = "l",
+    stack_size = 100
+  },
+  {
+    type = "item",
+    name = "pm-travelling-wave-erbium-amplifier-tube",
+    icon_size = 64,
+    icon = "__periodic-madness__/graphics/icons/TWEAT.png",
+    subgroup = "pm-intermediates",
+    stack_size = 25,
+  },
+  {
+    type = "item",
+    name = "pm-biomechanical-cortex",
+    icon_size = 64,
+    fuel_value = "30MJ",
+    fuel_categories = {"pm-research-supercluster"},
+    icon = "__periodic-madness__/graphics/icons/biomechanical-cortex.png",
+    subgroup = "pm-science-machine",
+    order = "d",
+    stack_size = 10,
+  },
+  {
+    type = "item-with-entity-data",
+    name = "pm-modular-locomotive",
+    icon = "__base__/graphics/icons/locomotive.png",
+    subgroup = "train-transport",
+    order = "c[rolling-stock]-b[pm-modular-locomotive]",
+    inventory_move_sound = item_sounds.locomotive_inventory_move,
+    pick_sound = item_sounds.locomotive_inventory_pickup,
+    drop_sound = item_sounds.locomotive_inventory_move,
+    place_result = "pm-modular-locomotive",
+    stack_size = 5
   },
 
   {
@@ -2297,6 +2320,134 @@ data:extend({
     order = "e",
     stack_size = 20
   },
+  {
+    type = "item",
+    name = "pm-interplanetary-satellite",
+    icon_size = 64,
+    icon = "__periodic-madness__/graphics/icons/interplanetary-satellite.png",
+    subgroup = "pm-rocket-launchables",
+    order = "e",
+    send_to_orbit_mode = "automated",
+    rocket_launch_products =
+    {
+        PM.product("space-science-pack"):amount(1000):done()
+    },
+    inventory_move_sound = item_sounds.mechanical_inventory_move,
+    pick_sound = item_sounds.mechanical_inventory_pickup,
+    drop_sound = item_sounds.mechanical_inventory_move,
+    weight = 500 * kg,
+    stack_size = 1
+  },
+  {
+    type = "item",
+    name = "pm-ion-thruster-fuel-tank",
+    icon = "__periodic-madness__/graphics/icons/ion-thruster-fuel-tank.png",
+    icon_size = 64,
+    subgroup = "pm-ion-rocket-fuels",
+    order = "a",
+    stack_size = 100
+  },
+  {
+    type = "item",
+    name = "pm-ion-thruster",
+    icon = "__periodic-madness__/graphics/icons/ion-thruster.png",
+    icon_size = 64,
+    subgroup = "pm-ion-rocket-fuels",
+    order = "b",
+    stack_size = 10
+  },
+  {
+    type = "item",
+    name = "pm-used-flux-container",
+    icon_size = 64,
+    icon = "__periodic-madness__/graphics/icons/used-flux-container.png",
+    subgroup = "pm-catalysts",
+    order = "gb",
+    stack_size = 50
+  },
+  {
+    type = "item",
+    name = "pm-heullserloch-alloy-precursor-scrap",
+    icon_size = 64,
+    icon = "__periodic-madness__/graphics/icons/ores/mixed-ore-slag.png",
+    subgroup = "pm-heullserloch",
+    order = "g",
+    stack_size = 200
+  },
+  {
+    type = "item",
+    name = "pm-cooled-heullserloch-magnet-block",
+    icon_size = 64,
+    icon = "__periodic-madness__/graphics/icons/ores/mixed-ore-slag.png",
+    subgroup = "pm-heullserloch",
+    order = "h",
+    stack_size = 50
+  },
+  {
+    type = "item",
+    name = "pm-heullserloch-magnet-block",
+    icon_size = 64,
+    icon = "__periodic-madness__/graphics/icons/ores/mixed-ore-slag.png",
+    subgroup = "pm-heullserloch",
+    order = "i",
+    stack_size = 50
+  },
+  {
+    type = "item",
+    name = "pm-heullserloch-magnet",
+    icon_size = 64,
+    icon = "__periodic-madness__/graphics/icons/neodymium-magnet.png",
+    subgroup = "pm-heullserloch",
+    order = "j",
+    stack_size = 10
+  },
+  {
+    type = "item",
+    name = "pm-particle-accelerator-section",
+    icon_size = 64,
+    icon = "__periodic-madness__/graphics/icons/particle-accelerator-part.png",
+    fuel_categories = {"pm-particle-accelerator-maintenance"},
+    fuel_value = "1GJ",
+    subgroup = "pm-intermediates",
+    order = "xx",
+    stack_size = 5
+  },
+  {
+    type = "item",
+    name = "pm-deep-space-satellite",
+    icon_size = 64,
+    icon = "__periodic-madness__/graphics/icons/deep-space-satellite.png",
+    subgroup = "pm-rocket-launchables",
+    order = "f",
+    send_to_orbit_mode = "automated",
+    rocket_launch_products =
+    {
+        PM.product("space-science-pack"):amount(2500):done()
+    },
+    inventory_move_sound = item_sounds.mechanical_inventory_move,
+    pick_sound = item_sounds.mechanical_inventory_pickup,
+    drop_sound = item_sounds.mechanical_inventory_move,
+    weight = 500 * kg,
+    stack_size = 1
+  },
+  {
+    type = "item",
+    name = "pm-nuclear-thruster-fuel-tank",
+    icon = "__periodic-madness__/graphics/icons/nuclear-thruster-fuel-tank.png",
+    icon_size = 64,
+    subgroup = "pm-nuclear-rocket-fuels",
+    order = "a",
+    stack_size = 100
+  },
+  {
+    type = "item",
+    name = "pm-nuclear-thruster",
+    icon = "__periodic-madness__/graphics/icons/nuclear-thruster-fuel-tank.png",
+    icon_size = 64,
+    subgroup = "pm-nuclear-rocket-fuels",
+    order = "b",
+    stack_size = 10
+  },
 
   {
     type = "item",
@@ -2308,6 +2459,7 @@ data:extend({
     hidden = true,
     stack_size = 999
   },
+
 
   --fuel categories
   {
@@ -2356,8 +2508,36 @@ data:extend({
   },
   {
     type = "fuel-category",
+    name = "pm-thorium-fuel-rods"
+  },
+  {
+    type = "fuel-category",
     name = "pm-uranium-233"
-  }
+  },
+  {
+    type = "fuel-category",
+    name = "pm-research-supercluster"
+  },
+  {
+    type = "fuel-category",
+    name = "pm-particle-accelerator-maintenance"
+  },
+  {
+    type = "fuel-category",
+    name = "pm-neptunium"
+  },
+  {
+    type = "fuel-category",
+    name = "pm-plutonium"
+  },
+  {
+    type = "fuel-category",
+    name = "pm-protactinium-231"
+  },
+  {
+    type = "fuel-category",
+    name = "pm-thorium-fuel-cells"
+  },
 })
 data.raw["item"]["iron-gear-wheel"].subgroup = "pm-gears"
 data.raw["item"]["iron-gear-wheel"].order = "a"
@@ -2432,8 +2612,8 @@ data.raw["item"]["electric-engine-unit"].subgroup = "pm-intermediates"
 data.raw["recipe"]["electric-engine-unit"].subgroup = "pm-intermediates"
 data.raw["item"]["engine-unit"].subgroup = "pm-intermediates"
 data.raw["recipe"]["engine-unit"].subgroup = "pm-intermediates"
-data.raw["item"]["low-density-structure"].subgroup = "pm-intermediates"
-data.raw["recipe"]["low-density-structure"].subgroup = "pm-intermediates"
+data.raw["item"]["low-density-structure"].subgroup = "pm-density-structures"
+data.raw["item"]["low-density-structure"].order = "a"
 data.raw["item"]["flying-robot-frame"].subgroup = "pm-intermediates"
 data.raw["recipe"]["flying-robot-frame"].subgroup = "pm-intermediates"
 data.raw["item"]["sulfur"].subgroup = "pm-sulfur-rnm"
@@ -2448,6 +2628,12 @@ data.raw["item"]["fission-reactor-equipment"].order = "d"
 data.raw["recipe"]["fission-reactor-equipment"].subgroup = "pm-modular-power"
 data.raw["recipe"]["fission-reactor-equipment"].order = "d"
 data.raw["item"]["satellite"].weight = 500 * kg
+data.raw["item"]["satellite"].subgroup = "pm-rocket-launchables"
+data.raw["item"]["satellite"].order = "a"
+data.raw["item"]["satellite"].rocket_launch_products = 
+{
+    PM.product("space-science-pack"):amount(500):done()
+}
 --im so happy i deleted tiktok but at the same time some of the shitposts were aamziong
 --same (COUGH) rice
 --it'll be some of the most mind-rotting thing ever and i love it

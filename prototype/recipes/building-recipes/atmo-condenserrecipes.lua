@@ -5,7 +5,7 @@ data:extend({
   {
     type = "recipe",
     name = "pm-atmosphere",
-    category = "pm-atmospheric-condensing",
+    categories = {"pm-atmospheric-condensing"},
     subgroup = "pm-atmosphere-rnm",
     order = "a",
     enabled = false,
@@ -13,13 +13,13 @@ data:extend({
     ingredients = {},
     results =
     {
-      PM.product("pm-atmosphere", 50, "fluid")
+      PM.product("pm-atmosphere", "fluid"):amount(50):done()
     }
   },
   {
     type = "recipe",
     name = "pm-trace-gas",
-    category = "pm-atmospheric-condensing",
+    categories = {"pm-atmospheric-condensing"},
     subgroup = "pm-trace-gas-rnm",
     order = "b",
     enabled = false,
@@ -32,7 +32,7 @@ data:extend({
     },
     results =
     {
-      PM.product("pm-trace-gas", 25, "fluid")
+      PM.product("pm-trace-gas", "fluid"):amount(25):done()
     }
   },
 
@@ -41,7 +41,7 @@ data:extend({
     name = "pm-advanced-trace-gas-atmosphere-filtering",
     icon_size = 64,
     icon = "__periodic-madness__/graphics/icons/recipes/trace-gas-condensation.png",
-    category = "pm-atmospheric-condensing",
+    categories = {"pm-atmospheric-condensing"},
     subgroup = "pm-trace-gas-rnm",
     order = "c",
     enabled = false,
@@ -54,14 +54,14 @@ data:extend({
     },
     results =
     {
-      PM.product("pm-trace-gas", 50, "fluid")
+      PM.product("pm-trace-gas", "fluid"):amount(50):done()
     }
   },
 
   {
     type = "recipe",
     name = "pm-trace-gas-air-filter",
-    category = "advanced-crafting",
+    categories = {"advanced-crafting"},
     subgroup = "pm-trace-gas-rnm",
     order = "a",
     energy_required = 4,
@@ -74,7 +74,7 @@ data:extend({
     },
     results =
     {
-      PM.product("pm-trace-gas-air-filter", 1)
+      PM.product("pm-trace-gas-air-filter"):amount(1):done()
     }
   },
   {
@@ -84,7 +84,7 @@ data:extend({
     icon = "__periodic-madness__/graphics/icons/recipes/trace-gas-refining.png",
     energy_required = 3,
     enabled = false,
-    category = "pm-atmospheric-condensing",
+    categories = {"pm-atmospheric-condensing"},
     subgroup = "pm-trace-gas-rnm",
     order = "e",
     main_product = "pm-helium-gas",
@@ -94,9 +94,9 @@ data:extend({
     },
     results =
     {
-      PM.product("pm-helium-gas", 20, "fluid"),
-      PM.product("pm-argon-gas", 20, "fluid"),
-      PM.product("pm-water-vapour", 5, "fluid")
+      PM.product("pm-helium-gas", "fluid"):amount(20):done(),
+      PM.product("pm-argon-gas", "fluid"):amount(20):done(),
+      PM.product("pm-water-vapour", "fluid"):amount(5):done()
     }
 },
 
@@ -107,7 +107,7 @@ data:extend({
     icon = "__periodic-madness__/graphics/icons/recipes/mixed-noble-gas-seperation.png",
     enabled = false,
     energy_required = 6,
-    category = "pm-atmospheric-condensing",
+    categories = {"pm-atmospheric-condensing"},
     subgroup = "pm-nb-nb",
     order = "a",
     ingredients = 
@@ -117,12 +117,12 @@ data:extend({
     },
     results = 
     {
-        PM.product_range("pm-helium-gas", 10, 15, "fluid"),
-        PM.product_range("pm-neon-gas", 7.5, 12.5, "fluid"),
-        PM.product_range("pm-argon-gas", 5, 10, "fluid"),
-        PM.product_range("pm-krypton-gas", 2.5, 7.5, "fluid"),
-        PM.product_range("pm-xenon-gas", 0, 5, "fluid"),
-        PM.product_range("pm-radon-gas", 0, 2.5, "fluid")
+        PM.product("pm-helium-gas", "fluid"):amount(10, 15):done(),
+        PM.product("pm-neon-gas", "fluid"):amount(7.5, 12.5):done(),
+        PM.product("pm-argon-gas", "fluid"):amount(5, 10):done(),
+        PM.product("pm-krypton-gas", "fluid"):amount(2.5, 7.5):done(),
+        PM.product("pm-xenon-gas", "fluid"):amount(0, 5):done(),
+        PM.product("pm-radon-gas", "fluid"):amount(0, 2.5):done()
     }
 },
 
@@ -134,7 +134,7 @@ data:extend({
     name = "pm-trace-gas-atmospheric-voiding",
     icon_size = 128,
     icon = "__periodic-madness__/graphics/icons/recipes/trace-gas-voiding.png",
-    category = "pm-atmospheric-condensing",
+    categories = {"pm-atmospheric-condensing"},
     subgroup = "pm-trace-gas-rnm",
     order = "d",
     enabled = false,
@@ -152,7 +152,7 @@ data:extend({
     type = "recipe",
     name = "pm-air-filterering",
     energy_required = 240,
-    category = "pm-air-filtering",
+    categories = {"pm-air-filtering"},
     hide_from_player_crafting = true,
     ingredients =
     {
@@ -160,14 +160,14 @@ data:extend({
     },
     results =
     {
-      PM.product("pm-dirty-carbon-dioxide-air-filter", 1)
+      PM.product("pm-dirty-carbon-dioxide-air-filter"):amount(1):done()
     }
   },
   {
     type = "recipe",
     name = "pm-better-air-filterering",
     energy_required = 360,
-    category = "pm-air-filtering",
+    categories = {"pm-air-filtering"},
     hide_from_player_crafting = true,
     emissions_multiplier = 2,
     ingredients =
@@ -176,7 +176,7 @@ data:extend({
     },
     results =
     {
-      PM.product("pm-dirty-advanced-air-filter", 1)
+      PM.product("pm-dirty-advanced-air-filter"):amount(1):done()
     }
   },
   {
@@ -186,9 +186,13 @@ data:extend({
     icon = "__periodic-madness__/graphics/icons/recipes/dirty-air-filter-washing.png",
     energy_required = 4,
     enabled = false,
-    category = "pm-washing",
+    categories = {"pm-washing"},
     subgroup = "pm-air-filters-rnm",
     order = "c",
+    crafting_machine_tint = 
+    {
+        primary = {0.32, 0.42, 0.388}
+    },
     ingredients =
     {
       PM.ingredient("pm-dirty-carbon-dioxide-air-filter", 1),
@@ -196,9 +200,9 @@ data:extend({
     },
     results =
     {
-      PM.product("pm-carbon-dioxide-gas", 20, "fluid"),
-      PM.product_chance("pm-carbon-monoxide", 10, 0.2, "fluid"),
-      PM.product_chance("pm-carbon-dioxide-air-filter", 1, 0.85)
+      PM.product("pm-carbon-dioxide-gas", "fluid"):amount(20):done(),
+      PM.product("pm-carbon-monoxide", "fluid"):amount(10):chance(0.2):done(),
+      PM.product("pm-carbon-dioxide-air-filter"):amount(1):chance(0.85):done()
     }
   },
   {
@@ -208,9 +212,13 @@ data:extend({
     icon = "__periodic-madness__/graphics/icons/recipes/lithium-dirty-air-filter-cleaning.png",
     energy_required = 4,
     enabled = false,
-    category = "pm-washing",
+    categories = {"pm-washing"},
     subgroup = "pm-air-filters-rnm",
     order = "d",
+    crafting_machine_tint = 
+    {
+        primary = {0.32, 0.42, 0.388}
+    },
     ingredients =
     {
       PM.ingredient("pm-dirty-advanced-air-filter", 1),
@@ -218,9 +226,9 @@ data:extend({
     },
     results =
     {
-      PM.product("pm-carbon-dioxide-gas", 40, "fluid"),
-      PM.product_chance("pm-carbon-monoxide", 25, 0.8, "fluid"),
-      PM.product_chance("pm-advanced-carbon-dioxide-air-filter", 1, 0.95)
+      PM.product("pm-carbon-dioxide-gas", "fluid"):amount(40):done(),
+      PM.product("pm-carbon-monoxide", "fluid"):amount(25):chance(0.8):done(),
+      PM.product("pm-advanced-carbon-dioxide-air-filter"):amount(1):chance(0.95):done()
     }
   },
   {
@@ -230,9 +238,13 @@ data:extend({
     icon = "__periodic-madness__/graphics/icons/recipes/sodium-dirty-air-filter-1-cleaning.png",
     energy_required = 4,
     enabled = false,
-    category = "pm-washing",
+    categories = {"pm-washing"},
     subgroup = "pm-air-filters-rnm",
     order = "ca",
+    crafting_machine_tint = 
+    {
+        primary = {0.369, 0.522, 0.471}
+    },
     ingredients =
     {
       PM.ingredient("pm-dirty-carbon-dioxide-air-filter", 1),
@@ -240,10 +252,10 @@ data:extend({
     },
     results =
     {
-      PM.product("pm-carbon-dioxide-gas", 20, "fluid"),
-      PM.product_chance("pm-carbon-monoxide", 10, 0.2, "fluid"),
-      PM.product_chance("pm-carbon-dioxide-air-filter", 1, 0.9),
-      PM.product_range("pm-sodium-bicarbonate", 2, 5)
+      PM.product("pm-carbon-dioxide-gas", "fluid"):amount(20):done(),
+      PM.product("pm-carbon-monoxide", "fluid"):amount(10):chance(0.2):done(),
+      PM.product("pm-carbon-dioxide-air-filter"):amount(1):chance(0.9):done(),
+      PM.product("pm-sodium-bicarbonate"):amount(2, 5):done()
     }
   },
   {
@@ -253,9 +265,13 @@ data:extend({
     icon = "__periodic-madness__/graphics/icons/recipes/sodium-dirty-air-filter-cleaning.png",
     energy_required = 2,
     enabled = false,
-    category = "pm-washing",
+    categories = {"pm-washing"},
     subgroup = "pm-air-filters-rnm",
     order = "da",
+    crafting_machine_tint = 
+    {
+        primary = {0.369, 0.522, 0.471}
+    },
     ingredients =
     {
       PM.ingredient("pm-dirty-advanced-air-filter", 1),
@@ -263,10 +279,10 @@ data:extend({
     },
     results =
     {
-      PM.product("pm-carbon-dioxide-gas", 40, "fluid"),
-      PM.product_chance("pm-carbon-monoxide", 25, 0.8, "fluid"),
-      PM.product_chance("pm-advanced-carbon-dioxide-air-filter", 1, 0.99),
-      PM.product_range("pm-sodium-bicarbonate", 2, 5)
+      PM.product("pm-carbon-dioxide-gas", "fluid"):amount(40):done(),
+      PM.product("pm-carbon-monoxide", "fluid"):amount(25):chance(0.8):done(),
+      PM.product("pm-advanced-carbon-dioxide-air-filter"):amount(1):chance(0.99):done(),
+      PM.product("pm-sodium-bicarbonate"):amount(2, 5):done()
     }
   },
 

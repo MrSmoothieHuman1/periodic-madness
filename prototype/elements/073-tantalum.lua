@@ -84,13 +84,24 @@ data:extend({
         base_color = {r = 0.71, g = 0.859, b = 0.84},
         flow_color = {r = 0.71, g = 0.859, b = 0.84},
     },
+    {
+        type = "fluid",
+        name = "pm-molten-tantalum",
+        icon_size = 64,
+        icon = "__periodic-madness__/graphics/icons/fluids/niobite-waste-water.png",
+        subgroup = "pm-tantalum-tm",
+        order = "g",
+        default_temperature = 15,
+        base_color = {r = 0.71, g = 0.859, b = 0.84},
+        flow_color = {r = 0.71, g = 0.859, b = 0.84},
+    },
 
     {
         type = "recipe",
         name = "pm-coltan",
         enabled = false,
         energy_required = 6,
-        category = "pm-acids",
+        categories = {"pm-acids"},
         subgroup = "pm-tantalum-tm",
         order = "a",
         allow_productivity = true,
@@ -101,7 +112,7 @@ data:extend({
         },
         results = 
         {
-            PM.product("pm-coltan", 4)
+            PM.product("pm-coltan"):amount(4):done()
         }
     },
     {
@@ -109,17 +120,21 @@ data:extend({
         name = "pm-coltan-powder",
         enabled = false,
         energy_required = 24,
-        category = "pm-crushing",
+        categories = {"pm-crushing"},
         subgroup = "pm-tantalum-tm",
         order = "b",
         allow_productivity = true,
+        crafting_machine_tint = 
+        {
+            primary = {0.267, 0.263, 0.349}
+        },
         ingredients =
         {
             PM.ingredient("pm-coltan", 4)
         },
         results =
         {
-            PM.product("pm-coltan-powder", 10)
+            PM.product("pm-coltan-powder"):amount(10):done()
         }
     },
     {
@@ -131,7 +146,7 @@ data:extend({
         },
         enabled = false,
         energy_required = 12,
-        category = "pm-mixing",
+        categories = {"pm-mixing"},
         subgroup = "pm-tantalum-tm",
         order = "c",
         allow_productivity = true,
@@ -143,7 +158,7 @@ data:extend({
         },
         results = 
         {
-            PM.product("pm-tantalite-niobite-tailings", 15, "fluid")
+            PM.product("pm-tantalite-niobite-tailings", "fluid"):amount(15):done()
         }
     },
 
@@ -154,7 +169,7 @@ data:extend({
         name = "pm-tantalite-oxide",
         enabled = false,
         energy_required = 6,
-        category = "chemistry",
+        categories = {"chemistry"},
         subgroup = "pm-tantalum-tm",
         order = "d",
         main_product = "pm-tantalite-oxide",
@@ -166,9 +181,9 @@ data:extend({
         },
         results = 
         {
-            PM.product("pm-tantalite-oxide", 5),
-            PM.product_chance("pm-catalyst-container", 2, 0.2),
-            PM.product_chance("pm-cobalt-catalyst", 2, 0.8)
+            PM.product("pm-tantalite-oxide"):amount(5):done(),
+            PM.product("pm-catalyst-container"):amount(2):chance(0, 0.2):done(),
+            PM.product("pm-cobalt-catalyst"):amount(2):chance(0.2, 1):done()
         }
     },
     {
@@ -176,7 +191,7 @@ data:extend({
         name = "pm-tantalum-ore",
         enabled = false,
         energy_required = 18,
-        category = "pm-moltening",
+        categories = {"pm-moltening"},
         subgroup = "pm-tantalum-tm",
         order = "e",
         main_product = "pm-tantalum-ore",
@@ -189,8 +204,8 @@ data:extend({
         },
         results = 
         {
-            PM.product("pm-tantalum-ore", 3),
-            PM.product_chance("pm-niobium-ore", 3, 0.5)
+            PM.product("pm-tantalum-ore"):amount(3):done(),
+            PM.product("pm-niobium-ore"):amount(3):chance(0.5):done()
         }
     },
     {
@@ -198,7 +213,7 @@ data:extend({
         name = "pm-tantalum-plate",
         enabled = false,
         energy_required = 6.4,
-        category = "smelting",
+        categories = {"smelting"},
         subgroup = "pm-tantalum-tm",
         order = "f",
         allow_productivity = true,
@@ -208,8 +223,62 @@ data:extend({
         },
         results = 
         {
-            PM.product("pm-tantalum-plate", 1)
+            PM.product("pm-tantalum-plate"):amount(1):done()
         }
+    },
+    {
+      type = "recipe",
+      name = "pm-molten-tantalum",
+      icon_size = 64,
+      icons =
+      {
+        {
+          icon = "__periodic-madness__/graphics/icons/fluids/molten-tin.png",
+          icon_size = 64,
+          shift = { 0, 1.5 }
+        },
+        {
+          icon = "__periodic-madness__/graphics/icons/plates/tantalum-plate.png",
+          icon_size = 64,
+          scale = 0.33,
+          shift = {0, -7.5}
+        },
+      },
+      categories = {"pm-moltening"},
+      energy_required = 9,
+      enabled = false,
+      allow_decomposition = false,
+      ingredients =
+      {
+        PM.ingredient("pm-tin-plate", 10),
+        PM.ingredient("steam", 50, "fluid")
+      },
+      results =
+      {
+        PM.product("pm-molten-tin", "fluid"):amount(5):done()
+      }
+    },
+    {
+      type = "recipe",
+      name = "pm-tantalum-plate-cooling",
+      icon_size = 64,
+      icon = "__periodic-madness__/graphics/icons/recipes/tin-cooling.png",
+      categories = {"pm-coldening"},
+      subgroup = "pm-tantalum-tm",
+      order = "h",
+      energy_required = 9,
+      enabled = false,
+      allow_decomposition = false,
+      ingredients =
+      {
+        PM.ingredient("pm-molten-tantalum", 5, "fluid"),
+        PM.ingredient("pm-crucible", 1),
+      },
+      results =
+      {
+        PM.product("pm-tantalum-plate"):amount(10):done(),
+        PM.product("pm-crucible"):amount(1):chance(0.8):done()
+      }
     },
 
     {
@@ -221,9 +290,9 @@ data:extend({
         },
         enabled = false,
         energy_required = 5,
-        category = "pm-mixing",
+        categories = {"pm-mixing"},
         subgroup = "pm-tantalum-tm",
-        order = "g",
+        order = "x",
         ingredients =
         {
           PM.ingredient("pm-niobium-ore", 3),
@@ -233,7 +302,7 @@ data:extend({
         },
         results =
         {
-          PM.product("pm-niobite-waste-water", 7.5, "fluid")
+          PM.product("pm-niobite-waste-water", "fluid"):amount(7.5):done()
         }
     },
     {
@@ -245,9 +314,9 @@ data:extend({
         {
             primary = {0.761, 0.847, 0.859}
         },
-        category = "pm-mixing",
+        categories = {"pm-mixing"},
         subgroup = "pm-tantalum-tm",
-        order = "h",
+        order = "xa",
         enabled = false,
         energy_required = 5,
         ingredients =
@@ -257,8 +326,8 @@ data:extend({
         },
         results =
         {
-          PM.product_chance("pm-niobite-waste-water", 7.5, 0.75,"fluid"),
-          PM.product_chance("water", 10, 0.25, "fluid")
+          PM.product("pm-niobite-waste-water", "fluid"):amount(7.5):chance(0.75):done(),
+          PM.product("water", "fluid"):amount(10):chance(0.25):done()
         }
     },
 })

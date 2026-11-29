@@ -40,7 +40,7 @@ data:extend({
     name = "pm-stack-inserter",
     enabled = false,
     energy_required = 1,
-    category = "crafting-with-fluid",
+    categories = {"crafting-with-fluid"},
     subgroup = "inserter",
     ingredients =
     {
@@ -51,7 +51,7 @@ data:extend({
     },
     results = 
     {
-        PM.product("pm-stack-inserter", 1)
+        PM.product("pm-stack-inserter"):amount(1):done()
     }
 },
 {
@@ -59,7 +59,7 @@ data:extend({
     name = "pm-express-stack-inserter",
     enabled = false,
     energy_required = 2,
-    category = "crafting-with-fluid",
+    categories = {"crafting-with-fluid"},
     subgroup = "inserter",
     ingredients =
     {
@@ -70,7 +70,7 @@ data:extend({
     },
     results =
     {
-        PM.product("pm-express-stack-inserter", 1)
+        PM.product("pm-express-stack-inserter"):amount(1):done()
     }
 },
 

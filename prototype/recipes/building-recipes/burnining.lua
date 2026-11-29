@@ -1,19 +1,30 @@
----@class data.FluidPrototype
----If present, indicates the emission multiplier of the void recipe
----@field auto_void? boolean
+---@class (partial) data.FluidPrototype
+---@field type "fluid"
+---The flag that indicates this fluid is voidable, and optionally a table of options regarding the void recipe
+---@field auto_void? data.FluidPrototype.auto_void|true
+
+---@class data.FluidPrototype.auto_void
 ---The emission multiplier of the void recipe
----@field auto_void_emissions? double
+---@field emissions? double
+---To hide it from the unused fields log. Should be automatically added
+---@field ignored? true
 
 ---@param prototype data.FluidPrototype
 local function make_voiding(prototype)
-	if not prototype.auto_void then return end
+	local auto_void = prototype.auto_void
+	if not auto_void then return end
+	if auto_void == true then
+		auto_void = {ignored = true}
+	else
+		auto_void.ignored = true
+	end
 
 	local icons = prototype.icons
 	if icons then
 		icons = util.copy(icons)
 	else
 		icons = {
-			{icon = prototype.icon, icon_size = prototype.icon_size}
+			{icon = prototype.icon--[[@as data.FileName]], icon_size = prototype.icon_size}
 		}
 	end
 
@@ -40,8 +51,8 @@ local function make_voiding(prototype)
 			localised_name = {"recipe-name.-voiding", PM.locale_of(prototype)},
 			icons = icons,
 			subgroup = "pm-voiding",
-			category = "pm-burnining",
-			emissions_multiplier = prototype.auto_void_emissions,
+			categories = {"pm-burnining"},
+			emissions_multiplier = auto_void.emissions,
 			energy_required = 3,
 			hide_from_player_crafting = true,
 			ingredients =
@@ -51,8 +62,6 @@ local function make_voiding(prototype)
 			results = {}
 		}
 	}
-	-- Clear it out from the log
-	prototype.auto_void = nil
 end
 
 

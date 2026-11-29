@@ -97,7 +97,7 @@ data:extend({
         name = "pm-mixed-samarium-deposit",
         enabled = false,
         energy_required = 10,
-        category = "pm-leaching",
+        categories = {"pm-leaching"},
         ingredients =
         {
             PM.ingredient("pm-roasted-bastnasite", 8),
@@ -107,7 +107,7 @@ data:extend({
         },
         results =
         {
-            PM.product("pm-mixed-samarium-deposit", 6)
+            PM.product("pm-mixed-samarium-deposit"):amount(6):done()
         }
     },
     {
@@ -115,7 +115,7 @@ data:extend({
         name = "pm-mixed-samarium-deposit-seperation",
         enabled = false,
         energy_required = 15,
-        category = "pm-crushing",
+        categories = {"pm-crushing"},
         subgroup = "pm-praseodymium-la",
         order = "b",
         allow_productivity = true,
@@ -126,10 +126,10 @@ data:extend({
         },
         results =
         {
-            PM.product("pm-lightly-seperated-samarium-deposit", 3),
-            PM.product("pm-medium-seperated-samarium-deposit", 2),
-            PM.product("pm-highly-seperated-samarium-deposit", 1),
-            PM.product_chance("pm-samarium-oxide", 1, 0.5)
+            PM.product("pm-lightly-seperated-samarium-deposit"):amount(3):done(),
+            PM.product("pm-medium-seperated-samarium-deposit"):amount(2):done(),
+            PM.product("pm-highly-seperated-samarium-deposit"):amount(1):done(),
+            PM.product("pm-samarium-oxide"):amount(1):chance(0.5):done()
         }
     },
     {
@@ -137,7 +137,7 @@ data:extend({
         name = "pm-medium-seperated-samarium-deposit",
         enabled = false,
         energy_required = 8,
-        category = "chemistry",
+        categories = {"chemistry"},
         allow_productivity = true,
         ingredients =
         {
@@ -146,7 +146,7 @@ data:extend({
         },
         results = 
         {
-            PM.product("pm-medium-seperated-samarium-deposit", 3)
+            PM.product("pm-medium-seperated-samarium-deposit"):amount(3):done()
         }
     },
     {
@@ -154,7 +154,7 @@ data:extend({
         name = "pm-highly-seperated-samarium-deposit",
         enabled = false,
         energy_required = 8,
-        category = "chemistry",
+        categories = {"chemistry"},
         allow_productivity = true,
         ingredients =
         {
@@ -163,7 +163,7 @@ data:extend({
         },
         results =
         {
-            PM.product("pm-highly-seperated-samarium-deposit", 3)
+            PM.product("pm-highly-seperated-samarium-deposit"):amount(3):done()
         }
     },
     {
@@ -171,7 +171,7 @@ data:extend({
         name = "pm-samarium-oxide",
         enabled = false,
         energy_required = 8,
-        category = "chemistry",
+        categories = {"chemistry"},
         allow_productivity = true,
         ingredients =
         {
@@ -180,7 +180,7 @@ data:extend({
         },
         results =
         {
-            PM.product("pm-samarium-oxide", 3)
+            PM.product("pm-samarium-oxide"):amount(3):done()
         }
     },
     {
@@ -192,8 +192,7 @@ data:extend({
         },
         enabled = false,
         energy_required = 16,
-        category = "pm-blast-smelting",
-        allow_productivity = true,
+        categories = {"pm-blast-smelting"},
         main_product = "pm-samarium",
         ingredients =
         {
@@ -202,9 +201,9 @@ data:extend({
         },
         results =
         {
-            PM.product("pm-samarium", 5),
-            PM.product_chance("pm-radium-ore", 3, 0.5),
-            PM.product("pm-oxygen-gas", 36, "fluid")
+            PM.product("pm-samarium"):amount(5):done(),
+            PM.product("pm-radium-ore"):amount(3):chance(0.5):done(),
+            PM.product("pm-oxygen-gas", "fluid"):amount(36):done()
         }
     },
 })

@@ -87,7 +87,7 @@ data:extend({
         icon = "__periodic-madness__/graphics/icons/recipes/crude-antimony-seperation.png",
         enabled = false,
         energy_required = 4,
-        category = "pm-acids",
+        categories = {"pm-acids"},
         subgroup = "pm-antimony-mt",
         order = "a",
         ingredients = 
@@ -100,8 +100,8 @@ data:extend({
         },
         results = 
         {
-            PM.product_range("pm-low-quality-crude-antimony-sulfide", 3, 6),
-            PM.product_range("pm-high-quality-crude-antimony-sulfide", 3, 6),
+            PM.product("pm-low-quality-crude-antimony-sulfide"):amount(3, 6):done(),
+            PM.product("pm-high-quality-crude-antimony-sulfide"):amount(3, 6):done(),
         }
     },
     {
@@ -109,21 +109,21 @@ data:extend({
         name = "pm-crude-antimony-sulfide",
         enabled = false,
         energy_required = 8,
-        category = "pm-washing",
+        categories = {"pm-washing"},
         subgroup = "pm-antimony-mt",
-        order = "b",    
+        order = "b",  
         main_product = "pm-crude-antimony-sulfide",
         allow_productivity = true,
         ingredients =
         {
             PM.ingredient("pm-low-quality-crude-antimony-sulfide", 6),
-            PM.ingredient("pm-lead-froth", 12, "fluid")
+            PM.ingredient("pm-molten-lead", 5, "fluid"),
         },
         results = 
         {
-            PM.product_range("pm-crude-antimony-sulfide", 2, 5),
-            PM.product_range_chance("pm-lead-powder", 0, 4, 0.56),
-            PM.product_chance("pm-patina", 3, 0.66)
+            PM.product("pm-crude-antimony-sulfide"):amount(2, 5):done(),
+            PM.product("pm-impure-lead"):amount(1, 4):catalyst(3):done(),
+            PM.product("pm-patina"):amount(3):chance(0.66):catalyst(2):done()
         }
     },
     {
@@ -131,7 +131,7 @@ data:extend({
         name = "pm-stibnite",
         enabled = false,
         energy_required = 8,
-        category = "pm-moltening",
+        categories = {"pm-moltening"},
         subgroup = "pm-antimony-mt",
         order = "c",
         main_product = "pm-stibnite",
@@ -143,9 +143,9 @@ data:extend({
         },
         results = 
         {
-            PM.product_range("pm-stibnite", 2, 5),
-            PM.product_range("pm-cobalt-plate", 2, 6),
-            PM.product_range_chance("pm-cobaltite", 0, 4, 0.77)
+            PM.product("pm-stibnite"):amount(2, 5):done(),
+            PM.product("pm-cobalt-plate"):amount(2, 6):done(),
+            PM.product("pm-cobaltite"):amount(0, 4):chance(0.77):done()
         }
     },
     {
@@ -153,7 +153,7 @@ data:extend({
         name = "pm-antimony-sulfide",
         enabled = false,
         energy_required = 10,
-        category = "pm-crushing",
+        categories = {"pm-crushing"},
         subgroup = "pm-antimony-mt",
         order = "d",
         main_product = "pm-antimony-sulfide",
@@ -165,9 +165,9 @@ data:extend({
         },
         results = 
         {
-            PM.product("pm-antimony-sulfide", 8),
-            PM.catalyst_chance("pm-vanadium-oxide-catalyst", 2, 0.75, 1),
-            PM.catalyst_chance("pm-catalyst-container", 2, 0.25, 1)
+            PM.product("pm-antimony-sulfide"):amount(8):done(),
+            PM.product("pm-vanadium-oxide-catalyst"):amount(2):chance(0.25, 1):catalyst(1):done(),
+            PM.product("pm-catalyst-container"):amount(2):chance(0, 0.25):catalyst(1):done()
         }
     },
     {
@@ -175,7 +175,7 @@ data:extend({
         name = "pm-antimony-ore",
         enabled = false,
         energy_required = 10,
-        category = "chemistry",
+        categories = {"chemistry"},
         subgroup = "pm-antimony-mt",
         order = "e",
         main_product = "pm-antimony-ore",
@@ -187,8 +187,8 @@ data:extend({
         },
         results = 
         {
-            PM.product("pm-antimony-ore", 6),
-            PM.product_range("pm-ferrum", 1, 4)
+            PM.product("pm-antimony-ore"):amount(6):done(),
+            PM.product("pm-ferrum"):amount(1, 4):done()
         }
     }
 })

@@ -65,11 +65,15 @@ data:extend({
     type = "recipe",
     name = "pm-sodium-bicarbonate",
     enabled = false,
-    category = "pm-washing",
+    categories = {"pm-washing"},
     subgroup = "pm-sodium-am",
     order = "a",
     energy_required = 8,
     main_product = "pm-sodium-bicarbonate",
+    crafting_machine_tint = 
+    {
+        primary = {r = 0.58, g = 0.91, b = 0.902}
+    },
     ingredients =
     {
       PM.ingredient("pm-sea-salt", 10),
@@ -78,8 +82,8 @@ data:extend({
     },
     results =
     {
-      PM.product_range("pm-sodium-bicarbonate", 10, 15),
-      PM.product("pm-ammonium-chloride", 10)
+      PM.product("pm-sodium-bicarbonate"):amount(10, 15):done(),
+      PM.product("pm-ammonium-chloride"):amount(10):done()
     }
   } --[[@as data.RecipePrototype]],
   {
@@ -88,7 +92,7 @@ data:extend({
     icon_size = 64,
     icon = "__periodic-madness__/graphics/icons/recipes/ammonium-chloride-seperation.png",
     enabled = false,
-    category = "pm-acids",
+    categories = {"pm-acids"},
     subgroup = "pm-sodium-am",
     order = "b",
     energy_required = 4,
@@ -99,16 +103,16 @@ data:extend({
     },
     results =
     {
-      PM.product("pm-ammonia-gas", 10, "fluid"),
-      PM.product("pm-chlorine", 20 , "fluid"),
-      PM.product_range("pm-calcium-chloride", 2, 5)
+      PM.product("pm-ammonia-gas", "fluid"):amount(10):done(),
+      PM.product("pm-chlorine", "fluid"):amount(20 ):done(),
+      PM.product("pm-calcium-chloride"):amount(2, 5):done()
     }
   } --[[@as data.RecipePrototype]],
   {
     type = "recipe",
     name = "pm-sodium-carbonate",
     enabled = false,
-    category = "pm-moltening",
+    categories = {"pm-moltening"},
     subgroup = "pm-sodium-am",
     order = "c",
     energy_required = 6,
@@ -121,8 +125,8 @@ data:extend({
     },
     results =
     {
-      PM.product("pm-sodium-carbonate", 20),
-      PM.product_range("pm-carbon-dioxide-gas", 4, 10, "fluid"),
+      PM.product("pm-sodium-carbonate"):amount(20):done(),
+      PM.product("pm-carbon-dioxide-gas", "fluid"):amount(4, 10):done(),
     }
   } --[[@as data.RecipePrototype]],
   {
@@ -131,7 +135,7 @@ data:extend({
     icon_size = 64,
     icon = "__periodic-madness__/graphics/icons/recipes/sodium-carbonate-seperation.png",
     enabled = false,
-    category = "pm-moltening",
+    categories = {"pm-moltening"},
     subgroup = "pm-sodium-am",
     order = "d",
     energy_required = 9,
@@ -143,15 +147,15 @@ data:extend({
     },
     results =
     {
-      PM.product("pm-sodium", 30),
-      PM.product("pm-carbon-monoxide", 30, "fluid")
+      PM.product("pm-sodium"):amount(30):done(),
+      PM.product("pm-carbon-monoxide", "fluid"):amount(30):done()
     }
   } --[[@as data.RecipePrototype]],
   {
     type = "recipe",
     name = "pm-sodium-sulfite",
     enabled = false,
-    category = "pm-acids",
+    categories = {"pm-acids"},
     subgroup = "pm-sodium-am",
     order = "e",
     allow_productivity = true,
@@ -163,7 +167,7 @@ data:extend({
     },
     results = 
     {
-      PM.product("pm-sodium-sulfite", 5)
+      PM.product("pm-sodium-sulfite"):amount(5):done()
     }
   }
 })

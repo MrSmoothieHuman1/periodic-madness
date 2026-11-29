@@ -17,7 +17,7 @@ data:extend({
         shift = { 0, -3 }
       },
     },
-    category = "smelting",
+    categories = {"smelting"},
     subgroup = "pm-glassing",
     order = "b",
     energy_required = 4.8,
@@ -25,13 +25,13 @@ data:extend({
     enabled = false,
     ingredients = { PM.ingredient("pm-gravel", 4) },
     results = {
-      PM.product("pm-glass-pane", 1)
+      PM.product("pm-glass-pane"):amount(1):done()
     }
   },
   {
     type = "recipe",
     name = "pm-glass-pane",
-    category = "smelting",
+    categories = {"smelting"},
     subgroup = "pm-glassing",
     order = "b",
     energy_required = 3.2,
@@ -39,14 +39,14 @@ data:extend({
     enabled = false,
     ingredients = { PM.ingredient("pm-sand", 4) },
     results = {
-      PM.product("pm-glass-pane", 1)
+      PM.product("pm-glass-pane"):amount(1):done()
     }
   },
   {
     type = "recipe",
     name = "pm-brass-plate",
     energy_required = 8,
-    category = "pm-alloying",
+    categories = {"pm-alloying"},
     subgroup = "pm-alloys",
     order = "c",
     enabled = false,
@@ -56,14 +56,14 @@ data:extend({
       PM.ingredient("pm-zinc-plate", 1),
     },
     results = {
-      PM.product("pm-brass-plate", 1)
+      PM.product("pm-brass-plate"):amount(1):done()
     },
   },
   {
     type = "recipe",
     name = "pm-better-brass-plate",
     energy_required = 12,
-    category = "pm-alloying",
+    categories = {"pm-alloying"},
     subgroup = "pm-alloys",
     order = "ca",
     enabled = false,
@@ -76,14 +76,14 @@ data:extend({
     },
     results = 
     {
-      PM.product("pm-brass-plate", 4)
+      PM.product("pm-brass-plate"):amount(4):done()
     }
   },
   {
     type = "recipe",
     name = "pm-stainless-steel-alloy",
     energy_required = 16,
-    category = "pm-alloying",
+    categories = {"pm-alloying"},
     subgroup = "pm-alloys",
     order = "d",
     enabled = false,
@@ -95,14 +95,14 @@ data:extend({
     },
     results =
     {
-      PM.product("pm-stainless-steel-alloy", 2)
+      PM.product("pm-stainless-steel-alloy"):amount(2):done()
     }
   },
   {
     type = "recipe",
     name = "pm-better-stainless-steel-alloy",
     energy_required = 16,
-    category = "pm-alloying",
+    categories = {"pm-alloying"},
     subgroup = "pm-alloys",
     order = "e",
     enabled = false,
@@ -115,14 +115,14 @@ data:extend({
     },
     results =
     {
-      PM.product("pm-stainless-steel-alloy", 6)
+      PM.product("pm-stainless-steel-alloy"):amount(6):done()
     }
   },
   {
     type = "recipe",
     name = "pm-better-steel-plate",
     energy_required = 8,
-    category = "pm-alloying",
+    categories = {"pm-alloying"},
     subgroup = "pm-alloys",
     order = "b",
     enabled = false,
@@ -134,14 +134,14 @@ data:extend({
     },
     results =
     {
-      PM.product("steel-plate", 4)
+      PM.product("steel-plate"):amount(4):done()
     }
   },
   {
     type = "recipe",
     name = "pm-kasethal-plate",
     energy_required = 24,
-    category = "pm-alloying",
+    categories = {"pm-alloying"},
     subgroup = "pm-alloys",
     order = "f",
     enabled = false,
@@ -153,14 +153,14 @@ data:extend({
     },
     results =
     {
-      PM.product("pm-kasethal-plate", 3)
+      PM.product("pm-kasethal-plate"):amount(3):done()
     }
   }
 } --[[@as data.RecipePrototype[] ]])
 
 data.raw["recipe"]["copper-plate"].subgroup = "pm-copper-tm"
 data.raw["recipe"]["copper-plate"].order = "e"
-data.raw["recipe"]["steel-plate"].category = "pm-alloying"
+data.raw["recipe"]["steel-plate"].categories = {"pm-alloying"}
 data.raw["recipe"]["steel-plate"].subgroup = "pm-alloys"
 data.raw["recipe"]["steel-plate"].order = "a"
 data.raw["recipe"]["steel-plate"].energy_required = 8

@@ -7,7 +7,7 @@ data:extend({
     name = "pm-molten-cadmium-telluride",
     enabled = false,
     energy_required = 9,
-    category = "pm-moltening",
+    categories = {"pm-moltening"},
     allow_productivity = true,
     ingredients = 
     {
@@ -16,7 +16,7 @@ data:extend({
     },
     results = 
     {
-      PM.product("pm-molten-cadmium-telluride", 2, "fluid")
+      PM.product("pm-molten-cadmium-telluride", "fluid"):amount(2):done()
     }
   },
   {
@@ -24,7 +24,7 @@ data:extend({
     name = "pm-cadmium-telluride",
     enabled = false,
     energy_required = 9,
-    category = "pm-coldening",
+    categories = {"pm-coldening"},
     allow_productivity = true,
     main_product = "pm-cadmium-telluride",
     ingredients = 
@@ -33,8 +33,8 @@ data:extend({
     },
     results = 
     {
-      PM.product("pm-cadmium-telluride", 1),
-      PM.product_chance("pm-cadmium-telluride", 1, 0.5),
+      PM.product("pm-cadmium-telluride"):amount(1):done(),
+      PM.product("pm-cadmium-telluride"):amount(1):chance(0.5):done(),
     }
   },
   {
@@ -42,7 +42,7 @@ data:extend({
     name = "pm-molten-uhrlumin-precursor-alloy",
     enabled = false,
     energy_required = 18,
-    category = "pm-moltening",
+    categories = {"pm-moltening"},
     subgroup = "pm-uhrlumin",
     order = "a",
     allow_productivity = true,
@@ -54,7 +54,7 @@ data:extend({
     },
     results =
     {
-      PM.product("pm-molten-uhrlumin-precursor-alloy", 5, "fluid")
+      PM.product("pm-molten-uhrlumin-precursor-alloy", "fluid"):amount(5):done()
     }
   },
   {
@@ -75,7 +75,7 @@ data:extend({
     },
     enabled = false,
     energy_required = 18,
-    category = "pm-moltening", --should be in one of the new furnaces
+    categories = {"pm-moltening"}, --should be in one of the new furnaces
     subgroup = "pm-uhrlumin",
     order = "aa",
     allow_productivity = true,
@@ -88,8 +88,8 @@ data:extend({
     },
     results =
     {
-      PM.product("pm-molten-uhrlumin-precursor-alloy", 10, "fluid"),
-      PM.catalyst("pm-industrial-noble-gas", 7.5, 7.5, "fluid")
+      PM.product("pm-molten-uhrlumin-precursor-alloy", "fluid"):amount(10):done(),
+      PM.product("pm-industrial-noble-gas", "fluid"):amount(7.5):catalyst(7.5):done()
     }
   },
   {
@@ -97,7 +97,7 @@ data:extend({
     name = "pm-uhrlumin-precursor-billet",
     enabled = false,
     energy_required = 13.5,
-    category = "pm-coldening",
+    categories = {"pm-coldening"},
     subgroup = "pm-uhrlumin",
     order = "b",
     allow_productivity = true,
@@ -107,7 +107,7 @@ data:extend({
     },
     results = 
     {
-      PM.product("pm-uhrlumin-precursor-billet", 5)
+      PM.product("pm-uhrlumin-precursor-billet"):amount(5):done()
     }
   },
   {
@@ -115,7 +115,7 @@ data:extend({
     name = "pm-molten-uhrlumin",
     enabled = false,
     energy_required = 9,
-    category = "pm-moltening",
+    categories = {"pm-moltening"},
     subgroup = "pm-uhrlumin",
     order = "c",
     main_product = "pm-molten-uhrlumin",
@@ -128,8 +128,8 @@ data:extend({
     },
     results = 
     {
-      PM.product("pm-molten-uhrlumin", 10, "fluid"),
-      PM.catalyst("pm-flux-container", 2, 2)
+      PM.product("pm-molten-uhrlumin", "fluid"):amount(10):done(),
+      PM.product("pm-flux-container"):amount(2):catalyst(2):done()
     }
   },
   {
@@ -137,7 +137,7 @@ data:extend({
     name = "pm-uhrlumin-plate",
     enabled = false,
     energy_required = 4.5,
-    category = "pm-coldening",
+    categories = {"pm-coldening"},
     subgroup = "pm-uhrlumin",
     order = "d",
     main_product = "pm-uhrlumin-plate",
@@ -149,8 +149,8 @@ data:extend({
     },
     results = 
     {
-      PM.product("pm-uhrlumin-plate", 5),
-      PM.catalyst_chance("pm-crucible", 2, 0.75, 2)
+      PM.product("pm-uhrlumin-plate"):amount(5):done(),
+      PM.product("pm-crucible"):amount(2):chance(0.75):catalyst(2):done()
     }
   },
   {
@@ -158,7 +158,7 @@ data:extend({
     name = "pm-inconel-625-precursor-alloy",
     enabled = false,
     energy_required = 18,
-    category = "pm-moltening",
+    categories = {"pm-moltening"},
     allow_productivity = true,
     ingredients =
     {
@@ -168,7 +168,7 @@ data:extend({
     },
     results = 
     {
-      PM.product("pm-inconel-625-precursor-alloy", 5, "fluid")
+      PM.product("pm-inconel-625-precursor-alloy", "fluid"):amount(5):done()
     }
   },
   {
@@ -189,7 +189,7 @@ data:extend({
     },
     enabled = false,
     energy_required = 18,
-    category = "pm-moltening",
+    categories = {"pm-moltening"},
     subgroup = "pm-inconel-625",
     order = "aa",
     allow_productivity = true,
@@ -202,8 +202,8 @@ data:extend({
     },
     results = 
     {
-      PM.product("pm-inconel-625-precursor-alloy", 10, "fluid"),
-      PM.catalyst("pm-industrial-noble-gas", 7.5, 7.5, "fluid")
+      PM.product("pm-inconel-625-precursor-alloy", "fluid"):amount(10):done(),
+      PM.product("pm-industrial-noble-gas", "fluid"):amount(7.5):catalyst(7.5):done()
     }
   },
   {
@@ -211,7 +211,7 @@ data:extend({
     name = "pm-inconel-625-precursor-billet",
     enabled = false,
     energy_required = 13.5,
-    category = "pm-coldening",
+    categories = {"pm-coldening"},
     allow_productivity = true,
     ingredients =
     {
@@ -219,7 +219,7 @@ data:extend({
     },
     results = 
     {
-      PM.product("pm-inconel-625-precursor-billet", 5)
+      PM.product("pm-inconel-625-precursor-billet"):amount(5):done()
     }
   },
   {
@@ -227,7 +227,7 @@ data:extend({
     name = "pm-molten-inconel-625",
     enabled = false,
     energy_required = 9,
-    category = "pm-moltening",
+    categories = {"pm-moltening"},
     main_product = "pm-molten-inconel-625",
     ingredients =
     {
@@ -238,8 +238,8 @@ data:extend({
     },
     results =
     {
-      PM.product("pm-molten-inconel-625", 10, "fluid"),
-      PM.catalyst("pm-flux-container", 2, 2)
+      PM.product("pm-molten-inconel-625", "fluid"):amount(10):done(),
+      PM.product("pm-flux-container"):amount(2):catalyst(2):done()
     }
   },
   {
@@ -247,7 +247,7 @@ data:extend({
     name = "pm-inconel-625-plate",
     enabled = false,
     energy_required = 4.5,
-    category = "pm-coldening",
+    categories = {"pm-coldening"},
     main_product = "pm-inconel-625-plate",
     allow_productivity = true,
     ingredients =
@@ -257,8 +257,8 @@ data:extend({
     },
     results = 
     {
-      PM.product("pm-inconel-625-plate", 5),
-      PM.catalyst_chance("pm-crucible", 2, 0.75, 2)
+      PM.product("pm-inconel-625-plate"):amount(5):done(),
+      PM.product("pm-crucible"):amount(2):chance(0.75):catalyst(2):done()
     }
   },
   {
@@ -266,7 +266,7 @@ data:extend({
     name = "pm-sterling-silver-precursor-alloy",
     enabled = false,
     energy_required = 18,
-    category = "pm-moltening",
+    categories = {"pm-moltening"},
     allow_productivity = true,
     ingredients =
     {
@@ -276,7 +276,7 @@ data:extend({
     },
     results = 
     {
-      PM.product("pm-sterling-silver-precursor-alloy", 5, "fluid")
+      PM.product("pm-sterling-silver-precursor-alloy", "fluid"):amount(5):done()
     }
   },
   {
@@ -284,7 +284,7 @@ data:extend({
     name = "pm-sterling-silver-precursor-billet",
     enabled = false,
     energy_required = 13.5,
-    category = "pm-coldening",
+    categories = {"pm-coldening"},
     allow_productivity = true,
     ingredients =
     {
@@ -292,7 +292,7 @@ data:extend({
     },
     results = 
     {
-      PM.product("pm-sterling-silver-precursor-billet", 5)
+      PM.product("pm-sterling-silver-precursor-billet"):amount(5):done()
     }
   },
   {
@@ -300,20 +300,20 @@ data:extend({
     name = "pm-molten-sterling-silver",
     enabled = false,
     energy_required = 9,
-    category = "pm-moltening",
+    categories = {"pm-moltening"},
     main_product = "pm-molten-sterling-silver",
     ingredients =
     {
       PM.ingredient("pm-sterling-silver-precursor-billet", 5),
-      PM.ingredient("pm-industrial-grade-silicon-ore", 4),
+      PM.ingredient("pm-industrial-grade-silicon-ore", 3),
       PM.ingredient("pm-molten-platinum", 2, "fluid"),
       PM.ingredient("pm-boron", 2, "fluid"),
       PM.ingredient("pm-filled-flux-container", 2)
     },
     results =
     {
-      PM.product("pm-molten-sterling-silver", 10, "fluid"),
-      PM.product_chance("pm-flux-container", 2, 0.66)
+      PM.product("pm-molten-sterling-silver", "fluid"):amount(10):done(),
+      PM.product("pm-flux-container"):amount(2):chance(0.66):done()
     }
   },
   {
@@ -321,7 +321,7 @@ data:extend({
     name = "pm-sterling-silver-plate",
     enabled = false,
     energy_required = 9,
-    category = "crafting-with-fluid",
+    categories = {"crafting-with-fluid"},
     main_product = "pm-sterling-silver-plate",
     allow_productivity = true,
     ingredients =
@@ -332,9 +332,9 @@ data:extend({
     },
     results = 
     {
-      PM.product("pm-sterling-silver-plate", 5),
-      PM.catalyst_chance("pm-crucible", 2, 0.75, 2),
-      PM.catalyst("pm-industrial-noble-gas", 7.5, 7.5, "fluid")
+      PM.product("pm-sterling-silver-plate"):amount(5):done(),
+      PM.product("pm-crucible"):amount(2):chance(0.75):catalyst(2):done(),
+      PM.product("pm-industrial-noble-gas", "fluid"):amount(7.5):catalyst(7.5):done()
     }
   },
   {
@@ -342,7 +342,7 @@ data:extend({
     name = "pm-molten-C103-precursor",
     enabled = false,
     energy_required = 9,
-    category = "pm-moltening",
+    categories = {"pm-moltening"},
     allow_productivity = true,
     ingredients =
     {
@@ -353,7 +353,7 @@ data:extend({
     },
     results =
     {
-        PM.product("pm-molten-C103-precursor", 5, "fluid")
+        PM.product("pm-molten-C103-precursor", "fluid"):amount(5):done()
     }
   },
   {
@@ -374,7 +374,7 @@ data:extend({
     },
     enabled = false,
     energy_required = 18,
-    category = "pm-moltening",
+    categories = {"pm-moltening"},
     subgroup = "pm-c103",
     order = "ba",
     allow_productivity = true,
@@ -388,7 +388,7 @@ data:extend({
     },
     results =
     {
-        PM.product("pm-molten-C103", 20, "fluid"),
+        PM.product("pm-molten-C103", "fluid"):amount(20):done(),
         PM.ingredient("pm-industrial-noble-gas", 10, "fluid"),
     }
   },
@@ -410,7 +410,7 @@ data:extend({
     },
     enabled = false,
     energy_required = 18,
-    category = "pm-moltening",
+    categories = {"pm-moltening"},
     subgroup = "pm-c103",
     order = "bb",
     allow_productivity = true,
@@ -424,7 +424,7 @@ data:extend({
     },
     results =
     {
-        PM.product("pm-molten-C103", 20, "fluid"),
+        PM.product("pm-molten-C103", "fluid"):amount(20):done(),
         PM.ingredient("pm-industrial-noble-gas", 10, "fluid"),
     }
   },
@@ -433,7 +433,7 @@ data:extend({
     name = "pm-C103-plate",
     enabled = false,
     energy_required = 36,
-    category = "pm-coldening",
+    categories = {"pm-coldening"},
     allow_productivity = true,
     main_product = "pm-C103-plate",
     ingredients =
@@ -443,8 +443,8 @@ data:extend({
     },
     results = 
     {
-      PM.product("pm-C103-plate", 5),
-      PM.catalyst_chance("pm-crucible", 2, 0.75, 2)
+      PM.product("pm-C103-plate"):amount(5):done(),
+      PM.product("pm-crucible"):amount(2):chance(0.75):catalyst(2):done()
     }
   },
   {
@@ -456,7 +456,7 @@ data:extend({
     },
     enabled = false,
     energy_required = 36,
-    category = "pm-blast-smelting",
+    categories = {"pm-blast-smelting"},
     allow_productivity = true,
     ingredients =
     {
@@ -468,7 +468,7 @@ data:extend({
     },
     results =
     {
-        PM.product("pm-molten-yellow-high-density-structure-alloy", 7.5, "fluid")
+        PM.product("pm-molten-yellow-high-density-structure-alloy", "fluid"):amount(7.5):done()
     }
   },
   {
@@ -480,7 +480,7 @@ data:extend({
     },
     enabled = false,
     energy_required = 36,
-    category = "pm-blast-smelting",
+    categories = {"pm-blast-smelting"},
     allow_productivity = true,
     ingredients =
     {
@@ -492,7 +492,7 @@ data:extend({
     },
     results =
     {
-        PM.product("pm-molten-blue-high-density-structure-alloy", 7.5, "fluid")
+        PM.product("pm-molten-blue-high-density-structure-alloy", "fluid"):amount(7.5):done()
     }
   },
   {
@@ -500,7 +500,7 @@ data:extend({
     name = "pm-molten-high-density-structure-mixture",
     enabled = false,
     energy_required = 48,
-    category = "pm-moltening",
+    categories = {"pm-moltening"},
     main_product = "pm-molten-high-density-structure-mixture",
     ingredients =
     {
@@ -510,8 +510,8 @@ data:extend({
     },
     results =
     {
-        PM.product("pm-molten-high-density-structure-mixture", 20, "fluid"),
-        PM.product_chance("pm-flux-container", 2, 0.66)
+        PM.product("pm-molten-high-density-structure-mixture", "fluid"):amount(20):done(),
+        PM.product("pm-flux-container"):amount(2):chance(0.66):done()
     }
   },
   {
@@ -519,17 +519,17 @@ data:extend({
     name = "pm-molten-ReBCO-precursor-alloy",
     enabled = false,
     energy_required = 30,
-    category = "pm-moltening",
+    categories = {"pm-moltening"},
     allow_productivity = true,
     ingredients =
     {
-        PM.ingredient("pm-ReBCO-mixture", 10),
+        PM.ingredient("pm-ReBCO-mixture", 15),
         PM.ingredient("pm-molten-copper", 7.5, "fluid"),
         PM.ingredient("pm-samarium", 3)
     },
     results = 
     {
-        PM.product("pm-molten-ReBCO-precursor-alloy", 10, "fluid")
+        PM.product("pm-molten-ReBCO-precursor-alloy", "fluid"):amount(10):done()
     }
   },
   {
@@ -537,7 +537,7 @@ data:extend({
     name = "pm-ReBCO-precursor-billet",
     enabled = false,
     energy_required = 30,
-    category = "pm-coldening",
+    categories = {"pm-coldening"},
     ingredients =
     {
         PM.ingredient("pm-molten-ReBCO-precursor-alloy", 10, "fluid"),
@@ -545,7 +545,7 @@ data:extend({
     },
     results =
     {
-        PM.product("pm-ReBCO-precursor-billet", 10)
+        PM.product("pm-ReBCO-precursor-billet"):amount(10):done()
     }
   },
   {
@@ -553,7 +553,7 @@ data:extend({
     name = "pm-molten-ReBCO",
     enabled = false,
     energy_required = 45,
-    category = "pm-moltening",
+    categories = {"pm-moltening"},
     main_product = "pm-molten-ReBCO",
     ingredients = 
     {
@@ -564,8 +564,8 @@ data:extend({
     },
     results = 
     {
-        PM.product("pm-molten-ReBCO", 10, "fluid"),
-        PM.catalyst("pm-flux-container", 2, 2)
+        PM.product("pm-molten-ReBCO", "fluid"):amount(10):done(),
+        PM.product("pm-flux-container"):amount(3):catalyst(3):done()
     }
   },
   {
@@ -573,7 +573,7 @@ data:extend({
     name = "pm-ReBCO",
     enabled = false,
     energy_required = 45,
-    category = "pm-coldening",
+    categories = {"pm-coldening"},
     allow_productivity = true,
     main_product = "pm-ReBCO",
     ingredients = 
@@ -583,16 +583,257 @@ data:extend({
     },
     results = 
     {
-        PM.product("pm-ReBCO", 2),
-        PM.catalyst_chance("pm-crucible", 2, 0.75, 2)
+        PM.product("pm-ReBCO"):amount(2):done(),
+        PM.product("pm-crucible"):amount(2):chance(0.75):catalyst(2):done()
     }
   },
+  {
+    type = "recipe",
+    name = "pm-molten-red-low-density-structure-alloy",
+    crafting_machine_tint = 
+    {
+        primary = {0.49, 0.42, 0.122}
+    },
+    enabled = false,
+    energy_required = 36,
+    categories = {"pm-blast-smelting"},
+    allow_productivity = true,
+    ingredients =
+    {
+        PM.ingredient("pm-zirconia", 6),
+        PM.ingredient("pm-molten-titanium", 5, "fluid"),
+        PM.ingredient("pm-molten-aluminium", 7.5, "fluid"),
+        PM.ingredient("pm-scandium-oxide", 8),
+        PM.ingredient("copper-plate", 24)
+    },
+    results =
+    {
+        PM.product("pm-molten-red-low-density-structure-alloy", "fluid"):amount(7.5):done()
+    }
+  },
+  {
+    type = "recipe",
+    name = "pm-molten-green-low-density-structure-alloy",
+    crafting_machine_tint =
+    {
+        primary = {0.122, 0.412, 0.49}
+    },
+    enabled = false,
+    energy_required = 36,
+    categories = {"pm-blast-smelting"},
+    allow_productivity = true,
+    ingredients =
+    {
+        PM.ingredient("pm-erbium-plate", 4),
+        PM.ingredient("pm-molten-tin", 5, "fluid"),
+        PM.ingredient("pm-molten-aluminium", 7.5, "fluid"),
+        PM.ingredient("pm-lithium-ore", 8),
+        PM.ingredient("pm-vanadium-oxide", 12)
+    },
+    results =
+    {
+        PM.product("pm-molten-green-low-density-structure-alloy", "fluid"):amount(7.5):done()
+    }
+  },
+  {
+    type = "recipe",
+    name = "pm-molten-low-density-structure-mixture",
+    enabled = false,
+    energy_required = 48,
+    categories = {"pm-moltening"},
+    main_product = "pm-molten-low-density-structure-mixture",
+    ingredients =
+    {
+        PM.ingredient("pm-molten-red-low-density-structure-alloy", 10, "fluid"),
+        PM.ingredient("pm-molten-green-low-density-structure-alloy", 10, "fluid"),
+        PM.ingredient("pm-filled-flux-container", 3),
+    },
+    results =
+    {
+        PM.product("pm-molten-low-density-structure-mixture", "fluid"):amount(20):done(),
+        PM.product("pm-flux-container"):amount(3):chance(0.66):done()
+    }
+  },
+  {
+    type = "recipe",
+    name = "pm-molten-cyan-heullserloch-alloy",
+    crafting_machine_tint = 
+    {
+        primary = {0.49, 0.42, 0.122}
+    },
+    enabled = false,
+    energy_required = 45,
+    categories = {"pm-blast-smelting"},
+    allow_productivity = true,
+    ingredients =
+    {
+        PM.ingredient("pm-neodymium-plate", 8),
+        PM.ingredient("pm-molten-iron", 20, "fluid"),
+        PM.ingredient("pm-molten-aluminium", 10, "fluid"),
+        PM.ingredient("pm-lutetium", 3),
+        PM.ingredient("pm-praseodymium", 6),
+        PM.ingredient("pm-scandium-oxide", 24)
+    },
+    results =
+    {
+        PM.product("pm-molten-cyan-heullserloch-alloy", "fluid"):amount(10):done()
+    }
+  },
+  {
+    type = "recipe",
+    name = "pm-molten-yellow-heullserloch-alloy",
+    crafting_machine_tint = 
+    {
+        primary = {0.49, 0.42, 0.122}
+    },
+    enabled = false,
+    energy_required = 45,
+    categories = {"pm-blast-smelting"},
+    allow_productivity = true,
+    ingredients =
+    {
+        PM.ingredient("pm-ytterbium-plate", 8),
+        PM.ingredient("pm-molten-cadnium", 20, "fluid"),
+        PM.ingredient("pm-molten-aluminium", 10, "fluid"),
+        PM.ingredient("pm-strontium-ore", 3),
+        PM.ingredient("pm-gadolinium", 6),
+        PM.ingredient("pm-carbon", 24)
+    },
+    results =
+    {
+        PM.product("pm-molten-yellow-heullserloch-alloy", "fluid"):amount(10):done()
+    }
+  },
+  {
+    type = "recipe",
+    name = "pm-molten-magenta-heullserloch-alloy",
+    crafting_machine_tint = 
+    {
+        primary = {0.49, 0.42, 0.122}
+    },
+    enabled = false,
+    energy_required = 45,
+    categories = {"pm-blast-smelting"},
+    allow_productivity = true,
+    ingredients =
+    {
+        PM.ingredient("pm-dysprosium-plate", 8),
+        PM.ingredient("pm-molten-cobalt", 20, "fluid"),
+        PM.ingredient("pm-molten-aluminium", 10, "fluid"),
+        PM.ingredient("pm-zirconia", 6),
+        PM.ingredient("pm-samarium", 6),
+        PM.ingredient("pm-magnesium-chloride", 12)
+    },
+    results =
+    {
+        PM.product("pm-molten-magenta-heullserloch-alloy", "fluid"):amount(10):done()
+    }
+  },
+  {
+    type = "recipe",
+    name = "pm-molten-black-heullserloch-alloy",
+    crafting_machine_tint = 
+    {
+        primary = {0.49, 0.42, 0.122}
+    },
+    enabled = false,
+    energy_required = 45,
+    categories = {"pm-blast-smelting"},
+    allow_productivity = true,
+    ingredients =
+    {
+        PM.ingredient("pm-holmium-plate", 8),
+        PM.ingredient("pm-molten-nickel", 20, "fluid"),
+        PM.ingredient("pm-molten-aluminium", 10, "fluid"),
+        PM.ingredient("pm-barium-ore", 6),
+        PM.ingredient("pm-terbium", 6),
+        PM.ingredient("pm-vanadium-oxide", 24)
+    },
+    results =
+    {
+        PM.product("pm-molten-black-heullserloch-alloy", "fluid"):amount(10):done()
+    }
+  },
+  {
+    type = "recipe",
+    name = "pm-molten-bright-heullserloch-mixture",
+    enabled = false,
+    energy_required = 60,
+    categories = {"pm-moltening"},
+    main_product = "pm-molten-bright-heullserloch-mixture",
+    ingredients =
+    {
+        PM.ingredient("pm-filled-flux-container", 3),
+        PM.ingredient("pm-molten-cyan-heullserloch-alloy", 5, "fluid"),
+        PM.ingredient("pm-molten-yellow-heullserloch-alloy", 5, "fluid"),
+    },
+    results =
+    {
+        PM.product("pm-molten-bright-heullserloch-mixture", "fluid"):amount(10):done(),
+        PM.product("pm-flux-container"):amount(3):chance(0.66):done()
+    }
+  },
+  {
+    type = "recipe",
+    name = "pm-molten-dark-heullserloch-mixture",
+    enabled = false,
+    energy_required = 60,
+    categories = {"pm-moltening"},
+    main_product = "pm-molten-dark-heullserloch-mixture",
+    ingredients =
+    {
+        PM.ingredient("pm-filled-flux-container", 3),
+        PM.ingredient("pm-molten-magenta-heullserloch-alloy", 5, "fluid"),
+        PM.ingredient("pm-molten-black-heullserloch-alloy", 5, "fluid"),
+    },
+    results =
+    {
+        PM.product("pm-molten-dark-heullserloch-mixture", "fluid"):amount(10):done(),
+        PM.product("pm-flux-container"):amount(3):chance(0.66):done()
+    }
+  },
+  {
+    type = "recipe",
+    name = "pm-molten-heullserloch-alloy-precursor",
+    enabled = false,
+    energy_required = 20,
+    categories = {"pm-reverberatory-smelting"},
+    main_product = "pm-molten-heullserloch-alloy-precursor",
+    ingredients = 
+    {
+        PM.ingredient("pm-molten-bright-heullserloch-mixture", 7.5, "fluid"),
+        PM.ingredient("pm-molten-dark-heullserloch-mixture", 7.5, "fluid"),
+    },
+    results = 
+    {
+        PM.product("pm-molten-heullserloch-alloy-precursor", "fluid"):amount(12.5):done(),
+        PM.product("pm-heullserloch-alloy-precursor-scrap"):amount(1, 4):chance(0.85):done()
+    }
+  },
+  {
+    type = "recipe",
+    name = "pm-cooled-heullserloch-magnet-block",
+    enabled = false,
+    energy_required = 27,
+    categories = {"pm-coldening"},
+    main_product = "pm-cooled-heullserloch-magnet-block",
+    ingredients =
+    {
+        PM.ingredient("pm-crucible", 4),
+        PM.ingredient("pm-molten-heullserloch-alloy-precursor", 10, "fluid")
+    },
+    results =
+    {
+        PM.product("pm-cooled-heullserloch-magnet-block"):amount(2):done(),
+    }
+  },
+
   {
     type = "recipe",
     name = "pm-molten-potassium-salts",
     enabled = false,
     energy_required = 2.5,
-    category = "pm-moltening",
+    categories = {"pm-moltening"},
     subgroup = "pm-glassing",
     order = "aa",
     ingredients =
@@ -603,7 +844,7 @@ data:extend({
     },
     results =
     {
-      PM.product("pm-molten-potassium-salts", 12, "fluid")
+      PM.product("pm-molten-potassium-salts", "fluid"):amount(12):done()
     }
   },
   {
@@ -622,7 +863,7 @@ data:extend({
     },
     enabled = false,
     energy_required = 3,
-    category = "pm-coldening",
+    categories = {"pm-coldening"},
     subgroup = "pm-glassing",
     order = "ba",
     ingredients =
@@ -632,7 +873,7 @@ data:extend({
     },
     results =
     {
-      PM.product("pm-glass-pane", 4)
+      PM.product("pm-glass-pane"):amount(4):done()
     }
   },
   {
@@ -655,7 +896,7 @@ data:extend({
     },
     enabled = false,
     energy_required = 9,
-    category = "pm-moltening",
+    categories = {"pm-moltening"},
     subgroup = "pm-borosilicate-glassing",
     order = "a",
     ingredients =
@@ -668,7 +909,7 @@ data:extend({
     },
     results =
     {
-      PM.product("pm-molten-borosilicate-glass", 7.5, "fluid")
+      PM.product("pm-molten-borosilicate-glass", "fluid"):amount(7.5):done()
     }
   },
   {
@@ -678,7 +919,7 @@ data:extend({
     icon = "__periodic-madness__/graphics/icons/recipes/borosillicate-glass-cooling.png",
     enabled = false,
     energy_required = 9,
-    category = "pm-coldening",
+    categories = {"pm-coldening"},
     subgroup = "pm-borosilicate-glassing",
     order = "b",
     ingredients =
@@ -688,8 +929,8 @@ data:extend({
     },
     results =
     {
-      PM.product("pm-borosilicate-glass", 5),
-      PM.product_range("pm-crucible", 1, 2)
+      PM.product("pm-borosilicate-glass"):amount(5):done(),
+      PM.product("pm-crucible"):amount(1, 2):done()
     }
   },
   {
@@ -708,7 +949,7 @@ data:extend({
     },
     enabled = false,
     energy_required = 1,
-    category = "pm-moltening",
+    categories = {"pm-moltening"},
     subgroup = "pm-borosilicate-glassing",
     order = "d",
     ingredients =
@@ -718,8 +959,8 @@ data:extend({
     },
     results =
     {
-      PM.product("pm-glass-fibers", 15),
-      PM.product_chance("pm-flux-container", 1, 0.9),
+      PM.product("pm-glass-fibers"):amount(15):done(),
+      PM.product("pm-flux-container"):amount(1):chance(0.9):done(),
     }
   },
   {
@@ -727,7 +968,7 @@ data:extend({
     name = "pm-titanium-sapphire",
     enabled = false,
     energy_required = 10,
-    category = "pm-moltening",
+    categories = {"pm-moltening"},
     subgroup = "pm-sapphire-ptm",
     order = "d",
     ingredients = 
@@ -737,7 +978,7 @@ data:extend({
     },
     results =
     {
-      PM.product("pm-titanium-sapphire", 2)
+      PM.product("pm-titanium-sapphire"):amount(2):done()
     }
   },
   {
@@ -745,8 +986,8 @@ data:extend({
     name = "pm-molten-strontium-glass",
     enabled = false,
     energy_required = 9,
-    category = "pm-moltening",
-    subgroup = "pm-intermediates",
+    categories = {"pm-moltening"},
+
     ingredients =
     {
       PM.ingredient("pm-molten-glass", 10, "fluid"),
@@ -755,7 +996,7 @@ data:extend({
     },
     results =
     {
-      PM.product("pm-molten-strontium-glass", 5, "fluid")
+      PM.product("pm-molten-strontium-glass", "fluid"):amount(5):done()
     }
   },
   {
@@ -763,15 +1004,34 @@ data:extend({
     name = "pm-strontium-glass",
     enabled = false,
     energy_required = 9,
-    category = "pm-coldening",
-    subgroup = "pm-intermediates",
+    categories = {"pm-coldening"},
     ingredients =
     {
       PM.ingredient("pm-molten-strontium-glass", 5, "fluid"),
     },
     results =
     {
-      PM.product("pm-strontium-glass", 3)
+      PM.product("pm-strontium-glass"):amount(3):done()
+    }
+  },
+  {
+    type = "recipe",
+    name = "pm-erbium-doped-fiberglass",
+    enabled = false,
+    energy_required = 9,
+    categories = {"pm-moltening"},
+    allow_productivity = true,
+    ingredients =
+    {
+        PM.ingredient("pm-glass-fibers", 30),
+        PM.ingredient("pm-erbium-plate", 5),
+        PM.ingredient("pm-red-phosphorus", 15),
+        PM.ingredient("pm-yttrium-ore", 8),
+        PM.ingredient("pm-molten-aluminium", 7.5, "fluid")
+    },
+    results =
+    {
+        PM.product("pm-erbium-doped-fiberglass"):amount(20):done()
     }
   },
   {
@@ -779,14 +1039,14 @@ data:extend({
     name = "pm-solid-mercury",
     enabled = false,
     energy_required = 3,
-    category = "pm-coldening",
+    categories = {"pm-coldening"},
     ingredients = 
     {
       PM.ingredient("pm-liquid-mercury", 10, "fluid")
     },
     results = 
     {
-      PM.product("pm-solid-mercury", 1)
+      PM.product("pm-solid-mercury"):amount(1):done()
     }
   },
   {
@@ -796,14 +1056,14 @@ data:extend({
     icon = "__periodic-madness__/graphics/icons/recipes/solid-mercury-melting.png",
     enabled = false,
     energy_required = 3,
-    category = "pm-moltening",
+    categories = {"pm-moltening"},
     ingredients =
     {
       PM.ingredient("pm-solid-mercury", 1)
     },
     results = 
     {
-      PM.product("pm-liquid-mercury", 10, "fluid")
+      PM.product("pm-liquid-mercury", "fluid"):amount(10):done()
     }
   },
 
@@ -826,7 +1086,7 @@ data:extend({
     },
     enabled = false,
     energy_required = 6,
-    category = "pm-coldening",
+    categories = {"pm-coldening"},
     subgroup = "pm-wires",
     order = "ab",
     allow_productivity = true,
@@ -838,7 +1098,7 @@ data:extend({
     },
     results =
     {
-      PM.product("copper-cable", 15)
+      PM.product("copper-cable"):amount(15):done()
     }
   },
   {
@@ -860,7 +1120,7 @@ data:extend({
     },
     enabled = false,
     energy_required = 6,
-    category = "pm-coldening",
+    categories = {"pm-coldening"},
     subgroup = "pm-wires",
     order = "bb",
     allow_productivity = true,
@@ -873,7 +1133,7 @@ data:extend({
     },
     results =
     {
-      PM.product("pm-gold-wire", 15)
+      PM.product("pm-gold-wire"):amount(15):done()
     }
   },
   {
@@ -895,7 +1155,7 @@ data:extend({
     },
     enabled = false,
     energy_required = 6,
-    category = "pm-coldening",
+    categories = {"pm-coldening"},
     subgroup = "pm-wires",
     order = "db",
     allow_productivity = true,
@@ -907,7 +1167,7 @@ data:extend({
     },
     results =
     {
-      PM.product("pm-indium-wire", 15)
+      PM.product("pm-indium-wire"):amount(15):done()
     }
   },
   {
@@ -929,7 +1189,7 @@ data:extend({
     },
     enabled = false,
     energy_required = 6,
-    category = "pm-coldening",
+    categories = {"pm-coldening"},
     subgroup = "pm-gears",
     order = "ab",
     allow_productivity = true,
@@ -942,7 +1202,7 @@ data:extend({
     },
     results =
     {
-      PM.product("iron-gear-wheel", 5)
+      PM.product("iron-gear-wheel"):amount(5):done()
     }
   },
   {
@@ -964,7 +1224,7 @@ data:extend({
     },
     enabled = false,
     energy_required = 6,
-    category = "pm-coldening",
+    categories = {"pm-coldening"},
     subgroup = "pm-gears",
     order = "bb",
     allow_productivity = true,
@@ -977,7 +1237,7 @@ data:extend({
     },
     results =
     {
-      PM.product("pm-brass-cog", 5)
+      PM.product("pm-brass-cog"):amount(5):done()
     }
   },
   {
@@ -1000,7 +1260,7 @@ data:extend({
     },
     subgroup = "pm-glassing",
     order = "h",
-    category = "pm-moltening",
+    categories = {"pm-moltening"},
     energy_required = 9,
     enabled = false,
     allow_decomposition = false,
@@ -1012,8 +1272,7 @@ data:extend({
     },
     results =
     {
-      PM.product_range("pm-molten-glass", 3, 5, "fluid"),
-      PM.product_range("pm-glass-shards", 4, 6)
+      PM.product("pm-molten-glass", "fluid"):amount(3, 5):done(),
     }
   },
   {
@@ -1036,7 +1295,7 @@ data:extend({
     },
     subgroup = "pm-glassing",
     order = "ha",
-    category = "pm-moltening",
+    categories = {"pm-moltening"},
     energy_required = 9,
     enabled = false,
     allow_decomposition = false,
@@ -1047,12 +1306,12 @@ data:extend({
     },
     results =
     {
-      PM.product("pm-molten-glass", 5, "fluid"),     --im sweating tf out URGHHH literally
+      PM.product("pm-molten-glass", "fluid"):amount(5):done(),     --im sweating tf out URGHHH literally
       --the amount o time i spent staring at my code in disgust is TOO damn long
       -- fr!! comments, who needs those? i just Dont Stop.
       --tbf when i worked on my first game in unity the ariable for ground detection was called "GroundDontHurtMeNoMo"
       --least its memorable
-      PM.product("pm-tin-plate", 20)
+      PM.product("pm-tin-plate"):amount(20):done()
     }
   },
 
@@ -1062,7 +1321,7 @@ data:extend({
     name = "pm-glass-cooling",
     icon_size = 64,
     icon = "__periodic-madness__/graphics/icons/recipes/glass-cooling.png",
-    category = "pm-coldening",
+    categories = {"pm-coldening"},
     subgroup = "pm-glassing",
     order = "i",
     energy_required = 9,
@@ -1075,8 +1334,8 @@ data:extend({
     },
     results =
     {
-      PM.product("pm-glass-pane", 10),
-      PM.product_chance("pm-crucible", 1, 0.8)
+      PM.product("pm-glass-pane"):amount(10):done(),
+      PM.product("pm-crucible"):amount(1):chance(0.8):done()
     }
   },
 
@@ -1100,7 +1359,7 @@ data:extend({
     },
     subgroup = "pm-alloys",
     order = "g",
-    category = "pm-moltening",
+    categories = {"pm-moltening"},
     energy_required = 9,
     enabled = false,
     main_product = "pm-molten-solder",
@@ -1113,7 +1372,7 @@ data:extend({
     },
     results =
     {
-      PM.product("pm-molten-solder", 10, "fluid")
+      PM.product("pm-molten-solder", "fluid"):amount(10):done()
     }
   },
   {
@@ -1135,7 +1394,7 @@ data:extend({
     },
     subgroup = "pm-alloys",
     order = "g",
-    category = "pm-moltening",
+    categories = {"pm-moltening"},
     energy_required = 9,
     enabled = false,
     ingredients =
@@ -1149,7 +1408,7 @@ data:extend({
     },
     results =
     {
-      PM.product("pm-molten-solder", 20, "fluid")
+      PM.product("pm-molten-solder", "fluid"):amount(20):done()
     }
   },
   {
@@ -1159,7 +1418,7 @@ data:extend({
     icon = "__periodic-madness__/graphics/icons/recipes/lead-solder-melting.png",
     subgroup = "pm-alloys",
     order = "ga",
-    category = "pm-moltening",
+    categories = {"pm-moltening"},
     energy_required = 9,
     enabled = false,
     emissions_multiplier = 2.5,
@@ -1172,8 +1431,8 @@ data:extend({
     },
     results =
     {
-      PM.product("pm-molten-solder", 10, "fluid"),
-      PM.product_range_chance("pm-polonium-210", 0, 2, 0.25)
+      PM.product("pm-molten-solder", "fluid"):amount(10):done(),
+      PM.product("pm-polonium-210"):amount(0, 2):chance(0.25):done()
     }
   },
   {
@@ -1183,7 +1442,7 @@ data:extend({
     icon = "__periodic-madness__/graphics/icons/recipes/bismuth-solder-melting.png",
     subgroup = "pm-alloys",
     order = "gb",
-    category = "pm-moltening",
+    categories = {"pm-moltening"},
     energy_required = 9,
     enabled = false,
     ingredients =
@@ -1195,8 +1454,8 @@ data:extend({
     },
     results =
     {
-      PM.product("pm-molten-solder", 10, "fluid"),
-      PM.product_range("pm-flux-container", 1, 2),
+      PM.product("pm-molten-solder", "fluid"):amount(10):done(),
+      PM.product("pm-used-flux-container"):amount(2):done(),
     }
   },
   {
@@ -1204,7 +1463,7 @@ data:extend({
     name = "pm-solder-plate-cooling",
     icon_size = 64,
     icon = "__periodic-madness__/graphics/icons/recipes/solder-cooling.png",
-    category = "pm-coldening",
+    categories = {"pm-coldening"},
     subgroup = "pm-alloys",
     order = "h",
     energy_required = 9,
@@ -1218,8 +1477,8 @@ data:extend({
     },
     results =
     {
-      PM.product("pm-solder-plate", 10),
-      PM.product_chance("pm-crucible", 1, 0.8)
+      PM.product("pm-solder-plate"):amount(10):done(),
+      PM.product("pm-crucible"):amount(1):chance(0.8):done()
     }
   },
   {
@@ -1240,7 +1499,7 @@ data:extend({
     },
     subgroup = "pm-alloys",
     order = "ba",
-    category = "pm-moltening",
+    categories = {"pm-moltening"},
     energy_required = 9,
     enabled = false,
     allow_decomposition = false,
@@ -1254,8 +1513,8 @@ data:extend({
     },
     results =
     {
-      PM.product("pm-molten-steel", 10, "fluid"),
-      PM.product_range("pm-flux-container", 1, 2),
+      PM.product("pm-molten-steel", "fluid"):amount(10):done(),
+      PM.product("pm-flux-container"):amount(1):catalyst(1):done(),
     }
   },
   {
@@ -1263,7 +1522,7 @@ data:extend({
     name = "pm-steel-plate-cooling",
     icon_size = 64,
     icon = "__periodic-madness__/graphics/icons/recipes/steel-cooling.png",
-    category = "pm-coldening",
+    categories = {"pm-coldening"},
     subgroup = "pm-alloys",
     order = "bb",
     energy_required = 9,
@@ -1276,8 +1535,8 @@ data:extend({
     },
     results =
     {
-      PM.product("steel-plate", 10),
-      PM.product_chance("pm-crucible", 1, 0.8)
+      PM.product("steel-plate"):amount(10):done(),
+      PM.product("pm-crucible"):amount(1):chance(0.8):done()
     }
   },
   {
@@ -1298,7 +1557,7 @@ data:extend({
     },
     subgroup = "pm-alloys",
     order = "cb",
-    category = "pm-moltening",
+    categories = {"pm-moltening"},
     energy_required = 9,
     enabled = false,
     allow_decomposition = false,
@@ -1313,8 +1572,8 @@ data:extend({
     },
     results =
     {
-      PM.product("pm-molten-brass", 10, "fluid"),
-      PM.product_range("pm-flux-container", 1, 2),
+      PM.product("pm-molten-brass", "fluid"):amount(10):done(),
+      PM.product("pm-flux-container"):amount(1):catalyst(1):done(),
     }
   },
   {
@@ -1322,7 +1581,7 @@ data:extend({
     name = "pm-brass-plate-cooling",
     icon_size = 64,
     icon = "__periodic-madness__/graphics/icons/recipes/brass-cooling.png",
-    category = "pm-coldening",
+    categories = {"pm-coldening"},
     subgroup = "pm-alloys",
     order = "cc",
     energy_required = 9,
@@ -1335,8 +1594,8 @@ data:extend({
     },
     results =
     {
-      PM.product("pm-brass-plate", 10),
-      PM.product_chance("pm-crucible", 1, 0.8)
+      PM.product("pm-brass-plate"):amount(10):done(),
+      PM.product("pm-crucible"):amount(1):chance(0.8):done()
     }
   },
   {
@@ -1357,7 +1616,7 @@ data:extend({
     },
     subgroup = "pm-alloys",
     order = "ea",
-    category = "pm-moltening",
+    categories = {"pm-moltening"},
     energy_required = 9,
     enabled = false,
     allow_decomposition = false,
@@ -1372,8 +1631,8 @@ data:extend({
     },
     results =
     {
-      PM.product("pm-molten-stainless-steel", 10, "fluid"),
-      PM.product_range("pm-flux-container", 1, 2),
+      PM.product("pm-molten-stainless-steel", "fluid"):amount(10):done(),
+      PM.product("pm-flux-container"):amount(1):catalyst(1):done(),
     }
   },
   {
@@ -1381,7 +1640,7 @@ data:extend({
     name = "pm-stainless-steel-plate-cooling",
     icon_size = 64,
     icon = "__periodic-madness__/graphics/icons/recipes/stainless-steel-cooling.png",
-    category = "pm-coldening",
+    categories = {"pm-coldening"},
     subgroup = "pm-alloys",
     order = "eb",
     energy_required = 9,
@@ -1394,8 +1653,8 @@ data:extend({
     },
     results =
     {
-      PM.product("pm-stainless-steel-alloy", 10),
-      PM.product_chance("pm-crucible", 1, 0.8)
+      PM.product("pm-stainless-steel-alloy"):amount(10):done(),
+      PM.product("pm-crucible"):amount(1):chance(0.8):done()
     }
   },
   {
@@ -1416,7 +1675,7 @@ data:extend({
     },
     subgroup = "pm-alloys",
     order = "fa",
-    category = "pm-moltening",
+    categories = {"pm-moltening"},
     energy_required = 9,
     enabled = false,
     allow_decomposition = false,
@@ -1430,8 +1689,8 @@ data:extend({
     },
     results =
     {
-      PM.product("pm-molten-kasethal", 10, "fluid"),
-      PM.product_range("pm-flux-container", 1, 2),
+      PM.product("pm-molten-kasethal", "fluid"):amount(10):done(),
+      PM.product("pm-flux-container"):amount(1):catalyst(1):done(),
     }
   },
   {
@@ -1439,7 +1698,7 @@ data:extend({
     name = "pm-kasethal-plate-cooling",
     icon_size = 64,
     icon = "__periodic-madness__/graphics/icons/recipes/kasethal-cooling.png",
-    category = "pm-coldening",
+    categories = {"pm-coldening"},
     subgroup = "pm-alloys",
     order = "fb",
     energy_required = 9,
@@ -1452,8 +1711,8 @@ data:extend({
     },
     results =
     {
-      PM.product("pm-kasethal-plate", 10),
-      PM.product_chance("pm-crucible", 1, 0.8)
+      PM.product("pm-kasethal-plate"):amount(10):done(),
+      PM.product("pm-crucible"):amount(1):chance(0.8):done()
     }
   },
 } --[[@as data.RecipePrototype[] ]])

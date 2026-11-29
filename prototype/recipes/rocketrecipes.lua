@@ -5,7 +5,7 @@ data:extend({
     name = "pm-ammonium-nitrate",
     enabled = false,
     energy_required = 5,
-    category = "chemistry",
+    categories = {"chemistry"},
     allow_productivity = true,
     main_product = "pm-ammonium-nitrate",
     ingredients = 
@@ -16,9 +16,9 @@ data:extend({
     },
     results =
     {
-        PM.product("pm-ammonium-nitrate", 10),
-        PM.catalyst_chance("pm-catalyst-container", 2, 0.2, 2),
-        PM.catalyst_chance("pm-yttrium-catalyst", 2, 0.8, 2)
+        PM.product("pm-ammonium-nitrate"):amount(10):done(),
+        PM.product("pm-catalyst-container"):amount(2):chance(0, 0.2):catalyst(2):done(),
+        PM.product("pm-yttrium-catalyst"):amount(2):chance(0.2, 1):catalyst(2):done()
     }
   },
   {
@@ -26,7 +26,7 @@ data:extend({
     name = "pm-ammonium-dinitramide-solution",
     enabled = false,
     energy_required = 10,
-    category = "chemistry",
+    categories = {"chemistry"},
     allow_productivity = true,
     ingredients =
     {
@@ -36,7 +36,7 @@ data:extend({
     },
     results =
     {
-        PM.product("pm-ammonium-dinitramide-solution", 20, "fluid")
+        PM.product("pm-ammonium-dinitramide-solution", "fluid"):amount(20):done()
     }
   },
   {
@@ -44,7 +44,7 @@ data:extend({
     name = "pm-ammonium-dinitramide-ampule",
     enabled = false,
     energy_required = 10,
-    category = "pm-crystallisation",
+    categories = {"pm-crystallisation"},
     allow_productivity = true,
     main_product = "pm-ammonium-dinitramide-ampule",
     ingredients =
@@ -56,8 +56,8 @@ data:extend({
     },
     results =
     {
-        PM.catalyst("pm-hot-light-coolant", 10, 10, "fluid", 1),
-        PM.catalyst("pm-ammonium-dinitramide-ampule", 8, 8)
+        PM.product("pm-hot-light-coolant", "fluid"):amount(10):catalyst(10):index(1):done(),
+        PM.product("pm-ammonium-dinitramide-ampule"):amount(8):catalyst(8):done()
     }
   },
   {
@@ -65,7 +65,7 @@ data:extend({
     name = "pm-hexamethyleneteramine",
     enabled = false,
     energy_required = 6,
-    category = "pm-mixing",
+    categories = {"pm-mixing"},
     allow_productivity = true,
     ingredients =
     {
@@ -74,7 +74,7 @@ data:extend({
     },
     results =
     {
-        PM.product("pm-hexamethyleneteramine", 4)
+        PM.product("pm-hexamethyleneteramine"):amount(4):done()
     }
   },
   {
@@ -82,7 +82,7 @@ data:extend({
     name = "pm-HMX",
     enabled = false,
     energy_required = 12,
-    category = "chemistry",
+    categories = {"chemistry"},
     allow_productivity = true,
     main_product = "pm-HMX",
     ingredients =
@@ -93,9 +93,9 @@ data:extend({
     },
     results =
     {
-        PM.product("pm-HMX", 2),
-        PM.catalyst_chance("pm-palladium-catalyst", 3, 0.75, 3),
-        PM.catalyst_chance("pm-catalyst-container", 3, 0.25, 3)
+        PM.product("pm-HMX"):amount(2):done(),
+        PM.product("pm-palladium-catalyst"):amount(3):chance(0.25, 1):catalyst(3):done(),
+        PM.product("pm-catalyst-container"):amount(3):chance(0, 0.25):catalyst(3):done()
     }
   },
   {
@@ -103,7 +103,7 @@ data:extend({
     name = "pm-rocket-control-unit",
     enabled = false,
     energy_required = 35,
-    category = "crafting-with-fluid",
+    categories = {"crafting-with-fluid"},
     allow_productivity = true,
     ingredients =
       {
@@ -115,7 +115,7 @@ data:extend({
       },
     results = 
     {
-      PM.product("pm-rocket-control-unit", 1)
+      PM.product("pm-rocket-control-unit"):amount(1):done()
     }
   },
 
@@ -124,7 +124,7 @@ data:extend({
     name = "pm-nitrogen-dioxide",
     enabled = false,
     energy_required = 12,
-    category = "chemistry",
+    categories = {"chemistry"},
     allow_productivity = true,
     ingredients = 
     {
@@ -133,7 +133,7 @@ data:extend({
     },
     results =
     {
-        PM.product("pm-nitrogen-dioxide", 10, "fluid")
+        PM.product("pm-nitrogen-dioxide", "fluid"):amount(10):done()
     }
   },
   {
@@ -141,7 +141,7 @@ data:extend({
     name = "pm-dinitrogen-tetroxide",
     enabled = false,
     energy_required = 6,
-    category = "chemistry",
+    categories = {"chemistry"},
     allow_productivity = true,
     main_product = "pm-dinitrogen-tetroxide",
     ingredients =
@@ -151,9 +151,9 @@ data:extend({
     },
     results =
     {
-        PM.product("pm-dinitrogen-tetroxide", 5, "fluid"),
-        PM.product_chance("pm-nitric-acid", 5, 0.5,"fluid"),
-        PM.product_chance("copper-plate", 4, 0.85)
+        PM.product("pm-dinitrogen-tetroxide", "fluid"):amount(5):done(),
+        PM.product("pm-nitric-acid", "fluid"):amount(5):chance(0.5):done(),
+        PM.product("copper-plate"):amount(4):chance(0.85):done()
     }
   },
 
@@ -162,7 +162,7 @@ data:extend({
     name = "pm-high-sulfur-refined-kerosene",
     enabled = false,
     energy_required = 4,
-    category = "oil-processing",
+    categories = {"oil-processing"},
     allow_productivity = true,
     main_product = "pm-high-sulfur-refined-kerosene",
     ingredients =
@@ -172,9 +172,9 @@ data:extend({
     },
     results =
     {
-        PM.product("pm-high-sulfur-refined-kerosene", 75, "fluid"),
-        PM.product_chance("pm-oil-residuals", 10, 0.25, "fluid"),
-        PM.product_range("sulfur", 2, 3)
+        PM.product("pm-high-sulfur-refined-kerosene", "fluid"):amount(75):done(),
+        PM.product("pm-oil-residuals", "fluid"):amount(10):chance(0.25):done(),
+        PM.product("sulfur"):amount(2, 3):done()
     }
   },
   {
@@ -182,7 +182,7 @@ data:extend({
     name = "pm-medium-sulfur-refined-kerosene",
     enabled = false,
     energy_required = 6,
-    category = "oil-processing",
+    categories = {"oil-processing"},
     allow_productivity = true,
     main_product = "pm-medium-sulfur-refined-kerosene",
     ingredients =
@@ -193,10 +193,10 @@ data:extend({
     },
     results = 
     {
-        PM.product("pm-medium-sulfur-refined-kerosene", 50, "fluid"),
-        PM.product_chance("pm-fuel-oils", 10, 0.15, "fluid"),
-        PM.product_range("sulfur", 0, 1),
-        PM.catalyst("pm-vanadium-oxide-catalyst", 2, 2)
+        PM.product("pm-medium-sulfur-refined-kerosene", "fluid"):amount(50):done(),
+        PM.product("pm-fuel-oils", "fluid"):amount(10):chance(0.15):done(),
+        PM.product("sulfur"):amount(0, 1):done(),
+        PM.product("pm-vanadium-oxide-catalyst"):amount(2):catalyst(2):done()
     }
   },
   {
@@ -204,7 +204,7 @@ data:extend({
     name = "pm-low-sulfur-refined-kerosene",
     enabled = false,
     energy_required = 8,
-    category = "oil-processing",
+    categories = {"oil-processing"},
     allow_productivity = true,
     main_product = "pm-low-sulfur-refined-kerosene",
     ingredients =
@@ -215,10 +215,10 @@ data:extend({
     },
     results = 
     {
-        PM.product("pm-low-sulfur-refined-kerosene", 25, "fluid"),
-        PM.product_chance("pm-lubricating-oils", 10, 0.05, "fluid"),
-        PM.product_chance("sulfur", 1, 0.5),
-        PM.catalyst("pm-cobalt-catalyst", 3, 3)
+        PM.product("pm-low-sulfur-refined-kerosene", "fluid"):amount(25):done(),
+        PM.product("pm-lubricating-oils", "fluid"):amount(10):chance(0.05):done(),
+        PM.product("sulfur"):amount(1):chance(0.5):done(),
+        PM.product("pm-cobalt-catalyst"):amount(3):catalyst(3):done()
     }
   },
 
@@ -227,7 +227,7 @@ data:extend({
     name = "pm-RP-1",
     enabled = false,
     energy_required = 12,
-    category = "chemistry",
+    categories = {"chemistry"},
     allow_productivity = true,
     main_product = "pm-RP-1",
     ingredients =
@@ -240,8 +240,8 @@ data:extend({
     },
     results =
     {
-        PM.product("pm-RP-1", 12.5, "fluid"),
-        PM.catalyst("pm-nickel-tungsten-catalyst", 4, 4)
+        PM.product("pm-RP-1", "fluid"):amount(12.5):done(),
+        PM.product("pm-nickel-tungsten-catalyst"):amount(4):catalyst(4):done()
     }
   },
 
@@ -251,7 +251,7 @@ data:extend({
     name = "pm-heat-shielding",
     enabled = false,
     energy_required = 9,
-    category = "pm-advanced-crafting-with-fluid",
+    categories = {"pm-advanced-crafting-with-fluid"},
     allow_productivity = true,
     ingredients =
     {
@@ -264,7 +264,7 @@ data:extend({
     },
     results =
     {
-        PM.product("pm-heat-shielding", 3)
+        PM.product("pm-heat-shielding"):amount(3):done()
     }
   },
   {
@@ -278,13 +278,13 @@ data:extend({
         PM.ingredient("low-density-structure", 2),
         PM.ingredient("pm-tungsten-plate", 8),
         PM.ingredient("copper-plate", 8),
-        PM.ingredient("pm-vulcanised-rubber", 9),
+        PM.ingredient("pm-vulcanised-rubber", 12),
         PM.ingredient("pm-C103-plate", 4),
         PM.ingredient("pm-inconel-625-plate", 3)
     },
     results = 
     {
-        PM.product("pm-rocket-nozzle-parts", 2)
+        PM.product("pm-rocket-nozzle-parts"):amount(2):done()
     }
   },
   {
@@ -303,7 +303,7 @@ data:extend({
     },
     results =
     {
-        PM.product("pm-rocket-cladding-parts", 2)
+        PM.product("pm-rocket-cladding-parts"):amount(2):done()
     }
   },
 
@@ -312,7 +312,7 @@ data:extend({
     name = "pm-liquid-rocket-fuel-tank",
     enabled = false,
     energy_required = 15,
-    category = "crafting-with-fluid",
+    categories = {"crafting-with-fluid"},
     allow_productivity = true,
     ingredients =
     {
@@ -325,7 +325,7 @@ data:extend({
     },
     results =
     {
-        PM.product("pm-liquid-rocket-fuel-tank", 2)
+        PM.product("pm-liquid-rocket-fuel-tank"):amount(2):done()
     }
   },
   {
@@ -333,7 +333,7 @@ data:extend({
     name = "pm-liquid-rocket-oxidiser-tank",
     enabled = false,
     energy_required = 15,
-    category = "crafting-with-fluid",
+    categories = {"crafting-with-fluid"},
     allow_productivity = true,
     ingredients =
     {
@@ -346,7 +346,7 @@ data:extend({
     },
     results =
     {
-        PM.product("pm-liquid-rocket-oxidiser-tank", 2)
+        PM.product("pm-liquid-rocket-oxidiser-tank"):amount(2):done()
     }
   },
   {
@@ -367,13 +367,13 @@ data:extend({
     },
     enabled = false,
     energy_required = 15,
-    category = "crafting-with-fluid",
+    categories = {"crafting-with-fluid"},
     order = "ia",
     allow_productivity = true,
     ingredients =
     {
-        PM.ingredient("pm-liquid-oxygen", 15, "fluid"),
-        PM.ingredient("pm-light-coolant", 30, "fluid"),
+        PM.ingredient("pm-liquid-oxygen", 10, "fluid"),
+        PM.ingredient("pm-light-coolant", 20, "fluid"),
         PM.ingredient("pm-lightweight-panelling", 12),
         PM.ingredient("pm-cooling-plating", 12),
         PM.ingredient("pm-corrosion-resistant-tubing", 8),
@@ -383,7 +383,47 @@ data:extend({
     },
     results =
     {
-        PM.product("pm-liquid-rocket-oxidiser-tank", 2)
+        PM.product("pm-liquid-rocket-oxidiser-tank"):amount(2):done()
+    }
+  },
+  {
+    type = "recipe",
+    name = "pm-ion-thruster-fuel-tank",
+    enabled = false,
+    energy_required = 20,
+    categories = {"crafting-with-fluid"},
+    allow_productivity = true,
+    ingredients =
+    {
+        PM.ingredient("pm-xenon-gas", 50, "fluid"),
+        PM.ingredient("pm-lightweight-panelling", 8),
+        PM.ingredient("pm-cooling-plating", 10),
+        PM.ingredient("pm-fluid-circuit", 2),
+        PM.ingredient("pm-iodine", 6),
+        PM.ingredient("pm-caesium-glass-ampule", 2)
+    },
+    results = 
+    {
+        PM.product("pm-ion-thruster-fuel-tank"):amount(2):done()
+    }
+  },
+  {
+    type = "recipe",
+    name = "pm-ion-thruster",
+    enabled = false,
+    energy_required = 30,
+    categories = {"crafting-with-fluid"},
+    ingredients =
+    {
+        PM.ingredient("pm-neodymium-magnet", 6),
+        PM.ingredient("pm-boron", 25, "fluid"),
+        PM.ingredient("pm-travelling-wave-erbium-amplifier-tube", 8),
+        PM.ingredient("pm-lightweight-panelling", 12),
+        PM.ingredient("pm-advanced-electric-engine-unit", 1)
+    },
+    results = 
+    {
+        PM.product("pm-ion-thruster"):amount(1):done()
     }
   },
 
@@ -405,7 +445,7 @@ data:extend({
     },
     enabled = false,
     energy_required = 35,
-    category = "crafting-with-fluid",
+    categories = {"crafting-with-fluid"},
     subgroup = "pm-rocket-parts",
     order = "da",
     allow_productivity = true,
@@ -419,46 +459,10 @@ data:extend({
       },
     results = 
     {
-      PM.product("pm-rocket-control-unit", 2)
+      PM.product("pm-rocket-control-unit"):amount(2):done()
     }
   },
 --MARK: Rocket launchables
-  {
-    type = "recipe",
-    name = "pm-space-processing-unit-satellite",
-    icons =
-    {
-      {
-        icon = "__base__/graphics/icons/satellite.png",
-        icon_size = 64,
-      },
-      {
-        icon = "__periodic-madness__/graphics/icons/space-processing-unit.png",
-        icon_size = 64,
-        shift = {8, -8},
-        scale = 0.23
-      },
-    },
-    enabled = false,
-    energy_required = 15,
-    subgroup = "pm-rocket-launchables",
-    order = "b",
-    ingredients =
-    {
-        PM.ingredient("pm-solar-panel-3", 20),
-        PM.ingredient("rocket-fuel", 25),
-        PM.ingredient("pm-gyroscope", 1),
-        PM.ingredient("pm-radiation-resistant-panelling", 24),
-        PM.ingredient("pm-gold-plate", 12),
-        PM.ingredient("pm-space-processing-unit", 5),
-        PM.ingredient("pm-selenium-sulfur-battery", 20),
-        PM.ingredient("pm-rocket-control-unit", 5)
-    },
-    results =
-    {
-        PM.product("satellite", 1)
-    }
-  },
   {
     type = "recipe",
     name = "pm-reusable-rocket-guidance-unit",
@@ -469,19 +473,20 @@ data:extend({
         PM.ingredient("pm-rocket-control-unit", 2),
         PM.ingredient("pm-gyroscope", 1),
         PM.ingredient("pm-advanced-processing-unit", 5),
-        PM.ingredient("pm-travelling-wave-amplifier-tube", 4),
+        PM.ingredient("pm-travelling-wave-erbium-amplifier-tube", 4),
+        PM.ingredient("low-density-structure", 2),
         PM.ingredient("pm-heat-shielding", 6)
     },
     results =
     {
-        PM.product("pm-reusable-rocket-guidance-unit", 1)
+        PM.product("pm-reusable-rocket-guidance-unit"):amount(1):done()
     }
   },
   {
     type = "recipe",
     name = "pm-reusable-rocket-part-unpacking",
     enabled = false,
-    energy_required = 15,
+    energy_required = 90,
     maximum_productivity = 2,
     main_product = "pm-rocket-control-unit",
     ingredients =
@@ -490,10 +495,10 @@ data:extend({
     },
     results =
     {
-        PM.product_chance("pm-reusable-rocket-guidance-unit", 1, 0.2),
-        PM.product_chance("pm-rocket-control-unit", 1, 0.5),
-        PM.product_chance("pm-rocket-cladding-parts", 2, 0.5),
-        PM.product_chance("pm-rocket-nozzle-parts", 2, 0.5),
+        PM.product("pm-reusable-rocket-guidance-unit"):amount(1):chance(0.2):catalyst(1):done(),
+        PM.product("pm-rocket-control-unit"):amount(1):chance(0.5):done(),
+        PM.product("pm-rocket-cladding-parts"):amount(2):chance(0.5):done(),
+        PM.product("pm-rocket-nozzle-parts"):amount(2):chance(0.5):done(),
     }
   },
   {
@@ -506,15 +511,16 @@ data:extend({
         PM.ingredient("pm-speed-module-6", 10),
         PM.ingredient("pm-gyroscope", 1),
         PM.ingredient("rocket-fuel", 25),
-        PM.ingredient("pm-travelling-wave-amplifier-tube", 2),
+        PM.ingredient("pm-travelling-wave-erbium-amplifier-tube", 2),
         PM.ingredient("pm-heat-shielding", 10),
         PM.ingredient("pm-selenium-sulfur-battery", 15),
         PM.ingredient("pm-RTG", 1),
-        PM.ingredient("pm-solar-panel-3", 12)
+        PM.ingredient("pm-solar-panel-3", 12),
+        PM.ingredient("low-density-structure", 8)
     },
     results = 
     {
-        PM.product("pm-speed-beamcon-satellite", 1)
+        PM.product("pm-speed-beamcon-satellite"):amount(1):done()
     }
   },
   {
@@ -527,15 +533,64 @@ data:extend({
         PM.ingredient("pm-efficiency-module-6", 10),
         PM.ingredient("pm-gyroscope", 1),
         PM.ingredient("rocket-fuel", 25),
-        PM.ingredient("pm-travelling-wave-amplifier-tube", 2),
+        PM.ingredient("pm-travelling-wave-erbium-amplifier-tube", 2),
         PM.ingredient("pm-heat-shielding", 10),
         PM.ingredient("pm-selenium-sulfur-battery", 15),
         PM.ingredient("pm-RTG", 1),
-        PM.ingredient("pm-solar-panel-3", 12)
+        PM.ingredient("pm-solar-panel-3", 12),
+        PM.ingredient("low-density-structure", 8)
     },
     results = 
     {
-        PM.product("pm-efficiency-beamcon-satellite", 1)
+        PM.product("pm-efficiency-beamcon-satellite"):amount(1):done()
+    }
+  },
+  {
+    type = "recipe",
+    name = "pm-interplanetary-satellite",
+    enabled = false,
+    energy_required = 45,
+    ingredients = 
+    {
+        PM.ingredient("pm-solar-panel-3", 20),
+        PM.ingredient("rocket-fuel", 10),
+        PM.ingredient("pm-gyroscope", 1),
+        PM.ingredient("pm-radiation-resistant-panelling", 36),
+        PM.ingredient("pm-mylar", 8),
+        PM.ingredient("pm-space-processing-unit", 15),
+        PM.ingredient("pm-selenium-sulfur-battery", 20),
+        PM.ingredient("pm-rocket-control-unit", 5),
+        PM.ingredient("pm-ion-thruster-fuel-tank", 5),
+        PM.ingredient("pm-ion-thruster", 1)
+    },
+    results = 
+    {
+        PM.product("pm-interplanetary-satellite"):amount(1):done()
+    }
+  },
+  {
+    type = "recipe",
+    name = "pm-deep-space-satellite",
+    enabled = false,
+    energy_required = 60,
+    ingredients = 
+    {
+        PM.ingredient("pm-solar-panel-3", 15),
+        PM.ingredient("rocket-fuel", 8),
+        PM.ingredient("pm-gyroscope", 1),
+        PM.ingredient("pm-radiation-resistant-panelling", 36),
+        PM.ingredient("pm-mylar", 8),
+        PM.ingredient("pm-space-processing-unit", 12),
+        PM.ingredient("pm-selenium-sulfur-battery", 20),
+        PM.ingredient("pm-rocket-control-unit", 5),
+        PM.ingredient("pm-ion-thruster-fuel-tank", 3),
+        PM.ingredient("pm-ion-thruster", 1),
+        PM.ingredient("pm-nuclear-thruster-fuel-tank", 5),
+        PM.ingredient("pm-nuclear-thruster", 1)
+    },
+    results = 
+    {
+        PM.product("pm-deep-space-satellite"):amount(1):done()
     }
   },
 
@@ -545,7 +600,7 @@ data:extend({
     name = "pm-liquid-fuel-rocket-part",
     enabled = false,
     energy_required = 3,
-    category = "rocket-building",
+    categories = {"rocket-building"},
     subgroup = "pm-rocket-recipes",
     order = "b",
     allow_productivity = true,
@@ -559,7 +614,7 @@ data:extend({
     },
     results = 
     {
-        PM.product("rocket-part", 1)
+        PM.product("rocket-part"):amount(1):done()
     }
   }
 })

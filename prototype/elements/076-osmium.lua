@@ -41,8 +41,8 @@ data:extend({
         subgroup = "pm-osmium-tm",
         order = "f",
         default_temperature = 15,
-        base_color = {r = 0, g = 0, b = 0},
-        flow_color = {r = 0, g = 0, b = 0}
+        base_color = {r = 0.4, g = 0.4, b = 0.4},
+        flow_color = {r = 0.25, g = 0.25, b = 0.25}
     },
 
     {
@@ -50,9 +50,13 @@ data:extend({
         name = "pm-osmium-filtered-anode-sludge",
         enabled = false,
         energy_required = 15,
-        category = "pm-washing",
+        categories = {"pm-washing"},
         subgroup = "pm-osmium-tm",
         order = "a",
+       crafting_machine_tint =
+        {
+            primary = {r = 0.4, g = 0.4, b = 0.4}
+        },
         ingredients = 
         {
             PM.ingredient("pm-filtered-anode-sludge", 10, "fluid"),
@@ -61,7 +65,7 @@ data:extend({
         },
         results = 
         {
-            PM.product("pm-osmium-filtered-anode-sludge", 12, "fluid")
+            PM.product("pm-osmium-filtered-anode-sludge", "fluid"):amount(12):done()
         }
     },
     {
@@ -69,7 +73,7 @@ data:extend({
         name = "pm-osmium-oxide",
         enabled = false,
         energy_required = 10,
-        category = "chemistry",
+        categories = {"chemistry"},
         subgroup = "pm-osmium-tm",
         order = "b",
         main_product = "pm-osmium-oxide",
@@ -80,8 +84,8 @@ data:extend({
         },
         results =
         {
-            PM.product("pm-osmium-oxide", 4),
-            PM.product_range("pm-ammonia-gas", 3, 5, "fluid")
+            PM.product("pm-osmium-oxide"):amount(4):done(),
+            PM.product("pm-ammonia-gas", "fluid"):amount(3, 5):done()
         }
     },
     {
@@ -89,7 +93,7 @@ data:extend({
         name = "pm-osmium-ore",
         enabled = false,
         energy_required = 5,
-        category = "chemistry",
+        categories = {"chemistry"},
         subgroup = "pm-osmium-tm",
         order = "c",
         main_product = "pm-osmium-ore",
@@ -101,8 +105,8 @@ data:extend({
         },
         results = 
         {
-            PM.product("pm-osmium-ore", 3),
-            PM.product_range("pm-oxygen-gas", 6, 9, "fluid")
+            PM.product("pm-osmium-ore"):amount(3):done(),
+            PM.product("pm-oxygen-gas", "fluid"):amount(6, 9):done()
         }
     },
     {
@@ -124,7 +128,7 @@ data:extend({
         },
         enabled = false,
         energy_required = 2.5,
-        category = "chemistry",
+        categories = {"chemistry"},
         subgroup = "pm-osmium-tm",
         order = "ca",
         main_product = "pm-osmium-ore",
@@ -136,8 +140,8 @@ data:extend({
         },
         results = 
         {
-            PM.product("pm-osmium-ore", 3),
-            PM.product_range("pm-oxygen-gas", 6, 9, "fluid")
+            PM.product("pm-osmium-ore"):amount(3):done(),
+            PM.product("pm-oxygen-gas", "fluid"):amount(6, 9):done()
         }
     },
     {
@@ -158,7 +162,7 @@ data:extend({
         },
         enabled = false,
         energy_required = 9,
-        category = "pm-moltening",
+        categories = {"pm-moltening"},
         subgroup = "pm-osmium-tm",
         order = "d",
         allow_productivity = true,
@@ -171,7 +175,7 @@ data:extend({
         },
         results = 
         {
-            PM.product("pm-molten-osmiridium", 5, "fluid")
+            PM.product("pm-molten-osmiridium", "fluid"):amount(5):done()
         }
     },
     {
@@ -179,7 +183,7 @@ data:extend({
         name = "pm-osmiridium-plate",
         icon_size = 64,
         icon = "__periodic-madness__/graphics/icons/recipes/glass-cooling.png",
-        category = "pm-coldening",
+        categories = {"pm-coldening"},
         subgroup = "pm-osmium-tm",
         order = "e",
         energy_required = 9,
@@ -193,8 +197,8 @@ data:extend({
         },
         results =
         {
-          PM.product("pm-osmiridium-plate", 5),
-          PM.catalyst_chance("pm-crucible", 1, 0.75, 1)
+          PM.product("pm-osmiridium-plate"):amount(5):done(),
+          PM.product("pm-crucible"):amount(1):chance(0.75):done()
         }
     },
 

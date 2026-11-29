@@ -19,7 +19,7 @@ data:extend({
         shift = { 0, -3 }
       },
     },
-    category = "pm-acids",
+    categories = {"pm-acids"},
     subgroup = "pm-tm-tm",
     order = "b",
     enabled = false,
@@ -38,8 +38,8 @@ data:extend({
     },
     results =
     {
-      PM.product_chance("iron-ore", 2, 0.75),
-      PM.product_range("pm-acidic-water", 5, 7.5, "fluid"),
+      PM.product("iron-ore"):amount(2):chance(0.75):done(),
+      PM.product("pm-acidic-water", "fluid"):amount(5, 7.5):done(),
     }
   },
   {
@@ -59,7 +59,7 @@ data:extend({
         shift = { 0, -3 }
       },
     },
-    category = "pm-acids",
+    categories = {"pm-acids"},
     subgroup = "pm-tm-tm",
     order = "d",
     enabled = false,
@@ -78,48 +78,8 @@ data:extend({
     },
     results =
     {
-      PM.product_chance("copper-ore", 2, 0.75),
-      PM.product_range("pm-acidic-water", 5, 7.5, "fluid"),
-    }
-  },
-  {
-    type = "recipe",
-    name = "pm-glass-resmelting",
-    icon_size = 64,
-    icon = "__periodic-madness__/graphics/icons/recipes/glass-resmelting.png",
-    energy_required = 2,
-    enabled = false,
-    allow_decomposition = false,
-    subgroup = "pm-glassing",
-    category = "smelting",
-    order = "da",
-    ingredients =
-    {
-      PM.ingredient("pm-glass-shards", 4)
-    },
-    results =
-    {
-      PM.product("pm-glass-pane", 1)
-    }
-  },
-  {
-    type = "recipe",
-    name = "pm-palladium-hydride-crushing",
-    icon_size = 128,
-    icon = "__periodic-madness__/graphics/icons/ores/palladium-hydride.png",
-    energy_required = 4,
-    enabled = false,
-    category = "pm-washing",
-    subgroup = "pm-palladium-tm",
-    order = "Aa",
-    ingredients =
-    {
-      PM.ingredient("pm-palladium-hydride", 8)
-    },
-    results =
-    {
-      PM.product("pm-palladium-ore", 4),
-      PM.product_range("pm-hydrogen-gas", 2, 4, "fluid")
+      PM.product("copper-ore"):amount(2):chance(0.75):done(),
+      PM.product("pm-acidic-water", "fluid"):amount(5, 7.5):done(),
     }
   },
   {
@@ -129,7 +89,7 @@ data:extend({
     icon = "__periodic-madness__/graphics/icons/recipes/mixed-ore-slag-crushing.png",
     enabled = false,
     energy_required = 9,
-    category = "pm-crushing",
+    categories = {"pm-crushing"},
     subgroup = "pm-ptm-ptm",
     ingredients =
     {
@@ -137,9 +97,9 @@ data:extend({
     },
     results =
     {
-      PM.product_range_chance("pm-ferrum", 3, 9, 0.5),
-      PM.product_range_chance("pm-patina", 3, 9, 0.5),
-      PM.product_range_chance("pm-post-transition-metals-ore", 3, 9, 0.5),
+      PM.product("pm-ferrum"):amount(3, 9):chance(0.5):done(),
+      PM.product("pm-patina"):amount(3, 9):chance(0.5):done(),
+      PM.product("pm-post-transition-metals-ore"):amount(3, 9):chance(0.5):done(),
     }
   },
   {
@@ -160,7 +120,7 @@ data:extend({
     },
     enabled = false,
     energy_required = 4.5,
-    category = "pm-acids",
+    categories = {"pm-acids"},
     subgroup = "pm-ptm-ptm",
     ingredients =
     {
@@ -169,9 +129,9 @@ data:extend({
     },
     results =
     {
-      PM.product_range_chance("pm-arsenic-ore", 2, 8, 0.4),
-      PM.product_range_chance("pm-lead-ore", 3, 5, 0.5),
-      PM.product_range_chance("pm-bismuth-ore", 3, 5, 0.5),
+      PM.product("pm-arsenic-ore"):amount(2, 8):chance(0.4):done(),
+      PM.product("pm-lead-ore"):amount(3, 5):chance(0.5):done(),
+      PM.product("pm-bismuth-ore"):amount(3, 5):chance(0.5):done(),
     }
   },
   {
@@ -191,7 +151,7 @@ data:extend({
         shift = { 0, -3 }
       },
     },
-    category = "pm-acids",
+    categories = {"pm-acids"},
     subgroup = "pm-tm-tm",
     order = "c",
     enabled = false,
@@ -210,7 +170,7 @@ data:extend({
     },
     results =
     {
-      PM.product_range("iron-ore", 2, 4)
+      PM.product("iron-ore"):amount(2, 4):done()
     }
   },
   {
@@ -230,7 +190,7 @@ data:extend({
         shift = { 0, -3 }
       },
     },
-    category = "pm-acids",
+    categories = {"pm-acids"},
     subgroup = "pm-tm-tm",
     order = "e",
     enabled = false,
@@ -249,7 +209,7 @@ data:extend({
     },
     results =
     {
-      PM.product_range("copper-ore", 2, 4)
+      PM.product("copper-ore"):amount(2, 4):done()
     }
   },
   {
@@ -257,7 +217,7 @@ data:extend({
     name = "pm-cobaltite-seperation",
     icon_size = 64,
     icon = "__periodic-madness__/graphics/icons/recipes/cobaltite-seperation.png",
-    category = "pm-crushing",
+    categories = {"pm-crushing"},
     enabled = false,
     energy_required = 4,
     subgroup = "pm-cobalt-tm",
@@ -269,10 +229,10 @@ data:extend({
     },
     results =
     {
-      PM.product_range("pm-cobalt-ore", 6, 10),
-      PM.product_range("pm-arsenic-ore", 2, 5),
-      PM.product_range("sulfur", 7, 12),
-      PM.product_range_chance("pm-ferrum", 2, 4, 0.12)
+      PM.product("pm-cobalt-ore"):amount(6, 10):done(),
+      PM.product("pm-arsenic-ore"):amount(2, 5):done(),
+      PM.product("sulfur"):amount(7, 12):done(),
+      PM.product("pm-ferrum"):amount(2, 4):chance(0.12):done()
     }
   },
   {
@@ -284,7 +244,7 @@ data:extend({
     {
         primary = {0.812, 0.553, 0.38}
     },
-    category = "pm-mixing",
+    categories = {"pm-mixing"},
     enabled = false,
     energy_required = 6,
     subgroup = "pm-cobalt-tm",
@@ -298,8 +258,8 @@ data:extend({
     },
     results =
     {
-        PM.product_range("pm-ferrous-waste-water", 15, 22.5, "fluid"),
-        PM.product_range("pm-sulfuric-waste-water", 15, 22.5, "fluid")
+        PM.product("pm-ferrous-waste-water", "fluid"):amount(15, 22.5):done(),
+        PM.product("pm-sulfuric-waste-water", "fluid"):amount(15, 22.5):done()
     }
   },
   {
@@ -309,7 +269,7 @@ data:extend({
     {
         primary = {0.612, 0.8, 0.949}
     },
-    category = "pm-mixing",
+    categories = {"pm-mixing"},
     subgroup = "pm-iron-tm",
     order = "i",
     enabled = false,
@@ -322,7 +282,7 @@ data:extend({
     },
     results = 
     {
-      PM.product("pm-ferrous-waste-water", 15, "fluid")
+      PM.product("pm-ferrous-waste-water", "fluid"):amount(15):done()
     }
   },
   {
@@ -332,7 +292,7 @@ data:extend({
     {
         primary = {0.922, 0.706, 0.498}
     },
-    category = "pm-mixing",
+    categories = {"pm-mixing"},
     subgroup = "pm-copper-tm",
     order = "i",
     enabled = false,
@@ -345,7 +305,7 @@ data:extend({
     },
     results = 
     {
-      PM.product("pm-cupric-waste-water", 15, "fluid")
+      PM.product("pm-cupric-waste-water", "fluid"):amount(15):done()
     }
   },
   {
@@ -357,7 +317,7 @@ data:extend({
     },
     subgroup = "pm-sulfur-rnm",
     order = "ea",
-    category = "pm-mixing",
+    categories = {"pm-mixing"},
     enabled = false,
     energy_required = 5,
     ingredients = 
@@ -368,7 +328,7 @@ data:extend({
     },
     results = 
     {
-      PM.product("pm-sulfuric-waste-water", 15, "fluid")
+      PM.product("pm-sulfuric-waste-water", "fluid"):amount(15):done()
     }
   },
   {
@@ -380,7 +340,7 @@ data:extend({
     {
         primary = {0.725, 0.831, 0.922}
     },
-    category = "chemistry",
+    categories = {"chemistry"},
     subgroup = "pm-iron-tm",
     order = "j",
     enabled = false,
@@ -392,11 +352,11 @@ data:extend({
     },
     results = 
     {
-      PM.product_range_chance("pm-manganese-ore", 0, 3, 0.75),
-      PM.product_range_chance("iron-ore", 0, 5, 0.8),
-      PM.product_range_chance("pm-titanium-ore", 0, 3, 0.66),
-      PM.product_range_chance("pm-lead-ore", 0, 2, 0.35),
-      PM.product_range_chance("pm-silver-ore", 0, 4, 0.6)
+      PM.product("pm-manganese-ore"):amount(0, 3):chance(0.75):done(),
+      PM.product("iron-ore"):amount(0, 5):chance(0.8):done(),
+      PM.product("pm-titanium-ore"):amount(0, 3):chance(0.66):done(),
+      PM.product("pm-lead-ore"):amount(0, 2):chance(0.35):done(),
+      PM.product("pm-silver-ore"):amount(0, 4):chance(0.6):done()
     }
   },
   {
@@ -408,7 +368,7 @@ data:extend({
     {
         primary = {0.922, 0.82, 0.725}
     },
-    category = "chemistry",
+    categories = {"chemistry"},
     subgroup = "pm-copper-tm",
     order = "j",
     enabled = false,
@@ -420,11 +380,11 @@ data:extend({
     },
     results = 
     {
-      PM.product_range_chance("pm-gold-ore", 0, 3, 0.75),
-      PM.product_range_chance("copper-ore", 0, 5, 0.8),
-      PM.product_range_chance("pm-palladium-ore", 0, 3, 0.5),
-      PM.product_range_chance("pm-platinum-ore", 0, 4, 0.4),
-      PM.product_range_chance("pm-indium-ore", 0, 2, 0.35)
+      PM.product("pm-gold-ore"):amount(0, 3):chance(0.75):done(),
+      PM.product("copper-ore"):amount(0, 5):chance(0.8):done(),
+      PM.product("pm-palladium-ore"):amount(0, 3):chance(0.5):done(),
+      PM.product("pm-platinum-ore"):amount(0, 4):chance(0.4):done(),
+      PM.product("pm-indium-ore"):amount(0, 2):chance(0.35):done()
     }
   },
   {
@@ -436,7 +396,7 @@ data:extend({
     {
         primary = {0.898, 0.902, 0.69}
     },
-    category = "chemistry",
+    categories = {"chemistry"},
     subgroup = "pm-sulfur-rnm",
     order = "eb",
     enabled = false,
@@ -448,10 +408,10 @@ data:extend({
     },
     results = 
     {
-      PM.product_range_chance("iron-ore", 0, 3, 0.66),
-      PM.product_range_chance("pm-zinc-ore", 0, 2, 0.5),
-      PM.product_range_chance("pm-mercury-ore", 0, 3, 0.45),
-      PM.product_range_chance("pm-hydrogen-sulfide", 0, 4, 0.6, "fluid"),
+      PM.product("iron-ore"):amount(0, 3):chance(0.66):done(),
+      PM.product("pm-zinc-ore"):amount(0, 2):chance(0.5):done(),
+      PM.product("pm-mercury-ore"):amount(0, 3):chance(0.45):done(),
+      PM.product("pm-hydrogen-sulfide", "fluid"):amount(0, 4):chance(0.6):done(),
     }
   },
   {
@@ -463,7 +423,7 @@ data:extend({
     {
         primary = {0.725, 0.831, 0.922}
     },
-    category = "pm-mixing",
+    categories = {"pm-mixing"},
     subgroup = "pm-iron-tm",
     order = "k",
     enabled = false,
@@ -475,8 +435,8 @@ data:extend({
     },
     results = 
     {
-      PM.product_range("water", 15, 20, "fluid"),
-      PM.product_range_chance("pm-ferrum", 0, 4, 0.25)
+      PM.product("water", "fluid"):amount(15, 20):done(),
+      PM.product("pm-ferrum"):amount(0, 4):chance(0.25):done()
     }
   },
   {
@@ -488,7 +448,7 @@ data:extend({
     {
         primary = {0.922, 0.82, 0.725}
     },
-    category = "pm-mixing",
+    categories = {"pm-mixing"},
     subgroup = "pm-copper-tm",
     order = "k",
     enabled = false,
@@ -500,8 +460,8 @@ data:extend({
     },
     results = 
     {
-      PM.product_range("water", 15, 20, "fluid"),
-      PM.product_range_chance("pm-patina", 0, 4, 0.25)
+      PM.product("water", "fluid"):amount(15, 20):done(),
+      PM.product("pm-patina"):amount(0, 4):chance(0.25):done()
     }
   },
   {
@@ -513,7 +473,7 @@ data:extend({
     {
         primary = {0.898, 0.902, 0.69}
     },
-    category = "pm-mixing",
+    categories = {"pm-mixing"},
     subgroup = "pm-sulfur-rnm",
     order = "ec",
     enabled = false,
@@ -525,8 +485,8 @@ data:extend({
     },
     results = 
     {
-      PM.product_range("water", 15, 20, "fluid"),
-      PM.product_range_chance("pm-acidic-water", 0, 8, 0.33, "fluid")
+      PM.product("water", "fluid"):amount(15, 20):done(),
+      PM.product("pm-acidic-water", "fluid"):amount(0, 8):chance(0.33):done()
     }
   },
   {
@@ -536,7 +496,7 @@ data:extend({
     icon = "__periodic-madness__/graphics/icons/recipes/mixed-ore-slag-washing.png",
     enabled = false,
     energy_required = 4.5,
-    category = "pm-mixing",
+    categories = {"pm-mixing"},
     subgroup = "pm-ptm-ptm",
     ingredients =
     {
@@ -546,18 +506,22 @@ data:extend({
     },
     results =
     {
-      PM.product_range("pm-ferrous-waste-water", 4, 16, "fluid"),
-      PM.product_range("pm-patina", 3, 6),
-      PM.product_range("pm-sulfuric-waste-water", 4, 10, "fluid"),
+      PM.product("pm-ferrous-waste-water", "fluid"):amount(4, 16):done(),
+      PM.product("pm-patina"):amount(3, 6):done(),
+      PM.product("pm-sulfuric-waste-water", "fluid"):amount(4, 10):done(),
     }
   },
   {
     type = "recipe",
     name = "pm-calcium-chloride-seperation",
     enabled = false,
-    category = "pm-washing",
+    categories = {"pm-washing"},
     energy_required = 5,
     main_product = "pm-calcium-ore",
+    crafting_machine_tint = 
+    {
+        primary = {0.663, 0.878, 0.694}
+    },
     ingredients = 
     {
       PM.ingredient("pm-calcium-chloride", 6),
@@ -565,15 +529,15 @@ data:extend({
     },
     results = 
     {
-      PM.product_range("pm-calcium-ore", 0, 6),
-      PM.product_range("pm-chlorine", 0, 12, "fluid"),
+      PM.product("pm-calcium-ore"):amount(0, 6):done(),
+      PM.product("pm-chlorine", "fluid"):amount(0, 12):done(),
     }
   },
   {
     type = "recipe",
     name = "pm-calcium-sulfate-seperation",
     enabled = false,
-    category = "pm-mixing",
+    categories = {"pm-mixing"},
     subgroup = "pm-calcium-sulfate-aem",
     energy_required = 5,
     main_product = "pm-calcium-chloride",
@@ -584,15 +548,15 @@ data:extend({
     },
     results = 
     {
-      PM.product_range("pm-calcium-chloride", 4, 6),
-      PM.product_range("pm-sulfur-dioxide", 0, 4, "fluid")
+      PM.product("pm-calcium-chloride"):amount(4, 6):done(),
+      PM.product("pm-sulfur-dioxide", "fluid"):amount(0, 4):done()
     }
   },
   {
     type = "recipe",
     name = "pm-combined-ore-slab",
     enabled = false,
-    category = "pm-coldening",
+    categories = {"pm-coldening"},
     subgroup = "pm-tm-tm",
     order = "c",
     energy_required = 5,
@@ -605,9 +569,9 @@ data:extend({
     },
     results =
     {
-      PM.product_range("pm-combined-ore-slab", 2, 4),
-      PM.product_chance("pm-palladium-catalyst", 3, 0.75),
-      PM.product_chance("pm-catalyst-container", 3, 0.25)
+      PM.product("pm-combined-ore-slab"):amount(2, 4):done(),
+      PM.product("pm-palladium-catalyst"):amount(3):chance(0.25, 1):done(),
+      PM.product("pm-catalyst-container"):amount(3):chance(0, 0.25):done()
     }
   },
   {
@@ -616,7 +580,7 @@ data:extend({
     icon_size = 64,
     icon = "__periodic-madness__/graphics/icons/recipes/combined-ore-slab-seperation.png",
     enabled = false,
-    category = "pm-crushing",
+    categories = {"pm-crushing"},
     subgroup = "pm-tm-tm",
     order = "d",
     energy_required = 8,
@@ -627,10 +591,10 @@ data:extend({
     },
     results =
     {
-      --PM.product_range("pm-rutile", 0, 3)
-      PM.product_range("pm-ferrum", 0, 3),
-      PM.product_range("pm-patina", 0, 3),
-      PM.product_range("pm-mixed-ore-slag", 0, 2)
+      --PM.product("pm-rutile"):amount(0, 3):done()
+      PM.product("pm-ferrum"):amount(0, 3):done(),
+      PM.product("pm-patina"):amount(0, 3):done(),
+      PM.product("pm-mixed-ore-slag"):amount(0, 2):done()
     }
   }
 } --[[@as data.RecipePrototype[] ]])

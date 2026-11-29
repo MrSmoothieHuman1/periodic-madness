@@ -46,15 +46,32 @@ data:extend({
   },
 
   {
+    type = "fluid",
+    name = "pm-nickel-froth",
+    icon_size = 64,
+    icon = "__periodic-madness__/graphics/icons/fluids/nickel-froth.png",
+    subgroup = "pm-cadmium-tm",
+    order = "a",
+    default_temperature = 15,
+    base_color = {r = 0.32, g = 0.49, b = 0.87},
+    flow_color = {r = 0.32, g = 0.49, b = 0.87},
+    auto_barrel = false
+  },
+
+  {
     type = "recipe",
     name = "pm-nickel-chunk-frothing",
     icon_size = 64,
     icon = "__periodic-madness__/graphics/icons/recipes/nickel-chunk-frothing.png",
-    category = "pm-washing",
+    categories = {"pm-washing"},
     subgroup = "pm-platinum-tm",
     order = "a",
     enabled = false,
     energy_required = 2,
+    crafting_machine_tint =
+    {
+        primary = {r = 0.62, g = 0.79, b = 0.9, a = 0.8}
+    },
     ingredients =
     {
       PM.ingredient("pm-nickel-powder", 12),
@@ -63,8 +80,8 @@ data:extend({
     },
     results =
     {
-      PM.product("pm-nickel-froth", 5, "fluid"),
-      PM.product("pm-nickel-tailings", 10, "fluid")
+      PM.product("pm-nickel-froth", "fluid"):amount(5):done(),
+      PM.product("pm-nickel-tailings", "fluid"):amount(10):done()
     }
   },
   {
@@ -72,7 +89,7 @@ data:extend({
     name = "pm-platinum-nickel-froth-seperation",
     icon_size = 64,
     icon = "__periodic-madness__/graphics/icons/recipes/platinum-nickel-froth-seperation.png",
-    category = "pm-moltening",
+    categories = {"pm-moltening"},
     subgroup = "pm-platinum-tm",
     order = "b",
     enabled = false,
@@ -86,9 +103,9 @@ data:extend({
     },
     results =
     {
-      PM.product_range("pm-nickel-chunk", 2, 4),
-      PM.product("pm-platinum-powder", 8),
-      PM.product_range_chance("pm-ferrum", 2, 5, 0.5)
+      PM.product("pm-nickel-chunk"):amount(2, 4):done(),
+      PM.product("pm-platinum-powder"):amount(8):done(),
+      PM.product("pm-ferrum"):amount(2, 5):chance(0.5):done()
     }
   },
   {
@@ -96,7 +113,7 @@ data:extend({
     name = "pm-platinum-powder-seperation",
     icon_size = 128,
     icon = "__periodic-madness__/graphics/icons/recipes/platinum-powder-seperation.png",
-    category = "pm-acids",
+    categories = {"pm-acids"},
     subgroup = "pm-platinum-tm",
     order = "d",
     enabled = false,
@@ -108,8 +125,8 @@ data:extend({
     },
     results =
     {
-      PM.product_range("pm-platinum-ore", 1, 3),
-      PM.product_range_chance("pm-ammonium-chloride", 1, 2, 0.6)
+      PM.product("pm-platinum-ore"):amount(1, 3):done(),
+      PM.product("pm-ammonium-chloride"):amount(1, 2):chance(0.6):done()
     }
   },
   {
@@ -121,7 +138,7 @@ data:extend({
     {
         primary = {0.584, 0.769, 0.753}
     },
-    category = "pm-mixing",
+    categories = {"pm-mixing"},
     subgroup = "pm-platinum-tm",
     order = "c",
     enabled = false,
@@ -133,8 +150,8 @@ data:extend({
     },
     results =
     {
-      PM.product_range("pm-nickel-tailings", 2, 8, "fluid"),
-      PM.product_chance("pm-nickel-froth", 5, 0.9, "fluid")
+      PM.product("pm-nickel-tailings", "fluid"):amount(2, 8):done(),
+      PM.product("pm-nickel-froth", "fluid"):amount(5):chance(0.9):done()
     }
   },
 
@@ -143,7 +160,7 @@ data:extend({
     name = "pm-fluxed-platinum-nickel-froth-seperation",
     icon_size = 64,
     icon = "__periodic-madness__/graphics/icons/recipes/flux-platinum-nickel-froth-seperation.png",
-    category = "pm-moltening",
+    categories = {"pm-moltening"},
     subgroup = "pm-platinum-tm",
     order = "ba",
     enabled = false,
@@ -156,9 +173,9 @@ data:extend({
     },
     results =
     {
-      PM.product_range("pm-nickel-chunk", 0, 2),
-      PM.product("pm-platinum-powder", 8),
-      PM.product_chance("pm-flux-container", 1, 0.66)
+      PM.product("pm-nickel-chunk"):amount(0, 2):done(),
+      PM.product("pm-platinum-powder"):amount(8):done(),
+      PM.product("pm-used-flux-container"):amount(1):catalyst(1):done()
     }
   },
   {
@@ -166,13 +183,13 @@ data:extend({
     name = "pm-platinum-plate",
     subgroup = "pm-platinum-tm",
     order = "e",
-    category = "smelting",
+    categories = {"smelting"},
     energy_required = 3.2,
     enabled = false,
     allow_productivity = true,
     ingredients = { PM.ingredient("pm-platinum-ore", 1) },
     results = {
-      PM.product("pm-platinum-plate", 1)
+      PM.product("pm-platinum-plate"):amount(1):done()
     }
   },
   {
@@ -195,7 +212,7 @@ data:extend({
     },
     subgroup = "pm-platinum-tm",
     order = "f",
-    category = "pm-moltening",
+    categories = {"pm-moltening"},
     energy_required = 9,
     enabled = false,
     allow_decomposition = false,
@@ -206,7 +223,7 @@ data:extend({
     },
     results =
     {
-      PM.product("pm-molten-platinum", 5, "fluid")
+      PM.product("pm-molten-platinum", "fluid"):amount(5):done()
     }
   },
   {
@@ -214,7 +231,7 @@ data:extend({
     name = "pm-platinum-plate-cooling",
     icon_size = 64,
     icon = "__periodic-madness__/graphics/icons/recipes/platinum-cooling.png",
-    category = "pm-coldening",
+    categories = {"pm-coldening"},
     subgroup = "pm-platinum-tm",
     order = "g",
     energy_required = 9,
@@ -227,8 +244,8 @@ data:extend({
     },
     results =
     {
-      PM.product("pm-platinum-plate", 10),
-      PM.product_chance("pm-crucible", 1, 0.8)
+      PM.product("pm-platinum-plate"):amount(10):done(),
+      PM.product("pm-crucible"):amount(1):chance(0.8):done()
     }
   },
 })

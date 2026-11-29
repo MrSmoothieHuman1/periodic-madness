@@ -90,7 +90,7 @@ data:extend({
     name = "pm-basic-pig-iron",
     enabled = false,
     energy_required = 2,
-    category = "pm-crushing",
+    categories = {"pm-crushing"},
     subgroup = "pm-iron-tm",
     order = "a",
     main_product = "pm-pig-iron",
@@ -100,8 +100,8 @@ data:extend({
     },
     results = 
     {
-      PM.product("pm-pig-iron", 1),
-      PM.product_range_chance("stone", 1, 2, 0.25)
+      PM.product("pm-pig-iron"):amount(1):done(),
+      PM.product("stone"):amount(1, 2):chance(0.25):done()
     }
   },
   {
@@ -122,7 +122,7 @@ data:extend({
     },
     subgroup = "pm-iron-tm",
     order = "b",
-    category = "pm-acids",
+    categories = {"pm-acids"},
     enabled = false,
     energy_required = 2,
     crafting_machine_tint =
@@ -139,8 +139,8 @@ data:extend({
     },
     results =
     {
-      PM.product("iron-ore", 2),
-      PM.product_range_chance("pm-ferrum", 1, 2, 0.75)
+      PM.product("iron-ore"):amount(2):done(),
+      PM.product("pm-ferrum"):amount(1, 2):chance(0.75):done()
     }
   },
   {
@@ -161,7 +161,7 @@ data:extend({
     },
     subgroup = "pm-iron-tm",
     order = "c",
-    category = "pm-acids",
+    categories = {"pm-acids"},
     crafting_machine_tint =
     {
       primary = { r = 0, g = 0.6, b = 0.1, a = 1 },     --main visible colour
@@ -179,7 +179,7 @@ data:extend({
     },
     results =
     {
-      PM.product("iron-ore", 4),
+      PM.product("iron-ore"):amount(4):done(),
     }
   },
   {
@@ -201,7 +201,7 @@ data:extend({
     },
     subgroup = "pm-iron-tm",
     order = "d",
-    category = "smelting",
+    categories = {"smelting"},
     enabled = true,
     energy_required = 3.2,
     ingredients =
@@ -210,7 +210,7 @@ data:extend({
     },
     results = 
     {
-      PM.product("iron-plate", 1)
+      PM.product("iron-plate"):amount(1):done()
     }
   },
   {
@@ -233,7 +233,7 @@ data:extend({
     },
     subgroup = "pm-iron-tm",
     order = "f",
-    category = "pm-moltening",
+    categories = {"pm-moltening"},
     energy_required = 9,
     enabled = false,
     allow_decomposition = false,
@@ -244,7 +244,7 @@ data:extend({
     },
     results =
     {
-      PM.product("pm-molten-iron", 5, "fluid")
+      PM.product("pm-molten-iron", "fluid"):amount(5):done()
     }
   },
   {
@@ -252,7 +252,7 @@ data:extend({
     name = "pm-iron-plate-cooling",
     icon_size = 64,
     icon = "__periodic-madness__/graphics/icons/recipes/iron-cooling.png",
-    category = "pm-coldening",
+    categories = {"pm-coldening"},
     subgroup = "pm-iron-tm",
     order = "g",
     energy_required = 9,
@@ -265,8 +265,8 @@ data:extend({
     },
     results =
     {
-      PM.product("iron-plate", 10),
-      PM.product_chance("pm-crucible", 1, 0.8)
+      PM.product("iron-plate"):amount(10):done(),
+      PM.product("pm-crucible"):amount(1):chance(0.8):done()
     }
   },
   {
@@ -276,7 +276,7 @@ data:extend({
     energy_required = 18,
     subgroup = "pm-iron-tm",
     order = "h",
-    category = "pm-moltening",
+    categories = {"pm-moltening"},
     ingredients =
     {
       PM.ingredient("pm-oxygen-gas", 30, "fluid"),
@@ -285,7 +285,7 @@ data:extend({
     },
     results =
     {
-      PM.product("pm-ferrum", 10)
+      PM.product("pm-ferrum"):amount(10):done()
     }
   },
 
@@ -295,7 +295,7 @@ data:extend({
     type = "recipe",
     name = "pm-pig-iron",
     enabled = false,
-    category = "pm-moltening",
+    categories = {"pm-moltening"},
     subgroup = "pm-advanced-iron-tm",
     order = "a",
     energy_required = 3,
@@ -308,8 +308,8 @@ data:extend({
     },
     results =
     {
-      PM.product("pm-pig-iron", 6),
-      PM.product_range("pm-calcite", 0, 4)
+      PM.product("pm-pig-iron"):amount(6):done(),
+      PM.product("pm-calcite"):amount(0, 4):done()
     }
   },
   {
@@ -320,7 +320,7 @@ data:extend({
         primary = {0.627, 0.761, 0.757}
     },
     enabled = false,
-    category = "pm-blast-smelting",
+    categories = {"pm-blast-smelting"},
     subgroup = "pm-advanced-iron-tm",
     order = "b",
     energy_required = 3,
@@ -335,16 +335,16 @@ data:extend({
     },
     results =
     {
-      PM.catalyst_range("pm-flux-container", 1, 2, 2),
-      PM.product("pm-mixed-molten-iron", 20, "fluid"),
-      PM.catalyst_range_chance("pm-carbon-monoxide", 2, 8, 0.75, 4, "fluid")
+      PM.product("pm-flux-container"):amount(1, 2):catalyst(2):done(),
+      PM.product("pm-mixed-molten-iron", "fluid"):amount(20):done(),
+      PM.product("pm-carbon-monoxide", "fluid"):amount(2, 8):chance(0.75):catalyst(4):done()
     }
   },
   {
     type = "recipe",
     name = "pm-wrought-iron",
     enabled = false,
-    category = "pm-coldening",
+    categories = {"pm-coldening"},
     subgroup = "pm-advanced-iron-tm",
     order = "c",
     energy_required = 6,
@@ -356,16 +356,16 @@ data:extend({
     },
     results =
     {
-      PM.product_range("pm-molten-ore-slag", 0.5, 3, "fluid"),
-      PM.product_range("pm-crucible", 1, 3),
-      PM.product("pm-wrought-iron", 12)
+      PM.product("pm-molten-ore-slag", "fluid"):amount(0.5, 3):done(),
+      PM.product("pm-crucible"):amount(1, 3):done(),
+      PM.product("pm-wrought-iron"):amount(12):done()
     }
   },
   {
     type = "recipe",
     name = "pm-wrought-iron-seperation",
     enabled = false,
-    category = "pm-crushing",
+    categories = {"pm-crushing"},
     subgroup = "pm-advanced-iron-tm",
     order = "d",
     energy_required = 12,
@@ -376,8 +376,8 @@ data:extend({
     },
     results =
     {
-      PM.product("iron-ore", 6),
-      PM.product_chance("pm-low-quality-quartzite", 1, 0.45)
+      PM.product("iron-ore"):amount(6):done(),
+      PM.product("pm-low-quality-quartzite"):amount(1):chance(0.45):done()
     }
   },
 })

@@ -17,11 +17,24 @@ data:extend({
   },
 
   {
+    type = "fluid",
+    name = "pm-hydrogen-iodide",
+    icon_size = 64,
+    icon = "__periodic-madness__/graphics/icons/fluids/hydrogen-iodine.png",
+    subgroup = "pm-iodine-rnm",
+    order = "c",
+    default_temperature = 15,
+    base_color = {r = 0.96, g = 0.85, b = 1 },
+    flow_color = {r = 0.96, g = 0.85, b = 1 },
+    auto_barrel = false
+  },
+
+  {
     type = "recipe",
     name = "pm-acidic-brine",
     enabled = false,
     energy_required = 20,
-    category = "pm-leaching",
+    categories = {"pm-leaching"},
     subgroup = "pm-iodine-rnm",
     order = "a",
     allow_productivity = true,
@@ -33,7 +46,7 @@ data:extend({
     },
     results =
     {
-      PM.product("pm-acidic-brine", 10, "fluid")
+      PM.product("pm-acidic-brine", "fluid"):amount(10):done()
     }
   } --[[@as data.RecipePrototype]],
   {
@@ -41,7 +54,7 @@ data:extend({
     name = "pm-iodine-solution",
     enabled = false,
     energy_required = 5,
-    category = "pm-acids",
+    categories = {"pm-acids"},
     subgroup = "pm-iodine-rnm",
     order = "b",
     allow_productivity = true,
@@ -53,7 +66,7 @@ data:extend({
     },
     results =
     {
-      PM.product("pm-iodine-solution", 10, "fluid")
+      PM.product("pm-iodine-solution", "fluid"):amount(10):done()
     }
   } --[[@as data.RecipePrototype]],
   {
@@ -61,9 +74,13 @@ data:extend({
     name = "pm-hydrogen-iodide",
     enabled = false,
     energy_required = 5,
-    category = "pm-washing",
+    categories = {"pm-washing"},
     subgroup = "pm-iodine-rnm",
     order = "c",
+    crafting_machine_tint = 
+    {
+        primary = {r = 0.96, g = 0.85, b = 1}
+    },
     ingredients =
     {
       PM.ingredient("pm-iodine-solution", 10, "fluid"),
@@ -71,7 +88,7 @@ data:extend({
     },
     results =
     {
-      PM.product("pm-hydrogen-iodide", 20, "fluid")
+      PM.product("pm-hydrogen-iodide", "fluid"):amount(20):done()
     }
   } --[[@as data.RecipePrototype]],
   {
@@ -81,7 +98,7 @@ data:extend({
     icon = "__periodic-madness__/graphics/icons/recipes/hydrogen-iodine-seperation.png",
     enabled = false,
     energy_required = 10,
-    category = "pm-acids",
+    categories = {"pm-acids"},
     subgroup = "pm-iodine-rnm",
     order = "d",
     main_product = "pm-iodine",
@@ -92,8 +109,8 @@ data:extend({
     },
     results =
     {
-      PM.product_range("pm-iodine", 5, 8),
-      PM.product("pm-hydrochloric-acid", 5, "fluid")
+      PM.product("pm-iodine"):amount(5, 8):done(),
+      PM.product("pm-hydrochloric-acid", "fluid"):amount(5):done()
     }
   } --[[@as data.RecipePrototype]]
 })

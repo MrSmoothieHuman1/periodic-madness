@@ -45,7 +45,7 @@ data:extend({
         name = "pm-molybdenum-99",
         enabled = false,
         energy_required = 30,
-        category = "pm-cyclotroning",
+        categories = {"pm-cyclotroning"},
         subgroup = "pm-technectium-tm",
         order = "a",
         allow_productivity = true,
@@ -55,7 +55,7 @@ data:extend({
         },
         results =
         {
-            PM.product_range("pm-molybdenum-99", 9, 14)
+            PM.product("pm-molybdenum-99"):amount(9, 14):done()
         }
     },
     {
@@ -63,7 +63,7 @@ data:extend({
         name = "pm-trace-technectium-99",
         enabled = false,
         energy_required = 15,
-        category = "chemistry",
+        categories = {"chemistry"},
         subgroup = "pm-technectium-tm",
         order = "b",
         main_product = "pm-trace-technectium-99",
@@ -75,8 +75,8 @@ data:extend({
         },
         results =
         {
-            PM.product("pm-trace-technectium-99", 5),
-            PM.product_range("pm-trace-technectium-99", 0, 5),
+            PM.product("pm-trace-technectium-99"):amount(5):done(),
+            PM.product("pm-trace-technectium-99"):amount(0, 5):done(),
         }
     },
     {
@@ -92,7 +92,7 @@ data:extend({
         },
         results =
         {
-            PM.product("pm-technectium-99", 1)
+            PM.product("pm-technectium-99"):amount(1):done()
         }
     }
 })

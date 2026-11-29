@@ -133,6 +133,21 @@ data:extend({
   },
   {
     type = "tool",
+    name = "pm-actinide-science-pack",
+    icon_size = 64,
+    icon = "__periodic-madness__/graphics/icons/science/actinide-science-pack.png",
+    inventory_move_sound = item_sounds.science_inventory_move,
+    pick_sound = item_sounds.science_inventory_pickup,
+    drop_sound = item_sounds.science_inventory_move,
+    subgroup = "science-pack",
+    order = "m",
+    stack_size = 200,
+    durability = 1,
+    durability_description_key = "description.science-pack-remaining-amount-key",
+    durability_description_value = "description.science-pack-remaining-amount-value"
+  },
+  {
+    type = "tool",
     name = "pm-experimental-research-data",
     icon_size = 64,
     icon = "__periodic-madness__/graphics/icons/science/experimental-research-data.png",
@@ -151,22 +166,24 @@ data:extend({
 
  data.raw["recipe"]["automation-science-pack"].energy_required = 6
 
+data.raw["item"]["logistic-science-pack"].icon = "__periodic-madness__/graphics/icons/science/advanced-transition-metal-pack.png"
+data.raw["item"]["logistic-science-pack"].icon_size = 64
 data.raw["recipe"]["logistic-science-pack"].energy_required = 6
 data.raw["recipe"]["logistic-science-pack"].results =
 {
-  PM.product("logistic-science-pack", 1)
+  PM.product("logistic-science-pack"):amount(1):done()
 }
 
 data.raw["recipe"]["chemical-science-pack"].energy_required = 6
 data.raw["recipe"]["chemical-science-pack"].results =
 {
-  PM.product("chemical-science-pack", 1)
+  PM.product("chemical-science-pack"):amount(1):done()
 }
-data.raw["tool"]["chemical-science-pack"].order = "e"
-data.raw["tool"]["chemical-science-pack"].icon ="__periodic-madness__/graphics/icons/science/reactive-non-metals-pack.png"
+data.raw["item"]["chemical-science-pack"].order = "e"
+data.raw["item"]["chemical-science-pack"].icon ="__periodic-madness__/graphics/icons/science/reactive-non-metals-pack.png"
 
-data.raw["tool"]["production-science-pack"].order = "x"
-data.raw["tool"]["utility-science-pack"].order = "xa"
+data.raw["item"]["production-science-pack"].order = "x"
+data.raw["item"]["utility-science-pack"].order = "xa"
 
-data.raw["tool"]["space-science-pack"].subgroup = "pm-research-data"
-data.raw["tool"]["space-science-pack"].icon = "__periodic-madness__/graphics/icons/science/space-research-data.png"
+data.raw["item"]["space-science-pack"].subgroup = "pm-research-data"
+data.raw["item"]["space-science-pack"].icon = "__periodic-madness__/graphics/icons/science/space-research-data.png"

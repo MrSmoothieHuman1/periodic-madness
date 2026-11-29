@@ -102,7 +102,7 @@ data:extend({
         name = "pm-anode-mud",
         enabled = false,
         energy_required = 14,
-        category = "pm-electrolysis",
+        categories = {"pm-electrolysis"},
         subgroup = "pm-osmium-tm",
         order = "a",
         main_product = "pm-anode-mud",
@@ -115,8 +115,8 @@ data:extend({
         },
         results =
         {
-            PM.product("pm-anode-mud", 8),
-            PM.product("pm-anode-sludge", 12, "fluid")
+            PM.product("pm-anode-mud"):amount(8):done(),
+            PM.product("pm-anode-sludge", "fluid"):amount(12):done()
         }
     },
     {
@@ -128,7 +128,7 @@ data:extend({
         },
         enabled = false,
         energy_required = 7,
-        category = "pm-mixing",
+        categories = {"pm-mixing"},
         subgroup = "pm-osmium-tm",
         order = "b",
         main_product = "pm-anode-mud",
@@ -141,8 +141,8 @@ data:extend({
         },
         results =
         {
-            PM.product("pm-anode-mud", 4),
-            PM.product_range("pm-acidic-water", 5, 12, "fluid")
+            PM.product("pm-anode-mud"):amount(4):done(),
+            PM.product("pm-acidic-water", "fluid"):amount(5, 12):done()
         }
     },
     {
@@ -154,7 +154,7 @@ data:extend({
         },
         enabled = false,
         energy_required = 3.5,
-        category = "pm-mixing",
+        categories = {"pm-mixing"},
         order = "c",
         main_product = "pm-lightly-seperated-anode-mud",
         allow_productivity = true,
@@ -165,8 +165,8 @@ data:extend({
         },
         results = 
         {
-            PM.product("pm-lightly-seperated-anode-mud", 6),
-            PM.product_chance("pm-gold-chunks", 1, 0.12)
+            PM.product("pm-lightly-seperated-anode-mud"):amount(6):done(),
+            PM.product("pm-gold-chunks"):amount(1):chance(0.12):done()
         }
     },
     {
@@ -174,19 +174,53 @@ data:extend({
         name = "pm-heavily-seperated-anode-mud",
         enabled = false,
         energy_required = 6,
-        category = "pm-acids",
+        categories = {"pm-acids"},
         order = "d",
         main_product = "pm-heavily-seperated-anode-mud",
         allow_productivity = true,
-        ingredients = 
+        ingredients =
         {
             PM.ingredient("pm-lightly-seperated-anode-mud", 6),
             PM.ingredient("pm-chlorine", 20, "fluid")
         },
-        results = 
+        results =
         {
-            PM.product("pm-heavily-seperated-anode-mud", 4),
-            PM.product_chance("pm-platinum-powder", 1, 0.15)
+            PM.product("pm-heavily-seperated-anode-mud"):amount(4):done(),
+            PM.product("pm-platinum-powder"):amount(1):chance(0.15):done()
+        }
+    },
+    {
+        type = "recipe",
+        name = "pm-liquid-chlorine-heavily-seperated-anode-mud",
+        icons =
+        {
+          {
+            icon = "__periodic-madness__/graphics/icons/heavily-seperated-anode-mud.png",
+            icon_size = 64,
+          },
+          {
+            icon = "__periodic-madness__/graphics/icons/fluids/liquid-chlorine.png",
+            icon_size = 64,
+            shift = {8, -8},
+            scale = 0.33
+          },
+        },
+        enabled = false,
+        energy_required = 6,
+        categories = {"pm-acids"},
+        order = "da",
+        main_product = "pm-heavily-seperated-anode-mud",
+        allow_productivity = true,
+        ingredients =
+        {
+            PM.ingredient("pm-lightly-seperated-anode-mud", 6),
+            PM.ingredient("pm-liquid-chlorine", 1.5, "fluid")
+        },
+        results =
+        {
+            PM.product("pm-heavily-seperated-anode-mud"):amount(4):done(),
+            PM.product("pm-heavily-seperated-anode-mud"):amount(2):chance(0.75):done(),
+            PM.product("pm-platinum-powder"):amount(1):chance(0.2):done()
         }
     },
     {
@@ -194,7 +228,7 @@ data:extend({
         name = "pm-filtered-anode-sludge",
         enabled = false,
         energy_required = 6,
-        category = "pm-washing",
+        categories = {"pm-washing"},
         order = "e",
         allow_productivity = true,
         ingredients =
@@ -205,7 +239,7 @@ data:extend({
         },
         results = 
         {
-            PM.product("pm-filtered-anode-sludge", 10, "fluid")
+            PM.product("pm-filtered-anode-sludge", "fluid"):amount(10):done()
         }
     },
 
@@ -215,9 +249,13 @@ data:extend({
         name = "pm-iridium-filtered-anode-sludge",
         enabled = false,
         energy_required = 15,
-        category = "pm-washing",
+        categories = {"pm-washing"},
         subgroup = "pm-iridium-tm",
         order = "f",
+        crafting_machine_tint =
+        {
+            primary = {r = 0.443, g = 0.34, b = 0.451}
+        },
         ingredients = 
         {
             PM.ingredient("pm-filtered-anode-sludge", 10, "fluid"),
@@ -226,7 +264,7 @@ data:extend({
         },
         results = 
         {
-            PM.product("pm-iridium-filtered-anode-sludge", 12, "fluid")
+            PM.product("pm-iridium-filtered-anode-sludge", "fluid"):amount(12):done()
         }
     },
     {
@@ -238,7 +276,7 @@ data:extend({
         },
         enabled = false,
         energy_required = 10,
-        category = "pm-mixing",
+        categories = {"pm-mixing"},
         subgroup = "pm-iridium-tm",
         order = "g",
         main_product = "pm-iridium-sponge",
@@ -250,8 +288,8 @@ data:extend({
         },
         results =
         {
-            PM.product("pm-iridium-sponge", 4),
-            PM.product_range("pm-acidic-water", 6, 12, "fluid")
+            PM.product("pm-iridium-sponge"):amount(4):done(),
+            PM.product("pm-acidic-water", "fluid"):amount(6, 12):done()
         }
     },
     {
@@ -277,7 +315,7 @@ data:extend({
         },
         enabled = false,
         energy_required = 7.5,
-        category = "pm-mixing",
+        categories = {"pm-mixing"},
         subgroup = "pm-iridium-tm",
         order = "ga",
         main_product = "pm-iridium-sponge",
@@ -289,8 +327,8 @@ data:extend({
         },
         results =
         {
-            PM.product("pm-iridium-sponge", 4),
-            PM.product_range("pm-acidic-water", 6, 12, "fluid")
+            PM.product("pm-iridium-sponge"):amount(4):done(),
+            PM.product("pm-acidic-water", "fluid"):amount(6, 12):done()
         }
     },
     {
@@ -298,7 +336,7 @@ data:extend({
         name = "pm-iridium-ore",
         enabled = false,
         energy_required = 10,
-        category = "pm-crushing",
+        categories = {"pm-crushing"},
         subgroup = "pm-iridium-tm",
         order = "h",
         ingredients =
@@ -307,7 +345,7 @@ data:extend({
         },
         results =
         {
-            PM.product("pm-iridium-ore", 3)
+            PM.product("pm-iridium-ore"):amount(3):done()
         }
     },
     {
@@ -315,7 +353,7 @@ data:extend({
         name = "pm-iridium-plate",
         enabled = false,
         energy_required = 6.4,
-        category = "smelting",
+        categories = {"smelting"},
         subgroup = "pm-iridium-tm",
         order = "i",
         allow_productivity = true,
@@ -325,7 +363,7 @@ data:extend({
         },
         results = 
         {
-            PM.product("pm-iridium-plate", 1)
+            PM.product("pm-iridium-plate"):amount(1):done()
         }
     }
 })

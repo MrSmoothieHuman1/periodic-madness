@@ -65,7 +65,7 @@ data:extend({
     },
     subgroup = "pm-aluminium-ptm",
     order = "aa",
-    category = "pm-acids",
+    categories = {"pm-acids"},
     crafting_machine_tint =
     {
       primary = { r = 0.3, g = 0.3, b = 0.3, a = 1 },    --main visible colour
@@ -84,71 +84,9 @@ data:extend({
     enabled = false,
     results =
     {
-      PM.product("pm-bauxite", 6),
+      PM.product("pm-bauxite"):amount(6):done(),
     }
   } --[[@as data.RecipePrototype]],
-  {
-    type = "recipe",
-    name = "pm-bauxite-powder",
-    enabled = false,
-    energy_required = 2.5,
-    category = "pm-crushing",
-    subgroup = "pm-aluminium-ptm",
-    order = "b",
-    allow_productivity = true,
-    ingredients = 
-    {
-      PM.ingredient("pm-bauxite", 6)
-    },
-    results = 
-    {
-      PM.product_range("pm-bauxite-powder", 10, 14)
-    }
-  },
-  {
-    type = "recipe",
-    name = "pm-aluminium-hydroxide-slurry",
-    crafting_machine_tint = 
-    {
-        primary = {0.75, 0.75, 0.75}
-    },
-    enabled = false,
-    energy_required = 4,
-    category = "pm-mixing",
-    subgroup = "pm-aluminium-ptm",
-    order = "c",
-    allow_productivity = true,
-    main_product = "pm-aluminium-hydroxide-slurry",
-    ingredients = 
-    {
-      PM.ingredient("pm-bauxite-powder", 8),
-      PM.ingredient("pm-sodium-hydroxide", 5, "fluid")
-    },
-    results = 
-    {
-      PM.product("pm-aluminium-hydroxide-slurry", 12, "fluid"),
-      PM.product_range("steam", 10, 20, "fluid")
-    }
-  },
-  {
-    type = "recipe",
-    name = "pm-aluminium-ore",
-    enabled = false,
-    energy_required = 8,
-    category = "pm-electrolysis",
-    subgroup = "pm-aluminium-ptm",
-    order = "d",
-    ingredients = 
-    {
-      PM.ingredient("pm-aluminium-hydroxide-slurry", 10, "fluid"),
-      PM.ingredient("pm-calcium-ore", 3),
-    },
-    results = 
-    {
-      PM.product_range("pm-aluminium-ore", 4, 6)
-    }
-  },
-
   {
     type = "recipe",
     name = "pm-chromic-transition-aluminium-leeching",
@@ -166,7 +104,7 @@ data:extend({
     },
     subgroup = "pm-aluminium-ptm",
     order = "ab",
-    category = "pm-acids",
+    categories = {"pm-acids"},
     crafting_machine_tint =
     {
       primary = { r = 0.3, g = 0.3, b = 0.3, a = 1 },    --main visible colour
@@ -185,21 +123,74 @@ data:extend({
     enabled = false,
     results =
     {
-      PM.product("pm-bauxite", 8),
+      PM.product("pm-bauxite"):amount(8):done(),
     }
   } --[[@as data.RecipePrototype]],
   {
     type = "recipe",
+    name = "pm-bauxite-powder",
+    enabled = false,
+    energy_required = 2.5,
+    categories = {"pm-crushing"},
+    allow_productivity = true,
+    ingredients = 
+    {
+      PM.ingredient("pm-bauxite", 6)
+    },
+    results = 
+    {
+      PM.product("pm-bauxite-powder"):amount(10, 14):done()
+    }
+  },
+  {
+    type = "recipe",
+    name = "pm-aluminium-hydroxide-slurry",
+    crafting_machine_tint = 
+    {
+        primary = {0.75, 0.75, 0.75}
+    },
+    enabled = false,
+    energy_required = 4,
+    categories = {"pm-mixing"},
+    allow_productivity = true,
+    main_product = "pm-aluminium-hydroxide-slurry",
+    ingredients = 
+    {
+      PM.ingredient("pm-bauxite-powder", 8),
+      PM.ingredient("pm-sodium-hydroxide", 5, "fluid")
+    },
+    results = 
+    {
+      PM.product("pm-aluminium-hydroxide-slurry", "fluid"):amount(12):done(),
+      PM.product("steam", "fluid"):amount(10, 20):temperature(165):done()
+    }
+  },
+  {
+    type = "recipe",
+    name = "pm-aluminium-ore",
+    enabled = false,
+    energy_required = 8,
+    categories = {"pm-electrolysis"},
+    ingredients =
+    {
+      PM.ingredient("pm-aluminium-hydroxide-slurry", 10, "fluid"),
+      PM.ingredient("pm-calcium-ore", 3),
+    },
+    results = 
+    {
+      PM.product("pm-aluminium-ore"):amount(4, 6):done()
+    }
+  },
+  {
+    type = "recipe",
     name = "pm-aluminium-plate",
-    subgroup = "pm-aluminium-ptm",
-    order = "e",
-    category = "smelting",
+    categories = {"smelting"},
     energy_required = 3.2,
     enabled = false,
     allow_productivity = true,
     ingredients = { PM.ingredient("pm-aluminium-ore", 1) },
     results = {
-      PM.product("pm-aluminium-plate", 1)
+      PM.product("pm-aluminium-plate"):amount(1):done()
     }
   },
   {
@@ -220,9 +211,7 @@ data:extend({
         shift = {0, -7.5}
       },
     },
-    subgroup = "pm-aluminium-ptm",
-    order = "f",
-    category = "pm-moltening",
+    categories = {"pm-moltening"},
     energy_required = 9,
     enabled = false,
     allow_decomposition = false,
@@ -233,7 +222,30 @@ data:extend({
     },
     results =
     {
-      PM.product("pm-molten-aluminium", 5, "fluid")
+      PM.product("pm-molten-aluminium", "fluid"):amount(5):done()
+    }
+  },
+  {
+    type = "recipe",
+    name = "pm-molten-silicon-aluminium",
+    enabled = false,
+    energy_required = 9,
+    categories = {"pm-reverberatory-smelting"},
+    subgroup = "pm-aluminium-ptm",
+    order = "fa",
+    main_product = "pm-molten-aluminium",
+    emissions_mutliplier = 1.5,
+    ingredients =
+    {
+      PM.ingredient("pm-aluminium-ore", 5),
+      PM.ingredient("pm-industrial-grade-silicon-ore", 2),
+      PM.ingredient("pm-borax", 2),
+      PM.ingredient("steam", 50, "fluid")
+    },
+    results = 
+    {
+      PM.product("pm-molten-aluminium", "fluid"):amount(7.5):done(),
+      PM.product("pm-mixed-ore-slag"):amount(0, 2):done()
     }
   },
   {
@@ -241,7 +253,7 @@ data:extend({
     name = "pm-aluminium-plate-cooling",
     icon_size = 64,
     icon = "__periodic-madness__/graphics/icons/recipes/aluminium-cooling.png",
-    category = "pm-coldening",
+    categories = {"pm-coldening"},
     subgroup = "pm-aluminium-ptm",
     order = "g",
     energy_required = 9,
@@ -254,8 +266,8 @@ data:extend({
     },
     results =
     {
-      PM.product("pm-aluminium-plate", 10),
-      PM.product_chance("pm-crucible", 1, 0.8)
+      PM.product("pm-aluminium-plate"):amount(10):done(),
+      PM.product("pm-crucible"):amount(1):chance(0.8):done()
     }
   },
 })

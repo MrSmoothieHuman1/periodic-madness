@@ -21,7 +21,7 @@ data:extend({
     name = "pm-palladium-nickel-froth-seperation",
     icon_size = 64,
     icon = "__periodic-madness__/graphics/icons/recipes/nickel-froth-seperation.png",
-    category = "pm-moltening",
+    categories = {"pm-moltening"},
     subgroup = "pm-palladium-tm",
     order = "b",
     enabled = false,
@@ -35,9 +35,9 @@ data:extend({
     },
     results =
     {
-      PM.catalyst_range("pm-nickel-chunk", 2, 4, 3),
-      PM.product("pm-palladium-ore", 4),
-      PM.product_range_chance("pm-patina", 2, 5, 0.5)
+      PM.product("pm-nickel-chunk"):amount(2, 4):catalyst(3):done(),
+      PM.product("pm-palladium-ore"):amount(4):done(),
+      PM.product("pm-patina"):amount(2, 5):chance(0.5):done()
     }
   } --[[@as data.RecipePrototype]],
   {
@@ -45,7 +45,7 @@ data:extend({
     name = "pm-fluxed-palladium-nickel-froth-seperation",
     icon_size = 64,
     icon = "__periodic-madness__/graphics/icons/recipes/flux-nickel-froth-seperation.png",
-    category = "pm-moltening",
+    categories = {"pm-moltening"},
     subgroup = "pm-palladium-tm",
     order = "ba",
     enabled = false,
@@ -58,9 +58,9 @@ data:extend({
     },
     results =
     {
-      PM.catalyst_range("pm-nickel-chunk", 0, 2, 1),
-      PM.product("pm-palladium-ore", 4),
-      PM.product_chance("pm-flux-container", 1, 0.66)
+      PM.product("pm-nickel-chunk"):amount(0, 2):catalyst(1):done(),
+      PM.product("pm-palladium-ore"):amount(4):done(),
+      PM.product("pm-used-flux-container"):amount(1):catalyst(1):done()
     }
   } --[[@as data.RecipePrototype]],
   {
@@ -68,13 +68,13 @@ data:extend({
     name = "pm-palladium-plate",
     subgroup = "pm-palladium-tm",
     order = "d",
-    category = "smelting",
+    categories = {"smelting"},
     energy_required = 3.2,
     enabled = false,
     allow_productivity = true,
     ingredients = { PM.ingredient("pm-palladium-ore", 1) },
     results = {
-      PM.product("pm-palladium-plate", 1)
+      PM.product("pm-palladium-plate"):amount(1):done()
     }
   },
   {
@@ -97,7 +97,7 @@ data:extend({
     },
     subgroup = "pm-palladium-tm",
     order = "e",
-    category = "pm-moltening",
+    categories = {"pm-moltening"},
     energy_required = 9,
     enabled = false,
     allow_decomposition = false,
@@ -108,7 +108,7 @@ data:extend({
     },
     results =
     {
-      PM.product("pm-molten-palladium", 5, "fluid")
+      PM.product("pm-molten-palladium", "fluid"):amount(5):done()
     }
   },
   {
@@ -116,7 +116,7 @@ data:extend({
     name = "pm-palladium-plate-cooling",
     icon_size = 64,
     icon = "__periodic-madness__/graphics/icons/recipes/palladium-cooling.png",
-    category = "pm-coldening",
+    categories = {"pm-coldening"},
     subgroup = "pm-palladium-tm",
     order = "f",
     energy_required = 9,
@@ -129,8 +129,8 @@ data:extend({
     },
     results =
     {
-      PM.product("pm-palladium-plate", 10),
-      PM.product_chance("pm-crucible", 1, 0.8)
+      PM.product("pm-palladium-plate"):amount(10):done(),
+      PM.product("pm-crucible"):amount(1):chance(0.8):done()
     }
   },
 })

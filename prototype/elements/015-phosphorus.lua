@@ -34,7 +34,7 @@ data:extend({
     name = "pm-phosphate-rock",
     enabled = false,
     energy_required = 3,
-    category = "pm-crushing",
+    categories = {"pm-crushing"},
     subgroup = "pm-phosphorus-rnm",
     order = "a",
     main_product = "pm-phosphate-rock",
@@ -45,8 +45,8 @@ data:extend({
     },
     results =
     {
-      PM.product("pm-phosphate-rock", 4),
-      PM.product_range("pm-sand", 2, 4)
+      PM.product("pm-phosphate-rock"):amount(4):done(),
+      PM.product("pm-sand"):amount(2, 4):done()
     }
   } --[[@as data.RecipePrototype]],
   {
@@ -54,7 +54,7 @@ data:extend({
     name = "pm-phosphor-vapour",
     enabled = false,
     energy_required = 9,
-    category = "pm-moltening",
+    categories = {"pm-moltening"},
     subgroup = "pm-phosphorus-rnm",
     order = "b",
     allow_productivity = true,
@@ -66,7 +66,7 @@ data:extend({
     },
     results =
     {
-      PM.product("pm-phosphor-vapour", 10, "fluid")
+      PM.product("pm-phosphor-vapour", "fluid"):amount(10):done()
     }
   } --[[@as data.RecipePrototype]],
   {
@@ -74,10 +74,14 @@ data:extend({
     name = "pm-phosphor-vapour-cooling",
     enabled = false,
     energy_required = 4.5,
-    category = "pm-washing",
+    categories = {"pm-washing"},
     subgroup = "pm-phosphorus-rnm",
     order = "c",
     main_product = "pm-phosphoric-acid",
+    crafting_machine_tint =
+    {
+        primary = {r = 1, g = 0.6, b = 0.6}
+    },
     ingredients =
     {
       PM.ingredient("pm-phosphor-vapour", 5, "fluid"),
@@ -85,8 +89,8 @@ data:extend({
     },
     results =
     {
-      PM.product("pm-phosphoric-acid", 10, "fluid"),
-      PM.product_range_chance("pm-oxygen-gas", 2, 4, 0.4, "fluid")
+      PM.product("pm-phosphoric-acid", "fluid"):amount(10):done(),
+      PM.product("pm-oxygen-gas", "fluid"):amount(2, 4):chance(0.4):done()
     }
   } --[[@as data.RecipePrototype]],
   {
@@ -96,7 +100,7 @@ data:extend({
     icon = "__periodic-madness__/graphics/icons/recipes/phosphoric-acid-filtering.png",
     energy_required = 6,
     enabled = false,
-    category = "pm-acids",
+    categories = {"pm-acids"},
     subgroup = "pm-phosphorus-rnm",
     order = "d",
     ingredients =
@@ -106,8 +110,8 @@ data:extend({
     },
     results =
     {
-      PM.product("pm-white-phosphorus", 4),
-      PM.product_range_chance("pm-red-phosphorus", 2, 4, 0.25)
+      PM.product("pm-white-phosphorus"):amount(4):done(),
+      PM.product("pm-red-phosphorus"):amount(2, 4):chance(0.25):done()
     }
   } --[[@as data.RecipePrototype]],
   {
@@ -117,7 +121,7 @@ data:extend({
     icon = "__periodic-madness__/graphics/icons/recipes/white-to-red-phosphorus.png",
     enabled = false,
     energy_required = 4.8,
-    category = "smelting",
+    categories = {"smelting"},
     subgroup = "pm-phosphorus-rnm",
     order = "f",
     ingredients =
@@ -126,7 +130,7 @@ data:extend({
     },
     results =
     {
-      PM.product("pm-red-phosphorus", 2)
+      PM.product("pm-red-phosphorus"):amount(2):done()
     }
   } --[[@as data.RecipePrototype]],
 
@@ -137,7 +141,7 @@ data:extend({
     icon = "__periodic-madness__/graphics/icons/recipes/flux-phosphor-vapour.png",
     enabled = false,
     energy_required = 4.5,
-    category = "pm-moltening",
+    categories = {"pm-moltening"},
     subgroup = "pm-phosphorus-rnm",
     order = "ba",
     allow_productivity = true,
@@ -148,8 +152,8 @@ data:extend({
     },
     results =
     {
-      PM.product("pm-phosphor-vapour", 20, "fluid"),
-      PM.product_chance("pm-flux-container", 1, 0.66)
+      PM.product("pm-phosphor-vapour", "fluid"):amount(20):done(),
+      PM.product("pm-used-flux-container"):amount(1):catalyst(1):done()
     }
   } --[[@as data.RecipePrototype]],
 })
