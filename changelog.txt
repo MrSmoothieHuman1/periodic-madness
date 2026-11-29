@@ -40,6 +40,7 @@ Date: 2025-11-05
     - Remodelled the fractional distillator, finally, and made it 6x6 to make it easier to design around.
     - Added mixed-molten metal recipes. They're a set of recipes that give a 25% bonus on making molten metals by mixing in an additive, but output more pollution and byproducts.
     - Finally gave calcium it's own technology, in ATM science.
+    - Added an infinite productivity technology for biomechanical cortexes.
 
   Changes:
     - Updated strontium fuel rods technology icon.

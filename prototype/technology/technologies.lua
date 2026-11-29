@@ -8007,7 +8007,7 @@ data:extend({
     max_level = "infinite",
     unit =
     {
-      count_formula = "1000 -100*L",
+      count_formula = "1500 * (1.1^L)",
       ingredients =
       {
         {"automation-science-pack", 1},

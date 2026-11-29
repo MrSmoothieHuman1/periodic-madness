@@ -2195,6 +2195,43 @@ data:extend({
       time = 160
     }
   },
+  {
+    type = "technology",
+    name = "pm-biomechanical-cortex-productivity",
+    icon_size = 64,
+    icons = util.technology_icon_constant_productivity("__periodic-madness__/graphics/technology/biomechanical-cortex-productivity.png"),
+    effects =
+    {
+        PM.modify_recipe_productivity("pm-biomechanical-cortex", 0.05),
+    },
+    prerequisites = {"pm-actinide-science-pack", "pm-experimental-research-data", "space-science-pack"},
+    max_level = "infinite",
+    unit =
+    {
+      count_formula = "1.25^L*1000",
+      ingredients =
+      {
+        {"automation-science-pack", 2},
+        {"logistic-science-pack", 2},
+        {"pm-advanced-advanced-transition-metal-science-pack", 2},
+        {"chemical-science-pack", 2},
+        {"pm-post-transition-metal-science-pack", 2},
+        {"pm-alkali-metal-science-pack", 1},
+        {"pm-metalloid-science-pack", 1},
+        {"pm-alkaline-earth-metal-science-pack", 1},
+        {"pm-advanced-advanced-advanced-transition-metal-science-pack", 1},
+        {"pm-noble-gas-science-pack", 1},
+        {"pm-lanthanide-science-pack", 1},
+        {"pm-actinide-science-pack", 1},
+        {"pm-experimental-research-data", 1},
+        {"space-science-pack", 1},
+        {"pm-health-bio-module", 1},
+        {"pm-agility-bio-module", 1},
+        {"pm-strength-bio-module", 1}
+      },
+      time = 160
+    }
+  },
 
   --MARK: Science prod
   {
