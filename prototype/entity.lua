@@ -3425,6 +3425,8 @@ data:extend({
     energy_usage = "360kW",
     researching_speed = 1.5,
     allowed_module_categories = {"speed", "productivity", "efficiency"},
+    fast_replaceable_group = "pm-advanced-labs",
+    next_upgrade = "pm-research-supercluster",
     inputs = pm_lab_inputs,
     icons_positioning =
     {

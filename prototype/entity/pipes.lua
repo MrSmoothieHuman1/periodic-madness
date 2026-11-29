@@ -593,6 +593,8 @@ data:extend({
         fast_replaceable_group = "pipe",
         collision_box = { { -0.29, -0.29 }, { 0.29, 0.2 } },
         selection_box = { { -0.5, -0.5 }, { 0.5, 0.5 } },
+        circuit_connector = circuit_connector_definitions["pipe-to-ground"],
+        circuit_wire_max_distance = default_circuit_wire_max_distance,
         icon_draw_specification = {scale = 0.5},
         fluid_box =
         {
@@ -729,6 +731,8 @@ data:extend({
         collision_box = { { -0.29, -0.29 }, { 0.29, 0.2 } },
         selection_box = { { -0.5, -0.5 }, { 0.5, 0.5 } },
         icon_draw_specification = {scale = 0.5},
+        circuit_connector = circuit_connector_definitions["pipe-to-ground"],
+        circuit_wire_max_distance = default_circuit_wire_max_distance,
         npt_compat = mods["no-pipe-touching"] and {mod_name = "periodic-madness", override = "pm-osmium-pipe"} or nil,
         fluid_box =
         {

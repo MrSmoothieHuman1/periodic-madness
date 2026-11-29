@@ -827,6 +827,7 @@ local betterer_lab =
     max_health = 2000,
     module_slots = 4,
     effect_receiver = {}, --needed to make modules not break the consumption
+    fast_replaceable_group = "pm-advanced-labs",
     energy_source =
     {
 		---@type data.CompoundBurnerEnergySource
