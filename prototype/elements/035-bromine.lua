@@ -45,9 +45,9 @@ data:extend({
     protons = 35,
     neutrons = 45,
     default_temperature = 15,
+    gas_temperature = 15,
     base_color = {r = 0.67, g = 0.36, b = 0},
     flow_color = {r = 0.67, g = 0.36, b = 0},
-    auto_barrel = false
   },
 
   {

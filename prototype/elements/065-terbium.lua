@@ -239,7 +239,7 @@ data:extend({
         results =
         {
             PM.product("pm-impure-terbium"):amount(3):done(),
-            PM.product("pm-boron", "fluid"):amount(2.5, 5):done()
+            PM.product("pm-bromine", "fluid"):amount(2.5, 5):done()
         }
     },
     {
