@@ -216,8 +216,8 @@ data:extend({
         {
             PM.product("pm-beryllium-plate"):amount(2):catalyst(2):done(),
             PM.product("pm-lutetium-chloride"):amount(2):done(),
-            PM.product("pm-rubber-resin", "fluid"):amount(12.5):catalyst(12.5):done(),
-            PM.product("pm-pheonlic-resin", "fluid"):amount(12.5):catalyst(12.5):done()
+            PM.product("pm-rubber-resin", "fluid"):amount(6):catalyst(6):done(),
+            PM.product("pm-pheonlic-resin", "fluid"):amount(6):catalyst(6):done()
         }
     },
     {
@@ -255,8 +255,8 @@ data:extend({
         {
             PM.product("pm-magnesium-plate"):amount(2):catalyst(2):done(),
             PM.product("pm-lutetium-chloride"):amount(3):done(),
-            PM.product("pm-rubber-resin", "fluid"):amount(12.5):catalyst(12.5):done(),
-            PM.product("pm-pheonlic-resin", "fluid"):amount(12.5):catalyst(12.5):done()
+            PM.product("pm-rubber-resin", "fluid"):amount(6):catalyst(6):done(),
+            PM.product("pm-pheonlic-resin", "fluid"):amount(6):catalyst(6):done()
         }
     },
     {

@@ -786,16 +786,17 @@ data:extend({
         map_color = {0.243, 0.557, 0.639},
         corpse = "nuclear-reactor-remnants",
         dying_explosion  = "nuclear-reactor-explosion",
-        consumption = "80MW",
+        consumption = "100MW",
         neighbour_bonus = 0.5,
         default_fuel_glow_color = {0.659, 0.965, 1},
         energy_source =
         {
           type = "burner",
           burner_usage = "pm-omnireactor",
-          fuel_inventory_size = 2,
-          burnt_inventory_size = 2,
-          categories = {"pm-polonium", "pm-strontium", "pm-uranium-233", "pm-neptunium", "pm-plutonium", "pm-protactinium-231", "pm-thorium-fuel-cells"}
+          effectivity = 1.25,
+          fuel_inventory_size = 3,
+          burnt_inventory_size = 3,
+          fuel_categories = {"pm-polonium", "pm-strontium", "pm-uranium-233", "pm-neptunium", "pm-plutonium", "pm-protactinium-231", "pm-thorium-fuel-rods"}
         },
         working_sound =
         {
