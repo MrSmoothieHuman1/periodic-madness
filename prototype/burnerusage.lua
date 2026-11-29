@@ -44,11 +44,11 @@ data:extend({
           mipmap_count = 2,
           flags = {"gui-icon"},
         },
-        empty_slot_caption = {"entity-name.pm-cryogenic-plant"},
+        empty_slot_caption = {"pm-burner-usage.pm-supercluster-accepted-fuel"},
         empty_slot_description = {"item-name-pm-biomechanical-cortex"},
-        accepted_fuel_key = "pm-burner-usage.pm-particle-accelerator-accepted-fuel",
-        burned_in_key = "pm-burner-usage.pm-paricle-accelerator-burned-in", -- factoriopedia
-        no_fuel_status = {"pm-burner-usage.pm-particle-accelerator-no-fuel"}
+        accepted_fuel_key = "pm-burner-usage.pm-research-supercluster-accepted-fuel",
+        burned_in_key = "pm-burner-usage.pm-research-supercluster-burned-in", -- factoriopedia
+        no_fuel_status = {"pm-burner-usage.pm-research-supercluster-no-fuel"}
     },
     {
         type = "burner-usage",
