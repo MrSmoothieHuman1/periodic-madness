@@ -64,6 +64,52 @@ Date: 2025-11-05
     - Fixed borosilicate glass not unlocking borosilicate ampules.
 
 ---------------------------------------------------------------------------------------------------
+Version: 0.9.007
+Date: 2026-11-29
+  The Update on the Update on the Lanthanide Update Update:
+
+  Additions:
+    - Tooltips have now been added to the research supercluster, to show the ratio of item to electric demand.
+    - Added circuit connectivity to pipe to grounds, since I didn't realise they even had circuit connections.
+
+  Changes:
+    - Rebalanced both express and high density logistic items. They both make 2 belts at time as a product, and generally the cost has been reduced.
+
+  Fixes:
+    - Fixed an exploit with putting more then 20 beamcons down, allowing for stronger effects. Up to 64 beamcons can be placed with no changes, and once you're at 65 around a single building it turns off.
+
+---------------------------------------------------------------------------------------------------
+Version: 0.9.006
+Date: 2026-11-28
+  The Update on the Lanthanide Update Update:
+
+  Additions:
+    - Added heat pipe 4's, to cover thorium reactors max heat and the 1.0 tier of reactors, whenever they release. They're unlocked in thorium processing.
+
+  Changes:
+    - Increased research supercluster's power draw from 1MW to 2.16MW (this is to match the scaling of research centers power draw).
+    - Increased the power draw of liquid science plants from 775kw to 930kw.
+    - Increased biomechanical cortex's fuel value from 25MW to 30MW. This is because of the increase in power demand of the supercluster.
+    - Buffed thorium reactors to produce 60MW at base (from 50MW), and increased the neighbour bonus from 20% to 25%.
+    - Increased uranium-233 reactors neighbour bonus from 10% to 15%.
+    - Made a bunch more fluids barrelable.
+    - Fixed calcium ore voiding not being unlockable. It's now unlocked in mixing material processing 1.
+    - Fixed light coolant calcium sulfate chunks not being unlockable. It's now unlocked in temperature-inators 3.
+    - Fixed half of the noble gas voiding recipes not being unlockable. It's now unlocked in noble gas processing.
+    - Increased the amount of lead fluoride produced via it's recipe from 1 > 2.
+    - Increased the amount of lead fluoride needed from selenium-sulfur recipes from 2 > 4.
+    - Increased the amount of rubber needed for nozzle parts from 9 to 12.
+    - Both selenium bots now move 1.5x faster then lithium bots. Their movement also scales if the player changes lithium bot's speed, so that they're always the best option.
+    - Made both the heat-powered furnace and the reverberatory furnace have their minimum temperature set to 650, so that they can be powered with fluid turbines.
+    - Updated localization files.
+
+  Fixes:
+    - Fixed neodymium producing extra ion-exchange beads with productivity.
+    - Fixed ytterbium plates producing extra crucbiles with productivity.
+    - Fixed rhenium oxide not being craftable in electric furnace 1's.
+    - Fixed all PM-added pipes not having circuit connectivity.
+
+---------------------------------------------------------------------------------------------------
 Version: 0.9.005
 Date: 2026-11-25
   The nap, pot noodle and a turbo patch Update:
