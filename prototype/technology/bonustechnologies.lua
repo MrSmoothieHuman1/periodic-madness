@@ -2217,7 +2217,7 @@ data:extend({
     max_level = "infinite",
     unit =
     {
-      count_formula = "500 * (1.1^L)",
+      count_formula = "500*(1.1^L)",
       ingredients =
       {
         {"automation-science-pack", 1},
@@ -2248,7 +2248,7 @@ data:extend({
     max_level = "infinite",
     unit =
     {
-      count_formula = "1.25^L*1000",
+      count_formula = "1.25^(L-1)*1000",
       ingredients =
       {
         {"automation-science-pack", 2},
