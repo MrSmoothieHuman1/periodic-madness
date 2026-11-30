@@ -441,7 +441,6 @@ local biggest_accelerator = {
 	module_slots = 1,
 	effect_receiver = {},
 	allowed_effects = PM.all_effects(),
-    effect_reciever = {},
 	icons_positioning =
 	{
 		{inventory_index = defines.inventory.crafter_modules, shift = {0, 1}, multi_row_initial_height_modifier = -0.3, max_icons_per_row = 8, scale = 0.35}
@@ -469,7 +468,7 @@ local biggest_accelerator = {
 			type = "electric",
 			usage_priority = "secondary-input",
 			emissions_per_minute = {pollution = 1},
-			usage_ratio = 5,
+			usage_ratio = 1,
 		},
 	},
     fluid_boxes =
@@ -566,7 +565,7 @@ local bigger_accelerator = {
 			type = "electric",
 			usage_priority = "secondary-input",
 			emissions_per_minute = {pollution = 1},
-			usage_ratio = 5,
+			usage_ratio = 1,
 		},
 	},
     fluid_boxes =
@@ -663,7 +662,7 @@ local big_accelerator = {
 			type = "electric",
 			usage_priority = "secondary-input",
 			emissions_per_minute = {pollution = 1},
-			usage_ratio = 5,
+			usage_ratio = 1,
 		},
 	},
     fluid_boxes =
@@ -760,7 +759,7 @@ local small_accelerator = {
 			type = "electric",
 			usage_priority = "secondary-input",
 			emissions_per_minute = {pollution = 1},
-			usage_ratio = 5,
+			usage_ratio = 1,
 		},
 	},
     fluid_boxes =

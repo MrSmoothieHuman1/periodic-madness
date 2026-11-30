@@ -2276,21 +2276,27 @@ data:extend({
   --MARK: Science prod
   {
     type = "technology",
-    name = "pm-transition-metal-science-pack-productivity-1",
+    name = "pm-transition-metal-science-productivity-1",
     icon_size = 256,
-    icons = util.technology_icon_constant_productivity("__periodic-madness__/graphics/technology/transition-metal-productivity.png"),
-    max_level = "infinite",
+    icons = util.technology_icon_constant_productivity("__periodic-madness__/graphics/icons/groups/transition-metals.png"),
+    max_level = 50,
     effects =
     {
       PM.modify_recipe_productivity("automation-science-pack", 0.05),
+      PM.modify_recipe_productivity("logistic-science-pack", 0.05),
+      PM.modify_recipe_productivity("pm-advanced-advanced-transition-metal-science-pack", 0.05),
       PM.modify_recipe_productivity("pm-plastic-transition-metal-science-pack", 0.05),
-      PM.modify_recipe_productivity("pm-FUCK-transition-metal-science-pack", 0.02)
+      PM.modify_recipe_productivity("pm-plastic-advanced-transition-metal-science-pack", 0.05),
+      PM.modify_recipe_productivity("pm-plastic-advanced-advanced-transition-metal-science-pack", 0.05),
+      PM.modify_recipe_productivity("pm-FUCK-transition-metal-science-pack", 0.02),
+      PM.modify_recipe_productivity("pm-FUCK-advanced-transition-metal-science-pack", 0.02),
+      PM.modify_recipe_productivity("pm-FUCK-advanced-advanced-transition-metal-science-pack", 0.02)
     },
     prerequisites = {"pm-experimental-research-data"},
     order = "a",
     unit =
     {
-      count_formula = "1.25^L*1000",
+      count_formula = "1.25^(L-1)*500",
       ingredients =
       {
        {"pm-experimental-research-data", 1}
@@ -2298,31 +2304,7 @@ data:extend({
       time = 120
     }
   },
-  {
-    type = "technology",
-    name = "pm-advanced-transition-metal-science-pack-productivity-1",
-    icon_size = 256,
-    icons = util.technology_icon_constant_productivity("__periodic-madness__/graphics/technology/advanced-transition-metal-productivity.png"),
-    max_level = "infinite",
-    effects =
-    {
-      PM.modify_recipe_productivity("logistic-science-pack", 0.05),
-      PM.modify_recipe_productivity("pm-plastic-advanced-transition-metal-science-pack", 0.05),
-      PM.modify_recipe_productivity("pm-FUCK-advanced-transition-metal-science-pack", 0.02)
-    },
-    prerequisites = {"pm-experimental-research-data"},
-    order = "b",
-    unit =
-    {
-      count_formula = "1.25^L*1000",
-      ingredients = 
-      {
-       {"pm-experimental-research-data", 1}
-      },
-      time = 120
-    }
-  },
-  {
+--[[  {
     type = "technology",
     name = "pm-advanced-advanced-transition-metal-science-pack-productivity-1",
     icon_size = 256,
@@ -2330,9 +2312,6 @@ data:extend({
     max_level = "infinite",
     effects =
     {
-      PM.modify_recipe_productivity("pm-advanced-advanced-transition-metal-science-pack", 0.05),
-      PM.modify_recipe_productivity("pm-plastic-advanced-advanced-transition-metal-science-pack", 0.05),
-      PM.modify_recipe_productivity("pm-FUCK-advanced-advanced-transition-metal-science-pack", 0.02)
     },
     prerequisites = {"pm-experimental-research-data"},
     order = "c",
@@ -2513,7 +2492,7 @@ data:extend({
       },
       time = 120
     }
-  },
+  },--]]
 
 --MARK: Requester chest size
   {

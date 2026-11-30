@@ -34,13 +34,14 @@ data:extend({
         energy_required = 10,
         categories = {"centrifuging"},
         main_product = "pm-neon-22",
+        allow_productivity = true,
         ingredients = 
         {
             PM.ingredient("pm-neon-gas", 50, "fluid")
         },
         results =
         {
-            PM.product("pm-neon-gas","fluid"):amount(50):chance(0, 0.905):done(),
+            PM.product("pm-neon-gas","fluid"):amount(50):chance(0, 0.905):catalyst(50):done(),
             PM.product("pm-neon-22", "fluid"):amount(5):chance(0.905, 0.9975):done()
         }
     },

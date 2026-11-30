@@ -9553,7 +9553,7 @@ data:extend({
     prerequisites = {"pm-bohrium-processing", "pm-experimental-research-data"},
     unit =
     {
-      count = 3000,
+      count = 6000,
       ingredients =
       {
         {"automation-science-pack", 2},
@@ -9587,7 +9587,7 @@ data:extend({
     prerequisites = {"pm-hassium-processing"},
     unit =
     {
-      count = 4000,
+      count = 7000,
       ingredients =
       {
         {"automation-science-pack", 2},
@@ -9619,7 +9619,7 @@ data:extend({
     prerequisites = {"pm-meitnerium-processing"},
     unit =
     {
-      count = 5000,
+      count = 8000,
       ingredients =
       {
         {"automation-science-pack", 2},
@@ -9653,7 +9653,7 @@ data:extend({
     prerequisites = {"pm-meitnerium-processing"},
     unit =
     {
-      count = 6000,
+      count = 9000,
       ingredients =
       {
         {"automation-science-pack", 2},
@@ -9688,7 +9688,7 @@ data:extend({
     prerequisites = {"pm-darmstadium-processing"},
     unit =
     {
-      count = 7000,
+      count = 10000,
       ingredients =
       {
         {"automation-science-pack", 2},
@@ -9722,7 +9722,7 @@ data:extend({
     prerequisites = {"pm-roetgenium-processing"},
     unit =
     {
-      count = 7000,
+      count = 11000,
       ingredients =
       {
         {"automation-science-pack", 2},
@@ -9756,7 +9756,7 @@ data:extend({
     prerequisites = {"pm-copernicium-processing"},
     unit =
     {
-      count = 8000,
+      count = 12000,
       ingredients =
       {
         {"automation-science-pack", 2},
@@ -9789,7 +9789,7 @@ data:extend({
     prerequisites = {"pm-nihonium-processing"},
     unit =
     {
-      count = 9000,
+      count = 13000,
       ingredients =
       {
         {"automation-science-pack", 2},
@@ -9821,7 +9821,7 @@ data:extend({
     prerequisites = {"pm-nihonium-processing"},
     unit =
     {
-      count = 9000,
+      count = 14000,
       ingredients =
       {
         {"automation-science-pack", 2},
@@ -9853,7 +9853,7 @@ data:extend({
     prerequisites = {"pm-flerovium-processing"},
     unit =
     {
-      count = 10000,
+      count = 15000,
       ingredients =
       {
         {"automation-science-pack", 2},
@@ -9886,7 +9886,7 @@ data:extend({
     prerequisites = {"pm-moscovium-processing"},
     unit =
     {
-      count = 11000,
+      count = 16000,
       ingredients =
       {
         {"automation-science-pack", 2},
@@ -9919,7 +9919,7 @@ data:extend({
     prerequisites = {"pm-livermorium-processing"},
     unit =
     {
-      count = 12000,
+      count = 17000,
       ingredients =
       {
         {"automation-science-pack", 2},
@@ -9946,12 +9946,13 @@ data:extend({
     icon = "__periodic-madness__/graphics/icons/placeholder-tech.png",
     effects =
     {
-        PM.unlock_recipe("pm-oganesson-294")
+        PM.unlock_recipe("pm-oganesson-294"),
+        PM.unlock_recipe("pm-oganesson-294-ampule")
     },
     prerequisites = {"pm-tennessine-processing"},
     unit =
     {
-      count = 13000,
+      count = 18000,
       ingredients =
       {
         {"automation-science-pack", 2},
@@ -10015,7 +10016,7 @@ data:extend({
     prerequisites = {"pm-30-particle-accelerator", "pm-oganesson-processing"},
     unit =
     {
-      count = 15000,
+      count = 19000,
       ingredients =
       {
         {"automation-science-pack", 2},

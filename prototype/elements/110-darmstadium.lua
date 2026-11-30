@@ -84,7 +84,7 @@ data:extend({
         ingredients =
         {
             PM.ingredient("pm-magneto-orbital-trap", 2),
-            PM.ingredient("pm-nickel-plate", 100),
+            PM.ingredient("pm-nickel-plate", 75),
             PM.ingredient("pm-industrial-noble-gas", 25, "fluid")
         },
         results =

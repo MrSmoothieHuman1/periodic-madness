@@ -1,5 +1,15 @@
 data:extend({
     {
+        type = "item",
+        name = "pm-oganesson-294-ampule",
+        icon_size = 64,
+        icon = "__periodic-madness__/graphics/icons/oganesson-294-ampule.png",
+        subgroup = "pm-oganesson-nb",
+        order = "b",
+        stack_size = 1
+    },
+
+    {
         type = "fluid",
         name = "pm-oganesson-294",
         icon_size = 64,
@@ -30,4 +40,21 @@ data:extend({
             PM.product("pm-oganesson-294", "fluid"):amount(2):chance(0.6, 1):done(),
         }
     },
+
+    {
+        type = "recipe",
+        name = "pm-oganesson-294-ampule",
+        enabled = false,
+        energy_required = 30,
+        categories = {"crafting-with-fluid"},
+        ingredients = 
+        {
+            PM.ingredient("pm-oganesson-294", 5, "fluid"),
+            PM.ingredient("pm-empty-glass-ampule", 1)
+        },
+        results =
+        {
+            PM.product("pm-oganesson-294-ampule"):amount(1):done()
+        }
+    }
 })
