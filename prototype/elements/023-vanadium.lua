@@ -142,7 +142,7 @@ data:extend({
     ingredients =
     {
       PM.ingredient("pm-ferrovanadium", 2),
-      PM.ingredient("sulfuric-acid", 5, "fluid"),
+      PM.ingredient("pm-acidic-water", 30, "fluid"),
       PM.ingredient("pm-chlorine", 10, "fluid")
     },
     results =
