@@ -128,7 +128,7 @@ data:extend({
     ingredients =
     {
       PM.ingredient("pm-chromium-ore", 12),
-      PM.ingredient("sulfuric-acid", 10, "fluid"),
+      PM.ingredient("pm-hydrogen-sulfide", 30, "fluid"),
       PM.ingredient("pm-sodium", 10)
     },
     results =

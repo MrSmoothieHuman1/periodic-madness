@@ -1333,7 +1333,7 @@ data:extend({
       PM.unlock_recipe("pm-vanadate-solution"),
       PM.unlock_recipe("pm-vanadium-ore")
     },
-    prerequisites = {"pm-oil-residual-recipes", "sulfur-processing"},
+    prerequisites = {"pm-oil-residual-recipes"},
     unit =
     {
       count = 75,
@@ -1519,7 +1519,7 @@ data:extend({
       PM.unlock_recipe("pm-molten-platinum"),
       PM.unlock_recipe("pm-platinum-plate-cooling")
     },
-    prerequisites = {"pm-tempature-inators", "pm-basic-sulfuric-acid"},
+    prerequisites = {"pm-tempature-inators"},
     unit =
     {
       count = 100,
@@ -1849,28 +1849,6 @@ data:extend({
         {"pm-advanced-advanced-transition-metal-science-pack", 1},
       },
       time = 30,
-    }
-  },
-  {
-    type = "technology",
-    name = "pm-basic-sulfuric-acid",
-    icon_size = 256,
-    icon = "__periodic-madness__/graphics/technology/basic-sulfuric-acid.png",
-    effects =
-    {
-      PM.unlock_recipe("sulfuric-acid")
-    },
-    prerequisites = {"pm-mixing-material-processing-1"},
-    unit =
-    {
-      count = 150,
-      ingredients =
-      {
-        {"automation-science-pack", 1},
-        {"logistic-science-pack", 1},
-        {"pm-advanced-advanced-transition-metal-science-pack", 1}
-      },
-      time = 30
     }
   },
   {
@@ -2683,6 +2661,28 @@ data:extend({
       time = 45
     }
   },
+  {
+    type = "technology",
+    name = "pm-lead-sulfuric-acid",
+    icon_size = 256,
+    icon = "__periodic-madness__/graphics/technology/basic-sulfuric-acid.png",
+    effects =
+    {
+    },
+    prerequisites = {"pm-post-transition-metal-pack-unlock"},
+    unit =
+    {
+      count = 150,
+      ingredients =
+      {
+        {"automation-science-pack", 1},
+        {"logistic-science-pack", 1},
+        {"pm-advanced-advanced-transition-metal-science-pack", 1},
+        {"pm-post-transition-metal-science-pack", 1}
+      },
+      time = 45
+    }
+  },
 
 --MARK: R-NM science
   {
@@ -3347,6 +3347,28 @@ data:extend({
     unit =
     {
       count = 200,
+      ingredients =
+      {
+        {"automation-science-pack", 1},
+        {"logistic-science-pack", 1},
+        {"pm-advanced-advanced-transition-metal-science-pack", 1},
+        {"chemical-science-pack", 1},
+      },
+      time = 45
+    }
+  },
+  {
+    type = "technology",
+    name = "pm-sulfuric-acid",
+    icon_size = 256,
+    icon = "__periodic-madness__/graphics/technology/basic-sulfuric-acid.png",
+    effects =
+    {
+    },
+    prerequisites = {"chemical-science-pack"},
+    unit =
+    {
+      count = 150,
       ingredients =
       {
         {"automation-science-pack", 1},
