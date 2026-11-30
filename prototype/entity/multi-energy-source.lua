@@ -139,7 +139,7 @@ end
 local function make_fluidbox(filter, direction)
 	---@type data.FluidBox
 	return {
-		volume = 100,
+		volume = 5,
 		filter = filter,
 		production_type = direction,
 		pipe_connections = {{

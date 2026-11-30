@@ -9580,6 +9580,7 @@ data:extend({
     icon = "__periodic-madness__/graphics/icons/placeholder-tech.png",
     effects =
     {
+        PM.unlock_recipe("pm-iron-magneto-orbital-trap"),
         PM.unlock_recipe("pm-iron-isotope-centrifuging"),
         PM.unlock_recipe("pm-meitnerium-266")
     },
@@ -9645,6 +9646,7 @@ data:extend({
     icon = "__periodic-madness__/graphics/icons/placeholder-tech.png",
     effects =
     {
+        PM.unlock_recipe("pm-nickel-magneto-orbital-trap"),
         PM.unlock_recipe("pm-nickel-isotope-centrifuging"),
         PM.unlock_recipe("pm-darmstadium-269")
     },
@@ -9713,6 +9715,7 @@ data:extend({
     icon = "__periodic-madness__/graphics/icons/placeholder-tech.png",
     effects =
     {
+        PM.unlock_recipe("pm-zinc-magneto-orbital-trap"),
         PM.unlock_recipe("pm-zinc-isotope-centrifuging"),
         PM.unlock_recipe("pm-copernicium-277")
     },
@@ -9746,6 +9749,7 @@ data:extend({
     icon = "__periodic-madness__/graphics/icons/placeholder-tech.png",
     effects =
     {
+        PM.unlock_recipe("pm-calcium-magneto-orbital-trap"),
         PM.unlock_recipe("pm-calcium-isotope-centrifuging"),
         PM.unlock_recipe("pm-nihonium-288")
     },

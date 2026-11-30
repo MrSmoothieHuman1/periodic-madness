@@ -1,6 +1,52 @@
 data:extend({
     {
       type = "item",
+      name = "pm-calcium-magneto-orbital-trap",
+      icon_size = 64,
+      icon = "__periodic-madness__/graphics/icons/mixed-astatine-MOT.png",
+      pictures =
+      {
+        {
+          layers =
+          {
+            {
+              filename = "__periodic-madness__/graphics/icons/mixed-astatine-MOT.png",
+              size = 64,
+              scale = 0.5,
+            },
+            {
+              filename = "__periodic-madness__/graphics/light/filled-MOT-light.png",
+              flags = { "light" },
+              draw_as_light = true,
+              size = 64,
+              scale = 0.5,
+            },
+          }
+        },
+        {
+          layers =
+          {
+            {
+              filename = "__periodic-madness__/graphics/icons/mixed-astatine-MOT-2.png",
+              size = 64,
+              scale = 0.5,
+            },
+            {
+              filename = "__periodic-madness__/graphics/light/filled-MOT-2-light.png",
+              flags = { "light" },
+              draw_as_light = true,
+              size = 64,
+              scale = 0.5,
+            },
+          }
+        },
+      },
+      subgroup = "pm-nihonium-ptm",
+      order = "a",
+      stack_size = 20
+    },
+    {
+      type = "item",
       name = "pm-calcium-48",
       icon_size = 64,
       icon = "__periodic-madness__/graphics/icons/ores/calcium-ore-icon.png",
@@ -31,6 +77,23 @@ data:extend({
 
     {
         type = "recipe",
+        name = "pm-calcium-magneto-orbital-trap",
+        enabled = false,
+        energy_required = 20,
+        categories = {"crafting-with-fluid"},
+        ingredients =
+        {
+            PM.ingredient("pm-magneto-orbital-trap", 2),
+            PM.ingredient("pm-calcium-ore", 100),
+            PM.ingredient("pm-industrial-noble-gas", 25, "fluid")
+        },
+        results =
+        {
+            PM.product("pm-calcium-magneto-orbital-trap"):amount(2):done()
+        }
+    },
+    {
+        type = "recipe",
         name = "pm-calcium-isotope-centrifuging",
         enabled = false,
         energy_required = 10,
@@ -38,11 +101,12 @@ data:extend({
         main_product = "pm-calcium-48",
         ingredients =
         {
-            PM.ingredient("pm-calcium-ore", 50)
+            PM.ingredient("pm-calcium-magneto-orbital-trap", 1)
         },
         results =
         {
-            PM.product("pm-calcium-ore"):amount(50):chance(0, 0.902):done(),
+            PM.product("pm-calcium-magneto-orbital-trap"):amount(1):chance(0, 0.902):done(),
+            PM.product("pm-magneto-orbital-trap"):amount(1):chance(0.902, 1):done(),
             PM.product("pm-calcium-48"):amount(5):chance(0.902, 0.911):done(),
         }
     },

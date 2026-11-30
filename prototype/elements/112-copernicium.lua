@@ -1,6 +1,52 @@
 data:extend({
     {
       type = "item",
+      name = "pm-zinc-magneto-orbital-trap",
+      icon_size = 64,
+      icon = "__periodic-madness__/graphics/icons/mixed-astatine-MOT.png",
+      pictures =
+      {
+        {
+          layers =
+          {
+            {
+              filename = "__periodic-madness__/graphics/icons/mixed-astatine-MOT.png",
+              size = 64,
+              scale = 0.5,
+            },
+            {
+              filename = "__periodic-madness__/graphics/light/filled-MOT-light.png",
+              flags = { "light" },
+              draw_as_light = true,
+              size = 64,
+              scale = 0.5,
+            },
+          }
+        },
+        {
+          layers =
+          {
+            {
+              filename = "__periodic-madness__/graphics/icons/mixed-astatine-MOT-2.png",
+              size = 64,
+              scale = 0.5,
+            },
+            {
+              filename = "__periodic-madness__/graphics/light/filled-MOT-2-light.png",
+              flags = { "light" },
+              draw_as_light = true,
+              size = 64,
+              scale = 0.5,
+            },
+          }
+        },
+      },
+      subgroup = "pm-copernicium-tm",
+      order = "a",
+      stack_size = 20
+    },
+    {
+      type = "item",
       name = "pm-zinc-70",
       icon_size = 64,
       icon = "__periodic-madness__/graphics/icons/ores/zinc-chunks.png",
@@ -13,6 +59,7 @@ data:extend({
       order = "a",
       stack_size = 100
     },
+
     {
         type = "fluid",
         name = "pm-copernicium-277",
@@ -27,6 +74,23 @@ data:extend({
 
     {
         type = "recipe",
+        name = "pm-zinc-magneto-orbital-trap",
+        enabled = false,
+        energy_required = 20,
+        categories = {"crafting-with-fluid"},
+        ingredients =
+        {
+            PM.ingredient("pm-magneto-orbital-trap", 2),
+            PM.ingredient("pm-zinc-plate", 100),
+            PM.ingredient("pm-industrial-noble-gas", 25, "fluid")
+        },
+        results =
+        {
+            PM.product("pm-zinc-magneto-orbital-trap"):amount(2):done()
+        }
+    },
+    {
+        type = "recipe",
         name = "pm-zinc-isotope-centrifuging",
         enabled = false,
         energy_required = 10,
@@ -34,11 +98,12 @@ data:extend({
         main_product = "pm-zinc-70",
         ingredients =
         {
-            PM.ingredient("pm-zinc-plate", 50)
+            PM.ingredient("pm-zinc-magneto-orbital-trap", 1)
         },
         results =
         {
-            PM.product("pm-zinc-plate"):amount(50):chance(0, 0.9939):done(),
+            PM.product("pm-zinc-magneto-orbital-trap"):amount(1):chance(0, 0.9939):done(),
+            PM.product("pm-magneto-orbital-trap"):amount(1):chance(0.9939, 1):done(),
             PM.product("pm-zinc-70"):amount(5):chance(0.9939, 1):done(),
         }
     },

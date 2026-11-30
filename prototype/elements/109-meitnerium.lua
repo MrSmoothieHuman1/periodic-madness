@@ -1,6 +1,52 @@
 data:extend({
     {
       type = "item",
+      name = "pm-iron-magneto-orbital-trap",
+      icon_size = 64,
+      icon = "__periodic-madness__/graphics/icons/mixed-astatine-MOT.png",
+      pictures =
+      {
+        {
+          layers =
+          {
+            {
+              filename = "__periodic-madness__/graphics/icons/mixed-astatine-MOT.png",
+              size = 64,
+              scale = 0.5,
+            },
+            {
+              filename = "__periodic-madness__/graphics/light/filled-MOT-light.png",
+              flags = { "light" },
+              draw_as_light = true,
+              size = 64,
+              scale = 0.5,
+            },
+          }
+        },
+        {
+          layers =
+          {
+            {
+              filename = "__periodic-madness__/graphics/icons/mixed-astatine-MOT-2.png",
+              size = 64,
+              scale = 0.5,
+            },
+            {
+              filename = "__periodic-madness__/graphics/light/filled-MOT-2-light.png",
+              flags = { "light" },
+              draw_as_light = true,
+              size = 64,
+              scale = 0.5,
+            },
+          }
+        },
+      },
+      subgroup = "pm-meitnerium-tm",
+      order = "a",
+      stack_size = 20
+    },
+    {
+      type = "item",
       name = "pm-iron-58",
       icon_size = 64,
       icon = "__periodic-madness__/graphics/icons/ores/iron-chunks.png",
@@ -10,7 +56,7 @@ data:extend({
         { filename = "__periodic-madness__/graphics/icons/ores/iron-chunks-2.png", size = 64, scale = 0.5 }
       },
       subgroup = "pm-meitnerium-tm",
-      order = "a",
+      order = "b",
       stack_size = 100
     },
     {
@@ -29,6 +75,24 @@ data:extend({
         stack_size = 200
     },
 
+
+    {
+        type = "recipe",
+        name = "pm-iron-magneto-orbital-trap",
+        enabled = false,
+        energy_required = 20,
+        categories = {"crafting-with-fluid"},
+        ingredients =
+        {
+            PM.ingredient("pm-magneto-orbital-trap", 2),
+            PM.ingredient("iron-plate", 100),
+            PM.ingredient("pm-industrial-noble-gas", 25, "fluid")
+        },
+        results =
+        {
+            PM.product("pm-iron-magneto-orbital-trap"):amount(2):done()
+        }
+    },
     {
         type = "recipe",
         name = "pm-iron-isotope-centrifuging",
@@ -38,11 +102,12 @@ data:extend({
         main_product = "pm-iron-58",
         ingredients =
         {
-            PM.ingredient("iron-plate", 50)
+            PM.ingredient("pm-iron-magneto-orbital-trap", 1)
         },
         results =
         {
-            PM.product("iron-plate"):amount(50):chance(0, 0.9175):done(),
+            PM.product("pm-iron-magneto-orbital-trap"):amount(1):chance(0, 0.9175):done(),
+            PM.product("pm-magneto-orbital-trap"):amount(1):chance(0.9175, 0.9175 + 0.028):done(),
             PM.product("pm-iron-58"):amount(5):chance(0.9175, 0.9175 + 0.028):done()
         }
     },
