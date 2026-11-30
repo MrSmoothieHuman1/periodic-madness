@@ -96,14 +96,15 @@ data:extend({
         energy_required = 10,
         categories = {"centrifuging"},
         main_product = "pm-zinc-70",
+        allow_productivity = true,
         ingredients =
         {
             PM.ingredient("pm-zinc-magneto-orbital-trap", 1)
         },
         results =
         {
-            PM.product("pm-zinc-magneto-orbital-trap"):amount(1):chance(0, 0.9939):done(),
-            PM.product("pm-magneto-orbital-trap"):amount(1):chance(0.9939, 1):done(),
+            PM.product("pm-zinc-magneto-orbital-trap"):amount(1):chance(0, 0.9939):catalyst(1):done(),
+            PM.product("pm-magneto-orbital-trap"):amount(1):chance(0.9939, 1):catalyst(1):done(),
             PM.product("pm-zinc-70"):amount(5):chance(0.9939, 1):done(),
         }
     },

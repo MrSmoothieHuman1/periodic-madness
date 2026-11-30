@@ -99,14 +99,15 @@ data:extend({
         energy_required = 10,
         categories = {"centrifuging"},
         main_product = "pm-nickel-62",
+        allow_productivity = true,
         ingredients =
         {
             PM.ingredient("pm-nickel-magneto-orbital-trap", 1)
         },
         results =
         {
-            PM.product("pm-nickel-magneto-orbital-trap"):amount(1):chance(0, 0.902):done(),
-            PM.product("pm-magneto-orbital-trap"):amount(1):chance(0.902, 0.938):done(),
+            PM.product("pm-nickel-magneto-orbital-trap"):amount(1):chance(0, 0.902):catalyst(1):done(),
+            PM.product("pm-magneto-orbital-trap"):amount(1):chance(0.902, 0.938):catalyst(1):done(),
             PM.product("pm-nickel-62"):amount(5):chance(0.902, 0.938):done(),
             PM.product("pm-nickel-64"):amount(5):chance(0.902, 0.911):done(),
         }

@@ -99,14 +99,15 @@ data:extend({
         energy_required = 10,
         categories = {"centrifuging"},
         main_product = "pm-calcium-48",
+        allow_productivity = true,
         ingredients =
         {
             PM.ingredient("pm-calcium-magneto-orbital-trap", 1)
         },
         results =
         {
-            PM.product("pm-calcium-magneto-orbital-trap"):amount(1):chance(0, 0.902):done(),
-            PM.product("pm-magneto-orbital-trap"):amount(1):chance(0.902, 1):done(),
+            PM.product("pm-calcium-magneto-orbital-trap"):amount(1):chance(0, 0.902):catalyst(1):done(),
+            PM.product("pm-magneto-orbital-trap"):amount(1):chance(0.902, 1):catalyst(1):done(),
             PM.product("pm-calcium-48"):amount(5):chance(0.902, 0.911):done(),
         }
     },

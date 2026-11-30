@@ -100,14 +100,15 @@ data:extend({
         energy_required = 10,
         categories = {"centrifuging"},
         main_product = "pm-iron-58",
+        allow_productivity = true,
         ingredients =
         {
             PM.ingredient("pm-iron-magneto-orbital-trap", 1)
         },
         results =
         {
-            PM.product("pm-iron-magneto-orbital-trap"):amount(1):chance(0, 0.9175):done(),
-            PM.product("pm-magneto-orbital-trap"):amount(1):chance(0.9175, 0.9175 + 0.028):done(),
+            PM.product("pm-iron-magneto-orbital-trap"):amount(1):chance(0, 0.9175):catalyst(1):done(),
+            PM.product("pm-magneto-orbital-trap"):amount(1):chance(0.9175, 0.9175 + 0.028):catalyst(1):done(),
             PM.product("pm-iron-58"):amount(5):chance(0.9175, 0.9175 + 0.028):done()
         }
     },
