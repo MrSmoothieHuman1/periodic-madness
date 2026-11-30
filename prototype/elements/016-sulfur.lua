@@ -143,7 +143,8 @@ data:extend({
       PM.product("pm-catalyst-container"):amount(1):chance(0, 0.25):catalyst(1):done()
     }
   },
-    {
+
+  {
     type = "recipe",
     name = "pm-sulfur-dioxide",
     enabled = false,
@@ -234,8 +235,8 @@ data:extend({
       PM.product("pm-empty-glass-ampule"):amount(1):chance(0.8):catalyst(1):done()
     }
   },
---MARK: Sulfur
 
+--MARK: Sulfur
   {
     type = "recipe",
     name = "pm-hydrogen-sulfide",
@@ -301,21 +302,4 @@ data.raw["item"]["sulfur"].order = "b"
 data.raw["item"]["sulfur"].protons = 16
 data.raw["item"]["sulfur"].neutrons = 16
 
-data.raw["recipe"]["sulfuric-acid"].energy_required = 4
-data.raw["recipe"]["sulfuric-acid"].categories = {"pm-mixing"}
-data.raw["recipe"]["sulfuric-acid"].subgroup = "pm-sulfuric-acid-rnm"
-data.raw["recipe"]["sulfuric-acid"].order = "a"
-data.raw["recipe"]["sulfuric-acid"].main_product = "sulfuric-acid"
-data.raw["recipe"]["sulfuric-acid"].ingredients =
-{
-  PM.ingredient("pm-ferrum", 3),
-  PM.ingredient("pm-patina", 3),
-  PM.ingredient("pm-acidic-water", 5, "fluid"),
-  PM.ingredient("sulfur", 4)
-}
-data.raw["recipe"]["sulfuric-acid"].results =
-{
-  PM.product("pm-ferrum"):amount(3):chance(0.5):catalyst(3):done(),
-  PM.product("pm-patina"):amount(3):chance(0.5):catalyst(3):done(),
-  PM.product("sulfuric-acid", "fluid"):amount(10):done()
-}
+data.raw["recipe"]["sulfuric-acid"] = nil
