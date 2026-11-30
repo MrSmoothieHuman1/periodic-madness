@@ -34,6 +34,7 @@ data.raw["technology"]["logistic-science-pack"].icon = "__periodic-madness__/gra
 data.raw["technology"]["logistic-science-pack"].prerequisites = {"pm-mercury-processing", "steel-processing", "pm-advanced-transition-metal-refining"}
 data.raw["technology"]["sulfur-processing"].effects =
 {
+  PM.unlock_recipe("pm-catalyst-container"),
   PM.unlock_recipe("pm-nickel-tungsten-catalyst"),
   PM.unlock_recipe("pm-hydrogen-sulfide"),
   PM.unlock_recipe("pm-sulfur"),
