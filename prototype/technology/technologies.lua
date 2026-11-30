@@ -975,6 +975,7 @@ data:extend({
     icon = "__periodic-madness__/graphics/technology/vanadium-oxide-battery.png",
     effects =
     {
+      PM.unlock_recipe("pm-vanadium-oxide"),
       PM.unlock_recipe("pm-battery-casing"),
       PM.unlock_recipe("pm-copper-disk-anodization"),
       PM.unlock_recipe("pm-zinc-disk-cathodization"),
@@ -1615,6 +1616,7 @@ data:extend({
     icon = "__periodic-madness__/graphics/technology/vanadium-chromium-alloying.png",
     effects =
     {
+      PM.unlock_recipe("pm-vanadium-oxide"),
       PM.unlock_recipe("pm-better-steel-plate"),
       PM.unlock_recipe("pm-better-stainless-steel-alloy"),
       PM.unlock_recipe("pm-kasethal-plate"),
@@ -2670,7 +2672,7 @@ data:extend({
     {
         PM.unlock_recipe("pm-lead-sulfuric-acid")
     },
-    prerequisites = {"pm-post-transition-metal-pack-unlock", "pm-nitric-acid-processing"},
+    prerequisites = {"pm-post-transition-metal-pack-unlock", "pm-nitric-acid-processing", "sulfur-processing"},
     unit =
     {
       count = 150,
@@ -3367,7 +3369,7 @@ data:extend({
     {
         PM.unlock_recipe("pm-sulfur-dioxide-sulfuric-acid")
     },
-    prerequisites = {"chemical-science-pack"},
+    prerequisites = {"chemical-science-pack", "sulfur-processing"},
     unit =
     {
       count = 150,

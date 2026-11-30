@@ -116,14 +116,14 @@ data:extend({
   {
     type = "recipe",
     name = "pm-sulfur-dioxide-sulfuric-acid",
-    crafting_machine_tint = 
+    crafting_machine_tint =
     {
         primary = {0.902, 0.78, 0.353},
         secondary = {0.522, 0.475, 0.306},
         tertiary = {0.902, 0.78, 0.353, 0.5},
         quaternary = {0.902, 0.78, 0.353}
     },
-    energy_required = 2,
+    energy_required = 4,
     categories = {"chemistry"},
     subgroup = "pm-sulfuric-acid-rnm",
     order = "d",
@@ -133,7 +133,7 @@ data:extend({
     ingredients =
     {
       PM.ingredient("pm-sulfur-dioxide", 10, "fluid"),
-      PM.ingredient("sulfur", 5),
+      PM.ingredient("sulfur", 10),
       PM.ingredient("pm-vanadium-oxide-catalyst", 1)
     },
     results =
@@ -153,7 +153,7 @@ data:extend({
         tertiary = {0.902, 0.78, 0.353, 0.5},
         quaternary = {0.902, 0.78, 0.353}
     },
-    energy_required = 2,
+    energy_required = 4,
     categories = {"pm-mixing"},
     subgroup = "pm-sulfuric-acid-rnm",
     order = "da",

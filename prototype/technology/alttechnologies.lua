@@ -96,31 +96,6 @@ data:extend({
   },
   {
     type = "technology",
-    name = "pm-sulfuric-acid-dilution",
-    icon_size = 256,
-    icon = "__periodic-madness__/graphics/technology/sulfuric-acid-dilution.png",
-    effects =
-    {
-      PM.unlock_recipe("pm-sodium-sulfite"),
-      PM.unlock_recipe("pm-sulfuric-acid-to-acidic-water"),
-      PM.unlock_recipe("pm-water-deacifying"),
-      PM.unlock_recipe("pm-hydrochloric-acid-neutralisation"),
-    },
-    prerequisites = {"sulfur-processing"},
-    unit =
-    {
-      count = 75,
-      ingredients =
-      {
-        {"automation-science-pack", 1},
-        {"logistic-science-pack", 1},
-        {"pm-advanced-advanced-transition-metal-science-pack", 1},
-      },
-      time = 30
-    }
-  },
-  {
-    type = "technology",
     name = "pm-electronic-integrated-circuit-molding",
     icon_size = 256,
     icon = "__periodic-madness__/graphics/technology/basic-integrated-circuit-molding.png",
