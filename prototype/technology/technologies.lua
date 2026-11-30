@@ -2668,8 +2668,9 @@ data:extend({
     icon = "__periodic-madness__/graphics/technology/basic-sulfuric-acid.png",
     effects =
     {
+        PM.unlock_recipe("pm-lead-sulfuric-acid")
     },
-    prerequisites = {"pm-post-transition-metal-pack-unlock"},
+    prerequisites = {"pm-post-transition-metal-pack-unlock", "pm-nitric-acid-processing"},
     unit =
     {
       count = 150,
@@ -3051,7 +3052,7 @@ data:extend({
       PM.unlock_recipe("pm-fluxed-phosphor-vapour"),
       PM.unlock_recipe("pm-fluxed-titanium-oxide")
     },
-    prerequisites = {"chemical-science-pack"},
+    prerequisites = {"pm-sulfur-dioxide-sulfuric-acid"},
     unit =
     {
       count = 225,
@@ -3359,11 +3360,12 @@ data:extend({
   },
   {
     type = "technology",
-    name = "pm-sulfuric-acid",
+    name = "pm-sulfur-dioxide-sulfuric-acid",
     icon_size = 256,
     icon = "__periodic-madness__/graphics/technology/basic-sulfuric-acid.png",
     effects =
     {
+        PM.unlock_recipe("pm-sulfur-dioxide-sulfuric-acid")
     },
     prerequisites = {"chemical-science-pack"},
     unit =
@@ -3453,7 +3455,7 @@ data:extend({
       PM.unlock_recipe("pm-ferrum"),
       PM.unlock_recipe("pm-patina")
     },
-    prerequisites = {"pm-byproduct-handling", "pm-post-transition-metal-pack-unlock"},
+    prerequisites = {"pm-byproduct-handling", "pm-lead-sulfuric-acid"},
     unit =
     {
       count = 225,
