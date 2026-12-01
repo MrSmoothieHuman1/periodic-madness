@@ -34,15 +34,14 @@ data.raw["technology"]["logistic-science-pack"].icon = "__periodic-madness__/gra
 data.raw["technology"]["logistic-science-pack"].prerequisites = {"pm-mercury-processing", "steel-processing", "pm-advanced-transition-metal-refining"}
 data.raw["technology"]["sulfur-processing"].effects =
 {
-  PM.unlock_recipe("pm-vanadium-oxide"),
+  PM.unlock_recipe("pm-catalyst-container"),
   PM.unlock_recipe("pm-nickel-tungsten-catalyst"),
   PM.unlock_recipe("pm-hydrogen-sulfide"),
   PM.unlock_recipe("pm-sulfur"),
-  PM.unlock_recipe("pm-vanadium-oxide-catalyst"),
-  PM.unlock_recipe("pm-sulfur-dioxide-cracking"),
+  PM.unlock_recipe("pm-sodium-sulfite")
 }
 
-data.raw["technology"]["sulfur-processing"].prerequisites = {"pm-fuel-oils-recipes", "pm-kerosene-recipes", "pm-oil-residual-recipes", "pm-cobalt-processing"}
+data.raw["technology"]["sulfur-processing"].prerequisites = {"oil-processing", "pm-cobalt-processing"}
 data.raw["technology"]["sulfur-processing"].unit.ingredients =
 {
   {"automation-science-pack", 1},

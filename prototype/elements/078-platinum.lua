@@ -76,7 +76,7 @@ data:extend({
     {
       PM.ingredient("pm-nickel-powder", 12),
       PM.ingredient("water", 25, "fluid"),
-      PM.ingredient("sulfuric-acid", 4, "fluid")
+      PM.ingredient("pm-acidic-water", 50, "fluid")
     },
     results =
     {
@@ -146,7 +146,7 @@ data:extend({
     ingredients =
     {
       PM.ingredient("pm-nickel-tailings", 10, "fluid"),
-      PM.ingredient("sulfuric-acid", 2, "fluid")
+      PM.ingredient("pm-acidic-water", 25, "fluid")
     },
     results =
     {

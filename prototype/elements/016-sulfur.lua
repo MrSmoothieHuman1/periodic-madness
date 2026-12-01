@@ -115,9 +115,37 @@ data:extend({
   },
   {
     type = "recipe",
-    name = "pm-sulfur-dioxide-cracking",
-    icon_size = 64,
-    icon = "__periodic-madness__/graphics/icons/recipes/sulfur-dioxide-cracking.png",
+    name = "pm-sulfur-dioxide-sulfuric-acid",
+    crafting_machine_tint =
+    {
+        primary = {0.902, 0.78, 0.353},
+        secondary = {0.522, 0.475, 0.306},
+        tertiary = {0.902, 0.78, 0.353, 0.5},
+        quaternary = {0.902, 0.78, 0.353}
+    },
+    energy_required = 4,
+    categories = {"chemistry"},
+    subgroup = "pm-sulfuric-acid-rnm",
+    order = "d",
+    enabled = false,
+    allow_productivity = true,
+    main_product = "sulfuric-acid",
+    ingredients =
+    {
+      PM.ingredient("pm-sulfur-dioxide", 10, "fluid"),
+      PM.ingredient("sulfur", 10),
+      PM.ingredient("pm-vanadium-oxide-catalyst", 1)
+    },
+    results =
+    {
+      PM.product("sulfuric-acid", "fluid"):amount(15):done(),
+      PM.product("pm-vanadium-oxide-catalyst"):amount(1):chance(0.25, 1):catalyst(1):done(),
+      PM.product("pm-catalyst-container"):amount(1):chance(0, 0.25):catalyst(1):done()
+    }
+  },
+  {
+    type = "recipe",
+    name = "pm-lead-sulfuric-acid",
     crafting_machine_tint = 
     {
         primary = {0.902, 0.78, 0.353},
@@ -125,25 +153,27 @@ data:extend({
         tertiary = {0.902, 0.78, 0.353, 0.5},
         quaternary = {0.902, 0.78, 0.353}
     },
-    energy_required = 2,
-    categories = {"chemistry"},
+    energy_required = 4,
+    categories = {"pm-mixing"},
     subgroup = "pm-sulfuric-acid-rnm",
-    order = "d",
+    order = "da",
     enabled = false,
     allow_productivity = true,
+    main_product = "sulfuric-acid",
     ingredients =
     {
       PM.ingredient("pm-sulfur-dioxide", 10, "fluid"),
-      PM.ingredient("pm-vanadium-oxide-catalyst", 1)
+      PM.ingredient("pm-nitric-acid", 5, "fluid"),
+      PM.ingredient("pm-lead-plate", 3)
     },
     results =
     {
-      PM.product("sulfuric-acid", "fluid"):amount(20):done(),
-      PM.product("pm-vanadium-oxide-catalyst"):amount(1):chance(0.25, 1):catalyst(1):done(),
-      PM.product("pm-catalyst-container"):amount(1):chance(0, 0.25):catalyst(1):done()
+      PM.product("sulfuric-acid", "fluid"):amount(15):done(),
+      PM.product("pm-lead-plate"):amount(2, 3):catalyst(3):done()
     }
   },
-    {
+
+  {
     type = "recipe",
     name = "pm-sulfur-dioxide",
     enabled = false,
@@ -234,8 +264,8 @@ data:extend({
       PM.product("pm-empty-glass-ampule"):amount(1):chance(0.8):catalyst(1):done()
     }
   },
---MARK: Sulfur
 
+--MARK: Sulfur
   {
     type = "recipe",
     name = "pm-hydrogen-sulfide",
@@ -301,21 +331,4 @@ data.raw["item"]["sulfur"].order = "b"
 data.raw["item"]["sulfur"].protons = 16
 data.raw["item"]["sulfur"].neutrons = 16
 
-data.raw["recipe"]["sulfuric-acid"].energy_required = 4
-data.raw["recipe"]["sulfuric-acid"].categories = {"pm-mixing"}
-data.raw["recipe"]["sulfuric-acid"].subgroup = "pm-sulfuric-acid-rnm"
-data.raw["recipe"]["sulfuric-acid"].order = "a"
-data.raw["recipe"]["sulfuric-acid"].main_product = "sulfuric-acid"
-data.raw["recipe"]["sulfuric-acid"].ingredients =
-{
-  PM.ingredient("pm-ferrum", 3),
-  PM.ingredient("pm-patina", 3),
-  PM.ingredient("pm-acidic-water", 5, "fluid"),
-  PM.ingredient("sulfur", 4)
-}
-data.raw["recipe"]["sulfuric-acid"].results =
-{
-  PM.product("pm-ferrum"):amount(3):chance(0.5):catalyst(3):done(),
-  PM.product("pm-patina"):amount(3):chance(0.5):catalyst(3):done(),
-  PM.product("sulfuric-acid", "fluid"):amount(10):done()
-}
+data.raw["recipe"]["sulfuric-acid"] = nil

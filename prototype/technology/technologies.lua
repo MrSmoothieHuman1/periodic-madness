@@ -975,6 +975,7 @@ data:extend({
     icon = "__periodic-madness__/graphics/technology/vanadium-oxide-battery.png",
     effects =
     {
+      PM.unlock_recipe("pm-vanadium-oxide"),
       PM.unlock_recipe("pm-battery-casing"),
       PM.unlock_recipe("pm-copper-disk-anodization"),
       PM.unlock_recipe("pm-zinc-disk-cathodization"),
@@ -1333,7 +1334,7 @@ data:extend({
       PM.unlock_recipe("pm-vanadate-solution"),
       PM.unlock_recipe("pm-vanadium-ore")
     },
-    prerequisites = {"pm-oil-residual-recipes", "sulfur-processing"},
+    prerequisites = {"pm-oil-residual-recipes"},
     unit =
     {
       count = 75,
@@ -1519,7 +1520,7 @@ data:extend({
       PM.unlock_recipe("pm-molten-platinum"),
       PM.unlock_recipe("pm-platinum-plate-cooling")
     },
-    prerequisites = {"pm-tempature-inators", "pm-basic-sulfuric-acid"},
+    prerequisites = {"pm-tempature-inators"},
     unit =
     {
       count = 100,
@@ -1615,6 +1616,7 @@ data:extend({
     icon = "__periodic-madness__/graphics/technology/vanadium-chromium-alloying.png",
     effects =
     {
+      PM.unlock_recipe("pm-vanadium-oxide"),
       PM.unlock_recipe("pm-better-steel-plate"),
       PM.unlock_recipe("pm-better-stainless-steel-alloy"),
       PM.unlock_recipe("pm-kasethal-plate"),
@@ -1849,28 +1851,6 @@ data:extend({
         {"pm-advanced-advanced-transition-metal-science-pack", 1},
       },
       time = 30,
-    }
-  },
-  {
-    type = "technology",
-    name = "pm-basic-sulfuric-acid",
-    icon_size = 256,
-    icon = "__periodic-madness__/graphics/technology/basic-sulfuric-acid.png",
-    effects =
-    {
-      PM.unlock_recipe("sulfuric-acid")
-    },
-    prerequisites = {"pm-mixing-material-processing-1"},
-    unit =
-    {
-      count = 150,
-      ingredients =
-      {
-        {"automation-science-pack", 1},
-        {"logistic-science-pack", 1},
-        {"pm-advanced-advanced-transition-metal-science-pack", 1}
-      },
-      time = 30
     }
   },
   {
@@ -2683,6 +2663,29 @@ data:extend({
       time = 45
     }
   },
+  {
+    type = "technology",
+    name = "pm-lead-sulfuric-acid",
+    icon_size = 256,
+    icon = "__periodic-madness__/graphics/technology/basic-sulfuric-acid.png",
+    effects =
+    {
+        PM.unlock_recipe("pm-lead-sulfuric-acid")
+    },
+    prerequisites = {"pm-post-transition-metal-pack-unlock", "pm-nitric-acid-processing", "sulfur-processing"},
+    unit =
+    {
+      count = 150,
+      ingredients =
+      {
+        {"automation-science-pack", 1},
+        {"logistic-science-pack", 1},
+        {"pm-advanced-advanced-transition-metal-science-pack", 1},
+        {"pm-post-transition-metal-science-pack", 1}
+      },
+      time = 45
+    }
+  },
 
 --MARK: R-NM science
   {
@@ -3051,7 +3054,7 @@ data:extend({
       PM.unlock_recipe("pm-fluxed-phosphor-vapour"),
       PM.unlock_recipe("pm-fluxed-titanium-oxide")
     },
-    prerequisites = {"chemical-science-pack"},
+    prerequisites = {"pm-sulfur-dioxide-sulfuric-acid"},
     unit =
     {
       count = 225,
@@ -3078,7 +3081,7 @@ data:extend({
       PM.unlock_recipe("pm-polymethyl-methacrylate"),
       PM.unlock_recipe("pm-carbon-monoxide-atmospheric-voiding"),
     },
-    prerequisites = {"chemical-science-pack"},
+    prerequisites = {"pm-sulfur-dioxide-sulfuric-acid"},
     unit =
     {
       count = 250,
@@ -3357,6 +3360,29 @@ data:extend({
       time = 45
     }
   },
+  {
+    type = "technology",
+    name = "pm-sulfur-dioxide-sulfuric-acid",
+    icon_size = 256,
+    icon = "__periodic-madness__/graphics/technology/basic-sulfuric-acid.png",
+    effects =
+    {
+        PM.unlock_recipe("pm-sulfur-dioxide-sulfuric-acid")
+    },
+    prerequisites = {"chemical-science-pack", "sulfur-processing"},
+    unit =
+    {
+      count = 150,
+      ingredients =
+      {
+        {"automation-science-pack", 1},
+        {"logistic-science-pack", 1},
+        {"pm-advanced-advanced-transition-metal-science-pack", 1},
+        {"chemical-science-pack", 1},
+      },
+      time = 45
+    }
+  },
 
 --MARK: Tier 1 science
   {
@@ -3431,7 +3457,7 @@ data:extend({
       PM.unlock_recipe("pm-ferrum"),
       PM.unlock_recipe("pm-patina")
     },
-    prerequisites = {"pm-byproduct-handling", "pm-post-transition-metal-pack-unlock"},
+    prerequisites = {"pm-byproduct-handling", "pm-lead-sulfuric-acid"},
     unit =
     {
       count = 225,

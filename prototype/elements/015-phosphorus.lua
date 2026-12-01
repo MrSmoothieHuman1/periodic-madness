@@ -85,7 +85,7 @@ data:extend({
     ingredients =
     {
       PM.ingredient("pm-phosphor-vapour", 5, "fluid"),
-      PM.ingredient("sulfuric-acid", 5, "fluid")
+      PM.ingredient("pm-acidic-water", 50, "fluid")
     },
     results =
     {
