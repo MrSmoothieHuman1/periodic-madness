@@ -30,13 +30,13 @@ data:extend({
         main_product = "pm-oganesson-294",
         ingredients =
         {
-            PM.ingredient("pm-calcium-48", 10),
-            PM.ingredient("pm-tennessine-294", 5)
+            PM.ingredient("pm-calcium-48", 7),
+            PM.ingredient("pm-tennessine-294", 6)
         },
         results =
         {
-            PM.product("pm-calcium-48"):amount(8):chance(0, 0.6):done(),
-            PM.product("pm-tennessine-294"):amount(4):chance(0, 0.6):done(),
+            PM.product("pm-calcium-48"):amount(6):chance(0, 0.6):done(),
+            PM.product("pm-tennessine-294"):amount(5):chance(0, 0.6):done(),
             PM.product("pm-oganesson-294", "fluid"):amount(2):chance(0.6, 1):done(),
         }
     },

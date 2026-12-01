@@ -95,14 +95,14 @@ data:extend({
         main_product = "pm-bohrium-262",
         ingredients =
         {
-            PM.ingredient("pm-chromium-54", 5),
-            PM.ingredient("pm-seaborgium-263", 5)
+            PM.ingredient("pm-chromium-54", 12),
+            PM.ingredient("pm-seaborgium-263", 8)
         },
         results =
         {
-            PM.product("pm-chromium-54"):amount(4):chance(0, 0.05):done(),
-            PM.product("pm-seaborgium-263"):amount(4):chance(0, 0.05):done(),
-            PM.product("pm-bohrium-262"):amount(2):chance(0.05, 1):done()
+            PM.product("pm-chromium-54"):amount(10):chance(0, 0.05):done(),
+            PM.product("pm-seaborgium-263"):amount(7):chance(0, 0.05):done(),
+            PM.product("pm-bohrium-262"):amount(6):chance(0.05, 1):done()
         }
     },
 

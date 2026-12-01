@@ -2279,7 +2279,7 @@ data:extend({
     name = "pm-transition-metal-science-productivity-1",
     icon_size = 256,
     icons = util.technology_icon_constant_productivity("__periodic-madness__/graphics/icons/groups/transition-metals.png"),
-    max_level = 50,
+    max_level = 20,
     effects =
     {
       PM.modify_recipe_productivity("automation-science-pack", 0.05),

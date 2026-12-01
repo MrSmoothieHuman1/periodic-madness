@@ -121,14 +121,14 @@ data:extend({
         main_product = "pm-darmstadium-269",
         ingredients =
         {
-            PM.ingredient("pm-nickel-62", 5),
-            PM.ingredient("pm-meitnerium-266", 5)
+            PM.ingredient("pm-nickel-62", 12),
+            PM.ingredient("pm-meitnerium-266", 8)
         },
         results =
         {
-            PM.product("pm-nickel-62"):amount(4):chance(0, 0.2):done(),
-            PM.product("pm-meitnerium-266"):amount(4):chance(0, 0.2):done(),
-            PM.product("pm-darmstadium-269"):amount(2):chance(0.2, 1):done()
+            PM.product("pm-nickel-62"):amount(10):chance(0, 0.2):done(),
+            PM.product("pm-meitnerium-266"):amount(7):chance(0, 0.2):done(),
+            PM.product("pm-darmstadium-269"):amount(6):chance(0.2, 1):done()
         }
     },
 })

@@ -108,7 +108,7 @@ data:extend({
         {
             PM.product("pm-calcium-magneto-orbital-trap"):amount(1):chance(0, 0.902):catalyst(1):done(),
             PM.product("pm-magneto-orbital-trap"):amount(1):chance(0.902, 1):catalyst(1):done(),
-            PM.product("pm-calcium-48"):amount(5):chance(0.902, 0.911):done(),
+            PM.product("pm-calcium-48"):amount(5):chance(0.902, 1):done(),
         }
     },
     {
@@ -120,14 +120,14 @@ data:extend({
         main_product = "pm-nihonium-288",
         ingredients =
         {
-            PM.ingredient("pm-calcium-48", 5),
-            PM.ingredient("pm-copernicium-277", 5, "fluid")
+            PM.ingredient("pm-calcium-48", 10),
+            PM.ingredient("pm-copernicium-277", 7, "fluid")
         },
         results =
         {
-            PM.product("pm-calcium-48"):amount(4):chance(0, 0.35):done(),
-            PM.product("pm-copernicium-277", "fluid"):amount(4):chance(0, 0.35):done(),
-            PM.product("pm-nihonium-288"):amount(2):chance(0.35, 1):done()
+            PM.product("pm-calcium-48"):amount(8):chance(0, 0.35):done(),
+            PM.product("pm-copernicium-277", "fluid"):amount(7):chance(0, 0.35):done(),
+            PM.product("pm-nihonium-288"):amount(4):chance(0.35, 1):done()
         }
     },
 })

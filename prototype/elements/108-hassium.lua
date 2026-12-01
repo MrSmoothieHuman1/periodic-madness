@@ -55,14 +55,14 @@ data:extend({
         main_product = "pm-hassium-270",
         ingredients =
         {
-            PM.ingredient("pm-neon-22", 5, "fluid"),
-            PM.ingredient("pm-bohrium-262", 5)
+            PM.ingredient("pm-neon-22", 15, "fluid"),
+            PM.ingredient("pm-bohrium-262", 8)
         },
         results =
         {
-            PM.product("pm-neon-22", "fluid"):amount(4):chance(0, 0.1):done(),
-            PM.product("pm-bohrium-262"):amount(4):chance(0, 0.1):done(),
-            PM.product("pm-hassium-270"):amount(2):chance(0.1, 1):done()
+            PM.product("pm-neon-22", "fluid"):amount(12.5):chance(0, 0.1):done(),
+            PM.product("pm-bohrium-262"):amount(7):chance(0, 0.1):done(),
+            PM.product("pm-hassium-270"):amount(6):chance(0.1, 1):done()
         }
     },
 })

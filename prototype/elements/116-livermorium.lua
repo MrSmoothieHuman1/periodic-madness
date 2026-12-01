@@ -39,13 +39,13 @@ data:extend({
         main_product = "pm-moscovium-288",
         ingredients =
         {
-            PM.ingredient("pm-calcium-48", 5),
-            PM.ingredient("pm-moscovium-288", 5)
+            PM.ingredient("pm-calcium-48", 7),
+            PM.ingredient("pm-moscovium-288", 6)
         },
         results =
         {
-            PM.product("pm-calcium-48"):amount(4):chance(0, 0.5):done(),
-            PM.product("pm-moscovium-288"):amount(4):chance(0, 0.5):done(),
+            PM.product("pm-calcium-48"):amount(6):chance(0, 0.5):done(),
+            PM.product("pm-moscovium-288"):amount(5):chance(0, 0.5):done(),
             PM.product("pm-livermorium-296"):amount(2):chance(0.5, 1):done(),
         }
     },

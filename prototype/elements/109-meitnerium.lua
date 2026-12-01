@@ -121,14 +121,14 @@ data:extend({
         main_product = "pm-meitnerium-266",
         ingredients =
         {
-            PM.ingredient("pm-iron-58", 5),
-            PM.ingredient("pm-hassium-270", 5)
+            PM.ingredient("pm-iron-58", 12),
+            PM.ingredient("pm-hassium-270", 8)
         },
         results =
         {
-            PM.product("pm-iron-58"):amount(4):chance(0, 0.15):done(),
-            PM.product("pm-hassium-270"):amount(4):chance(0, 0.15):done(),
-            PM.product("pm-meitnerium-266"):amount(2):chance(0.15, 1):done()
+            PM.product("pm-iron-58"):amount(10):chance(0, 0.15):done(),
+            PM.product("pm-hassium-270"):amount(7):chance(0, 0.15):done(),
+            PM.product("pm-meitnerium-266"):amount(6):chance(0.15, 1):done()
         }
     },
 })

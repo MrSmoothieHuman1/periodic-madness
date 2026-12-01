@@ -24,14 +24,14 @@ data:extend({
         main_product = "pm-seaborgium-263",
         ingredients =
         {
-            PM.ingredient("pm-oxygen-18", 5, "fluid"),
-            --PM.ingredient("pm-californium-249", 5)
+            PM.ingredient("pm-oxygen-18", 15, "fluid"),
+            --PM.ingredient("pm-californium-249", 8)
         },
         results =
         {
-            PM.product("pm-oxygen-18", "fluid"):amount(4):done(),
-            --PM.product("pm-calinforium-249"):amount(4):chance(0, 0.1):done(),
-            PM.product("pm-seaborgium-263"):amount(2):done()
+            PM.product("pm-oxygen-18", "fluid"):amount(10):done(),
+            --PM.product("pm-calinforium-249"):amount(7):chance(0, 0.1):done(),
+            PM.product("pm-seaborgium-263"):amount(6):done()
         }
     },
 })

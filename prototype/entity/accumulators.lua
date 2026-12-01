@@ -112,7 +112,7 @@ data:extend({
       type = "electric",
       buffer_capacity = "15MJ",
       usage_priority = "tertiary",
-      input_flow_limit = "1.5MW",
+      input_flow_limit = "2MW",
       output_flow_limit = "1.5MW"
     },
     chargable_graphics =
@@ -186,10 +186,10 @@ data:extend({
     energy_source =
     {
       type = "electric",
-      buffer_capacity = "20MJ",
+      buffer_capacity = "30MJ",
       usage_priority = "tertiary",
-      input_flow_limit = "2MW",
-      output_flow_limit = "2MW"
+      input_flow_limit = "6MW",
+      output_flow_limit = "3MW"
     },
     chargable_graphics =
     {

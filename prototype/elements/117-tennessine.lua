@@ -39,13 +39,13 @@ data:extend({
         main_product = "pm-tennessine-297",
         ingredients =
         {
-            PM.ingredient("pm-calcium-48", 5),
-            PM.ingredient("pm-livermorium-296", 5)
+            PM.ingredient("pm-calcium-48", 7),
+            PM.ingredient("pm-livermorium-296", 6)
         },
         results =
         {
-            PM.product("pm-calcium-48"):amount(4):chance(0, 0.55):done(),
-            PM.product("pm-livermorium-296"):amount(4):chance(0, 0.55):done(),
+            PM.product("pm-calcium-48"):amount(8):chance(0, 0.55):done(),
+            PM.product("pm-livermorium-296"):amount(5):chance(0, 0.55):done(),
             PM.product("pm-tennessine-297"):amount(2):chance(0.55, 1):done(),
         }
     },

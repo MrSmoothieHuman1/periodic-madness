@@ -582,7 +582,7 @@ data:extend({
       hardness = 1,
       mining_particle = "copper-ore-particle",
       mining_time = 2,
-      fluid_amount = 25,
+      fluid_amount = 50,
       required_fluid = "pm-drilling-fluid",
       result = "pm-actinium-ore"
     },

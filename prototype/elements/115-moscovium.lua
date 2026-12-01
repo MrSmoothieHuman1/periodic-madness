@@ -24,13 +24,13 @@ data:extend({
         main_product = "pm-moscovium-288",
         ingredients =
         {
-            PM.ingredient("pm-calcium-48", 5),
-            PM.ingredient("pm-flevorium-290", 5)
+            PM.ingredient("pm-calcium-48", 7),
+            PM.ingredient("pm-flevorium-290", 6)
         },
         results =
         {
-            PM.product("pm-calcium-48"):amount(4):chance(0, 0.45):done(),
-            PM.product("pm-flevorium-290"):amount(4):chance(0, 0.45):done(),
+            PM.product("pm-calcium-48"):amount(6):chance(0, 0.45):done(),
+            PM.product("pm-flevorium-290"):amount(5):chance(0, 0.45):done(),
             PM.product("pm-moscovium-288"):amount(2):chance(0.45, 1):done(),
             PM.product("pm-nihonium-288"):amount(1):chance(0.45, 1):done(),
         }

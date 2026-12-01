@@ -113,14 +113,14 @@ data:extend({
         main_product = "pm-roetgenium-272",
         ingredients =
         {
-            PM.ingredient("pm-nickel-64", 5),
-            PM.ingredient("pm-darmstadium-269", 5)
+            PM.ingredient("pm-nickel-64", 10),
+            PM.ingredient("pm-darmstadium-269", 7)
         },
         results =
         {
-            PM.product("pm-nickel-64"):amount(4):chance(0, 0.25):done(),
-            PM.product("pm-darmstadium-269"):amount(4):chance(0, 0.25):done(),
-            PM.product("pm-roetgenium-272"):amount(2):chance(0.25, 1):done()
+            PM.product("pm-nickel-64"):amount(8):chance(0, 0.25):done(),
+            PM.product("pm-darmstadium-269"):amount(6):chance(0, 0.25):done(),
+            PM.product("pm-roetgenium-272"):amount(4):chance(0.25, 1):done()
         }
     },
 })

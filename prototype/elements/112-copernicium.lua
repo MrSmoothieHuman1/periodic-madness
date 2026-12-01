@@ -117,14 +117,14 @@ data:extend({
         main_product = "pm-copernicium-277",
         ingredients =
         {
-            PM.ingredient("pm-zinc-70", 5),
-            PM.ingredient("pm-roetgenium-272", 5)
+            PM.ingredient("pm-zinc-70", 10),
+            PM.ingredient("pm-roetgenium-272", 7)
         },
         results =
         {
-            PM.product("pm-zinc-70"):amount(4):chance(0, 0.3):done(),
-            PM.product("pm-roetgenium-272"):amount(4):chance(0, 0.3):done(),
-            PM.product("pm-copernicium-277", "fluid"):amount(2):chance(0.3, 1):done()
+            PM.product("pm-zinc-70"):amount(8):chance(0, 0.3):done(),
+            PM.product("pm-roetgenium-272"):amount(6):chance(0, 0.3):done(),
+            PM.product("pm-copernicium-277", "fluid"):amount(4):chance(0.3, 1):done()
         }
     },
 })

@@ -39,14 +39,14 @@ data:extend({
         main_product = "pm-flevorium-292",
         ingredients =
         {
-            PM.ingredient("pm-calcium-48", 5),
-            PM.ingredient("pm-nihonium-288", 5)
+            PM.ingredient("pm-calcium-48", 10),
+            PM.ingredient("pm-nihonium-288", 7)
         },
         results =
         {
-            PM.product("pm-calcium-48"):amount(4):chance(0, 0.4):done(),
-            PM.product("pm-nihonium-288"):amount(4):chance(0, 0.4):done(),
-            PM.product("pm-flevorium-292"):amount(2):chance(0.4, 1):done()
+            PM.product("pm-calcium-48"):amount(8):chance(0, 0.4):done(),
+            PM.product("pm-nihonium-288"):amount(6):chance(0, 0.4):done(),
+            PM.product("pm-flevorium-292"):amount(4):chance(0.4, 1):done()
         }
     },
     {
