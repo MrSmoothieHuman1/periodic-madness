@@ -3081,7 +3081,7 @@ data:extend({
       PM.unlock_recipe("pm-polymethyl-methacrylate"),
       PM.unlock_recipe("pm-carbon-monoxide-atmospheric-voiding"),
     },
-    prerequisites = {"chemical-science-pack"},
+    prerequisites = {"pm-sulfur-dioxide-sulfuric-acid"},
     unit =
     {
       count = 250,
