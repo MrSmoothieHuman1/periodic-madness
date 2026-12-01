@@ -1756,7 +1756,6 @@ data:extend({
     effects =
     {
       PM.unlock_recipe("pm-ammonium-chloride-seperation"),
-      PM.unlock_recipe("pm-calcium-chloride-seperation"),
       PM.unlock_recipe("pm-ammonium-chloride"),
     },
     prerequisites = {"pm-platinum-processing"},
@@ -3019,6 +3018,7 @@ data:extend({
       PM.unlock_recipe("pm-hydroflouric-acid"),
       PM.unlock_recipe("pm-flourine"),
       PM.unlock_recipe("pm-calcium-sulfate-seperation"),
+      PM.unlock_recipe("pm-calcium-chloride-seperation"),
       PM.unlock_recipe("pm-flux-container"),
       PM.unlock_recipe("pm-filled-flux-container"),
       PM.unlock_recipe("pm-used-flux-container-filling"),

@@ -104,8 +104,7 @@ data:extend({
     results =
     {
       PM.product("pm-ammonia-gas", "fluid"):amount(10):done(),
-      PM.product("pm-chlorine", "fluid"):amount(20 ):done(),
-      PM.product("pm-calcium-chloride"):amount(2, 5):done()
+      PM.product("pm-chlorine", "fluid"):amount(20):done(),
     }
   } --[[@as data.RecipePrototype]],
   {

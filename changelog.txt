@@ -69,6 +69,7 @@ Date: 2025-11-05
     - Moved aqua regia and nitroysl chloride recipes to the anode mud-unlock technologies.
     - Changed acidic water to water recipe from using 6 calcium to 5.
     - Changed acidic water to water recipe from outputting 2-5 sulfur to 4-10.
+    - Removed calcium chloride as a byproduct from ammonium chloride seperation, to make getting nitrogen easier and to streamline AATM.
 
   Fixes:
     - Fixed borosilicate glass not unlocking borosilicate ampules.
