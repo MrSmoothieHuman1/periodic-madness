@@ -1,0 +1,7 @@
+{
+    "recipe":
+    [
+        ["pm-phosphor-vapour-cooling", "pm-phosphoric-acid"],
+        ["pm-water-deacifying", "pm-acidic-water-to-water"]
+    ]
+}

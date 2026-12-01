@@ -3,6 +3,33 @@
 data:extend({
   {
     type = "recipe",
+    name = "pm-acidic-water-to-water",
+    categories = {"pm-acids"},
+    subgroup = "pm-sulfur-rnm",
+    order = "ib",
+    main_product = "water",
+    enabled = false,
+    crafting_machine_tint =
+    {
+      primary = { r = 0.98, g = 0.87, b = 0.09, a = 1 }, --main visible colour
+      secondary = { r = 0, g = 0.4, b = 0, a = 1 }, --background visible colour
+      tertiary = { r = 0.76, g = 0.89, b = 0.4, a = 0.5 }, -- smoke afteraffects
+      quaternary = { r = 0.5, g = 0.8, b = 0.5, a = 1 } --smoke
+    },
+    energy_required = 4,
+    ingredients =
+    {
+      PM.ingredient("pm-calcium-ore", 4),
+      PM.ingredient("pm-acidic-water", 50, "fluid"),
+    },
+    results =
+    {
+      PM.product("water", "fluid"):amount(50):done(),
+      PM.product("sulfur"):amount(4, 10):done()
+    }
+  },
+  {
+    type = "recipe",
     name = "pm-circuit-mold",
     energy_required = 3,
     categories = {"pm-molding"},
@@ -202,59 +229,6 @@ data:extend({
       PM.product("pm-processing-breadboard-mold"):amount(1):chance(0.4):done(),
       PM.product("pm-processing-breadboard"):amount(2):done()
     },
-  },
-  
-  {
-    type = "recipe",
-    name = "pm-sulfuric-acid-to-acidic-water",
-    icon_size = 64,
-    icon = "__periodic-madness__/graphics/icons/recipes/sulfuric-acid-to-acidic-water.png",
-    energy_required = 4,
-    categories = {"pm-washing"},
-    subgroup = "pm-sulfur-rnm",
-    order = "ia",
-    enabled = false,
-    crafting_machine_tint = 
-    {
-        primary = {0.859, 0.922, 0.365}
-    },
-    ingredients =
-    {
-      PM.ingredient("sulfuric-acid", 10, "fluid"),
-      PM.ingredient("pm-calcium-ore", 6)
-    },
-    results =
-    {
-      PM.product("pm-acidic-water", "fluid"):amount(50):done(),
-      PM.product("sulfur"):amount(2, 5):done()
-    }
-  },
-  {
-    type = "recipe",
-    name = "pm-water-deacifying",
-    categories = {"pm-acids"},
-    subgroup = "pm-sulfur-rnm",
-    order = "ib",
-    main_product = "water",
-    enabled = false,
-    crafting_machine_tint =
-    {
-      primary = { r = 0.98, g = 0.87, b = 0.09, a = 1 }, --main visible colour
-      secondary = { r = 0, g = 0.4, b = 0, a = 1 }, --background visible colour
-      tertiary = { r = 0.76, g = 0.89, b = 0.4, a = 0.5 }, -- smoke afteraffects
-      quaternary = { r = 0.5, g = 0.8, b = 0.5, a = 1 } --smoke
-    },
-    energy_required = 4,
-    ingredients =
-    {
-      PM.ingredient("pm-calcium-ore", 6),
-      PM.ingredient("pm-acidic-water", 50, "fluid"),
-    },
-    results =
-    {
-      PM.product("water", "fluid"):amount(50):done(),
-      PM.product("sulfur"):amount(2, 5):done()
-    }
   },
 
   {

@@ -246,28 +246,6 @@ data:extend({
       PM.product("pm-hydrochloric-acid", "fluid"):amount(5):done()
     }
   } --[[@as data.RecipePrototype]],
-  {
-    type = "recipe",
-    name = "pm-hydrochloric-acid-neutralisation",
-    icon_size = 64,
-    icon = "__periodic-madness__/graphics/icons/recipes/HCl-neutralisation.png",
-    energy_required = 1,
-    enabled = false,
-    categories = {"pm-washing"},
-    subgroup = "pm-chlorine-rnm",
-    order = "ja",
-    ingredients = 
-    {
-      PM.ingredient("pm-hydrochloric-acid", 20, "fluid"),
-      PM.ingredient("pm-calcium-ore", 6)
-    },
-    results = 
-    {
-      PM.product("pm-calcium-chloride"):amount(0, 3):chance(0.5):done(),
-      PM.product("pm-hydrogen-gas", "fluid"):amount(14, 20):done(),
-      PM.product("pm-chlorine", "fluid"):amount(8, 16):done()
-    }
-  },
   
   {
     type = "recipe",

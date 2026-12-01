@@ -71,12 +71,10 @@ data:extend({
   } --[[@as data.RecipePrototype]],
   {
     type = "recipe",
-    name = "pm-phosphor-vapour-cooling",
+    name = "pm-phosphoric-acid",
     enabled = false,
     energy_required = 4.5,
     categories = {"pm-washing"},
-    subgroup = "pm-phosphorus-rnm",
-    order = "c",
     main_product = "pm-phosphoric-acid",
     crafting_machine_tint =
     {
@@ -86,6 +84,30 @@ data:extend({
     {
       PM.ingredient("pm-phosphor-vapour", 5, "fluid"),
       PM.ingredient("pm-acidic-water", 50, "fluid")
+    },
+    results =
+    {
+      PM.product("pm-phosphoric-acid", "fluid"):amount(10):done(),
+      PM.product("pm-oxygen-gas", "fluid"):amount(2, 4):chance(0.4):done()
+    }
+  } --[[@as data.RecipePrototype]],
+  {
+    type = "recipe",
+    name = "pm-sulfuric-phosphoric-acid",
+    enabled = false,
+    energy_required = 4,
+    categories = {"pm-washing"},
+    subgroup = "pm-phosphorus-rnm",
+    order = "ca",
+    main_product = "pm-phosphoric-acid",
+    crafting_machine_tint =
+    {
+        primary = {r = 1, g = 0.6, b = 0.6}
+    },
+    ingredients =
+    {
+      PM.ingredient("pm-phosphor-vapour", 5, "fluid"),
+      PM.ingredient("sulfuric-acid", 5, "fluid")
     },
     results =
     {

@@ -622,7 +622,8 @@ data:extend({
     {
         PM.unlock_recipe("pm-calcite"),
         PM.unlock_recipe("pm-calcium-dust"),
-        PM.unlock_recipe("pm-calcium-ore")
+        PM.unlock_recipe("pm-calcium-ore"),
+        PM.unlock_recipe("pm-acidic-water-to-water")
     },
     prerequisites = {"pm-washing-plant-1"},
     unit =
@@ -1891,7 +1892,7 @@ data:extend({
     {
       PM.unlock_recipe("pm-phosphate-rock"),
       PM.unlock_recipe("pm-phosphor-vapour"),
-      PM.unlock_recipe("pm-phosphor-vapour-cooling"),
+      PM.unlock_recipe("pm-phosphoric-acid"),
       PM.unlock_recipe("pm-phosphoric-acid-filtering"),
       PM.unlock_recipe("pm-white-to-red-phosphorus")
     },
@@ -1964,8 +1965,6 @@ data:extend({
     {
         PM.unlock_recipe("pm-nitric-oxide"),
         PM.unlock_recipe("pm-nitric-acid"),
-        PM.unlock_recipe("pm-aqua-regia"),
-        PM.unlock_recipe("pm-nitrosyl-seperation")
     },
     prerequisites = {"pm-ammonium-chloride-processing"},
     unit =
@@ -2670,7 +2669,8 @@ data:extend({
     icon = "__periodic-madness__/graphics/technology/basic-sulfuric-acid.png",
     effects =
     {
-        PM.unlock_recipe("pm-lead-sulfuric-acid")
+        PM.unlock_recipe("pm-lead-sulfuric-acid"),
+        PM.unlock_recipe("pm-ammonium-vanadate-solution")
     },
     prerequisites = {"pm-post-transition-metal-pack-unlock", "pm-nitric-acid-processing", "sulfur-processing"},
     unit =
@@ -2895,32 +2895,6 @@ data:extend({
         {"logistic-science-pack", 1},
         {"pm-advanced-advanced-transition-metal-science-pack", 1},
         {"chemical-science-pack", 1}
-      },
-      time = 45
-    }
-  },
-  {
-    type = "technology",
-    name = "pm-phosphor-processing",
-    icon_size = 256,
-    icon = "__periodic-madness__/graphics/technology/phosphorus-processing.png",
-    effects =
-    {
-      PM.unlock_recipe("pm-phosphate-rock"),
-      PM.unlock_recipe("pm-phosphor-vapour"),
-      PM.unlock_recipe("pm-phosphor-vapour-cooling"),
-      PM.unlock_recipe("pm-phosphoric-acid-filtering"),
-      PM.unlock_recipe("pm-white-to-red-phosphorus")
-    },
-    prerequisites = {"pm-research-center"},
-    unit =
-    {
-      count = 150,
-      ingredients =
-      {
-        {"automation-science-pack", 1},
-        {"logistic-science-pack", 1},
-        {"pm-advanced-advanced-transition-metal-science-pack", 1},
       },
       time = 45
     }
@@ -3321,7 +3295,6 @@ data:extend({
     {
       PM.unlock_recipe("pm-ammonia-trace-gas-seperation"),
       PM.unlock_recipe("pm-ammonia-atmospheric-voiding"),
-      PM.unlock_recipe("pm-ammonium-vanadate-solution"),
     },
     prerequisites = {"chemical-science-pack"},
     unit =
@@ -3367,7 +3340,8 @@ data:extend({
     icon = "__periodic-madness__/graphics/technology/basic-sulfuric-acid.png",
     effects =
     {
-        PM.unlock_recipe("pm-sulfur-dioxide-sulfuric-acid")
+        PM.unlock_recipe("pm-sulfur-dioxide-sulfuric-acid"),
+        PM.unlock_recipe("pm-sulfuric-phosphoric-acid")
     },
     prerequisites = {"chemical-science-pack", "sulfur-processing"},
     unit =
@@ -4957,6 +4931,8 @@ data:extend({
     icon = "__periodic-madness__/graphics/technology/iridium-processing.png",
     effects =
     {
+      PM.unlock_recipe("pm-aqua-regia"),
+      PM.unlock_recipe("pm-nitrosyl-seperation"),
       PM.unlock_recipe("pm-anode-mud"),
       PM.unlock_recipe("pm-anode-sludge-seperation"),
       PM.unlock_recipe("pm-lightly-seperated-anode-mud"),
@@ -5052,6 +5028,8 @@ data:extend({
     icon = "__periodic-madness__/graphics/technology/ruthenium-processing.png",
     effects =
     {
+      PM.unlock_recipe("pm-aqua-regia"),
+      PM.unlock_recipe("pm-nitrosyl-seperation"),
       PM.unlock_recipe("pm-anode-mud"),
       PM.unlock_recipe("pm-anode-sludge-seperation"),
       PM.unlock_recipe("pm-lightly-seperated-anode-mud"),
@@ -5087,6 +5065,8 @@ data:extend({
     icon = "__periodic-madness__/graphics/technology/rhodium-processing.png",
     effects =
     {
+      PM.unlock_recipe("pm-aqua-regia"),
+      PM.unlock_recipe("pm-nitrosyl-seperation"),
       PM.unlock_recipe("pm-anode-mud"),
       PM.unlock_recipe("pm-anode-sludge-seperation"),
       PM.unlock_recipe("pm-lightly-seperated-anode-mud"),
