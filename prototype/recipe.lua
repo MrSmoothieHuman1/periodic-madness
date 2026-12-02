@@ -3,17 +3,17 @@ data:extend({
   {
     type = "recipe",
     name = "pm-hydrogen-fuel",
-    energy_required = 1,
+    energy_required = 1.5,
     categories = {"crafting-with-fluid"},
     enabled = false,
     ingredients =
     {
-      PM.ingredient("pm-oxygen-gas", 15, "fluid"),
-      PM.ingredient("iron-plate", 2)
+      PM.ingredient("pm-oxygen-gas", 30, "fluid"),
+      PM.ingredient("iron-plate", 5)
     },
     results = 
     {
-      PM.product("pm-hydrogen-fuel"):amount(1):done()
+      PM.product("pm-hydrogen-fuel"):amount(2):done()
     },
   },
   {

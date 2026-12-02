@@ -86,7 +86,7 @@ data:extend({
     energy_required = 80,
     categories = {"pm-crystallisation"},
     subgroup = "pm-calcium-aem",
-    order = "d",
+    order = "aa",
     allow_decomposition = false,
     enabled = false,
     ingredients =

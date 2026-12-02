@@ -425,7 +425,7 @@ data:extend({
     collision_box = {{ -0.8, -0.8},  {0.8, 0.8}},
     selection_box = {{-1, -1}, {1, 1}},
     crafting_categories = {"pm-alloying"},
-    energy_usage = "250kW",
+    energy_usage = "300kW",
     crafting_speed = 2,
     energy_source =
     {

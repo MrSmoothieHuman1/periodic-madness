@@ -9,7 +9,7 @@ data:extend({
     subgroup = "pm-fuels",
     order = "a",
     fuel_categories = {"pm-oxidiser"},
-    fuel_value = "64MJ",
+    fuel_value = "16MJ",
     stack_size = 50
   },
   {

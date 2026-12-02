@@ -72,6 +72,9 @@ Date: 2025-11-05
     - Changed acidic water to water recipe from outputting 2-5 sulfur to 4-10.
     - Removed calcium chloride as a byproduct from ammonium chloride seperation, to make getting nitrogen easier and to streamline AATM.
     - Changed ion thrusters to use 3 LDS, instead of 12 lightweight panelling.
+    - Changed oxidiser to have 16MJ of fuel value, instead of 64MJ.
+    - Doubled both oxidiser ingredients and products.
+    - Changed the welder to take 300kW of energy instead of 250kW.
 
   Fixes:
     - Fixed borosilicate glass not unlocking borosilicate ampules.

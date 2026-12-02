@@ -516,6 +516,8 @@ data:extend({
     name = "pm-calcium-chloride-seperation",
     enabled = false,
     categories = {"pm-washing"},
+    subgroup = "pm-calcium-aem",
+    order = "y",
     energy_required = 5,
     main_product = "pm-calcium-ore",
     crafting_machine_tint = 
