@@ -445,7 +445,7 @@ local biggest_accelerator = {
 	{
 		{inventory_index = defines.inventory.crafter_modules, shift = {0, 1}, multi_row_initial_height_modifier = -0.3, max_icons_per_row = 8, scale = 0.35}
 	},
-	energy_usage = "1GW",
+	energy_usage = "2GW",
 	energy_source =
 	{
 		---@type data.CompoundBurnerEnergySource
@@ -542,7 +542,7 @@ local bigger_accelerator = {
 	{
 		{inventory_index = defines.inventory.crafter_modules, shift = {0, 1}, multi_row_initial_height_modifier = -0.3, max_icons_per_row = 8, scale = 0.35}
 	},
-	energy_usage = "500MW",
+	energy_usage = "1GW",
 	energy_source =
 	{
 		---@type data.CompoundBurnerEnergySource
@@ -639,7 +639,7 @@ local big_accelerator = {
 	{
 		{inventory_index = defines.inventory.crafter_modules, shift = {0, 1}, multi_row_initial_height_modifier = -0.3, max_icons_per_row = 8, scale = 0.35}
 	},
-	energy_usage = "250MW",
+	energy_usage = "500MW",
 	energy_source =
 	{
 		---@type data.CompoundBurnerEnergySource
@@ -736,7 +736,7 @@ local small_accelerator = {
 	{
 		{inventory_index = defines.inventory.crafter_modules, shift = {0, 1}, multi_row_initial_height_modifier = -0.3, max_icons_per_row = 8, scale = 0.35}
 	},
-	energy_usage = "125MW",
+	energy_usage = "250MW",
 	energy_source =
 	{
 		---@type data.CompoundBurnerEnergySource

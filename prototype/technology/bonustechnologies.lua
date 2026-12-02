@@ -2235,6 +2235,41 @@ data:extend({
       time = 160
     }
   },
+
+  {
+    type = "technology",
+    name = "pm-crushing-productivity-1",
+    icon_size = 256,
+    icons = util.technology_icon_constant_productivity("__periodic-madness__/graphics/icons/placeholder-tech.png"),
+    effects =
+    {
+        PM.modify_recipe_productivity("pm-carbon", 0.05),
+        PM.modify_recipe_productivity("pm-sand", 0.05),
+        PM.modify_recipe_productivity("pm-coltan-powder", 0.025),
+    },
+    prerequisites = {"pm-experimental-research-data"},
+    max_level = "infinite",
+    unit =
+    {
+      count_formula = "600*(1.2^L)",
+      ingredients =
+      {
+        {"automation-science-pack", 1},
+        {"logistic-science-pack", 1},
+        {"pm-advanced-advanced-transition-metal-science-pack", 1},
+        {"chemical-science-pack", 1},
+        {"pm-post-transition-metal-science-pack", 1},
+        {"pm-alkali-metal-science-pack", 1},
+        {"pm-metalloid-science-pack", 1},
+        {"pm-alkaline-earth-metal-science-pack", 1},
+        {"pm-advanced-advanced-advanced-transition-metal-science-pack", 1},
+        {"pm-noble-gas-science-pack", 1},
+        {"space-science-pack", 1}
+      },
+      time = 160
+    }
+  },
+
   {
     type = "technology",
     name = "pm-biomechanical-cortex-productivity",
@@ -2269,7 +2304,7 @@ data:extend({
         {"pm-agility-bio-module", 1},
         {"pm-strength-bio-module", 1}
       },
-      time = 160
+      time = 360
     }
   },
 

@@ -49,7 +49,7 @@ data:extend({
         categories = {"crafting-with-fluid"},
         ingredients = 
         {
-            PM.ingredient("pm-oganesson-294", 5, "fluid"),
+            PM.ingredient("pm-oganesson-294", 1, "fluid"),
             PM.ingredient("pm-empty-glass-ampule", 1)
         },
         results =
