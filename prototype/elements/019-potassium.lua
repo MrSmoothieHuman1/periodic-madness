@@ -114,7 +114,7 @@ data:extend({
   } --[[@as data.RecipePrototype]],
   {
     type = "recipe",
-    name = "pm-sylvite-seperation",
+    name = "pm-potash",
     enabled = false,
     energy_required = 3,
     categories = {"pm-crushing"},
@@ -155,7 +155,7 @@ data:extend({
   } --[[@as data.RecipePrototype]],
   {
     type = "recipe",
-    name = "pm-potash-potassium",
+    name = "pm-potassium",
     crafting_machine_tint =
     {
         primary = {0.871, 0.663, 0.863},

@@ -92,7 +92,7 @@ data:extend({
     icon_size = 64,
     icon = "__periodic-madness__/graphics/icons/caesium-glass-ampule.png",
     subgroup = "pm-caesium-am",
-    order = "f",
+    order = "g",
     protons = 55,
     neutrons = 78,
     stack_size = 25
@@ -100,7 +100,7 @@ data:extend({
 
   {
     type = "recipe",
-    name = "pm-pollucite-leeching",
+    name = "pm-pollucite",
     icon_size = 64,
     icons =
     {
@@ -117,8 +117,6 @@ data:extend({
     enabled = false,
     energy_required = 15,
     categories = {"pm-acids"},
-    subgroup = "pm-caesium-am",
-    order = "a",
     allow_productivity = true,
     ingredients =
     {
@@ -132,12 +130,10 @@ data:extend({
   },
   {
     type = "recipe",
-    name = "pm-pollucite-crushing",
+    name = "pm-fine-pollucite-powder",
     enabled = false,
     energy_required = 10,
     categories = {"pm-crushing"},
-    subgroup = "pm-caesium-am",
-    order = "b",
     main_product = "pm-fine-pollucite-powder",
     crafting_machine_tint = 
     {
@@ -249,9 +245,7 @@ data:extend({
     enabled = false,
     energy_required = 8,
     categories = {"crafting-with-fluid"},
-    subgroup = "pm-caesium-am",
     main_product = "pm-caesium-glass-ampule",
-    order = "g",
     ingredients =
     {
       PM.ingredient("pm-caesium-chloride", 6),

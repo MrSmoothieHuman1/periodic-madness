@@ -3100,9 +3100,9 @@ data:extend({
     effects =
     {
       PM.unlock_recipe("pm-seawater-evaporite"),
-      PM.unlock_recipe("pm-sylvite-seperation"),
+      PM.unlock_recipe("pm-potash"),
       PM.unlock_recipe("pm-anhydrite-seperation"),
-      PM.unlock_recipe("pm-potash-potassium"),
+      PM.unlock_recipe("pm-potassium"),
     },
     prerequisites = {"chemical-science-pack"},
     unit =
@@ -3125,8 +3125,8 @@ data:extend({
     icon = "__periodic-madness__/graphics/technology/caesium-processing.png",
     effects =
     {
-      PM.unlock_recipe("pm-pollucite-leeching"),
-      PM.unlock_recipe("pm-pollucite-crushing"),
+      PM.unlock_recipe("pm-pollucite"),
+      PM.unlock_recipe("pm-fine-pollucite-powder"),
       PM.unlock_recipe("pm-pollucite-seperation"),
       PM.unlock_recipe("pm-caesium-iodine-seperation"),
       PM.unlock_recipe("pm-caesium-antimony-seperation"),
@@ -3214,11 +3214,11 @@ data:extend({
       PM.unlock_recipe("pm-leaching-field"),
       PM.unlock_recipe("pm-calcium-brine"),
       PM.unlock_recipe("pm-sodium-brine"),
-      PM.unlock_recipe("pm-low-concentration-lithium-leeching"),
-      PM.unlock_recipe("pm-medium-concentration-lithium-leeching"),
-      PM.unlock_recipe("pm-high-concentration-lithium-leeching"),
-      PM.unlock_recipe("pm-oversaturated-concentration-lithium-leeching"),
-      PM.unlock_recipe("pm-lithium-chloride-electrolysis"),
+      PM.unlock_recipe("pm-low-brine"),
+      PM.unlock_recipe("pm-medium-brine"),
+      PM.unlock_recipe("pm-high-brine"),
+      PM.unlock_recipe("pm-lithium-chloride"),
+      PM.unlock_recipe("pm-lithium-ore"),
       PM.unlock_recipe("pm-bromine-leeching"),
     },
     prerequisites = {"pm-flourine-processing", "pm-bromine-processing"},

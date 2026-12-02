@@ -11,7 +11,7 @@ data:extend({
       { filename = "__periodic-madness__/graphics/icons/ores/lithium-chloride-2.png", size = 64, scale = 0.5 },
     },
     subgroup = "pm-lithium-am",
-    order = "a",
+    order = "f",
     stack_size = 200
   },
   {
@@ -25,7 +25,7 @@ data:extend({
       { filename = "__periodic-madness__/graphics/icons/ores/lithium-bromide-2.png", size = 64, scale = 0.5 },
     },
     subgroup = "pm-lithium-am",
-    order = "x",
+    order = "i",
     stack_size = 100
   },
   {
@@ -42,10 +42,69 @@ data:extend({
     pick_sound = item_sounds.resource_inventory_pickup,
     drop_sound = item_sounds.resource_inventory_move,
     subgroup = "pm-lithium-am",
-    order = "b",
+    order = "g",
     protons = 3,
     neutrons = 4,
     stack_size = 200
+  },
+
+  {
+    type = "fluid",
+    name = "pm-brine",
+    icon_size = 64,
+    icon = "__periodic-madness__/graphics/icons/fluids/brine.png",
+    subgroup = "pm-lithium-am",
+    order = "a",
+    default_temperature = 15,
+    base_color = {r = 0.16, g = 0.89, b = 0.79},
+    flow_color = {r = 0.16, g = 0.69, b = 0.79},
+  },
+  {
+    type = "fluid",
+    name = "pm-low-brine",
+    icon_size = 64,
+    icon = "__periodic-madness__/graphics/icons/fluids/low-brine.png",
+    subgroup = "pm-lithium-am",
+    order = "c",
+    default_temperature = 15,
+    base_color = {r = 0.16, g = 0.99, b = 0.89},
+    flow_color = {r = 0.16, g = 0.99, b = 0.89},
+    auto_barrel = false,
+  },
+  {
+    type = "fluid",
+    name = "pm-medium-brine",
+    icon_size = 64,
+    icon = "__periodic-madness__/graphics/icons/fluids/med-brine.png",
+    subgroup = "pm-lithium-am",
+    order = "d",
+    default_temperature = 15,
+    base_color = {r = 0.16, g = 0.99, b = 0.99},
+    flow_color = {r = 0.16, g = 0.99, b = 0.99},
+    auto_barrel = false,
+  },
+  {
+    type = "fluid",
+    name = "pm-high-brine",
+    icon_size = 64,
+    icon = "__periodic-madness__/graphics/icons/fluids/high-brine.png",
+    subgroup = "pm-lithium-am",
+    order = "e",
+    default_temperature = 15,
+    base_color = {r = 0.26, g = 0.99, b = 0.99},
+    flow_color = {r = 0.26, g = 0.99, b = 0.99},
+    auto_barrel = false,
+  },
+  {
+    type = "fluid",
+    name = "pm-lithium-hydroxide",
+    icon_size = 64,
+    icon = "__periodic-madness__/graphics/icons/fluids/lithium-hydroxide.png",
+    subgroup = "pm-lithium-am",
+    order = "h",
+    default_temperature = 15,
+    base_color = {r = 0.863, g = 0.842, b = 1 },
+    flow_color = {r = 0.863, g = 0.842, b = 1 },
   },
 
   {
@@ -56,7 +115,7 @@ data:extend({
     energy_required = 3,
     categories = {"pm-washing"},
     subgroup = "pm-lithium-am",
-    order = "A",
+    order = "a",
     enabled = false,
     crafting_recipe_tint = 
     {
@@ -81,7 +140,7 @@ data:extend({
     energy_required = 4,
     categories = {"pm-washing"},
     subgroup = "pm-lithium-am",
-    order = "a",
+    order = "b",
     enabled = false,
     crafting_recipe_tint = 
     {
@@ -99,10 +158,8 @@ data:extend({
   } --[[@as data.RecipePrototype]],
   {
     type = "recipe",
-    name = "pm-low-concentration-lithium-leeching",
+    name = "pm-low-brine",
     categories = {"pm-leaching"},
-    subgroup = "pm-lithium-am",
-    order = "b",
     enabled = false,
     energy_required = 30,
     main_product = "pm-low-brine",
@@ -119,13 +176,11 @@ data:extend({
   } --[[@as data.RecipePrototype]],
   {
     type = "recipe",
-    name = "pm-medium-concentration-lithium-leeching",
+    name = "pm-medium-brine",
     categories = {"pm-leaching"},
-    subgroup = "pm-lithium-am",
-    order = "c",
     enabled = false,
     energy_required = 30,
-    main_product = "pm-med-brine",
+    main_product = "pm-medium-brine",
     allow_productivity = true,
     ingredients =
     {
@@ -133,23 +188,21 @@ data:extend({
     },
     results =
     {
-      PM.product("pm-med-brine", "fluid"):amount(150):done(),
+      PM.product("pm-medium-brine", "fluid"):amount(150):done(),
       PM.product("pm-lithium-chloride"):amount(4, 8):done()
     }
   } --[[@as data.RecipePrototype]],
   {
     type = "recipe",
-    name = "pm-high-concentration-lithium-leeching",
+    name = "pm-high-brine",
     categories = {"pm-leaching"},
-    subgroup = "pm-lithium-am",
-    order = "d",
     enabled = false,
     energy_required = 30,
     main_product = "pm-high-brine",
     allow_productivity = true,
     ingredients =
     {
-      PM.ingredient("pm-med-brine", 150, "fluid")
+      PM.ingredient("pm-medium-brine", 150, "fluid")
     },
     results =
     {
@@ -159,10 +212,8 @@ data:extend({
   } --[[@as data.RecipePrototype]],
   {
     type = "recipe",
-    name = "pm-oversaturated-concentration-lithium-leeching",
+    name = "pm-lithium-chloride",
     categories = {"pm-leaching"},
-    subgroup = "pm-lithium-am",
-    order = "e",
     enabled = false,
     energy_required = 15,
     main_product = "pm-lithium-chloride",
@@ -178,7 +229,7 @@ data:extend({
   } --[[@as data.RecipePrototype]],
   {
     type = "recipe",
-    name = "pm-lithium-chloride-electrolysis",
+    name = "pm-lithium-ore",
     categories = {"pm-electrolysis"},
     subgroup = "pm-lithium-am",
     order = "f",
@@ -200,8 +251,6 @@ data:extend({
     type = "recipe",
     name = "pm-lithium-hydroxide",
     categories = {"pm-electrolysis"},
-    subgroup = "pm-lithium-am",
-    order = "g",
     enabled = false,
     energy_required = 1,
     main_product = "pm-lithium-hydroxide",

@@ -371,7 +371,7 @@ data:extend({
     results =
     {
       PM.product("pm-calcium-sulfate-chunks"):amount(10):done(),
-      PM.product("pm-hot-coolant", "fluid"):amount(2.5):done(),
+      PM.product("pm-hot-light-coolant", "fluid"):amount(2.5):done(),
       PM.product("sulfur"):amount(0, 4):chance(0.75):done()
     }
   },

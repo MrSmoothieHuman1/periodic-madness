@@ -2,6 +2,15 @@
     "recipe":
     [
         ["pm-phosphor-vapour-cooling", "pm-phosphoric-acid"],
-        ["pm-water-deacifying", "pm-acidic-water-to-water"]
+        ["pm-water-deacifying", "pm-acidic-water-to-water"],
+        ["pm-potash-potassium", "pm-potassium"],
+        ["pm-sylvite-seperation", "pm-potash"],
+        ["pm-pollucite-leeching", "pm-pollucite"],
+        ["pm-pollucite-crushing", "pm-fine-pollucite-powder"],
+        ["pm-low-concentration-lithium-leeching", "pm-low-brine"],
+        ["pm-medium-concentration-lithium-leeching", "pm-medium-brine"],
+        ["pm-high-concentration-lithium-leeching", "pm-high-brine"],
+        ["pm-oversaturated-concentration-lithium-leeching", "pm-lithium-chloride"],
+        ["pm-lithium-chloride-electrolysis", "pm-lithium-ore"]
     ]
 }
