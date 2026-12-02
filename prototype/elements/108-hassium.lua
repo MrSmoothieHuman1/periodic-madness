@@ -60,7 +60,7 @@ data:extend({
         },
         results =
         {
-            PM.product("pm-neon-22", "fluid"):amount(12.5):chance(0, 0.1):done(),
+            PM.product("pm-neon-22", "fluid"):amount(10):chance(0, 0.1):done(),
             PM.product("pm-bohrium-262"):amount(7):chance(0, 0.1):done(),
             PM.product("pm-hassium-270"):amount(6):chance(0.1, 1):done()
         }

@@ -418,12 +418,33 @@ data:extend({
         PM.ingredient("pm-neodymium-magnet", 6),
         PM.ingredient("pm-boron", 25, "fluid"),
         PM.ingredient("pm-travelling-wave-erbium-amplifier-tube", 8),
-        PM.ingredient("pm-lightweight-panelling", 12),
+        PM.ingredient("low-density-structure", 3),
         PM.ingredient("pm-advanced-electric-engine-unit", 1)
     },
     results = 
     {
         PM.product("pm-ion-thruster"):amount(1):done()
+    }
+  },
+  {
+    type = "recipe",
+    name = "pm-nuclear-thruster",
+    enabled = false,
+    energy_required = 60,
+    categories = {"crafting-with-fluid"},
+    ingredients =
+    {
+        PM.ingredient("pm-liquid-hydrogen", 10, "fluid"),
+        PM.ingredient("pm-light-coolant", 20, "fluid"),
+        PM.ingredient("pm-radiation-resistant-tubing", 12),
+        PM.ingredient("pm-advanced-electric-engine-unit", 2),
+        PM.ingredient("low-density-structure", 6),
+        PM.ingredient("pm-radiation-resistant-panelling", 24),
+         PM.ingredient("pm-C103-plate", 3),
+    },
+    results = 
+    {
+        PM.product("pm-nuclear-thruster"):amount(1):done()
     }
   },
 

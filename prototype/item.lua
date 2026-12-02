@@ -2442,7 +2442,7 @@ data:extend({
   {
     type = "item",
     name = "pm-nuclear-thruster",
-    icon = "__periodic-madness__/graphics/icons/nuclear-thruster-fuel-tank.png",
+    icon = "__periodic-madness__/graphics/icons/nuclear-thruster.png",
     icon_size = 64,
     subgroup = "pm-nuclear-rocket-fuels",
     order = "b",
