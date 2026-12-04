@@ -2369,7 +2369,7 @@ data:extend({
     type = "item",
     name = "pm-heullserloch-alloy-precursor-scrap",
     icon_size = 64,
-    icon = "__periodic-madness__/graphics/icons/ores/mixed-ore-slag.png",
+    icon = "__periodic-madness__/graphics/icons/heullserloch-alloy-precursor-scrap.png",
     subgroup = "pm-heullserloch",
     order = "g",
     stack_size = 200
@@ -2378,7 +2378,7 @@ data:extend({
     type = "item",
     name = "pm-cooled-heullserloch-magnet-block",
     icon_size = 64,
-    icon = "__periodic-madness__/graphics/icons/ores/mixed-ore-slag.png",
+    icon = "__periodic-madness__/graphics/icons/cooled-heullserloch-magnet-block.png",
     subgroup = "pm-heullserloch",
     order = "h",
     stack_size = 50
@@ -2387,7 +2387,7 @@ data:extend({
     type = "item",
     name = "pm-heullserloch-magnet-block",
     icon_size = 64,
-    icon = "__periodic-madness__/graphics/icons/ores/mixed-ore-slag.png",
+    icon = "__periodic-madness__/graphics/icons/heullserloch-magnet-block.png",
     subgroup = "pm-heullserloch",
     order = "i",
     stack_size = 50
