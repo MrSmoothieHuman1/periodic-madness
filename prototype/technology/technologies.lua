@@ -8954,9 +8954,12 @@ data:extend({
     icon = "__periodic-madness__/graphics/icons/placeholder-tech.png",
     effects =
     {
-
+        PM.unlock_recipe("pm-uranium-239"),
+        PM.unlock_recipe("pm-neptunium-239"),
+        PM.unlock_recipe("pm-mixed-plutonium-239"),
+        PM.unlock_recipe("pm-plutonium-239")
     },
-    prerequisites = {"pm-actinium-processing"},
+    prerequisites = {"pm-uranium-processing"},
     unit =
     {
       count = 950,

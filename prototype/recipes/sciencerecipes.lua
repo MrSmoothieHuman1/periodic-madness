@@ -809,6 +809,9 @@ data:extend({
     {
         PM.ingredient("pm-thorium-233", 20),
         PM.ingredient("pm-protactinium-231", 25),
+        PM.ingredient("uranium-238", 50),
+        PM.ingredient("uranium-235", 10),
+        PM.ingredient("pm-plutonium-239", 15)
     },
     results = 
     {

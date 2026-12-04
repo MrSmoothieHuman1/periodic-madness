@@ -74,13 +74,22 @@ data:extend({
 
     {
         type = "item",
+        name = "pm-uranium-239",
+        icon_size = 64,
+        icon = "__periodic-madness__/graphics/icons/ores/uranium-233.png",
+        subgroup = "pm-uranium-ac",
+        order = "n",
+        stack_size = 100,
+    },
+    {
+        type = "item",
         name = "pm-uranium-233",
         icon_size = 64,
         icon = "__periodic-madness__/graphics/icons/ores/uranium-233.png",
         fuel_value = "5GJ",
         fuel_categories = {"pm-uranium-233"},
         subgroup = "pm-uranium-ac",
-        order = "x",
+        order = "k",
         stack_size = 100,
     },
 
@@ -338,9 +347,9 @@ data:extend({
 data.raw["item"]["uranium-ore"].subgroup = "pm-uranium-ac"
 data.raw["item"]["uranium-ore"].order = "eb"
 data.raw["item"]["uranium-235"].subgroup = "pm-uranium-ac"
-data.raw["item"]["uranium-235"].order = "k"
+data.raw["item"]["uranium-235"].order = "l"
 data.raw["item"]["uranium-238"].subgroup = "pm-uranium-ac"
-data.raw["item"]["uranium-238"].order = "l"
+data.raw["item"]["uranium-238"].order = "m"
 data.raw["item"]["uranium-fuel-cell"].subgroup = "pm-uranium-ac"
 data.raw["item"]["uranium-fuel-cell"].order = "d"
 data.raw["item"]["depleted-uranium-fuel-cell"].subgroup = "pm-uranium-ac"
