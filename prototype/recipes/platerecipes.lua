@@ -53,7 +53,7 @@ data:extend({
     ingredients =
     {
       PM.ingredient("copper-plate", 1),
-      PM.ingredient("pm-zinc-plate", 1),
+      PM.ingredient("pm-zinc-plate", 2),
     },
     results = {
       PM.product("pm-brass-plate"):amount(1):done()

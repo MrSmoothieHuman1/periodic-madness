@@ -75,6 +75,7 @@ Date: 2025-11-05
     - Changed oxidiser to have 16MJ of fuel value, instead of 64MJ.
     - Doubled both oxidiser ingredients and products.
     - Changed the welder to take 300kW of energy instead of 250kW.
+    - Changed brass back to using 1 copper plate and 2 zinc plates.
 
   Fixes:
     - Fixed borosilicate glass not unlocking borosilicate ampules.
