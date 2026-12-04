@@ -546,7 +546,7 @@ data.raw["technology"]["nuclear-power"].unit.ingredients =
   {"pm-post-transition-metal-science-pack", 1}
 }
 
-data.raw["technology"]["uranium-processing"].prerequisites = {"concrete", "pm-polonium-processing"}
+data.raw["technology"]["uranium-processing"] = nil
 
 data.raw["technology"]["lubricant"].unit.count = 125
 
@@ -880,6 +880,14 @@ data.raw["technology"]["spidertron"].unit.ingredients =
     {"pm-advanced-advanced-advanced-transition-metal-science-pack", 1},
     {"pm-noble-gas-science-pack", 1},
     {"pm-lanthanide-science-pack", 1}
+}
+data.raw["technology"]["uranium-ammo"] = nil
+data.raw["technology"]["nuclear-power"] = nil
+data.raw["technology"]["nuclear-fuel-reprocessing"] = nil
+data.raw["technology"]["kovarex-enrichment-process"].prerequisites = {"pm-actinide-science-pack"}
+data.raw["technology"]["kovarex-enrichment-process"].effects =
+{
+    PM.unlock_recipe("kovarex-enrichment-process")
 }
 
 data.raw["technology"]["speed-module"].icon_size = 256

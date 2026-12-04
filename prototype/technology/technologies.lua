@@ -8884,7 +8884,17 @@ data:extend({
     icon = "__periodic-madness__/graphics/icons/placeholder-tech.png",
     effects =
     {
-
+        PM.unlock_recipe("pm-uranium-deposit-seperation"),
+        PM.unlock_recipe("pm-uraninite-to-uranium-ore"),
+        PM.unlock_recipe("pm-carnotite-to-uranium-ore"),
+        PM.unlock_recipe("pm-autunite-to-uranium-ore"),
+        PM.unlock_recipe("pm-coffinite-to-uranium-ore"),
+        PM.unlock_recipe("pm-uranium-powder"),
+        PM.unlock_recipe("pm-fine-uranium-powder"),
+        PM.unlock_recipe("pm-yellowcake"),
+        PM.unlock_recipe("pm-purified-uranium-oxide"),
+        PM.unlock_recipe("pm-uranium-hexafluoride"),
+        PM.unlock_recipe("pm-low-purity-uranium-hexafluoride-centrifuging")
     },
     prerequisites = {"pm-actinium-processing"},
     unit =
@@ -9066,7 +9076,7 @@ data:extend({
     {
 
     },
-    prerequisites = {"pm-actinium-processing"},
+    prerequisites = {"pm-berkelium-processing"},
     unit =
     {
       count = 950,
