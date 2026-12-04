@@ -145,7 +145,7 @@ data:extend({
   },
     subgroup = "pm-titanium-tm",
     order = "d",
-    categories = {"pm-acids"},
+    categories = {"pm-washing"},
     enabled = false,
     energy_required = 2,
     main_product = "pm-titanium-chloride",

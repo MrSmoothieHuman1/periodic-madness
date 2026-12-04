@@ -2396,7 +2396,7 @@ data:extend({
     type = "item",
     name = "pm-heullserloch-magnet",
     icon_size = 64,
-    icon = "__periodic-madness__/graphics/icons/neodymium-magnet.png",
+    icon = "__periodic-madness__/graphics/icons/heullserloch-magnet.png",
     subgroup = "pm-heullserloch",
     order = "j",
     stack_size = 10
