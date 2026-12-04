@@ -272,6 +272,27 @@ data:extend({
         }
     },
 
+    {
+        type = "recipe",
+        name = "pm-sodium-diuranate-seperation",
+        enabled = false,
+        energy_required = 18,
+        categories = {"centrifuging"},
+        main_product = "pm-yellowcake",
+        ingredients = 
+        {
+            PM.ingredient("pm-sodium-diuranate", 9),
+            PM.ingredient("sulfuric-acid", 7.5, "fluid"),
+            PM.ingredient("pm-nitric-acid", 7.5, "fluid")
+        },
+        results = 
+        {
+            PM.product("pm-yellowcake"):amount(6, 8):done(),
+            PM.product("uranium-ore"):amount(1, 3):done(),
+            PM.product("uranium-235"):amount(1):chance(0.01):done()
+        }
+    },
+
 --MARK: Isotopes
     {
         type = "recipe",

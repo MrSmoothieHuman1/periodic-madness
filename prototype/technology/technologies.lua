@@ -8894,7 +8894,8 @@ data:extend({
         PM.unlock_recipe("pm-yellowcake"),
         PM.unlock_recipe("pm-purified-uranium-oxide"),
         PM.unlock_recipe("pm-uranium-hexafluoride"),
-        PM.unlock_recipe("pm-low-purity-uranium-hexafluoride-centrifuging")
+        PM.unlock_recipe("pm-low-purity-uranium-hexafluoride-centrifuging"),
+        PM.unlock_recipe("pm-sodium-diuranate-seperation")
     },
     prerequisites = {"pm-actinium-processing"},
     unit =

@@ -26,11 +26,12 @@ data:extend({
         categories = {"pm-cyclotroning"}, --put in industrial nuclear reactor
         ingredients = 
         {
-            PM.ingredient("uranium-238", 8)
+            PM.ingredient("uranium-238", 8),
+            PM.ingredient("pm-fissile-actinium-deposit", 4)
         },
         results = 
         {
-            PM.product("pm-uranium-239"):amount(7, 8):done()
+            PM.product("pm-uranium-239"):amount(8, 12):done()
         }
     },
     {
