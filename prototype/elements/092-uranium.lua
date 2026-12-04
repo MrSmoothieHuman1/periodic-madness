@@ -300,16 +300,16 @@ data:extend({
         type = "recipe",
         name = "pm-low-purity-uranium-hexafluoride-centrifuging",
         enabled = false,
-        energy_required = 4,
+        energy_required = 3,
         categories = {"centrifuging"},
         main_product = "uranium-235",
         ingredients =
         {
-            PM.ingredient("pm-uranium-hexafluoride", 5, "fluid"),
+            PM.ingredient("pm-uranium-hexafluoride", 10, "fluid"),
         },
         results =
         {
-            PM.product("pm-uranium-hexafluoride", "fluid"):amount(4.5):done(),
+            PM.product("pm-uranium-hexafluoride", "fluid"):amount(9):done(),
             PM.product("uranium-238"):amount(1):chance(0, 0.98):done(),
             PM.product("uranium-235"):amount(1):chance(0.98, 1):done()
         }

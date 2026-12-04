@@ -8926,7 +8926,7 @@ data:extend({
     {
 
     },
-    prerequisites = {"pm-actinium-processing"},
+    prerequisites = {"pm-uranium-processing"},
     unit =
     {
       count = 950,
@@ -9046,7 +9046,7 @@ data:extend({
     {
 
     },
-    prerequisites = {"pm-actinium-processing"},
+    prerequisites = {"pm-uranium-processing"},
     unit =
     {
       count = 950,
