@@ -17,6 +17,15 @@ data:extend({
         order = "b",
         stack_size = 100,
     },
+    {
+        type = "item",
+        name = "pm-plutonium-241",
+        icon_size = 64,
+        icon = "__periodic-madness__/graphics/icons/ores/uranium-233.png",
+        subgroup = "pm-plutonium-ac",
+        order = "c",
+        stack_size = 100,
+    },
 
     {
         type = "recipe",

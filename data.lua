@@ -154,6 +154,7 @@ require("prototype.elements.117-tennessine")
 require("prototype.elements.118-oganesson")
 require("prototype.elements.094-plutonium")
 require("prototype.elements.093-neptunium")
+require("prototype.elements.095-americium")
 
 require("prototype.entity")
 require("prototype.entity.reactors") -- I hope someday that the entity file will be organized into different files
