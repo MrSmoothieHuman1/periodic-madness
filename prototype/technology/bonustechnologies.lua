@@ -2962,7 +2962,7 @@ data:extend({
     prerequisites = {"braking-force-7"},
     unit =
     {
-      count = 650,
+      count = 900,
       ingredients =
       {
         {"automation-science-pack", 1},
@@ -2972,7 +2972,7 @@ data:extend({
         {"pm-alkali-metal-science-pack", 1},
         {"pm-alkaline-earth-metal-science-pack", 1}
       },
-      time = 80
+      time = 120
     },
     upgrade = true
 },
@@ -2990,7 +2990,7 @@ data:extend({
     prerequisites = {"pm-braking-force-8", "pm-noble-gas-pack-unlock"},
     unit =
     {
-      count = 650,
+      count = 1100,
       ingredients =
       {
         {"automation-science-pack", 1},
@@ -3002,10 +3002,9 @@ data:extend({
         {"pm-metalloid-science-pack", 1},
         {"pm-alkaline-earth-metal-science-pack", 1},
         {"pm-advanced-advanced-advanced-transition-metal-science-pack", 1},
-        {"pm-lanthanide-science-pack", 1},
         {"pm-noble-gas-science-pack", 1}
       },
-      time = 80
+      time = 120
     },
     upgrade = true
 },
@@ -3023,7 +3022,7 @@ data:extend({
     prerequisites = {"pm-braking-force-9", "pm-lanthanide-science-pack"},
     unit =
     {
-      count = 650,
+      count = 1350,
       ingredients =
       {
         {"automation-science-pack", 2},
@@ -3037,9 +3036,8 @@ data:extend({
         {"pm-advanced-advanced-advanced-transition-metal-science-pack", 1},
         {"pm-noble-gas-science-pack", 1},
         {"pm-lanthanide-science-pack", 1},
-        {"pm-actinide-science-pack", 1}
       },
-      time = 80
+      time = 160
     },
     upgrade = true
 },
@@ -3057,7 +3055,7 @@ data:extend({
     prerequisites = {"pm-braking-force-10", "pm-actinide-science-pack"},
     unit =
     {
-      count = 650,
+      count = 1600,
       ingredients =
       {
         {"automation-science-pack", 2},
@@ -3069,9 +3067,11 @@ data:extend({
         {"pm-metalloid-science-pack", 1},
         {"pm-alkaline-earth-metal-science-pack", 1},
         {"pm-advanced-advanced-advanced-transition-metal-science-pack", 1},
-        {"pm-noble-gas-science-pack", 1}
+        {"pm-noble-gas-science-pack", 1},
+        {"pm-lanthanide-science-pack", 1},
+        {"pm-actinide-science-pack", 1}
       },
-      time = 80
+      time = 240
     },
     upgrade = true
 },
@@ -3868,26 +3868,41 @@ data.raw["technology"]["braking-force-3"].effects =
         modifier = 0.1
     },
 }
-data.raw["technology"]["braking-force-2"].unit.ingredients =
+data.raw["technology"]["braking-force-2"].unit = 
 {
-  {"automation-science-pack", 1},
-  {"logistic-science-pack", 1},
-  {"pm-advanced-advanced-transition-metal-science-pack", 1},
+    count = 150,
+    ingredients =
+    {
+      {"automation-science-pack", 1},
+      {"logistic-science-pack", 1},
+      {"pm-advanced-advanced-transition-metal-science-pack", 1},
+    },
+    time = 30
 }
 data.raw["technology"]["braking-force-3"].prerequisites = {"braking-force-2", "chemical-science-pack"}
-data.raw["technology"]["braking-force-3"].unit.ingredients =
+data.raw["technology"]["braking-force-3"].unit = 
 {
-  {"automation-science-pack", 1},
-  {"logistic-science-pack", 1},
-  {"pm-advanced-advanced-transition-metal-science-pack", 1},
-  {"chemical-science-pack", 1}
+    count = 200,
+    ingredients =
+    {
+      {"automation-science-pack", 1},
+      {"logistic-science-pack", 1},
+      {"pm-advanced-advanced-transition-metal-science-pack", 1},
+      {"chemical-science-pack", 1}
+    },
+    time = 45
 }
-data.raw["technology"]["braking-force-4"].unit.ingredients =
+data.raw["technology"]["braking-force-4"].unit = 
 {
-  {"automation-science-pack", 1},
-  {"logistic-science-pack", 1},
-  {"pm-advanced-advanced-transition-metal-science-pack", 1},
-  {"chemical-science-pack", 1}
+    count = 300,
+    ingredients =
+    {
+      {"automation-science-pack", 1},
+      {"logistic-science-pack", 1},
+      {"pm-advanced-advanced-transition-metal-science-pack", 1},
+      {"chemical-science-pack", 1}
+    },
+    time = 45
 }
 data.raw["technology"]["braking-force-5"].effects = 
 {
@@ -3897,13 +3912,18 @@ data.raw["technology"]["braking-force-5"].effects =
     },
 }
 data.raw["technology"]["braking-force-5"].prerequisites = {"braking-force-4", "pm-alkali-metal-pack-unlock"}
-data.raw["technology"]["braking-force-5"].unit.ingredients =
+data.raw["technology"]["braking-force-5"].unit = 
 {
-  {"automation-science-pack", 1},
-  {"logistic-science-pack", 1},
-  {"pm-advanced-advanced-transition-metal-science-pack", 1},
-  {"chemical-science-pack", 1},
-  {"pm-alkali-metal-science-pack", 1}
+    count = 400,
+    ingredients =
+    {
+      {"automation-science-pack", 1},
+      {"logistic-science-pack", 1},
+      {"pm-advanced-advanced-transition-metal-science-pack", 1},
+      {"chemical-science-pack", 1},
+      {"pm-alkali-metal-science-pack", 1}
+    },
+    time = 60
 }
 data.raw["technology"]["braking-force-6"].prerequisites = {"braking-force-5"}
 data.raw["technology"]["braking-force-6"].effects = 
@@ -3913,13 +3933,18 @@ data.raw["technology"]["braking-force-6"].effects =
         modifier = 0.2
     },
 }
-data.raw["technology"]["braking-force-6"].unit.ingredients =
+data.raw["technology"]["braking-force-6"].unit = 
 {
-  {"automation-science-pack", 1},
-  {"logistic-science-pack", 1},
-  {"pm-advanced-advanced-transition-metal-science-pack", 1},
-  {"chemical-science-pack", 1},
-  {"pm-alkali-metal-science-pack", 1}
+    count = 550,
+    ingredients =
+    {
+      {"automation-science-pack", 1},
+      {"logistic-science-pack", 1},
+      {"pm-advanced-advanced-transition-metal-science-pack", 1},
+      {"chemical-science-pack", 1},
+      {"pm-alkali-metal-science-pack", 1}
+    },
+    time = 60
 }
 data.raw["technology"]["braking-force-7"].prerequisites = {"braking-force-6", "pm-alkaline-earth-metal-pack-unlock"}
 data.raw["technology"]["braking-force-7"].effects = 
@@ -3931,7 +3956,7 @@ data.raw["technology"]["braking-force-7"].effects =
 }
 data.raw["technology"]["braking-force-7"].unit =
 {
-    count = 800,
+    count = 700,
     ingredients =
     {
       {"automation-science-pack", 1},
