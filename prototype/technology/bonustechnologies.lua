@@ -2263,7 +2263,7 @@ data:extend({
     type = "technology",
     name = "pm-oil-productivity-1",
     icon_size = 256,
-    icons = util.technology_icon_constant_productivity("__periodic-madness__/graphics/icons/placeholder-tech.png"),
+    icons = util.technology_icon_constant_productivity("__periodic-madness__/graphics/technology/oil-productivity.png"),
     effects =
     {
         PM.modify_recipe_productivity("pm-crude-oil-fractional-distillation", 0.025),
