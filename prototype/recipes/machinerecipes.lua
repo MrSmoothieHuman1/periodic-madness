@@ -17,22 +17,6 @@ data:extend({
   },
   {
     type = "recipe",
-    name = "pm-assembling-machine-0",
-    enabled = true,
-    subgroup = "production-machine",
-    order = "a",
-    ingredients =
-    {
-      PM.ingredient("pm-basic-framing", 4),
-      PM.ingredient("pm-basic-panelling", 4),
-      PM.ingredient("stone-furnace", 1)
-    },
-    results = {
-      PM.product("pm-assembling-machine-0"):amount(1):done()
-    }
-  },
-  {
-    type = "recipe",
     name = "pm-welder",
     enabled = false,
     energy_required = 1.5,

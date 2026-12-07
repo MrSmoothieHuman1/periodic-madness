@@ -18,7 +18,6 @@ data.raw["recipe"]["automation-science-pack"].ingredients =
 }
 data.raw["recipe"]["assembling-machine-1"].ingredients =
 {
-  PM.ingredient("pm-assembling-machine-0", 1),
   PM.ingredient("pm-basic-framing", 5),
   PM.ingredient("electronic-circuit", 1),
   PM.ingredient("iron-gear-wheel", 3)

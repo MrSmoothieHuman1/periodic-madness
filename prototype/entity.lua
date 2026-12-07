@@ -496,48 +496,6 @@ data:extend({
       fast_replaceable_group = "furnace",
     }
   }--[[@as data.AssemblingMachinePrototype]],
-
-  {
-    type = "assembling-machine",
-    name = "pm-assembling-machine-0",
-    icon = "__periodic-madness__/graphics/icons/buildings/assmachine-0.png",
-    icon_size = 64,
-    flags = { "placeable-neutral", "placeable-player", "player-creation" },
-    minable = { mining_time = 0.2, result = "pm-assembling-machine-0" },
-    max_health = 100,
-    corpse = "assembling-machine-1-remnants",
-    dying_explosion = "assembling-machine-1-explosion",
-    collision_box = {{-1.2, -1.2}, {1.2, 1.2 }},
-    selection_box = {{-1.5, -1.5}, {1.5, 1.5}},
-    fast_replaceable_group = "assembling-machine",
-    next_upgrade = "assembling-machine-1",
-    alert_icon_shift = util.by_pixel(-3, -12),
-    graphics_set = require("__base__.prototypes.entity.assembler-pictures").assembler1_graphics_set,
-    crafting_categories = {"crafting", "pm-circuitry"},
-    crafting_speed = 0.25,
-    energy_usage = "75kW",
-    energy_source =
-    {
-      type = "burner",
-      fuel_categories = {"chemical", "pm-fuel-canisters"},
-      effectivity = 1,
-      fuel_inventory_size = 1,
-      emissions_per_minute = {pollution = 6},
-    },
-    working_sound =
-    {
-      sound =
-      {
-        {
-          filename = "__base__/sound/assembling-machine-t1-1.ogg",
-          volume = 0.5
-        }
-      },
-      audible_distance_modifier = 0.5,
-      fade_in_ticks = 4,
-      fade_out_ticks = 20
-    }
-  }--[[@as data.AssemblingMachinePrototype]],
   {
     type = "offshore-pump",
     name = "pm-water-extractor",

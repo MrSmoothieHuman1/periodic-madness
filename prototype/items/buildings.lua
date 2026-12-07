@@ -25,16 +25,6 @@ data:extend({
   },
   {
     type = "item",
-    name = "pm-assembling-machine-0",
-    icon_size = 64,
-    icon = "__periodic-madness__/graphics/icons/buildings/assmachine-0.png",
-    subgroup = "production-machine",
-    order = "a",
-    place_result = "pm-assembling-machine-0",
-    stack_size = 10
-  },
-  {
-    type = "item",
     name = "pm-welder",
     icon_size = 64,
     icon = "__periodic-madness__/graphics/icons/buildings/welder.png",
