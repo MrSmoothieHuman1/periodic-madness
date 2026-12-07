@@ -2240,7 +2240,7 @@ data:extend({
     type = "technology",
     name = "pm-crushing-productivity-1",
     icon_size = 256,
-    icons = util.technology_icon_constant_productivity("__periodic-madness__/graphics/icons/placeholder-tech.png"),
+    icons = util.technology_icon_constant_productivity("__periodic-madness__/graphics/technology/crushing-productivity.png"),
     effects =
     {
         PM.modify_recipe_productivity("pm-carbon", 0.05),
@@ -2254,17 +2254,29 @@ data:extend({
       count_formula = "600*(1.2^L)",
       ingredients =
       {
-        {"automation-science-pack", 1},
-        {"logistic-science-pack", 1},
-        {"pm-advanced-advanced-transition-metal-science-pack", 1},
-        {"chemical-science-pack", 1},
-        {"pm-post-transition-metal-science-pack", 1},
-        {"pm-alkali-metal-science-pack", 1},
-        {"pm-metalloid-science-pack", 1},
-        {"pm-alkaline-earth-metal-science-pack", 1},
-        {"pm-advanced-advanced-advanced-transition-metal-science-pack", 1},
-        {"pm-noble-gas-science-pack", 1},
-        {"space-science-pack", 1}
+        {"pm-experimental-research-data", 1}
+      },
+      time = 160
+    }
+  },
+  {
+    type = "technology",
+    name = "pm-oil-productivity-1",
+    icon_size = 256,
+    icons = util.technology_icon_constant_productivity("__periodic-madness__/graphics/icons/placeholder-tech.png"),
+    effects =
+    {
+        PM.modify_recipe_productivity("pm-crude-oil-fractional-distillation", 0.025),
+        PM.modify_recipe_productivity("pm-advanced-crude-oil-fractional-distillation", 0.05)
+    },
+    prerequisites = {"pm-experimental-research-data"},
+    max_level = "infinite",
+    unit =
+    {
+      count_formula = "600*(1.2^L)",
+      ingredients =
+      {
+        {"pm-experimental-research-data", 1}
       },
       time = 160
     }
