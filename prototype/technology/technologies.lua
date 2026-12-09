@@ -8727,7 +8727,7 @@ data:extend({
         PM.unlock_recipe("pm-ReBCO"),
         PM.unlock_recipe("pm-superconducting-ReBCO")
     },
-    prerequisites = {"pm-liquid-gasses"},
+    prerequisites = {"pm-hypercoolant"},
     unit =
     {
       count = 900,
@@ -9312,6 +9312,38 @@ data:extend({
         },
         time = 180
       }
+  },
+  {
+    type = "technology",
+    name = "pm-hypercoolant",
+    icon_size = 256,
+    icon = "__periodic-madness__/graphics/technology/liquid-gasses.png",
+    effects =
+    {
+        PM.unlock_recipe("pm-silver-droplets"),
+        PM.unlock_recipe("pm-coolant-nanoparticles"),
+        PM.unlock_recipe("pm-nitrogen-hypercoolant")
+    },
+    prerequisites = {"pm-liquid-gasses"},
+    unit =
+    {
+      count = 850,
+      ingredients =
+      {
+        {"automation-science-pack", 2},
+        {"logistic-science-pack", 2},
+        {"pm-advanced-advanced-transition-metal-science-pack", 2},
+        {"chemical-science-pack", 1},
+        {"pm-post-transition-metal-science-pack", 1},
+        {"pm-alkali-metal-science-pack", 1},
+        {"pm-metalloid-science-pack", 1},
+        {"pm-alkaline-earth-metal-science-pack", 1},
+        {"pm-advanced-advanced-advanced-transition-metal-science-pack", 1},
+        {"pm-noble-gas-science-pack", 1},
+        {"pm-lanthanide-science-pack", 1}
+      },
+      time = 200
+    }
   },
 
 --MARK: AC science

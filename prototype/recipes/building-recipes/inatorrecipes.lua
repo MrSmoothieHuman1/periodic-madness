@@ -1338,6 +1338,21 @@ data:extend({
       PM.product("pm-crucible"):amount(1):chance(0.8):done()
     }
   },
+  {
+    type = "recipe",
+    name = "pm-silver-droplets",
+    enabled = false,
+    categories = {"pm-coldening"},
+    energy_required = 9,
+    ingredients =
+    {
+        PM.ingredient("pm-molten-silver", 10, "fluid")
+    },
+    results =
+    {
+        PM.product("pm-silver-droplets"):amount(50):done()
+    }
+  },
 
   --MARK: Alloy recipes
 

@@ -2185,6 +2185,24 @@ data:extend({
     place_result = "pm-modular-locomotive",
     stack_size = 5
   },
+  {
+    type = "item",
+    name = "pm-silver-droplets",
+    icon_size = 64,
+    icon = "__periodic-madness__/graphics/icons/plastic-pellets.png",
+    subgroup = "pm-coolant",
+    order = "g",
+    stack_size = 500,
+  },
+  {
+    type = "item",
+    name = "pm-coolant-nanoparticles",
+    icon_size = 64,
+    icon = "__periodic-madness__/graphics/icons/plastic-pellets.png",
+    subgroup = "pm-coolant",
+    order = "h",
+    stack_size = 250,
+  },
 
   {
     type = "item",

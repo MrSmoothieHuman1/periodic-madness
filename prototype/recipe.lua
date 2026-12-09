@@ -6256,7 +6256,7 @@ data:extend({
     ingredients =
     {
         PM.ingredient("pm-ReBCO", 2),
-        PM.ingredient("pm-liquid-nitrogen", 15, "fluid"),
+        PM.ingredient("pm-hypercoolant", 15, "fluid"),
         PM.ingredient("pm-polyethylene-plastic", 4)
     },
     results =
@@ -6742,4 +6742,43 @@ data:extend({
         PM.product("pm-chloroform", "fluid"):amount(6, 12):done()
       }
     } --[[@as data.RecipePrototype]],
+    {
+        type = "recipe",
+        name = "pm-nitrogen-hypercoolant",
+        categories = {"pm-cryogenics"},
+        subgroup = "pm-coolant",
+        order = "ha",
+        energy_required = 16,
+        enabled = false,
+        allow_productivity = true,
+        ingredients =
+        {
+            PM.ingredient("pm-liquid-nitrogen", 5, "fluid"),
+            PM.ingredient("pm-light-coolant", 10, "fluid"),
+            PM.ingredient("pm-coolant-nanoparticles", 6)
+        },
+        results =
+        {
+            PM.product("pm-hypercoolant", "fluid"):amount(10):done()
+        }
+    },
+    {
+        type = "recipe",
+        name = "pm-coolant-nanoparticles",
+        enabled = false,
+        energy_required = 25,
+        categories = {"crafting-with-fluid"},
+        main_product = "pm-coolant-nanoparticles",
+        ingredients = 
+        {
+            PM.ingredient("pm-silver-droplets", 15),
+            PM.ingredient("pm-graphene", 3),
+            PM.ingredient("pm-industrial-noble-gas", 50, "fluid")
+        },
+        results =
+        {
+            PM.product("pm-coolant-nanoparticles"):amount(5):done(),
+            PM.product("pm-industrial-noble-gas", "fluid"):amount(25):done()
+        }
+    }
 } --[[@as data.RecipePrototype[] ]])
