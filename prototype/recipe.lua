@@ -6755,7 +6755,27 @@ data:extend({
         {
             PM.ingredient("pm-liquid-nitrogen", 5, "fluid"),
             PM.ingredient("pm-light-coolant", 10, "fluid"),
-            PM.ingredient("pm-coolant-nanoparticles", 6)
+            PM.ingredient("pm-coolant-nanoparticles", 12)
+        },
+        results =
+        {
+            PM.product("pm-hypercoolant", "fluid"):amount(10):done()
+        }
+    },
+    {
+        type = "recipe",
+        name = "pm-hydrogen-hypercoolant",
+        categories = {"pm-cryogenics"},
+        subgroup = "pm-coolant",
+        order = "hb",
+        energy_required = 14,
+        enabled = false,
+        allow_productivity = true,
+        ingredients =
+        {
+            PM.ingredient("pm-liquid-hydrogen", 5, "fluid"),
+            PM.ingredient("pm-light-coolant", 10, "fluid"),
+            PM.ingredient("pm-coolant-nanoparticles", 8)
         },
         results =
         {
