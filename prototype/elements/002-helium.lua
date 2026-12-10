@@ -23,6 +23,29 @@ data:extend({
     base_color = {r = 0.7, g = 1, b = 0.7},
     flow_color = {r = 0.7, g = 1, b = 0.7},
   },
+  {
+    type = "fluid",
+    name = "pm-helium-3",
+    icon_size = 64,
+    icon = "__periodic-madness__/graphics/icons/fluids/helium-gas.png",
+    subgroup = "pm-helium-nb",
+    order = "ba",
+    default_temperature = 15,
+    gas_temperature = 15,
+    base_color = {r = 0.7, g = 1, b = 0.7},
+    flow_color = {r = 0.7, g = 1, b = 0.7},
+  },
+  {
+    type = "fluid",
+    name = "pm-liquid-helium",
+    icon_size = 64,
+    icon = "__periodic-madness__/graphics/icons/fluids/liquid-helium.png",
+    subgroup = "pm-helium-nb",
+    order = "x",
+    default_temperature = 15,
+    base_color = {r = 0.7, g = 1, b = 0.7},
+    flow_color = {r = 0.9, g = 1, b = 0.9},
+  },
 
   {
     type = "recipe",
@@ -120,5 +143,48 @@ data:extend({
     PM.ingredient("pm-helium-gas", 25, "fluid")
   },
   results = {}
+},
+
+{
+    type = "recipe",
+    name = "pm-helium-isotope-crystallisation",
+    enabled = false,
+    energy_required = 20,
+    categories = {"pm-crystallisation"},
+    allow_productivity = true,
+    main_product = "pm-helium-3",
+    ingredients = 
+    {
+        PM.ingredient("pm-helium-gas", 10, "fluid")
+    },
+    results =
+    {
+        PM.product("pm-helium-gas", "fluid"):amount(8.5):chance(0, 0.85):catalyst(8.5):done(),
+        PM.product("pm-helium-3", "fluid"):amount(1, 1.5):chance(0.85, 1):done()
+    }
+},
+{
+  type = "recipe",
+  name = "pm-liquid-helium",
+  enabled = false,
+  energy_required = 15,
+  categories = {"pm-cryogenics"},
+  allow_productivity = true,
+  main_product = "pm-liquid-helium",
+  ingredients =
+  {
+      PM.ingredient("pm-helium-3", 10, "fluid"),
+      PM.ingredient("pm-cerium-plate", 4),
+      PM.ingredient("pm-rhenium-platinum-catalyst", 6),
+      PM.ingredient("pm-liquid-hydrogen", 2.5, "fluid"),
+      PM.ingredient("pm-light-coolant", 5, "fluid")
+  },
+  results =
+  {
+      PM.product("pm-liquid-helium", "fluid"):amount(1):done(),
+      PM.product("pm-hydrogen-gas", "fluid"):amount(20):catalyst(20):done(),
+      PM.product("pm-hot-light-coolant", "fluid"):amount(5):catalyst(5):done(),
+      PM.product("pm-rhenium-platinum-catalyst"):amount(6):done()
+  }
 },
 })

@@ -6665,7 +6665,7 @@ data:extend({
             PM.ingredient("pm-advanced-processing-unit", 10),
             PM.ingredient("pm-heat-shielding", 16),
             PM.ingredient("pm-liquid-silicone", 10, "fluid"),
-            PM.ingredient("pm-light-lubricant", 30, "fluid")
+            PM.ingredient("pm-liquid-helium", 20, "fluid")
         },
         results = 
         {
@@ -6776,6 +6776,26 @@ data:extend({
             PM.ingredient("pm-liquid-hydrogen", 5, "fluid"),
             PM.ingredient("pm-light-coolant", 10, "fluid"),
             PM.ingredient("pm-coolant-nanoparticles", 8)
+        },
+        results =
+        {
+            PM.product("pm-hypercoolant", "fluid"):amount(10):done()
+        }
+    },
+    {
+        type = "recipe",
+        name = "pm-helium-hypercoolant",
+        categories = {"pm-cryogenics"},
+        subgroup = "pm-coolant",
+        order = "hc",
+        energy_required = 10,
+        enabled = false,
+        allow_productivity = true,
+        ingredients =
+        {
+            PM.ingredient("pm-liquid-helium", 5, "fluid"),
+            PM.ingredient("pm-light-coolant", 10, "fluid"),
+            PM.ingredient("pm-coolant-nanoparticles", 6)
         },
         results =
         {

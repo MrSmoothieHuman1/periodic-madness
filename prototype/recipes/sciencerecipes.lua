@@ -502,7 +502,7 @@ data:extend({
         PM.ingredient("iron-plate", 15),
         PM.ingredient("pm-nickel-plate", 15),
         PM.ingredient("pm-cobalt-plate", 10),
-        PM.ingredient("pm-vanadium-ore", 16),
+        PM.ingredient("pm-vanadium-ore", 18),
         PM.ingredient("pm-molybdenum-ore", 20),
         PM.ingredient("pm-osmium-ore", 12),
        -- PM.ingredient("pm-rutherfordium", 10)
@@ -563,7 +563,7 @@ data:extend({
     },
     results =
     {
-        PM.product("pm-liquid-advanced-advanced-transition-metal-science", "fluid"):amount(10):done()
+        PM.product("pm-liquid-advanced-advanced-transition-metal-science", "fluid"):amount(100):done()
     }
 },
 {
@@ -574,16 +574,16 @@ data:extend({
     categories = {"pm-liquid-science"},
     allow_productivity = true,
     auto_recycle = false,
-    crafting_machine_tint = 
+    crafting_machine_tint =
     {
         primary = {0.161, 1, 0.102}
     },
     ingredients =
     {
         PM.ingredient("sulfur", 80),
-        PM.ingredient("pm-chlorine", 100, "fluid"),
-        PM.ingredient("pm-nitrogen-gas", 100, "fluid"),
-        PM.ingredient("pm-oxygen-gas", 100, "fluid"),
+        PM.ingredient("pm-chlorine", 120, "fluid"),
+        PM.ingredient("pm-nitrogen-gas", 120, "fluid"),
+        PM.ingredient("pm-oxygen-gas", 120, "fluid"),
         PM.ingredient("pm-carbon", 200),
         PM.ingredient("pm-selenium-plate", 20),
         PM.ingredient("pm-red-phosphorus", 30),
@@ -837,7 +837,7 @@ data:extend({
     },
     results = 
     {
-        PM.product("automation-science-pack"):amount(1):done()
+        PM.product("automation-science-pack"):amount(2):done()
     }
 },
 {
@@ -857,7 +857,7 @@ data:extend({
     },
     results = 
     {
-        PM.product("logistic-science-pack"):amount(1):done()
+        PM.product("logistic-science-pack"):amount(2):done()
     }
 },
 {
@@ -877,7 +877,7 @@ data:extend({
     },
     results =
     {
-        PM.product("pm-advanced-advanced-transition-metal-science-pack"):amount(1):done()
+        PM.product("pm-advanced-advanced-transition-metal-science-pack"):amount(2):done()
     }
 },
 {
@@ -897,7 +897,7 @@ data:extend({
     },
     results =
     {
-        PM.product("chemical-science-pack"):amount(1):done()
+        PM.product("chemical-science-pack"):amount(2):done()
     }
 },
 {
@@ -917,7 +917,7 @@ data:extend({
     },
     results =
     {
-        PM.product("logistic-science-pack"):amount(1):done()
+        PM.product("logistic-science-pack"):amount(2):done()
     }
 },
 {
@@ -937,7 +937,7 @@ data:extend({
     },
     results =
     {
-        PM.product("pm-advanced-advanced-transition-metal-science-pack"):amount(1):done()
+        PM.product("pm-advanced-advanced-transition-metal-science-pack"):amount(2):done()
     }
 },
 {
@@ -957,7 +957,7 @@ data:extend({
     },
     results =
     {
-        PM.product("chemical-science-pack"):amount(1):done()
+        PM.product("chemical-science-pack"):amount(2):done()
     }
 },
 {
@@ -977,7 +977,7 @@ data:extend({
     },
     results = 
     {
-        PM.product("pm-post-transition-metal-science-pack"):amount(1):done()
+        PM.product("pm-post-transition-metal-science-pack"):amount(2):done()
     }
 },
 {
@@ -997,7 +997,7 @@ data:extend({
     },
     results = 
     {
-        PM.product("pm-alkali-metal-science-pack"):amount(1):done()
+        PM.product("pm-alkali-metal-science-pack"):amount(2):done()
     }
 },
 {
@@ -1017,7 +1017,7 @@ data:extend({
     },
     results = 
     {
-        PM.product("pm-metalloid-science-pack"):amount(1):done()
+        PM.product("pm-metalloid-science-pack"):amount(2):done()
     }
 },
 {
@@ -1037,7 +1037,7 @@ data:extend({
     },
     results = 
     {
-        PM.product("pm-alkaline-earth-metal-science-pack"):amount(1):done()
+        PM.product("pm-alkaline-earth-metal-science-pack"):amount(2):done()
     }
 },
 {
@@ -1057,7 +1057,7 @@ data:extend({
     },
     results = 
     {
-        PM.product("pm-advanced-advanced-advanced-transition-metal-science-pack"):amount(1):done()
+        PM.product("pm-advanced-advanced-advanced-transition-metal-science-pack"):amount(2):done()
     }
 },
 {
@@ -1077,7 +1077,7 @@ data:extend({
     },
     results = 
     {
-        PM.product("pm-noble-gas-science-pack"):amount(1):done()
+        PM.product("pm-noble-gas-science-pack"):amount(2):done()
     }
 },
 {

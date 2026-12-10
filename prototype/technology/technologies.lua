@@ -8161,11 +8161,10 @@ data:extend({
     icon = "__periodic-madness__/graphics/icons/deep-space-satellite.png",
     effects =
     {
-        PM.unlock_recipe("pm-liquid-hydrogen"),
         PM.unlock_recipe("pm-nuclear-thruster"),
         PM.unlock_recipe("pm-deep-space-satellite")
     },
-    prerequisites = {"pm-interplanetary-satellite", "pm-actinide-science-pack"},
+    prerequisites = {"pm-interplanetary-satellite", "pm-hypercooled-liquid-gasses"},
     unit =
     {
       count = 1500,
@@ -9397,7 +9396,7 @@ data:extend({
     {
         PM.unlock_recipe("pm-particle-accelerator-section")
     },
-    prerequisites = {"pm-superconductors", "pm-heullserloch-alloy-processing"},
+    prerequisites = {"pm-superconductors", "pm-heullserloch-alloy-processing", "pm-hypercooled-liquid-gasses"},
     unit =
     {
       count = 1500,
@@ -9574,6 +9573,41 @@ data:extend({
         {"pm-actinide-science-pack", 1},
       },
       time = 330
+    }
+  },
+  {
+    type = "technology",
+    name = "pm-hypercooled-liquid-gasses",
+    icon_size = 256,
+    icon = "__periodic-madness__/graphics/technology/hypercooled-liquid-gasses.png",
+    effects =
+    {
+        PM.unlock_recipe("pm-liquid-hydrogen"),
+        PM.unlock_recipe("pm-hydrogen-hypercoolant"),
+        PM.unlock_recipe("pm-helium-isotope-crystallisation"),
+        PM.unlock_recipe("pm-liquid-helium"),
+        PM.unlock_recipe("pm-helium-hypercoolant")
+    },
+    prerequisites = {"pm-hypercoolant", "pm-actinide-science-pack"},
+    unit =
+    {
+      count = 1500,
+      ingredients =
+      {
+        {"automation-science-pack", 2},
+        {"logistic-science-pack", 2},
+        {"pm-advanced-advanced-transition-metal-science-pack", 2},
+        {"chemical-science-pack", 2},
+        {"pm-post-transition-metal-science-pack", 2},
+        {"pm-alkali-metal-science-pack", 1},
+        {"pm-metalloid-science-pack", 1},
+        {"pm-alkaline-earth-metal-science-pack", 1},
+        {"pm-advanced-advanced-advanced-transition-metal-science-pack", 1},
+        {"pm-noble-gas-science-pack", 1},
+        {"pm-lanthanide-science-pack", 1},
+        {"pm-actinide-science-pack", 1},
+      },
+      time = 300
     }
   },
 
