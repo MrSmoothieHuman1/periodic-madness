@@ -148,6 +148,31 @@ data:extend({
     },
     {
         type = "recipe",
+        name = "pm-hypercoolant-75-to-pure-praseodymium-deposit",
+        enabled = false,
+        energy_required = 5,
+        categories = {"pm-crystallisation"},
+        subgroup = "pm-praseodymium-la",
+        order = "ca",
+        allow_productivity = true,
+        main_product = "pm-pure-praseodymium-deposit",
+        ingredients =
+        {
+            PM.ingredient("pm-ammonium-nitrate", 2),
+            PM.ingredient("pm-hypercoolant", 1.5, "fluid", 1),
+            PM.ingredient("pm-75-praseodymium-deposit", 2)
+        },
+        results =
+        {
+            PM.product("pm-pure-praseodymium-deposit"):amount(1):done(), --turns into 1 pure
+            PM.product("pm-ammonium-nitrate"):amount(1):catalyst(1):done(),
+            PM.product("pm-hot-light-coolant", "fluid"):amount(2.5):catalyst(2.5):index(1):done(),
+            PM.product("pm-50-praseodymium-deposit"):amount(1):chance(0.5):catalyst(1):done(),
+            PM.product("pm-25-praseodymium-deposit"):amount(1):chance(0.75):catalyst(1):done()
+        }
+    },
+    {
+        type = "recipe",
         name = "pm-50-to-75-praseodymium-deposit",
         enabled = false,
         energy_required = 5,
@@ -172,6 +197,30 @@ data:extend({
     },
     {
         type = "recipe",
+        name = "pm-hypercoolant-50-to-75-praseodymium-deposit",
+        enabled = false,
+        energy_required = 5,
+        categories = {"pm-crystallisation"},
+        subgroup = "pm-praseodymium-la",
+        order = "da",
+        main_product = "pm-75-praseodymium-deposit",
+        ingredients =
+        {
+            PM.ingredient("pm-ammonium-nitrate", 3),
+            PM.ingredient("pm-hypercoolant", 4, "fluid", 1),
+            PM.ingredient("pm-50-praseodymium-deposit", 2)
+        },
+        results =
+        {
+            PM.product("pm-75-praseodymium-deposit"):amount(1, 2):catalyst(2):done(), --turns into 1 75% pras
+            PM.product("pm-ammonium-nitrate"):amount(1, 2):catalyst(2):done(),
+            PM.product("pm-hot-light-coolant", "fluid"):amount(5):catalyst(5):index(1):done(),
+            PM.product("pm-pure-praseodymium-deposit"):amount(1):chance(0.5):catalyst(1):done(),
+            PM.product("pm-25-praseodymium-deposit"):amount(1):chance(0.75):catalyst(1):done()
+        }
+    },
+    {
+        type = "recipe",
         name = "pm-25-to-50-praseodymium-deposit",
         enabled = false,
         energy_required = 5,
@@ -188,6 +237,30 @@ data:extend({
         results =
         {
             PM.product("pm-50-praseodymium-deposit"):amount(1):catalyst(1):done(), --turns into 1 50% pras
+            PM.product("pm-ammonium-nitrate"):amount(2):catalyst(2):done(),
+            PM.product("pm-hot-light-coolant", "fluid"):amount(7.5):catalyst(7.5):index(1):done(),
+            PM.product("pm-pure-praseodymium-deposit"):amount(1):chance(0.5):catalyst(1):done(),
+            PM.product("pm-75-praseodymium-deposit"):amount(1):chance(0.75):catalyst(1):done()
+        }
+    },
+    {
+        type = "recipe",
+        name = "pm-hypercoolant-25-to-50-praseodymium-deposit",
+        enabled = false,
+        energy_required = 5,
+        categories = {"pm-crystallisation"},
+        subgroup = "pm-praseodymium-la",
+        order = "ea",
+        main_product = "pm-50-praseodymium-deposit",
+        ingredients =
+        {
+            PM.ingredient("pm-ammonium-nitrate", 4),
+            PM.ingredient("pm-hypercoolant", 5, "fluid", 1),
+            PM.ingredient("pm-25-praseodymium-deposit", 2)
+        },
+        results =
+        {
+            PM.product("pm-50-praseodymium-deposit"):amount(1, 2):catalyst(2):done(), --turns into 1 50% pras
             PM.product("pm-ammonium-nitrate"):amount(2):catalyst(2):done(),
             PM.product("pm-hot-light-coolant", "fluid"):amount(7.5):catalyst(7.5):index(1):done(),
             PM.product("pm-pure-praseodymium-deposit"):amount(1):chance(0.5):catalyst(1):done(),

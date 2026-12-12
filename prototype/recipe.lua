@@ -6820,5 +6820,39 @@ data:extend({
             PM.product("pm-coolant-nanoparticles"):amount(5):done(),
             PM.product("pm-industrial-noble-gas", "fluid"):amount(25):done()
         }
-    }
+    },
+    {
+      type = "recipe",
+      name = "pm-hypercoolant-graphene",
+      icons = 
+      {
+        {
+          icon = "__periodic-madness__/graphics/icons/graphene.png",
+          icon_size = 64,
+        },
+        {
+          icon = "__periodic-madness__/graphics/icons/fluids/hypercoolant.png",
+          icon_size = 64,
+          shift = {8, -8},
+          scale = 0.33
+        },
+      },
+      enabled = false,
+      energy_required = 6,
+      categories = {"pm-crystallisation"},
+      allow_productivity = true,
+      main_product = "pm-graphene",
+      ingredients =
+      {
+        PM.ingredient("pm-graphite", 2),
+        PM.ingredient("pm-lithium-chloride", 4),
+        PM.ingredient("pm-hypercoolant", 10, "fluid", 1),
+        PM.ingredient("pm-molten-potassium-salts", 20, "fluid", 2)
+      },
+      results =
+      {
+        PM.product("pm-hot-light-coolant", "fluid"):amount(15):catalyst(15):index(1):done(),
+        PM.product("pm-graphene"):amount(3, 4):done()
+      }
+    },
 } --[[@as data.RecipePrototype[] ]])

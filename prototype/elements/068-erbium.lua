@@ -181,6 +181,39 @@ data:extend({
     },
     {
         type = "recipe",
+        name = "pm-hypercoolant-erbium-salts",
+        icons = 
+        {
+          {
+            icon = "__periodic-madness__/graphics/icons/ores/erbium-salts.png",
+            icon_size = 64,
+          },
+          {
+            icon = "__periodic-madness__/graphics/icons/fluids/hypercoolant.png",
+            icon_size = 64,
+            shift = {8, -8},
+            scale = 0.33
+          },
+        },
+        enabled = false,
+        energy_required = 2,
+        categories = {"pm-crystallisation"},
+        main_product = "pm-erbium-salts",
+        ingredients =
+        {
+            PM.ingredient("pm-euxenite", 5),
+            PM.ingredient("pm-magnesium-oxide", 8),
+            PM.ingredient("pm-hypercoolant", 7.5, "fluid", 1)
+        },
+        results =
+        {
+            PM.product("pm-erbium-salts"):amount(8, 10):done(),
+            PM.product("pm-magnesium-oxide"):amount(4):done(),
+            PM.ingredient("pm-hot-light-coolant", 10, "fluid", 1)
+        }
+    },
+    {
+        type = "recipe",
         name = "pm-erbium-salt-seperation",
         enabled = false,
         energy_required = 8,

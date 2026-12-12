@@ -173,18 +173,18 @@ data:extend({
   main_product = "pm-liquid-helium",
   ingredients =
   {
-      PM.ingredient("pm-helium-3", 10, "fluid"),
-      PM.ingredient("pm-cerium-plate", 4),
-      PM.ingredient("pm-rhenium-platinum-catalyst", 6),
-      PM.ingredient("pm-liquid-hydrogen", 2.5, "fluid"),
-      PM.ingredient("pm-light-coolant", 5, "fluid")
+    PM.ingredient("pm-helium-3", 10, "fluid"),
+    PM.ingredient("pm-lithium-ore", 12),
+    PM.ingredient("pm-rhenium-platinum-catalyst", 6),
+    PM.ingredient("pm-liquid-hydrogen", 2.5, "fluid"),
+    PM.ingredient("pm-light-coolant", 5, "fluid")
   },
   results =
   {
-      PM.product("pm-liquid-helium", "fluid"):amount(1):done(),
-      PM.product("pm-hydrogen-gas", "fluid"):amount(20):catalyst(20):done(),
-      PM.product("pm-hot-light-coolant", "fluid"):amount(5):catalyst(5):done(),
-      PM.product("pm-rhenium-platinum-catalyst"):amount(6):done()
+    PM.product("pm-liquid-helium", "fluid"):amount(1):done(),
+    PM.product("pm-hydrogen-gas", "fluid"):amount(20):catalyst(20):done(),
+    PM.product("pm-hot-light-coolant", "fluid"):amount(5):catalyst(5):done(),
+    PM.product("pm-rhenium-platinum-catalyst"):amount(6):done()
   }
 },
 })
