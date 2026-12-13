@@ -9615,6 +9615,36 @@ data:extend({
       time = 300
     }
   },
+  {
+    type = "technology",
+    name = "pm-industrial-nuclear-reactor",
+    icon_size = 256,
+    icon = "__periodic-madness__/graphics/technology/hypercooled-liquid-gasses.png",
+    effects =
+    {
+    },
+    prerequisites = {"pm-hypercooled-liquid-gasses"},
+    unit =
+    {
+      count = 2000,
+      ingredients =
+      {
+        {"automation-science-pack", 2},
+        {"logistic-science-pack", 2},
+        {"pm-advanced-advanced-transition-metal-science-pack", 2},
+        {"chemical-science-pack", 2},
+        {"pm-post-transition-metal-science-pack", 2},
+        {"pm-alkali-metal-science-pack", 1},
+        {"pm-metalloid-science-pack", 1},
+        {"pm-alkaline-earth-metal-science-pack", 1},
+        {"pm-advanced-advanced-advanced-transition-metal-science-pack", 1},
+        {"pm-noble-gas-science-pack", 1},
+        {"pm-lanthanide-science-pack", 1},
+        {"pm-actinide-science-pack", 1},
+      },
+      time = 360
+    }
+  },
 
   --##MARK: Win condition
   {
