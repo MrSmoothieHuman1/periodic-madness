@@ -78,6 +78,7 @@ Date: 2025-11-05
     - Changed brass back to using 1 copper plate and 2 zinc plates.
     - Moved titanium chloride into the washing plant.
     - Rmemoved assembling machine 0's.
+    - Changed advanced vanadium oxide to output used flux containers.
 
   Fixes:
     - Fixed borosilicate glass not unlocking borosilicate ampules and borosilicate magneto orbital traps.

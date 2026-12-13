@@ -199,7 +199,7 @@ data:extend({
     ingredients =
     {
       PM.ingredient("pm-ferrovanadium", 2),
-      PM.ingredient("sulfuric-acid", 2.5, "fluid"),
+      PM.ingredient("sulfuric-acid", 5, "fluid"),
       PM.ingredient("pm-ammonium-chloride", 4)
     },
     results =
@@ -301,7 +301,7 @@ data:extend({
     results = 
     {
       PM.product("pm-vanadium-oxide"):amount(3):done(),
-      PM.product("pm-flux-container"):amount(1, 2):done(),
+      PM.product("pm-used-flux-container"):amount(2):done(),
     }
   }
 })

@@ -321,7 +321,7 @@ data:extend({
   {
     PM.ingredient("pm-zinc-powder", 16),
     PM.ingredient("water", 25, "fluid"),
-    PM.ingredient("sulfuric-acid", 2.5, "fluid"),
+    PM.ingredient("sulfuric-acid", 5, "fluid"),
     PM.ingredient("pm-sodium-hydroxide", 2.5, "fluid"),
   },
   results =

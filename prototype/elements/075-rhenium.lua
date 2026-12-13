@@ -187,7 +187,7 @@ data:extend({
         {
             PM.ingredient("pm-rhenium-oxide", 2),
             PM.ingredient("pm-nitric-acid", 5, "fluid"),
-            PM.ingredient("sulfuric-acid", 2.5, "fluid")
+            PM.ingredient("sulfuric-acid", 7.5, "fluid")
         },
         results =
         {

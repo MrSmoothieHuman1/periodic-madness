@@ -234,7 +234,7 @@ data:extend({
         ingredients =
         {
             PM.ingredient("pm-heavily-seperated-anode-mud", 4),
-            PM.ingredient("sulfuric-acid", 2.5, "fluid"),
+            PM.ingredient("sulfuric-acid", 3, "fluid"),
             PM.ingredient("water", 40, "fluid")
         },
         results = 
