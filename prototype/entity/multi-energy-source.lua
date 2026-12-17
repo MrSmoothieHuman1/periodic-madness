@@ -915,12 +915,84 @@ local betterer_lab =
       }
     }
   }
-
+---@type MultiEnergySourced<data.AssemblingMachinePrototype>
+local industrial_nuclear_reactor =
+{
+    type = "lab",
+    name = "pm-industrial-nuclear-reactor",
+    icon_size = 64,
+    icon = "__periodic-madness__/graphics/icons/buildings/research-supercluster.png",
+    flags = { "placeable-neutral", "placeable-player", "player-creation" },
+    minable = { mining_time = 0.75, result = "pm-research-supercluster" },
+    collision_box = { { -2.4, -2.4 }, { 2.4, 2.4 } },
+    selection_box = { { -2.5, -2.5 }, { 2.5, 2.5 } },
+    max_health = 1500,
+    module_slots = 4,
+    energy_source =
+    {
+		---@type data.CompoundBurnerEnergySource
+		{
+			type = "burner",
+			fuel_categories = {"pm-research-supercluster"},
+			burner_usage = "pm-research-supercluster",
+			fuel_inventory_size = 1,
+			initial_fuel_percent = 1,
+			initial_fuel = nil,
+			light_flicker =
+			{
+					color = {0, 0, 0}
+			},
+			loader_position = {-3, 0},
+			loader_direction = defines.direction.west,
+			loader_belt = "pm-high-density-transport-belt",
+			loader_structure = nil,
+			usage_ratio = 1,
+		},
+		---@type data.CompoundFluidEnergySource
+        {
+          type = "fluid",
+          effectivity = 1,
+          burns_fluid = true,
+          fluid_usage_per_tick = 0.5 / 60,
+          usage_ratio = 1,
+          fluid_box =
+          {
+            production_type = "input",
+            pipe_covers = pipecoverspictures(),
+            volume = 50,
+            filter = "pm-liquid-hydrogen",
+            pipe_connections = {{flow_direction = "input", direction = defines.direction.north, position = {0, 2.5}}},
+          },
+        },
+    },
+    energy_usage = "1MW",
+    crafting_speed = 1.5,
+    crafting_categories = {"pm-industrial-nuclear-reactoring"},
+    effect_receiver = {base_effect = {productivity = 0.25}},
+    allowed_module_categories = {"speed", "productivity", "efficiency"},
+	graphics_set =
+	{
+		status_colors = pm_diode_status_colors(),
+		animation =
+		{
+			layers =
+			{
+				{
+					filename = "__periodic-madness__/graphics/entities/buildings/30-particle-accelerator/30-particle-accelerator.png",
+					width = 1920,
+					height = 1920,
+					scale = 0.5 / 3.75
+				},
+			}
+		},
+	},
+  }
 
 data:extend{
 	multi_energy_source(biggest_accelerator), -- I don't know how to type a table literal parameter for this function call.
 	multi_energy_source(bigger_accelerator),
 	multi_energy_source(big_accelerator),
 	multi_energy_source(small_accelerator),
-    multi_energy_source(betterer_lab)
+    multi_energy_source(betterer_lab),
+    multi_energy_source(industrial_nuclear_reactor)
 }

@@ -170,6 +170,10 @@ data:extend({
     type = "recipe-category",
     name = "ENOUGHISNEVER"
   },
+  {
+    type = "recipe-category",
+    name = "pm-industrial-nuclear-reactoring",
+  },
 
   -- For the consumption of reactor coolant
 	{
