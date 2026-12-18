@@ -40,6 +40,116 @@ data:extend({
     order = "c",
     stack_size = 200
   },
+  {
+    type = "item",
+    name = "pm-cobalt-magneto-orbital-trap",
+    icon_size = 64,
+    icon = "__periodic-madness__/graphics/icons/mixed-astatine-MOT.png",
+    pictures =
+    {
+      {
+        layers =
+        {
+          {
+            filename = "__periodic-madness__/graphics/icons/mixed-astatine-MOT.png",
+            size = 64,
+            scale = 0.5,
+          },
+          {
+            filename = "__periodic-madness__/graphics/light/filled-MOT-light.png",
+            flags = { "light" },
+            draw_as_light = true,
+            size = 64,
+            scale = 0.5,
+          },
+        }
+      },
+      {
+        layers =
+        {
+          {
+            filename = "__periodic-madness__/graphics/icons/mixed-astatine-MOT-2.png",
+            size = 64,
+            scale = 0.5,
+          },
+          {
+            filename = "__periodic-madness__/graphics/light/filled-MOT-2-light.png",
+            flags = { "light" },
+            draw_as_light = true,
+            size = 64,
+            scale = 0.5,
+          },
+        }
+      },
+    },
+    subgroup = "pm-cobalt-tm",
+    order = "x",
+    stack_size = 20
+  },
+  {
+    type = "item",
+    name = "pm-cobalt-60-magneto-orbital-trap",
+    icon_size = 64,
+    icon = "__periodic-madness__/graphics/icons/mixed-astatine-MOT.png",
+    pictures =
+    {
+      {
+        layers =
+        {
+          {
+            filename = "__periodic-madness__/graphics/icons/mixed-astatine-MOT.png",
+            size = 64,
+            scale = 0.5,
+          },
+          {
+            filename = "__periodic-madness__/graphics/light/filled-MOT-light.png",
+            flags = { "light" },
+            draw_as_light = true,
+            size = 64,
+            scale = 0.5,
+          },
+        }
+      },
+      {
+        layers =
+        {
+          {
+            filename = "__periodic-madness__/graphics/icons/mixed-astatine-MOT-2.png",
+            size = 64,
+            scale = 0.5,
+          },
+          {
+            filename = "__periodic-madness__/graphics/light/filled-MOT-2-light.png",
+            flags = { "light" },
+            draw_as_light = true,
+            size = 64,
+            scale = 0.5,
+          },
+        }
+      },
+    },
+    subgroup = "pm-cobalt-tm",
+    order = "xa",
+    stack_size = 20
+  },
+  {
+    type = "item",
+    name = "pm-cobalt-60-container",
+    icon_size = 64,
+    icon = "__periodic-madness__/graphics/icons/cobalt-blue.png",
+    subgroup = "pm-cobalt-tm",
+    order = "xb",
+    stack_size = 10
+  },
+  {
+    type = "item",
+    name = "pm-cobalt-60",
+    icon_size = 64,
+    icon = "__periodic-madness__/graphics/icons/cobalt-blue.png",
+    subgroup = "pm-cobalt-tm",
+    order = "xc",
+    stack_size = 5
+  },
 
   {
     type = "recipe",
@@ -248,4 +358,76 @@ data:extend({
       PM.product("pm-crucible"):amount(1):chance(0.8):done()
     }
   },
+
+  {
+    type = "recipe",
+    name = "pm-cobalt-magneto-orbital-trap",
+    enabled = false,
+    energy_required = 10,
+    categories = {"crafting-with-fluid"},
+    ingredients =
+    {
+        PM.ingredient("pm-magneto-orbital-trap", 2),
+        PM.ingredient("pm-cobalt-plate", 100),
+        PM.ingredient("pm-industrial-noble-gas", 25, "fluid")
+    },
+    results =
+    {
+        PM.product("pm-cobalt-magneto-orbital-trap"):amount(2):done()
+    }
+  },
+  {
+    type = "recipe",
+    name = "pm-cobalt-isotope-centrifuging",
+    enabled = false,
+    energy_required = 5,
+    categories = {"centrifuging"},
+    main_product = "pm-cobalt-magneto-orbital-trap",
+    ingredients =
+    {
+        PM.ingredient("pm-cobalt-magneto-orbital-trap", 1)
+    },
+    results =
+    {
+        PM.product("pm-cobalt-magneto-orbital-trap"):amount(1):chance(0, 0.5):catalyst(1):done(),
+        PM.product("pm-cobalt-60-magneto-orbital-trap"):amount(1):chance(0.5, 1):catalyst(1):done()
+    }
+  },
+  {
+    type = "recipe",
+    name = "pm-cobalt-60-container",
+    enabled = false,
+    energy_required = 20,
+    categories = {"crafting-with-fluid"},
+    ingredients =
+    {
+        PM.ingredient("pm-lead-plate", 12),
+        PM.ingredient("pm-polyethylene-plastic", 8),
+        PM.ingredient("low-density-structure", 1),
+        PM.ingredient("pm-stainless-steel-alloy", 6)
+    },
+    results =
+    {
+        PM.product("pm-cobalt-60-container"):amount(2):done()
+    }
+  },
+  {
+    type = "recipe",
+    name = "pm-cobalt-60",
+    enabled = false,
+    energy_required = 10,
+    main_product = "pm-cobalt-60",
+    categories = {"pm-industrial-nuclear-reactoring"},
+    ingredients = 
+    {
+        PM.ingredient("pm-cobalt-60-magneto-orbital-trap", 1),
+        PM.ingredient("pm-cobalt-60-container", 3)
+    },
+    results =
+    {
+        PM.product("pm-cobalt-60"):amount(3):done(),
+        PM.product("pm-magneto-orbital-trap"):amount(1):catalyst(1):done()    
+    }
+  }
+  
 })

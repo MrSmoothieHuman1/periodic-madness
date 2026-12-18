@@ -918,7 +918,7 @@ local betterer_lab =
 ---@type MultiEnergySourced<data.AssemblingMachinePrototype>
 local industrial_nuclear_reactor =
 {
-    type = "lab",
+    type = "assembling-machine",
     name = "pm-industrial-nuclear-reactor",
     icon_size = 64,
     icon = "__periodic-madness__/graphics/icons/buildings/research-supercluster.png",
@@ -940,7 +940,7 @@ local industrial_nuclear_reactor =
 			initial_fuel = nil,
 			light_flicker =
 			{
-					color = {0, 0, 0}
+				color = {0, 0, 0}
 			},
 			loader_position = {-3, 0},
 			loader_direction = defines.direction.west,
@@ -961,7 +961,11 @@ local industrial_nuclear_reactor =
             pipe_covers = pipecoverspictures(),
             volume = 50,
             filter = "pm-liquid-hydrogen",
-            pipe_connections = {{flow_direction = "input", direction = defines.direction.north, position = {0, 2.5}}},
+            pipe_connections = 
+            {
+                { flow_direction="input-output", direction = defines.direction.north, position = {0, -2} },
+                { flow_direction="input-output", direction = defines.direction.south, position = {0, 2} },
+            },
           },
         },
     },
@@ -969,6 +973,7 @@ local industrial_nuclear_reactor =
     crafting_speed = 1.5,
     crafting_categories = {"pm-industrial-nuclear-reactoring"},
     effect_receiver = {base_effect = {productivity = 0.25}},
+    allowed_effects = PM.all_effects(),
     allowed_module_categories = {"speed", "productivity", "efficiency"},
 	graphics_set =
 	{
@@ -981,7 +986,7 @@ local industrial_nuclear_reactor =
 					filename = "__periodic-madness__/graphics/entities/buildings/30-particle-accelerator/30-particle-accelerator.png",
 					width = 1920,
 					height = 1920,
-					scale = 0.5 / 3.75
+					scale = 0.5 / 5
 				},
 			}
 		},

@@ -9461,9 +9461,12 @@ data:extend({
     icon = "__periodic-madness__/graphics/icons/placeholder-tech.png",
     effects =
     {
-
+        PM.unlock_recipe("pm-cobalt-magneto-orbital-trap"),
+        PM.unlock_recipe("pm-cobalt-isotope-centrifuging"),
+        PM.unlock_recipe("pm-cobalt-60-container"),
+        PM.unlock_recipe("pm-cobalt-60")
     },
-    prerequisites = {"pm-liquid-gasses", "pm-actinide-science-pack", "pm-effect-transmission-2", "pm-travelling-wave-erbium-amplifier-tubes", "pm-productivity-module-6"},
+    prerequisites = {"pm-industrial-nuclear-reactor", "pm-effect-transmission-2", "pm-travelling-wave-erbium-amplifier-tubes", "pm-productivity-module-6"},
     unit =
     {
       count = 2000,

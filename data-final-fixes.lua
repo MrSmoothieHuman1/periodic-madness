@@ -275,6 +275,18 @@ if false then
 		end
 	end
 end
+--MARK: Multi-energy source fixes
+data.raw["boiler"]["pm-industrial-nuclear-reactor-energy-source-2"].flags = 
+{		
+    "placeable-player",
+	"player-creation",
+	"not-on-map",
+	"not-deconstructable",
+	"not-blueprintable",
+	"not-in-made-in",
+	"not-in-bonus-gui",
+	"not-in-mined-by",
+}
 
 --MARK: Barrel subgroup moving
 data.raw["item-subgroup"]["fill-barrel"].group = "fluids"
