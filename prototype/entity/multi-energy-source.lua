@@ -155,6 +155,19 @@ local function make_fluidbox(filter, direction)
 	}
 end
 
+---@generic T, K extends keyof T
+---@param object T
+---@param field K
+---@param error_string? string The error if the fetched value is nil or false
+---@return T[K]
+---@overload fun(object:T,field:K,error_string:string):T[K]-nil -- Should also be -false but I don't know how to indicate both
+local function get_custom_field(object, field, error_string)
+	local value = object[field]
+	object[field] = nil
+	if error_string and not value then error(error_string, 2) end
+	return value
+end
+
 --MARK: Placement
 
 ---@param entity SingleEnergySourceEntity
@@ -166,21 +179,22 @@ local function add_placement(entity, placement_data)
 	local placement_position = {0,0}
 
 	if energy_source.type == "burner" then
-		local loader_position = energy_source.loader_position
-		energy_source.loader_position = nil
-		if not loader_position then error("Loader position must be defiend for burner energy source") end
+		---@cast energy_source data.CompoundBurnerEnergySource
+		local loader_position = get_custom_field(energy_source, "loader_position",
+			"Loader position must be defiend for burner energy source"
+		)
+		-- Loader needs the "in" direction, but to match fluidboxes we want to define it with the "out" direction
+		local loader_direction = PM.rotate_direction(
+			get_custom_field(energy_source, "loader_direction",
+				"Loader rotation must be defined for burner energy source"
+			),
+			defines.direction.south
+		)
 
-		local output_direction = energy_source.loader_direction
-		energy_source.loader_direction = nil
-		if not output_direction then error("Loader rotation must be defined for burner energy source") end
-		local input_direction = PM.rotate_direction(output_direction, defines.direction.south)
-
-		local loader_belt = energy_source.loader_belt
-		energy_source.loader_belt = nil
-		if not loader_belt then error("Loader belt must be defined for burner energy source") end
-
-		local loader_structure = energy_source.loader_structure
-		energy_source.loader_structure = nil
+		local loader_belt = get_custom_field(energy_source, "loader_belt",
+			"Loader belt must be defined for burner energy source"
+		)
+		local loader_structure = get_custom_field(energy_source, "loader_structure")
 
 		-- Update entity
 		entity.collision_box = {{-0.4, -0.4}, {0.4, 0.4}}
@@ -195,7 +209,7 @@ local function add_placement(entity, placement_data)
 				loader_belt, loader_structure
 			),
 			position = loader_position,
-			direction = input_direction,
+			direction = loader_direction,
 			belt_type = "input"
 		}
 	end
