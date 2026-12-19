@@ -42,6 +42,31 @@ local function placement_error_v(msg, entity, index, placement)
 	error(msg..": "..entity.." ["..index.."]-> "..serpent.block(placement), 2)
 end
 
+---@class PlacementProxyValidationBuffer
+---@field target defines.inventory
+---@field target_index uint
+---@field source_placement PlacementData
+---@field source_index uint
+---@field source_entity data.EntityName
+
+---@param proxy_buffer PlacementProxyValidationBuffer
+---@param target_entity LuaEntityPrototype
+local function validate_proxy_target(proxy_buffer, target_entity)
+
+	if target_entity.type == "proxy-container" then
+		placement_error_v("Proxy index, '"..target_entity.name.."' ["..proxy_buffer.target_index.."], is a proxy container. They cannot be chained",
+			proxy_buffer.source_entity, proxy_buffer.source_index, proxy_buffer.source_placement
+		)
+	end
+
+	local is_inv = target_entity.get_inventory_size(proxy_buffer.target, "normal")
+	if not is_inv then
+		placement_error_v("Proxy target must be for a valid inventory index on the target entity, '"..target_entity.name.."'",
+			proxy_buffer.source_entity, proxy_buffer.source_index, proxy_buffer.source_placement
+		)
+	end
+end
+
 compound_util.map = prototypes.mod_data["pm-compound-entity-placement"]--[[@as LuaModData<PMCompoundEntityPlacementData>]].data
 
 for entity_name, placement_array in pairs(compound_util.map) do
@@ -51,12 +76,10 @@ for entity_name, placement_array in pairs(compound_util.map) do
 		goto continue
 	end
 
-	---@type defines.inventory?
-	local proxy_target
-	---@type int?
-	local proxy_source_index
-	---@type PlacementData?
-	local proxy_source_placement
+	---@type table<uint, PlacementProxyValidationBuffer?>
+	local proxy_buffer_map = {}
+	---@type {entity:LuaEntityPrototype, placement:PlacementData}[]
+	local entity_buffer = {}
 
 	---@type BeltConnectionType?
 	local linked_type
@@ -98,28 +121,39 @@ for entity_name, placement_array in pairs(compound_util.map) do
 			if placed_entity.type ~= "proxy-container" then
 				placement_error("Non-proxy containers cannot have a proxy target")
 			end
-			if proxy_target then
-				placement_error("Proxy containers cannot be chained")
+
+			local proxy_index = placement.proxy_index or index + 1
+			if not PM.validate.uint(proxy_index) then
+				placement_error("Proxy index needs to be a uint")
+			end
+			if not placement_array[proxy_index] then
+				placement_error("Proxy index needs to be within the array")
 			end
 			if not valid_inventory_index[placement.proxy_target] then
 				placement_error("Proxy target must be a valid inventory index")
 			end
-			proxy_target = placement.proxy_target
-			proxy_source_index = index
-			proxy_source_placement = placement
-		elseif proxy_target then
-			assert(proxy_source_index and proxy_source_placement)
 
-			local is_inv = placed_entity.get_inventory_size(proxy_target, "normal")
-			if not is_inv then
-				placement_error_v("Proxy target must be for a valid inventory index on the next placed entity, '"..placement.entity_name.."'",
-					entity_name, proxy_source_index, proxy_source_placement
-				)
+			local proxy_buffer = {
+				target = placement.proxy_target,
+				target_index = index,
+				source_placement = placement,
+				source_index = index,
+				source_entity = placement.entity_name,
+			}
+
+			if proxy_index < index then
+				local target_placement = placement_array[proxy_index]
+				local target_entity = prototypes.entity[target_placement.entity_name]
+				validate_proxy_target(proxy_buffer, target_entity)
+			else
+				proxy_buffer_map[proxy_index] = proxy_buffer
 			end
+		end
 
-			proxy_target = nil
-			proxy_source_index = nil
-			proxy_source_placement = nil
+		local proxy_buffer = proxy_buffer_map[index]
+		proxy_buffer_map[index] = nil
+		if proxy_buffer then
+			validate_proxy_target(proxy_buffer, placed_entity)
 		end
 
 		if not true_or_nil[type(placement.is_fluid)] then
@@ -155,10 +189,10 @@ for entity_name, placement_array in pairs(compound_util.map) do
 		end
 	end
 
-	if proxy_target then
-		assert(proxy_source_index and proxy_source_placement)
-		placement_error_v("The last placed entity cannot a proxy container",
-			entity_name, proxy_source_index, proxy_source_placement
+	local _, unused_proxy = next(proxy_buffer_map)
+	if unused_proxy then
+		placement_error_v("Proxy in buffer was not used?",
+			unused_proxy.source_entity, unused_proxy.source_index, unused_proxy.source_placement
 		)
 	end
 
@@ -196,16 +230,17 @@ function compound_util.place(entity, placement_list)
 	}
 	storage.compound_entities[main_reg] = compound_data
 
+	---@type table<uint, LuaEntity>
+	local entity_buffer = {}
+
 	---@type LuaEntity?
 	local last_fluid_entity
 	---@type LuaEntity?
 	local linked_belt_entity
-	---@type LuaEntity?
-	local proxy_entity
-	---@type defines.inventory?
-	local proxy_inventory
+	---@type {source:LuaEntity,target:defines.inventory}[]
+	local proxy_buffer = {}
 
-	for _, placement_info in pairs(placement_list) do
+	for cur_index, placement_info in pairs(placement_list) do
 		local cur_position = PM.add_vector(position, placement_info.position)
 		local cur_entity = surface.create_entity({
 			name = placement_info.entity_name,
@@ -230,14 +265,24 @@ function compound_util.place(entity, placement_list)
 			end
 		end
 
-		if proxy_entity then
-			proxy_entity.proxy_target_entity = cur_entity
-			proxy_entity.proxy_target_inventory = proxy_inventory
-			proxy_entity = nil
-			proxy_inventory = nil
-		elseif placement_info.proxy_target then
-			proxy_entity = cur_entity
-			proxy_inventory = placement_info.proxy_target
+		if placement_info.proxy_target then
+			local proxy_index = placement_info.proxy_index or cur_index + 1
+			if proxy_index < cur_index then
+				local target_entity = entity_buffer[proxy_index]
+				cur_entity.proxy_target_entity = target_entity
+				cur_entity.proxy_target_inventory = placement_info.proxy_target
+			else
+				proxy_buffer[proxy_index] = {
+					source = cur_entity,
+					target = placement_info.proxy_target
+				}
+			end
+		elseif proxy_buffer[cur_index] then
+			local proxy_source = proxy_buffer[cur_index]
+			proxy_buffer[cur_index] = nil
+			local source_entity = proxy_source.source
+			source_entity.proxy_target_entity = cur_entity
+			source_entity.proxy_target_inventory = proxy_source.target
 		end
 
 		if placement_info.is_fluid then
@@ -248,6 +293,7 @@ function compound_util.place(entity, placement_list)
 		end
 
 		entities[reg_id] = cur_entity
+		entity_buffer[cur_index] = entity
 		storage.compound_entities[reg_id] = compound_data
 	end
 

@@ -8,7 +8,12 @@ local collision_mask_util = require("collision-mask-util")
 ---@field is_fluid? true
 ---@field is_linked_belt? true Every two linked belts will automatically be connected
 ---@field belt_type? BeltConnectionType
----@field proxy_target? defines.inventory The inventory index of the next entity in the placement array
+--- The inventory index of the proxy target. The specific entity is defined by `proxy_index`
+---@field proxy_target? defines.inventory
+--- **Default:** `n + 1`, the next placed entity
+--- 
+--- The nth index in the placement array that will be used as the proxy target
+---@field proxy_index? uint
 -- -@field is_hidden_surface? true
 
 ---@class PMCompoundEntityPlacementData
