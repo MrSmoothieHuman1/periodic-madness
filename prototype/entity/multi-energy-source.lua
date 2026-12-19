@@ -923,7 +923,7 @@ local industrial_nuclear_reactor =
     icon_size = 64,
     icon = "__periodic-madness__/graphics/icons/buildings/research-supercluster.png",
     flags = { "placeable-neutral", "placeable-player", "player-creation" },
-    minable = { mining_time = 0.75, result = "pm-research-supercluster" },
+    minable = { mining_time = 0.75, result = "pm-industrial-nuclear-reactor" },
     collision_box = { { -2.4, -2.4 }, { 2.4, 2.4 } },
     selection_box = { { -2.5, -2.5 }, { 2.5, 2.5 } },
     max_health = 1500,

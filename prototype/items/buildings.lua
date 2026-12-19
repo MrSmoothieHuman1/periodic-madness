@@ -1165,6 +1165,16 @@ data:extend({
     place_result = "pm-heat-pipe-4",
     stack_size = 100
   },
+  {
+    type = "item",
+    name = "pm-industrial-nuclear-reactor",
+    icon_size = 64,
+    icon = "__periodic-madness__/graphics/icons/buildings/uranium-233-reactor.png",
+    subgroup = "pm-chemistry-machine",
+    order = "z",
+    place_result = "pm-industrial-nuclear-reactor",
+    stack_size = 5,
+  },
 })
 
 data.raw["item"]["oil-refinery"].subgroup = "pm-oil-machine"

@@ -2166,6 +2166,25 @@ data:extend({
       PM.product("pm-heat-pipe-4"):amount(1):done()
     }
   },
+  {
+    type = "recipe",
+    name = "pm-industrial-nuclear-reactor",
+    enabled = false,
+    energy_required = 4,
+    ingredients =
+    {
+        PM.ingredient("pm-assembling-machine-4", 1),
+        PM.ingredient("pm-radiation-resistant-panelling", 25),
+        PM.ingredient("pm-radiation-resistant-tubing", 25),
+        PM.ingredient("refined-concrete", 50),
+        PM.ingredient("low-density-structure", 5),
+        PM.ingredient("pm-advanced-processing-unit", 6)
+    },
+    results = 
+    {
+        PM.product("pm-industrial-nuclear-reactor"):amount(1):done()
+    }
+  }
 } --[[@as data.RecipePrototype[] ]])
 
 data.raw["recipe"]["pipe-to-ground"].enabled = true
