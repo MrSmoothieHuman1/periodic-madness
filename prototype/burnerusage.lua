@@ -22,7 +22,7 @@ data:extend({
         empty_slot_caption = {"entity-name.pm-cryogenic-plant"},
         empty_slot_description = {"entity-name.pm-crusher-1"},
         accepted_fuel_key = "pm-burner-usage.pm-particle-accelerator-accepted-fuel",
-        burned_in_key = "pm-burner-usage.pm-paricle-accelerator-burned-in", -- factoriopedia
+        burned_in_key = "pm-burner-usage.pm-particle-accelerator-burned-in", -- factoriopedia
         no_fuel_status = {"pm-burner-usage.pm-particle-accelerator-no-fuel"}
     },
     {
@@ -72,7 +72,7 @@ data:extend({
         empty_slot_caption = {"entity-name.pm-cryogenic-plant"},
         empty_slot_description = {"entity-name.pm-crusher-1"},
         accepted_fuel_key = "pm-burner-usage.pm-particle-accelerator-accepted-fuel",
-        burned_in_key = "pm-burner-usage.pm-paricle-accelerator-burned-in", -- factoriopedia
+        burned_in_key = "pm-burner-usage.pm-particle-accelerator-burned-in", -- factoriopedia
         no_fuel_status = {"pm-burner-usage.pm-particle-accelerator-no-fuel"}
     },
 })
