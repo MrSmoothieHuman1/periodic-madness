@@ -88,6 +88,16 @@ data:extend{
 		name = "pm_on_multi_energy_entity_created",
 	},
 	fake_energy_fluid,
+	---@type data.ProxyContainerPrototype
+	{
+		type = "proxy-container",
+		name = "pm-multi-energy-proxy",
+		icons = {util.empty_icon()},
+		hidden = true,
+		flags = hidden_entity_flags(),
+		selectable_in_game = false,
+		collision_box = {{-0.4, -0.4}, {0.4, 0.4}},
+	}
 }
 
 --MARK: Helper functions
@@ -127,7 +137,7 @@ local function make_loader(name, base_belt_name, structure)
 			filter_count = 0,
 			collision_box = {{-0.4, -0.4}, {0.4, 0.4}},
 			collision_mask = {layers={transport_belt = true}},
-			container_distance = 1.0,
+			container_distance = 0.0,
 			animation_speed_coefficient = base_belt.animation_speed_coefficient,
 			speed = base_belt.speed,
 			belt_animation_set = base_belt.belt_animation_set,
@@ -178,6 +188,7 @@ local function add_placement(entity, placement_data)
 	---@type Vector
 	local placement_position = {0,0}
 
+	--MARK: Burner placement
 	if energy_source.type == "burner" then
 		---@cast energy_source data.CompoundBurnerEnergySource
 		local loader_position = get_custom_field(energy_source, "loader_position",
@@ -195,23 +206,59 @@ local function add_placement(entity, placement_data)
 			"Loader belt must be defined for burner energy source"
 		)
 		local loader_structure = get_custom_field(energy_source, "loader_structure")
+		local loader = make_loader(entity.name.."-loader", loader_belt, loader_structure)
+
+		placement_data[#placement_data + 1] = {
+			entity_name = loader,
+			position = loader_position,
+			direction = loader_direction,
+			belt_type = "input"
+		}
+
+		--MARK: Unloader
+		if (energy_source.burnt_inventory_size or 0) > 0 then
+			local unloader_position = get_custom_field(energy_source, "unloader_position",
+				"Unloader position must be defined for burner energy source with a spent fuel slot"
+			)
+			local unloader_direction = get_custom_field(energy_source, "unloader_direction",
+				"Unloader direction must be defined for burner energy source with a spent fuel slot"
+			)
+			local unloader_belt = get_custom_field(energy_source, "unloader_belt") or loader_belt
+			local unloader_structure = get_custom_field(energy_source, "unloader_structure") or loader_structure
+			local unloader
+			-- yes yes, table comparisons. Blame the user for making different identical tables.
+			if unloader_belt == loader_belt and unloader_structure == loader_structure then
+				unloader = loader
+			else
+				unloader = make_loader(entity.name.."-unloader", 
+					unloader_belt or loader_belt,
+					unloader_structure or loader_structure
+				)
+			end
+
+
+			placement_data[#placement_data + 1] = {
+				entity_name = "pm-multi-energy-proxy",
+				position = unloader_position,
+				direction = unloader_direction,
+				proxy_target = defines.inventory.burnt_result,
+				proxy_index = #placement_data + 3
+			}
+
+			placement_data[#placement_data + 1] = {
+				entity_name = unloader,
+				position = unloader_position,
+				direction = unloader_direction,
+				belt_type = "output"
+			}
+		end
 
 		-- Update entity
 		entity.collision_box = {{-0.4, -0.4}, {0.4, 0.4}}
 		entity.selection_box = {{-0.5, -0.5}, {0.5, 0.5}}
 		entity.selection_priority = 65
 		entity.selectable_in_game = true -- TODO: Remove the need for this by faking the UI :D
-		placement_position = PM.shift_direction(loader_position, input_direction, 1)
-
-		placement_data[#placement_data + 1] = {
-			entity_name = make_loader(
-				entity.name.."-loader",
-				loader_belt, loader_structure
-			),
-			position = loader_position,
-			direction = loader_direction,
-			belt_type = "input"
-		}
+		placement_position = loader_position
 	end
 
 
@@ -275,6 +322,18 @@ end
 ---@field loader_direction defines.direction
 ---@field loader_belt data.TransportBeltName
 ---@field loader_structure? data.LoaderStructure
+--- Only loaded, and required, if the `burnt_inventory_size` is greater than 0
+---@field unloader_position? Vector
+--- Only loaded, and required, if the `burnt_inventory_size` is greater than 0
+---@field unloader_direction? defines.direction
+--- **Default:** `loader_belt`
+--- 
+--- Will reuse the loader prototype if the belt and structure is the same
+---@field unloader_belt? data.TransportBeltName
+--- **Default:** `loader_structure`
+--- 
+--- Will reuse the loader prototype if the belt and structure is the same
+---@field unloader_structure? data.LoaderStructure
 
 ---@alias data.CompoundEnergySource
 ---| data.CompoundElectricEnergySource
@@ -473,13 +532,16 @@ local biggest_accelerator = {
 			fuel_categories = {"pm-particle-accelerator-maintenance"},
 			burner_usage = "pm-particle-accelerator-maintenance",
 			fuel_inventory_size = 1,
+			burnt_inventory_size = 1,
 			initial_fuel_percent = 1,
 			initial_fuel = "pm-particle-accelerator-section",
 			light_flicker = nil,
-			loader_position = {14.5, 0},
+			loader_position = {14.5, 13.5},
 			loader_direction = defines.direction.east,
 			loader_belt = "pm-high-density-transport-belt",
 			loader_structure = nil, -- TODO: Integrate the loader into the entity
+			unloader_position = {13.5, 14.5},
+			unloader_direction = defines.direction.south,
 			usage_ratio = 1,
 		},
 		---@type data.CompoundElectricEnergySource
