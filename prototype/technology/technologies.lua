@@ -9625,6 +9625,7 @@ data:extend({
     icon = "__periodic-madness__/graphics/technology/hypercooled-liquid-gasses.png",
     effects =
     {
+        PM.unlock_recipe("pm-polonium-mixed-oxide-fuel"),
         PM.unlock_recipe("pm-industrial-nuclear-reactor")
     },
     prerequisites = {"pm-hypercooled-liquid-gasses"},

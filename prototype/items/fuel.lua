@@ -157,6 +157,17 @@ data:extend({
     burnt_result = "pm-empty-fuel-canister",
     stack_size = 200
   },
+  {
+    type = "item",
+    name = "pm-mixed-oxide-fuel",
+    icon_size = 64,
+    icon = "__periodic-madness__/graphics/icons/industrial-octane-fuel-canister.png",
+    fuel_value = "1GJ",
+    fuel_categories = {"pm-mixed-oxide-fuel"},
+    subgroup = "pm-fuels",
+    order = "h",
+    stack_size = 200
+  },
 }--[[@as data.ItemPrototype[] ]])
 
 data.raw["item"]["solid-fuel"].subgroup = "pm-fuels"

@@ -2556,6 +2556,10 @@ data:extend({
     type = "fuel-category",
     name = "pm-thorium-fuel-cells"
   },
+  {
+    type = "fuel-category",
+    name = "pm-mixed-oxide-fuel"
+  }
 })
 data.raw["item"]["iron-gear-wheel"].subgroup = "pm-gears"
 data.raw["item"]["iron-gear-wheel"].order = "a"

@@ -1014,7 +1014,7 @@ local industrial_nuclear_reactor =
 		---@type data.CompoundBurnerEnergySource
 		{
 			type = "burner",
-			fuel_categories = {"pm-research-supercluster"},
+			fuel_categories = {"pm-mixed-oxide-fuel"},
 			burner_usage = "pm-research-supercluster",
 			fuel_inventory_size = 1,
 			initial_fuel_percent = 1,
@@ -1050,7 +1050,7 @@ local industrial_nuclear_reactor =
           },
         },
     },
-    energy_usage = "1MW",
+    energy_usage = "250MW",
     crafting_speed = 1.5,
     crafting_categories = {"pm-industrial-nuclear-reactoring"},
     effect_receiver = {base_effect = {productivity = 0.25}},
@@ -1072,6 +1072,45 @@ local industrial_nuclear_reactor =
 			}
 		},
 	},
+    fluid_boxes =
+    {
+      {
+        production_type = "input",
+        pipe_covers = pipecoverspictures(),
+        volume = 500,
+        pipe_connections =
+        {
+          {flow_direction="input", direction = defines.direction.east --[[@as int]], position = {2, 1}},
+        },
+      },
+      {
+        production_type = "output",
+        pipe_covers = pipecoverspictures(),
+        volume = 500,
+        pipe_connections =
+        {
+          {flow_direction="output", direction = defines.direction.east --[[@as int]], position = {2, -1}},
+        },
+      },
+      {
+        production_type = "output",
+        pipe_covers = pipecoverspictures(),
+        volume = 500,
+        pipe_connections =
+        {
+          {flow_direction="output", direction = defines.direction.west --[[@as int]], position = {-2, 1}},
+        },
+      },
+      {
+        production_type = "input",
+        pipe_covers = pipecoverspictures(),
+        volume = 500,
+        pipe_connections =
+        {
+          {flow_direction="input", direction = defines.direction.west --[[@as int]], position = {-2, -1}},
+        },
+      },
+    }
   }
 
 data:extend{
