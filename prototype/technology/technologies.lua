@@ -9626,6 +9626,8 @@ data:extend({
     effects =
     {
         PM.unlock_recipe("pm-polonium-mixed-oxide-fuel"),
+        PM.unlock_recipe("pm-thorium-mixed-oxide-fuel"),
+        PM.unlock_recipe("pm-strontium-mixed-oxide-fuel"),
         PM.unlock_recipe("pm-industrial-nuclear-reactor")
     },
     prerequisites = {"pm-hypercooled-liquid-gasses"},

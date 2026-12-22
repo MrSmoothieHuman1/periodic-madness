@@ -6876,4 +6876,46 @@ data:extend({
             PM.product("pm-mixed-oxide-fuel"):amount(2):done()
         }
     },
+    {
+        type = "recipe",
+        name = "pm-thorium-mixed-oxide-fuel",
+        enabled = false,
+        energy_required = 30,
+        categories = {"crafting-with-fluid", "pm-industrial-nuclear-reactoring"},
+        ingredients =
+        {
+            PM.ingredient("pm-liquid-thorium-fluoride", 4, "fluid"),
+            PM.ingredient("uranium-238", 12),
+            PM.ingredient("pm-plutonium-239", 12),
+            PM.ingredient("pm-advanced-processing-unit", 5),
+            PM.ingredient("pm-boron", 25, "fluid"),
+            PM.ingredient("pm-radiation-resistant-panelling", 18),
+            PM.ingredient("pm-zircon", 10)
+        },
+        results = 
+        {
+            PM.product("pm-mixed-oxide-fuel"):amount(2):done()
+        }
+    },
+    {
+        type = "recipe",
+        name = "pm-strontium-mixed-oxide-fuel",
+        enabled = false,
+        energy_required = 30,
+        categories = {"crafting-with-fluid", "pm-industrial-nuclear-reactoring"},
+        ingredients =
+        {
+            PM.ingredient("pm-strontium-ore", 8),
+            PM.ingredient("uranium-238", 12),
+            PM.ingredient("pm-plutonium-239", 12),
+            PM.ingredient("pm-advanced-processing-unit", 5),
+            PM.ingredient("pm-boron", 25, "fluid"),
+            PM.ingredient("pm-radiation-resistant-panelling", 18),
+            PM.ingredient("pm-zircon", 10)
+        },
+        results = 
+        {
+            PM.product("pm-mixed-oxide-fuel"):amount(2):done()
+        }
+    },
 } --[[@as data.RecipePrototype[] ]])
