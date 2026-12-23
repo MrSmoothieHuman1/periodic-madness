@@ -6918,4 +6918,15 @@ data:extend({
             PM.product("pm-mixed-oxide-fuel"):amount(2):done()
         }
     },
+    --[[{
+        type = "recipe",
+        name = "pm-gamma-beacon-fuel-canister",
+        enabled = false,
+        energy_required = 60,
+        ingredients = 
+        {
+            PM.ingredient("pm-cobalt-60", 3),
+            PM.ingredient("pm-")
+        }
+    }--]]
 } --[[@as data.RecipePrototype[] ]])

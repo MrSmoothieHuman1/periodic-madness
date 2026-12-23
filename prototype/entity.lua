@@ -2643,10 +2643,11 @@ data:extend({
         {
           filename = "__periodic-madness__/graphics/entities/buildings/molteninator/molteninator.png",
           priority = "high",
-          width = 171,
-          height = 174,
-          frame_count = 32,
-          line_length = 8,
+          width = 128,
+          height = 156,
+          --frame_count = 32,
+          --line_length = 8,
+          shift = util.by_pixel(0, -7),
           animation_speed = 0.3,
           scale = 0.5
         },
@@ -2657,7 +2658,7 @@ data:extend({
           height = 171,
           frame_count = 1,
           line_length = 1,
-          repeat_count = 32,
+          --repeat_count = 32,
           draw_as_shadow = true,
           shift = util.by_pixel(39.25, 5),
           scale = 0.5

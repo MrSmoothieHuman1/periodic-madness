@@ -7284,7 +7284,7 @@ data:extend({
         PM.unlock_recipe("pm-biomechanical-cortex"),
         PM.unlock_recipe("pm-research-supercluster")
     },
-    prerequisites = {"pm-advanced-processing-unit"},
+    prerequisites = {"pm-advanced-processing-unit", "pm-high-density-structure", "pm-bio-laboratory"},
     unit =
     {
       count = 850,
