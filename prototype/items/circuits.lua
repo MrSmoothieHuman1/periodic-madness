@@ -212,8 +212,8 @@ data:extend({
     name = "pm-processing-breadboard-mold",
     icon_size = 64,
     icon = "__periodic-madness__/graphics/icons/processing-circuitboard-mold.png",
-    subgroup = "pm-molded-circuits",
-    order = "i",
+    subgroup = "pm-molded-processing-units",
+    order = "b",
     stack_size = 50,
   },
   {
@@ -257,8 +257,8 @@ data:extend({
     name = "pm-processing-integrated-circuit-mold",
     icon_size = 64,
     icon = "__periodic-madness__/graphics/icons/processing-integrated-circuit-mold.png",
-    subgroup = "pm-molded-circuits",
-    order = "j",
+    subgroup = "pm-molded-processing-units",
+    order = "c",
     stack_size = 50,
   },
 })

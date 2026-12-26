@@ -76,7 +76,7 @@ data:extend({
     icon = "__periodic-madness__/graphics/technology/processing-circuit-molding.png",
     effects =
     {
-      PM.unlock_recipe("pm-processing-circuit-molding"),
+      PM.unlock_recipe("pm-processing-breadboard-mold"),
       PM.unlock_recipe("pm-processing-breadboard-molding")
     },
     prerequisites = { "pm-advanced-circuit-molding", "processing-unit"},
@@ -174,7 +174,7 @@ data:extend({
     icon = "__periodic-madness__/graphics/technology/processing-integrated-circuit-molding.png",
     effects =
     {
-      PM.unlock_recipe("pm-processing-integrated-circuit-pressing"),
+      PM.unlock_recipe("pm-processing-integrated-circuit-mold"),
       PM.unlock_recipe("pm-processing-integrated-circuit-molding")
     },
     prerequisites = { "pm-advanced-integrated-circuit-molding"},

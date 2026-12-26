@@ -514,6 +514,12 @@ data:extend({
     group = "intermediate-products",
     order = "p"
   },
+  {
+    type = "item-subgroup",
+    name = "pm-molded-processing-units",
+    group = "intermediate-products",
+    order = "q"
+  },
 
   --MARK: Voiding
   {

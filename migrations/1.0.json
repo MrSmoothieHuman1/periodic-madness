@@ -11,6 +11,8 @@
         ["pm-medium-concentration-lithium-leeching", "pm-medium-brine"],
         ["pm-high-concentration-lithium-leeching", "pm-high-brine"],
         ["pm-oversaturated-concentration-lithium-leeching", "pm-lithium-chloride"],
-        ["pm-lithium-chloride-electrolysis", "pm-lithium-ore"]
+        ["pm-lithium-chloride-electrolysis", "pm-lithium-ore"],
+        ["pm-processing-circuit-molding", "pm-processing-breadboard-mold"],
+        ["pm-processing-integrated-circuit-pressing", "pm-processing-integrated-circuit-mold"]
     ]
 }
