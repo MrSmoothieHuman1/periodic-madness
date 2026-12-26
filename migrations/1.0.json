@@ -13,6 +13,12 @@
         ["pm-oversaturated-concentration-lithium-leeching", "pm-lithium-chloride"],
         ["pm-lithium-chloride-electrolysis", "pm-lithium-ore"],
         ["pm-processing-circuit-molding", "pm-processing-breadboard-mold"],
-        ["pm-processing-integrated-circuit-pressing", "pm-processing-integrated-circuit-mold"]
+        ["pm-processing-integrated-circuit-pressing", "pm-processing-integrated-circuit-mold"],
+        ["pm-electronic-circuit-molding", "pm-electronic-breadboard-mold"],
+        ["pm-green-integrated-circuit-molding", "pm-electronic-integrated-circuit-mold"],
+        ["pm-orange-circuit-molding", "pm-fluid-breadboard-mold"],
+        ["pm-fluid-integrated-circuit-pressing", "pm-fluid-integrated-circuit-mold"],
+        ["pm-advanced-circuit-molding", "pm-advanced-breadboard-mold"],
+        ["pm-advanced-integrated-circuit-pressing", "pm-advanced-integrated-circuit-mold"]
     ]
 }

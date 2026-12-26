@@ -79,9 +79,13 @@ Date: 2025-11-05
     - Moved titanium chloride into the washing plant.
     - Rmemoved assembling machine 0's.
     - Changed advanced vanadium oxide to output used flux containers.
+    - Changed advanced integrated circuits to take 2 tungsten and 3 gold wire, up from 2 gold wire.
+    - Added germanium ore to the processing integrated circuits recipe. These changes are here to make circuit molding more balanceable, give more use to germanium/tungsten and to make IC's have a scaling ingredient count.
+    - Moved processing unit molding into its own subgroup, like their normal counterparts.
 
   Fixes:
     - Fixed borosilicate glass not unlocking borosilicate ampules and borosilicate magneto orbital traps.
+    - Fixed circuit molding recipe ordering.
 
 ---------------------------------------------------------------------------------------------------
 Version: 0.9.007

@@ -259,7 +259,8 @@ data:extend({
     ingredients =
     {
       PM.ingredient("pm-polyethylene-plastic", 1),
-      PM.ingredient("pm-gold-wire", 2),
+      PM.ingredient("pm-tungsten-plate", 2),
+      PM.ingredient("pm-gold-wire", 3),
     },
     results = {
       PM.product("pm-advanced-integrated-circuits"):amount(3):done()
@@ -301,6 +302,7 @@ data:extend({
     {
       PM.ingredient("pm-titanium-plate", 4),
       PM.ingredient("pm-gallium-arsenide", 1),
+      PM.ingredient("pm-germanium-ore", 2),
       PM.ingredient("pm-indium-wire", 3),
     },
     results =

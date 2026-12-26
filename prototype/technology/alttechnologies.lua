@@ -9,7 +9,7 @@ data:extend({
     effects =
     {
       PM.unlock_recipe("pm-circuit-mold"),
-      PM.unlock_recipe("pm-electronic-circuit-molding"),
+      PM.unlock_recipe("pm-electronic-breadboard-mold"),
       PM.unlock_recipe("pm-electronic-breadboard-molding")
     },
     prerequisites = {"pm-pheonlic-resin-processing"},
@@ -31,7 +31,7 @@ data:extend({
     icon = "__periodic-madness__/graphics/technology/orange-circuit-molding.png",
     effects =
     {
-      PM.unlock_recipe("pm-orange-circuit-molding"),
+      PM.unlock_recipe("pm-fluid-breadboard-mold"),
       PM.unlock_recipe("pm-orange-breadboard-molding")
     },
     prerequisites = {"pm-electronic-circuit-molding", "pm-fluid-circuit"},
@@ -53,7 +53,7 @@ data:extend({
     icon = "__periodic-madness__/graphics/technology/advanced-circuit-molding.png",
     effects =
     {
-      PM.unlock_recipe("pm-advanced-circuit-molding"),
+      PM.unlock_recipe("pm-advanced-breadboard-mold"),
       PM.unlock_recipe("pm-advanced-breadboard-molding")
     },
     prerequisites = {"pm-fluid-circuit-molding", "advanced-circuit"},
@@ -102,7 +102,7 @@ data:extend({
     effects =
     {
       PM.unlock_recipe("pm-integrated-circuit-mold"),
-      PM.unlock_recipe("pm-green-integrated-circuit-molding"),
+      PM.unlock_recipe("pm-electronic-integrated-circuit-mold"),
       PM.unlock_recipe("pm-electronic-integrated-circuit-molding")
     },
     prerequisites = { "pm-chemical-resin", "pm-electronic-circuit-molding", "pm-vacuum-former-2"},
@@ -126,7 +126,7 @@ data:extend({
     icon = "__periodic-madness__/graphics/technology/fluid-resistant-integrated-circuit-molding.png",
     effects =
     {
-      PM.unlock_recipe("pm-fluid-integrated-circuit-pressing"),
+      PM.unlock_recipe("pm-fluid-integrated-circuit-mold"),
       PM.unlock_recipe("pm-fluid-integrated-circuit-molding")
     },
     prerequisites = { "pm-electronic-integrated-circuit-molding"},
@@ -150,7 +150,7 @@ data:extend({
     icon = "__periodic-madness__/graphics/technology/advanced-integrated-circuit-molding.png",
     effects =
     {
-      PM.unlock_recipe("pm-advanced-integrated-circuit-pressing"),
+      PM.unlock_recipe("pm-advanced-integrated-circuit-mold"),
       PM.unlock_recipe("pm-advanced-integrated-circuit-molding")
     },
     prerequisites = { "pm-fluid-integrated-circuit-molding"},

@@ -36,7 +36,6 @@ data:extend({
     subgroup = "pm-molded-circuits",
     order = "a",
     enabled = false,
-    always_show_made_in = true,
     ingredients =
     {
       PM.ingredient("pm-pheonlic-resin", 25, "fluid"),
@@ -48,7 +47,7 @@ data:extend({
   },
   {
     type = "recipe",
-    name = "pm-electronic-circuit-molding",
+    name = "pm-electronic-breadboard-mold",
     icon_size = 64,
     icon = "__periodic-madness__/graphics/icons/green-circuitboard-molding.png",
     energy_required = 1,
@@ -57,7 +56,7 @@ data:extend({
     order = "c",
     enabled = false,
     allow_decomposition = false,
-    always_show_made_in = true,
+    main_product = "pm-electronic-breadboard-mold",
     ingredients =
     {
       PM.ingredient("pm-circuit-mold", 1),
@@ -75,11 +74,10 @@ data:extend({
     icon_size = 64,
     icon = "__periodic-madness__/graphics/icons/green-circuitboard-mold.png",
     subgroup = "pm-molded-circuits",
-    order = "d",
+    order = "ca",
     energy_required = 1,
     enabled = false,
     allow_decomposition = false,
-    always_show_made_in = true,
     ingredients =
     {
       PM.ingredient("pm-electronic-breadboard-mold", 1),
@@ -93,16 +91,14 @@ data:extend({
   },
   {
     type = "recipe",
-    name = "pm-orange-circuit-molding",
+    name = "pm-fluid-breadboard-mold",
     icon_size = 64,
     icon = "__periodic-madness__/graphics/icons/fluid-circuitboard-molding.png",
     energy_required = 1,
     categories = {"pm-molding"},
-    subgroup = "pm-molded-circuits",
-    order = "g",
     enabled = false,
     allow_decomposition = false,
-    always_show_made_in = true,
+    main_product = "pm-fluid-breadboard-mold",
     ingredients =
     {
       PM.ingredient("pm-circuit-mold", 1),
@@ -120,11 +116,10 @@ data:extend({
     icon_size = 64,
     icon = "__periodic-madness__/graphics/icons/fluid-circuitboard-mold.png",
     subgroup = "pm-molded-circuits",
-    order = "h",
+    order = "ea",
     energy_required = 1,
     enabled = false,
     allow_decomposition = false,
-    always_show_made_in = true,
     ingredients =
     {
       PM.ingredient("pm-fluid-breadboard-mold", 1),
@@ -138,16 +133,14 @@ data:extend({
   },
   {
     type = "recipe",
-    name = "pm-advanced-circuit-molding",
+    name = "pm-advanced-breadboard-mold",
     icon_size = 64,
     icon = "__periodic-madness__/graphics/icons/advanced-circuitboard-molding.png",
     energy_required = 1,
     categories = {"pm-molding"},
-    subgroup = "pm-molded-circuits",
-    order = "k",
     enabled = false,
     allow_decomposition = false,
-    always_show_made_in = true,
+    main_product = "pm-advanced-breadboard-mold",
     ingredients =
     {
       PM.ingredient("pm-circuit-mold", 1),
@@ -165,11 +158,10 @@ data:extend({
     icon_size = 64,
     icon = "__periodic-madness__/graphics/icons/advanced-circuitboard-mold.png",
     subgroup = "pm-molded-circuits",
-    order = "l",
+    order = "ga",
     energy_required = 1,
     enabled = false,
     allow_decomposition = false,
-    always_show_made_in = true,
     ingredients =
     {
       PM.ingredient("pm-advanced-breadboard-mold", 1),
@@ -214,7 +206,6 @@ data:extend({
     energy_required = 1,
     enabled = false,
     allow_decomposition = false,
-    always_show_made_in = true,
     ingredients =
     {
       PM.ingredient("pm-processing-breadboard-mold", 1),
@@ -251,15 +242,14 @@ data:extend({
   },
   {
     type = "recipe",
-    name = "pm-green-integrated-circuit-molding",
+    name = "pm-electronic-integrated-circuit-mold",
     icon_size = 64,
     icon = "__periodic-madness__/graphics/icons/recipes/basic-integrated-circuit-molding.png",
     energy_required = 2,
     categories = {"pm-advanced-molding"},
-    subgroup = "pm-molded-circuits",
-    order = "e",
     enabled = false,
     allow_decomposition = false,
+    main_product = "pm-electronic-integrated-circuit-mold",
     ingredients =
     {
       PM.ingredient("pm-integrated-circuit-mold", 3),
@@ -277,11 +267,10 @@ data:extend({
     icon_size = 64,
     icon = "__periodic-madness__/graphics/icons/basic-integrated-circuit-mold.png",
     subgroup = "pm-molded-circuits",
-    order = "f",
+    order = "da",
     energy_required = 2,
     enabled = false,
     allow_decomposition = false,
-    always_show_made_in = true,
     ingredients =
     {
       PM.ingredient("pm-electronic-integrated-circuit-mold", 3),
@@ -295,13 +284,11 @@ data:extend({
   },
   {
     type = "recipe",
-    name = "pm-fluid-integrated-circuit-pressing",
+    name = "pm-fluid-integrated-circuit-mold",
     icon_size = 64,
     icon = "__periodic-madness__/graphics/icons/recipes/fluid-integrated-circuit-molding.png",
     energy_required = 2,
     categories = {"pm-advanced-molding"},
-    subgroup = "pm-molded-circuits",
-    order = "i",
     enabled = false,
     allow_decomposition = false,
     ingredients =
@@ -321,7 +308,7 @@ data:extend({
     icon_size = 64,
     icon = "__periodic-madness__/graphics/icons/fluid-integrated-circuit-mold.png",
     subgroup = "pm-molded-circuits",
-    order = "j",
+    order = "fa",
     energy_required = 2,
     enabled = false,
     allow_decomposition = false,
@@ -338,15 +325,13 @@ data:extend({
   },
   {
     type = "recipe",
-    name = "pm-advanced-integrated-circuit-pressing",
+    name = "pm-advanced-integrated-circuit-mold",
     icon_size = 64,
     icon = "__periodic-madness__/graphics/icons/recipes/advanced-integrated-circuit-molding.png",
     energy_required = 2,
     categories = {"pm-advanced-molding"},
-    subgroup = "pm-molded-circuits",
-    order = "m",
     enabled = false,
-    allow_decomposition = false,
+    main_product = "pm-advanced-integrated-circuit-mold",
     ingredients =
     {
       PM.ingredient("pm-integrated-circuit-mold", 3),
@@ -364,11 +349,10 @@ data:extend({
     icon_size = 64,
     icon = "__periodic-madness__/graphics/icons/advanced-integrated-circuit-mold.png",
     subgroup = "pm-molded-circuits",
-    order = "n",
+    order = "ha",
     energy_required = 2,
     enabled = false,
     allow_decomposition = false,
-    always_show_made_in = true,
     ingredients =
     {
       PM.ingredient("pm-advanced-integrated-circuit-mold", 3),
@@ -411,7 +395,6 @@ data:extend({
     energy_required = 2,
     enabled = false,
     allow_decomposition = false,
-    always_show_made_in = true,
     ingredients =
     {
       PM.ingredient("pm-processing-integrated-circuit-mold", 3),

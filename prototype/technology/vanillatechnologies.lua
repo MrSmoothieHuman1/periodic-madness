@@ -420,7 +420,7 @@ data.raw["technology"]["processing-unit"].unit.ingredients =
   {"pm-advanced-advanced-transition-metal-science-pack", 1},
   {"pm-post-transition-metal-science-pack", 1}
 }
-data.raw["technology"]["processing-unit"].prerequisites = {"pm-indium-processing"}
+data.raw["technology"]["processing-unit"].prerequisites = {"pm-indium-processing", "pm-germanium-processing"}
 
 data.raw["technology"]["power-armor"].unit.ingredients =
 {
