@@ -2884,7 +2884,7 @@ data:extend({
         production_type = "input",
         pipe_covers = pipecoverspictures(),
         priority = "medium",
-        volume = 2000,
+        volume = 100,
         pipe_connections = {{flow_direction = "input", direction = defines.direction.north, position = {-0.5, -0.5}}},
       },
       {
@@ -2892,7 +2892,7 @@ data:extend({
         production_type = "output",
         pipe_covers = pipecoverspictures(),
         priority = "medium",
-        volume = 2000,
+        volume = 100,
         pipe_connections = {{flow_direction = "output", direction = defines.direction.south, position = {0.5, 0.5}}},
       },
     },
@@ -2936,44 +2936,257 @@ data:extend({
       }
     },
     graphics_set = 
-  {
-    animation =
     {
-      layers =
-      {
+        animation =
         {
-          filename = "__periodic-madness__/graphics/entities/buildings/coldinator/coldinator.png",
-          priority = "high",
-          width = 171,
-          height = 174,
-          frame_count = 32,
-          line_length = 8,
-          animation_speed = 0.3,
-          scale = 0.5
-        },
-        {
-          filename = "__periodic-madness__/graphics/entities/buildings/molteninator/molteninator-shadow.png",
-          priority = "high",
-          width = 128,
-          height = 156,
-          frame_count = 1,
-          line_length = 1,
-          repeat_count = 32,
-          draw_as_shadow = true,
-          shift = util.by_pixel(39.25, 5),
-          scale = 0.5
+            north = 
+            {
+                layers =
+                {
+                  {
+                    filename = "__periodic-madness__/graphics/entities/buildings/coldinator/north-coldinator.png",
+                    priority = "high",
+                    width = 128,
+                    height = 156,
+                    --frame_count = 32,
+                    --line_length = 8,
+                    shift = util.by_pixel(0, -7),
+                    animation_speed = 0.3,
+                    scale = 0.5
+                  },
+                  {
+                    filename = "__periodic-madness__/graphics/entities/buildings/molteninator/north-south-molteninator-shadow.png",
+                    priority = "high",
+                    width = 128,
+                    height = 156,
+                    frame_count = 1,
+                    line_length = 1,
+                    --repeat_count = 32,
+                    draw_as_shadow = true,
+                    shift = util.by_pixel(20, -7),
+                    scale = 0.5
+                  }
+                }
+            },
+            south = 
+            {
+                layers =
+                {
+                  {
+                    filename = "__periodic-madness__/graphics/entities/buildings/coldinator/south-coldinator.png",
+                    priority = "high",
+                    width = 128,
+                    height = 156,
+                    --frame_count = 32,
+                    --line_length = 8,
+                    shift = util.by_pixel(0, -7),
+                    animation_speed = 0.3,
+                    scale = 0.5
+                  },
+                  {
+                    filename = "__periodic-madness__/graphics/entities/buildings/molteninator/north-south-molteninator-shadow.png",
+                    priority = "high",
+                    width = 128,
+                    height = 156,
+                    frame_count = 1,
+                    line_length = 1,
+                    --repeat_count = 32,
+                    draw_as_shadow = true,
+                    shift = util.by_pixel(20, -7),
+                    scale = 0.5
+                  }
+                }
+            },
+            east = 
+            {
+                layers =
+                {
+                  {
+                    filename = "__periodic-madness__/graphics/entities/buildings/coldinator/east-coldinator.png",
+                    priority = "high",
+                    width = 128,
+                    height = 156,
+                    --frame_count = 32,
+                    --line_length = 8,
+                    shift = util.by_pixel(0, -7),
+                    animation_speed = 0.3,
+                    scale = 0.5
+                  },
+                  {
+                    filename = "__periodic-madness__/graphics/entities/buildings/molteninator/molteninator-shadow.png",
+                    priority = "high",
+                    width = 128,
+                    height = 156,
+                    frame_count = 1,
+                    line_length = 1,
+                    --repeat_count = 32,
+                    draw_as_shadow = true,
+                    shift = util.by_pixel(20, -7),
+                    scale = 0.5
+                  }
+                }
+            },
+            west = 
+            {
+                layers =
+                {
+                  {
+                    filename = "__periodic-madness__/graphics/entities/buildings/coldinator/west-coldinator.png",
+                    priority = "high",
+                    width = 128,
+                    height = 156,
+                    --frame_count = 32,
+                    --line_length = 8,
+                    shift = util.by_pixel(0, -7),
+                    animation_speed = 0.3,
+                    scale = 0.5
+                  },
+                  {
+                    filename = "__periodic-madness__/graphics/entities/buildings/molteninator/molteninator-shadow.png",
+                    priority = "high",
+                    width = 128,
+                    height = 156,
+                    frame_count = 1,
+                    line_length = 1,
+                    --repeat_count = 32,
+                    draw_as_shadow = true,
+                    shift = util.by_pixel(20, -7),
+                    scale = 0.5
+                  }
+                }
+            },
         }
-      }
-    }
-  },
+    },
+    graphics_set_flipped = 
+    {
+        animation =
+        {
+            north = 
+            {
+                layers =
+                {
+                  {
+                    filename = "__periodic-madness__/graphics/entities/buildings/molteninator/flipped-north-south-molteninator.png",
+                    priority = "high",
+                    width = 128,
+                    height = 156,
+                    --frame_count = 32,
+                    --line_length = 8,
+                    shift = util.by_pixel(0, -7),
+                    animation_speed = 0.3,
+                    scale = 0.5
+                  },
+                  {
+                    filename = "__periodic-madness__/graphics/entities/buildings/molteninator/molteninator-shadow.png",
+                    priority = "high",
+                    width = 128,
+                    height = 156,
+                    frame_count = 1,
+                    line_length = 1,
+                    --repeat_count = 32,
+                    draw_as_shadow = true,
+                    shift = util.by_pixel(20, -7),
+                    scale = 0.5
+                  }
+                }
+            },
+            south = 
+            {
+                layers =
+                {
+                  {
+                    filename = "__periodic-madness__/graphics/entities/buildings/molteninator/flipped-north-south-molteninator.png",
+                    priority = "high",
+                    width = 128,
+                    height = 156,
+                    --frame_count = 32,
+                    --line_length = 8,
+                    shift = util.by_pixel(0, -7),
+                    animation_speed = 0.3,
+                    scale = 0.5
+                  },
+                  {
+                    filename = "__periodic-madness__/graphics/entities/buildings/molteninator/molteninator-shadow.png",
+                    priority = "high",
+                    width = 128,
+                    height = 156,
+                    frame_count = 1,
+                    line_length = 1,
+                    --repeat_count = 32,
+                    draw_as_shadow = true,
+                    shift = util.by_pixel(20,-7),
+                    scale = 0.5
+                  }
+                }
+            },
+            east = 
+            {
+                layers =
+                {
+                  {
+                    filename = "__periodic-madness__/graphics/entities/buildings/molteninator/flipped-east-west-molteninator.png",
+                    priority = "high",
+                    width = 128,
+                    height = 156,
+                    --frame_count = 32,
+                    --line_length = 8,
+                    shift = util.by_pixel(0, -7),
+                    animation_speed = 0.3,
+                    scale = 0.5
+                  },
+                  {
+                    filename = "__periodic-madness__/graphics/entities/buildings/molteninator/molteninator-shadow.png",
+                    priority = "high",
+                    width = 128,
+                    height = 156,
+                    frame_count = 1,
+                    line_length = 1,
+                    --repeat_count = 32,
+                    draw_as_shadow = true,
+                    shift = util.by_pixel(20, -7),
+                    scale = 0.5
+                  }
+                }
+            },
+            west = 
+            {
+                layers =
+                {
+                  {
+                    filename = "__periodic-madness__/graphics/entities/buildings/molteninator/flipped-east-west-molteninator.png",
+                    priority = "high",
+                    width = 128,
+                    height = 156,
+                    --frame_count = 32,
+                    --line_length = 8,
+                    shift = util.by_pixel(0, -7),
+                    animation_speed = 0.3,
+                    scale = 0.5
+                  },
+                  {
+                    filename = "__periodic-madness__/graphics/entities/buildings/molteninator/molteninator-shadow.png",
+                    priority = "high",
+                    width = 128,
+                    height = 156,
+                    frame_count = 1,
+                    line_length = 1,
+                    --repeat_count = 32,
+                    draw_as_shadow = true,
+                    shift = util.by_pixel(20, -7),
+                    scale = 0.5
+                  }
+                }
+            },
+        }
+    },
     fluid_boxes =
     {
       {
         production_type = "input",
         pipe_covers = pipecoverspictures(),
         priority = "medium",
-        volume = 1000,
-        pipe_connections = {{flow_direction = "input", direction = defines.direction.north, position = {-0.5, -0.5}}},
+        volume = 100,
+        pipe_connections = {{flow_direction = "input", direction = defines.direction.west, position = {-0.5, -0.5}}},
       },
     },
     collision_box = {{-0.9, -0.9 }, { 0.9, 0.9 }},
@@ -2992,7 +3205,7 @@ data:extend({
       {
         production_type = "input",
         pipe_covers = pipecoverspictures(),
-        volume = 1000,
+        volume = 100,
         filter = "water",
         pipe_connections = {{flow_direction = "input", direction = defines.direction.north, position = {0.5, -0.5}}},
       },
@@ -3299,7 +3512,7 @@ data:extend({
         production_type = "input",
         pipe_covers = pipecoverspictures(),
         priority = "medium",
-        volume = 2000,
+        volume = 250,
         pipe_connections = {{flow_direction = "input", direction = defines.direction.north, position = {-0.5, -0.5}}},
       },
       {
@@ -3307,7 +3520,7 @@ data:extend({
         production_type = "output",
         pipe_covers = pipecoverspictures(),
         priority = "medium",
-        volume = 2000,
+        volume = 250,
         pipe_connections = {{flow_direction = "output", direction = defines.direction.south, position = {0.5, 0.5}}},
       },
     },
@@ -3352,44 +3565,257 @@ data:extend({
       }
     },
     graphics_set = 
-  {
-    animation =
     {
-      layers =
-      {
+        animation =
         {
-          filename = "__periodic-madness__/graphics/entities/buildings/coldinator-2/coldinator-2.png",
-          priority = "high",
-          width = 171,
-          height = 174,
-          frame_count = 32,
-          line_length = 8,
-          animation_speed = 0.3,
-          scale = 0.5
-        },
-        {
-          filename = "__periodic-madness__/graphics/entities/buildings/molteninator/molteninator-shadow.png",
-          priority = "high",
-          width = 128,
-          height = 156,
-          frame_count = 1,
-          line_length = 1,
-          repeat_count = 32,
-          draw_as_shadow = true,
-          shift = util.by_pixel(39.25, 5),
-          scale = 0.5
+            north = 
+            {
+                layers =
+                {
+                  {
+                    filename = "__periodic-madness__/graphics/entities/buildings/coldinator-2/north-coldinator-2.png",
+                    priority = "high",
+                    width = 128,
+                    height = 156,
+                    --frame_count = 32,
+                    --line_length = 8,
+                    shift = util.by_pixel(0, -7),
+                    animation_speed = 0.3,
+                    scale = 0.5
+                  },
+                  {
+                    filename = "__periodic-madness__/graphics/entities/buildings/molteninator/north-south-molteninator-shadow.png",
+                    priority = "high",
+                    width = 128,
+                    height = 156,
+                    frame_count = 1,
+                    line_length = 1,
+                    --repeat_count = 32,
+                    draw_as_shadow = true,
+                    shift = util.by_pixel(20, -7),
+                    scale = 0.5
+                  }
+                }
+            },
+            south = 
+            {
+                layers =
+                {
+                  {
+                    filename = "__periodic-madness__/graphics/entities/buildings/coldinator-2/south-coldinator-2.png",
+                    priority = "high",
+                    width = 128,
+                    height = 156,
+                    --frame_count = 32,
+                    --line_length = 8,
+                    shift = util.by_pixel(0, -7),
+                    animation_speed = 0.3,
+                    scale = 0.5
+                  },
+                  {
+                    filename = "__periodic-madness__/graphics/entities/buildings/molteninator/north-south-molteninator-shadow.png",
+                    priority = "high",
+                    width = 128,
+                    height = 156,
+                    frame_count = 1,
+                    line_length = 1,
+                    --repeat_count = 32,
+                    draw_as_shadow = true,
+                    shift = util.by_pixel(20, -7),
+                    scale = 0.5
+                  }
+                }
+            },
+            east = 
+            {
+                layers =
+                {
+                  {
+                    filename = "__periodic-madness__/graphics/entities/buildings/coldinator-2/east-coldinator-2.png",
+                    priority = "high",
+                    width = 128,
+                    height = 156,
+                    --frame_count = 32,
+                    --line_length = 8,
+                    shift = util.by_pixel(0, -7),
+                    animation_speed = 0.3,
+                    scale = 0.5
+                  },
+                  {
+                    filename = "__periodic-madness__/graphics/entities/buildings/molteninator/molteninator-shadow.png",
+                    priority = "high",
+                    width = 128,
+                    height = 156,
+                    frame_count = 1,
+                    line_length = 1,
+                    --repeat_count = 32,
+                    draw_as_shadow = true,
+                    shift = util.by_pixel(20, -7),
+                    scale = 0.5
+                  }
+                }
+            },
+            west = 
+            {
+                layers =
+                {
+                  {
+                    filename = "__periodic-madness__/graphics/entities/buildings/coldinator-2/west-coldinator-2.png",
+                    priority = "high",
+                    width = 128,
+                    height = 156,
+                    --frame_count = 32,
+                    --line_length = 8,
+                    shift = util.by_pixel(0, -7),
+                    animation_speed = 0.3,
+                    scale = 0.5
+                  },
+                  {
+                    filename = "__periodic-madness__/graphics/entities/buildings/molteninator/molteninator-shadow.png",
+                    priority = "high",
+                    width = 128,
+                    height = 156,
+                    frame_count = 1,
+                    line_length = 1,
+                    --repeat_count = 32,
+                    draw_as_shadow = true,
+                    shift = util.by_pixel(20, -7),
+                    scale = 0.5
+                  }
+                }
+            },
         }
-      }
-    }
-  },
+    },
+    graphics_set_flipped = 
+    {
+        animation =
+        {
+            north = 
+            {
+                layers =
+                {
+                  {
+                    filename = "__periodic-madness__/graphics/entities/buildings/molteninator/flipped-north-south-molteninator.png",
+                    priority = "high",
+                    width = 128,
+                    height = 156,
+                    --frame_count = 32,
+                    --line_length = 8,
+                    shift = util.by_pixel(0, -7),
+                    animation_speed = 0.3,
+                    scale = 0.5
+                  },
+                  {
+                    filename = "__periodic-madness__/graphics/entities/buildings/molteninator/molteninator-shadow.png",
+                    priority = "high",
+                    width = 128,
+                    height = 156,
+                    frame_count = 1,
+                    line_length = 1,
+                    --repeat_count = 32,
+                    draw_as_shadow = true,
+                    shift = util.by_pixel(20, -7),
+                    scale = 0.5
+                  }
+                }
+            },
+            south = 
+            {
+                layers =
+                {
+                  {
+                    filename = "__periodic-madness__/graphics/entities/buildings/molteninator/flipped-north-south-molteninator.png",
+                    priority = "high",
+                    width = 128,
+                    height = 156,
+                    --frame_count = 32,
+                    --line_length = 8,
+                    shift = util.by_pixel(0, -7),
+                    animation_speed = 0.3,
+                    scale = 0.5
+                  },
+                  {
+                    filename = "__periodic-madness__/graphics/entities/buildings/molteninator/molteninator-shadow.png",
+                    priority = "high",
+                    width = 128,
+                    height = 156,
+                    frame_count = 1,
+                    line_length = 1,
+                    --repeat_count = 32,
+                    draw_as_shadow = true,
+                    shift = util.by_pixel(20,-7),
+                    scale = 0.5
+                  }
+                }
+            },
+            east = 
+            {
+                layers =
+                {
+                  {
+                    filename = "__periodic-madness__/graphics/entities/buildings/molteninator/flipped-east-west-molteninator.png",
+                    priority = "high",
+                    width = 128,
+                    height = 156,
+                    --frame_count = 32,
+                    --line_length = 8,
+                    shift = util.by_pixel(0, -7),
+                    animation_speed = 0.3,
+                    scale = 0.5
+                  },
+                  {
+                    filename = "__periodic-madness__/graphics/entities/buildings/molteninator/molteninator-shadow.png",
+                    priority = "high",
+                    width = 128,
+                    height = 156,
+                    frame_count = 1,
+                    line_length = 1,
+                    --repeat_count = 32,
+                    draw_as_shadow = true,
+                    shift = util.by_pixel(20, -7),
+                    scale = 0.5
+                  }
+                }
+            },
+            west = 
+            {
+                layers =
+                {
+                  {
+                    filename = "__periodic-madness__/graphics/entities/buildings/molteninator/flipped-east-west-molteninator.png",
+                    priority = "high",
+                    width = 128,
+                    height = 156,
+                    --frame_count = 32,
+                    --line_length = 8,
+                    shift = util.by_pixel(0, -7),
+                    animation_speed = 0.3,
+                    scale = 0.5
+                  },
+                  {
+                    filename = "__periodic-madness__/graphics/entities/buildings/molteninator/molteninator-shadow.png",
+                    priority = "high",
+                    width = 128,
+                    height = 156,
+                    frame_count = 1,
+                    line_length = 1,
+                    --repeat_count = 32,
+                    draw_as_shadow = true,
+                    shift = util.by_pixel(20, -7),
+                    scale = 0.5
+                  }
+                }
+            },
+        }
+    },
     fluid_boxes =
     {
       {
         production_type = "input",
         pipe_covers = pipecoverspictures(),
         priority = "medium",
-        volume = 2000,
-        pipe_connections = {{flow_direction = "input", direction = defines.direction.north, position = {-0.5, -0.5}}},
+        volume = 250,
+        pipe_connections = {{flow_direction = "input", direction = defines.direction.west, position = {-0.5, -0.5}}},
       },
     },
     collision_box = {{-0.9, -0.9 }, { 0.9, 0.9 }},
@@ -3408,7 +3834,7 @@ data:extend({
       {
         production_type = "input",
         pipe_covers = pipecoverspictures(),
-        volume = 2000,
+        volume = 250,
         filter = "pm-coolant",
         pipe_connections = {{flow_direction = "input", direction = defines.direction.north, position = {0.5, -0.5}}},
       },
@@ -7883,55 +8309,267 @@ data:extend({
       percent = 100
     }
   },
-  graphics_set = 
-{
-  animation =
-  {
-    layers =
+   graphics_set = 
+    {
+        animation =
+        {
+            north = 
+            {
+                layers =
+                {
+                  {
+                    filename = "__periodic-madness__/graphics/entities/buildings/coldinator-3/north-coldinator-3.png",
+                    priority = "high",
+                    width = 128,
+                    height = 156,
+                    --frame_count = 32,
+                    --line_length = 8,
+                    shift = util.by_pixel(0, -7),
+                    animation_speed = 0.3,
+                    scale = 0.5
+                  },
+                  {
+                    filename = "__periodic-madness__/graphics/entities/buildings/molteninator/north-south-molteninator-shadow.png",
+                    priority = "high",
+                    width = 128,
+                    height = 156,
+                    frame_count = 1,
+                    line_length = 1,
+                    --repeat_count = 32,
+                    draw_as_shadow = true,
+                    shift = util.by_pixel(20, -7),
+                    scale = 0.5
+                  }
+                }
+            },
+            south = 
+            {
+                layers =
+                {
+                  {
+                    filename = "__periodic-madness__/graphics/entities/buildings/coldinator-3/south-coldinator-3.png",
+                    priority = "high",
+                    width = 128,
+                    height = 156,
+                    --frame_count = 32,
+                    --line_length = 8,
+                    shift = util.by_pixel(0, -7),
+                    animation_speed = 0.3,
+                    scale = 0.5
+                  },
+                  {
+                    filename = "__periodic-madness__/graphics/entities/buildings/molteninator/north-south-molteninator-shadow.png",
+                    priority = "high",
+                    width = 128,
+                    height = 156,
+                    frame_count = 1,
+                    line_length = 1,
+                    --repeat_count = 32,
+                    draw_as_shadow = true,
+                    shift = util.by_pixel(20, -7),
+                    scale = 0.5
+                  }
+                }
+            },
+            east = 
+            {
+                layers =
+                {
+                  {
+                    filename = "__periodic-madness__/graphics/entities/buildings/coldinator-3/east-coldinator-3.png",
+                    priority = "high",
+                    width = 128,
+                    height = 156,
+                    --frame_count = 32,
+                    --line_length = 8,
+                    shift = util.by_pixel(0, -7),
+                    animation_speed = 0.3,
+                    scale = 0.5
+                  },
+                  {
+                    filename = "__periodic-madness__/graphics/entities/buildings/molteninator/molteninator-shadow.png",
+                    priority = "high",
+                    width = 128,
+                    height = 156,
+                    frame_count = 1,
+                    line_length = 1,
+                    --repeat_count = 32,
+                    draw_as_shadow = true,
+                    shift = util.by_pixel(20, -7),
+                    scale = 0.5
+                  }
+                }
+            },
+            west = 
+            {
+                layers =
+                {
+                  {
+                    filename = "__periodic-madness__/graphics/entities/buildings/coldinator-3/west-coldinator-3.png",
+                    priority = "high",
+                    width = 128,
+                    height = 156,
+                    --frame_count = 32,
+                    --line_length = 8,
+                    shift = util.by_pixel(0, -7),
+                    animation_speed = 0.3,
+                    scale = 0.5
+                  },
+                  {
+                    filename = "__periodic-madness__/graphics/entities/buildings/molteninator/molteninator-shadow.png",
+                    priority = "high",
+                    width = 128,
+                    height = 156,
+                    frame_count = 1,
+                    line_length = 1,
+                    --repeat_count = 32,
+                    draw_as_shadow = true,
+                    shift = util.by_pixel(20, -7),
+                    scale = 0.5
+                  }
+                }
+            },
+        }
+    },
+    graphics_set_flipped = 
+    {
+        animation =
+        {
+            north = 
+            {
+                layers =
+                {
+                  {
+                    filename = "__periodic-madness__/graphics/entities/buildings/molteninator/flipped-north-south-molteninator.png",
+                    priority = "high",
+                    width = 128,
+                    height = 156,
+                    --frame_count = 32,
+                    --line_length = 8,
+                    shift = util.by_pixel(0, -7),
+                    animation_speed = 0.3,
+                    scale = 0.5
+                  },
+                  {
+                    filename = "__periodic-madness__/graphics/entities/buildings/molteninator/molteninator-shadow.png",
+                    priority = "high",
+                    width = 128,
+                    height = 156,
+                    frame_count = 1,
+                    line_length = 1,
+                    --repeat_count = 32,
+                    draw_as_shadow = true,
+                    shift = util.by_pixel(20, -7),
+                    scale = 0.5
+                  }
+                }
+            },
+            south = 
+            {
+                layers =
+                {
+                  {
+                    filename = "__periodic-madness__/graphics/entities/buildings/molteninator/flipped-north-south-molteninator.png",
+                    priority = "high",
+                    width = 128,
+                    height = 156,
+                    --frame_count = 32,
+                    --line_length = 8,
+                    shift = util.by_pixel(0, -7),
+                    animation_speed = 0.3,
+                    scale = 0.5
+                  },
+                  {
+                    filename = "__periodic-madness__/graphics/entities/buildings/molteninator/molteninator-shadow.png",
+                    priority = "high",
+                    width = 128,
+                    height = 156,
+                    frame_count = 1,
+                    line_length = 1,
+                    --repeat_count = 32,
+                    draw_as_shadow = true,
+                    shift = util.by_pixel(20,-7),
+                    scale = 0.5
+                  }
+                }
+            },
+            east = 
+            {
+                layers =
+                {
+                  {
+                    filename = "__periodic-madness__/graphics/entities/buildings/molteninator/flipped-east-west-molteninator.png",
+                    priority = "high",
+                    width = 128,
+                    height = 156,
+                    --frame_count = 32,
+                    --line_length = 8,
+                    shift = util.by_pixel(0, -7),
+                    animation_speed = 0.3,
+                    scale = 0.5
+                  },
+                  {
+                    filename = "__periodic-madness__/graphics/entities/buildings/molteninator/molteninator-shadow.png",
+                    priority = "high",
+                    width = 128,
+                    height = 156,
+                    frame_count = 1,
+                    line_length = 1,
+                    --repeat_count = 32,
+                    draw_as_shadow = true,
+                    shift = util.by_pixel(20, -7),
+                    scale = 0.5
+                  }
+                }
+            },
+            west = 
+            {
+                layers =
+                {
+                  {
+                    filename = "__periodic-madness__/graphics/entities/buildings/molteninator/flipped-east-west-molteninator.png",
+                    priority = "high",
+                    width = 128,
+                    height = 156,
+                    --frame_count = 32,
+                    --line_length = 8,
+                    shift = util.by_pixel(0, -7),
+                    animation_speed = 0.3,
+                    scale = 0.5
+                  },
+                  {
+                    filename = "__periodic-madness__/graphics/entities/buildings/molteninator/molteninator-shadow.png",
+                    priority = "high",
+                    width = 128,
+                    height = 156,
+                    frame_count = 1,
+                    line_length = 1,
+                    --repeat_count = 32,
+                    draw_as_shadow = true,
+                    shift = util.by_pixel(20, -7),
+                    scale = 0.5
+                  }
+                }
+            },
+        }
+    },
+    fluid_boxes =
     {
       {
-        filename = "__periodic-madness__/graphics/entities/buildings/coldinator-3/coldinator-3.png",
-        priority = "high",
-        width = 171,
-        height = 174,
-        frame_count = 32,
-        line_length = 8,
-        animation_speed = 0.3,
-        scale = 0.5
+        production_type = "input",
+        pipe_covers = pipecoverspictures(),
+        priority = "medium",
+        volume = 250,
+        pipe_connections = {{flow_direction = "input", direction = defines.direction.west, position = {-0.5, -0.5}}},
       },
       {
-        filename = "__periodic-madness__/graphics/entities/buildings/molteninator/molteninator-shadow.png",
-        priority = "high",
-        width = 128,
-        height = 156,
-        frame_count = 1,
-        line_length = 1,
-        repeat_count = 32,
-        draw_as_shadow = true,
-        shift = util.by_pixel(39.25, 5),
-        scale = 0.5
-      }
-    }
-  }
-},
-  fluid_boxes =
-  {
-    {
-      production_type = "input",
-      pipe_covers = pipecoverspictures(),
-      priority = "medium",
-      volume = 3500,
-      pipe_connections = {{flow_direction = "input", direction = defines.direction.north, position = {-0.5, -0.5}}},
+        production_type = "output",
+        pipe_covers = pipecoverspictures(),
+        priority = "medium",
+        volume = 3500,
+        pipe_connections = {{flow_direction = "output", direction = defines.direction.south, position = {0.5, 0.5}}},
+      },
     },
-
-    {
-      production_type = "output",
-      pipe_covers = pipecoverspictures(),
-      priority = "medium",
-      volume = 3500,
-      pipe_connections = {{flow_direction = "output", direction = defines.direction.south, position = {0.5, 0.5}}},
-    },
-  },
   collision_box = {{-0.9, -0.9 }, { 0.9, 0.9 }},
   selection_box = {{-1.1, -1.1 }, { 1.1, 1.1 }},
   crafting_categories = {"pm-coldening", "pm-advanced-coldening"},
@@ -13470,6 +14108,319 @@ fluid_boxes =
       orientation_to_variation = false
     }
   },
+  {
+    type = "assembling-machine",
+    name = "pm-pord-inator",
+    icon = "__periodic-madness__/graphics/icons/buildings/molten-inator.png",
+    icon_size = 64,
+    flags = { "placeable-neutral", "placeable-player", "player-creation" },
+    minable = { mining_time = 0.4, result = "pm-molten-inator" },
+    max_health = 300,
+    corpse = "steel-furnace-remnants",
+    dying_explosion = "steel-furnace-explosion",
+    allowed_effects = PM.all_effects(),
+    map_color = {r = 0.659, g = 0.106, b = 0.106},
+    fast_replaceable_group = "pm-molteninator",
+    next_upgrade = "pm-molten-inator-2",
+    circuit_wire_max_distance = assembling_machine_circuit_wire_max_distance,
+    circuit_connector = circuit_connector_definitions["-inator"],
+    use_mirroring = true,
+    working_sound =
+    {
+      sound =
+      {
+        {
+          filename = "__base__/sound/steel-furnace.ogg",
+          volume = 0.5
+        }
+      },
+      max_sounds_per_type = 4,
+      audible_distance_modifier = 0.37,
+      fade_in_ticks = 4,
+      fade_out_ticks = 20
+    },
+    resistances =
+    {
+      {
+        type = "fire",
+        percent = 100
+      }
+    },
+    collision_box = { { -0.9, -0.9 }, { 0.9, 0.9 } },
+    selection_box = { { -1.1, -1.1 }, { 1.1, 1.1 } },
+    crafting_categories = { "pm-moltening" },
+    energy_usage = "320kW",
+    crafting_speed = 1,
+    energy_source =
+    {
+      type = "electric",
+      usage_priority = "secondary-input",
+      emissions_per_minute = {pollution = 10},
+      drain = "13kW"
+    },
+    graphics_set = 
+    {
+        animation =
+        {
+            north = 
+            {
+                layers =
+                {
+                  {
+                    filename = "__periodic-madness__/graphics/entities/buildings/pordinator/north-pordinator.png",
+                    priority = "high",
+                    width = 128,
+                    height = 156,
+                    --frame_count = 32,
+                    --line_length = 8,
+                    shift = util.by_pixel(0, -7),
+                    animation_speed = 0.3,
+                    scale = 0.5
+                  },
+                  {
+                    filename = "__periodic-madness__/graphics/entities/buildings/molteninator/north-south-molteninator-shadow.png",
+                    priority = "high",
+                    width = 128,
+                    height = 156,
+                    frame_count = 1,
+                    line_length = 1,
+                    --repeat_count = 32,
+                    draw_as_shadow = true,
+                    shift = util.by_pixel(20, -7),
+                    scale = 0.5
+                  }
+                }
+            },
+            south = 
+            {
+                layers =
+                {
+                  {
+                    filename = "__periodic-madness__/graphics/entities/buildings/molteninator/north-south-molteninator.png",
+                    priority = "high",
+                    width = 128,
+                    height = 156,
+                    --frame_count = 32,
+                    --line_length = 8,
+                    shift = util.by_pixel(0, -7),
+                    animation_speed = 0.3,
+                    scale = 0.5
+                  },
+                  {
+                    filename = "__periodic-madness__/graphics/entities/buildings/molteninator/north-south-molteninator-shadow.png",
+                    priority = "high",
+                    width = 128,
+                    height = 156,
+                    frame_count = 1,
+                    line_length = 1,
+                    --repeat_count = 32,
+                    draw_as_shadow = true,
+                    shift = util.by_pixel(20, -7),
+                    scale = 0.5
+                  }
+                }
+            },
+            east = 
+            {
+                layers =
+                {
+                  {
+                    filename = "__periodic-madness__/graphics/entities/buildings/molteninator/east-west-molteninator.png",
+                    priority = "high",
+                    width = 128,
+                    height = 156,
+                    --frame_count = 32,
+                    --line_length = 8,
+                    shift = util.by_pixel(0, -7),
+                    animation_speed = 0.3,
+                    scale = 0.5
+                  },
+                  {
+                    filename = "__periodic-madness__/graphics/entities/buildings/molteninator/molteninator-shadow.png",
+                    priority = "high",
+                    width = 128,
+                    height = 156,
+                    frame_count = 1,
+                    line_length = 1,
+                    --repeat_count = 32,
+                    draw_as_shadow = true,
+                    shift = util.by_pixel(20, -7),
+                    scale = 0.5
+                  }
+                }
+            },
+            west = 
+            {
+                layers =
+                {
+                  {
+                    filename = "__periodic-madness__/graphics/entities/buildings/molteninator/east-west-molteninator.png",
+                    priority = "high",
+                    width = 128,
+                    height = 156,
+                    --frame_count = 32,
+                    --line_length = 8,
+                    shift = util.by_pixel(0, -7),
+                    animation_speed = 0.3,
+                    scale = 0.5
+                  },
+                  {
+                    filename = "__periodic-madness__/graphics/entities/buildings/molteninator/molteninator-shadow.png",
+                    priority = "high",
+                    width = 128,
+                    height = 156,
+                    frame_count = 1,
+                    line_length = 1,
+                    --repeat_count = 32,
+                    draw_as_shadow = true,
+                    shift = util.by_pixel(20, -7),
+                    scale = 0.5
+                  }
+                }
+            },
+        }
+    },
+    graphics_set_flipped = 
+    {
+        animation =
+        {
+            north = 
+            {
+                layers =
+                {
+                  {
+                    filename = "__periodic-madness__/graphics/entities/buildings/molteninator/flipped-north-south-molteninator.png",
+                    priority = "high",
+                    width = 128,
+                    height = 156,
+                    --frame_count = 32,
+                    --line_length = 8,
+                    shift = util.by_pixel(0, -7),
+                    animation_speed = 0.3,
+                    scale = 0.5
+                  },
+                  {
+                    filename = "__periodic-madness__/graphics/entities/buildings/molteninator/molteninator-shadow.png",
+                    priority = "high",
+                    width = 128,
+                    height = 156,
+                    frame_count = 1,
+                    line_length = 1,
+                    --repeat_count = 32,
+                    draw_as_shadow = true,
+                    shift = util.by_pixel(20, -7),
+                    scale = 0.5
+                  }
+                }
+            },
+            south = 
+            {
+                layers =
+                {
+                  {
+                    filename = "__periodic-madness__/graphics/entities/buildings/molteninator/flipped-north-south-molteninator.png",
+                    priority = "high",
+                    width = 128,
+                    height = 156,
+                    --frame_count = 32,
+                    --line_length = 8,
+                    shift = util.by_pixel(0, -7),
+                    animation_speed = 0.3,
+                    scale = 0.5
+                  },
+                  {
+                    filename = "__periodic-madness__/graphics/entities/buildings/molteninator/molteninator-shadow.png",
+                    priority = "high",
+                    width = 128,
+                    height = 156,
+                    frame_count = 1,
+                    line_length = 1,
+                    --repeat_count = 32,
+                    draw_as_shadow = true,
+                    shift = util.by_pixel(20,-7),
+                    scale = 0.5
+                  }
+                }
+            },
+            east = 
+            {
+                layers =
+                {
+                  {
+                    filename = "__periodic-madness__/graphics/entities/buildings/molteninator/flipped-east-west-molteninator.png",
+                    priority = "high",
+                    width = 128,
+                    height = 156,
+                    --frame_count = 32,
+                    --line_length = 8,
+                    shift = util.by_pixel(0, -7),
+                    animation_speed = 0.3,
+                    scale = 0.5
+                  },
+                  {
+                    filename = "__periodic-madness__/graphics/entities/buildings/molteninator/molteninator-shadow.png",
+                    priority = "high",
+                    width = 128,
+                    height = 156,
+                    frame_count = 1,
+                    line_length = 1,
+                    --repeat_count = 32,
+                    draw_as_shadow = true,
+                    shift = util.by_pixel(20, -7),
+                    scale = 0.5
+                  }
+                }
+            },
+            west = 
+            {
+                layers =
+                {
+                  {
+                    filename = "__periodic-madness__/graphics/entities/buildings/molteninator/flipped-east-west-molteninator.png",
+                    priority = "high",
+                    width = 128,
+                    height = 156,
+                    --frame_count = 32,
+                    --line_length = 8,
+                    shift = util.by_pixel(0, -7),
+                    animation_speed = 0.3,
+                    scale = 0.5
+                  },
+                  {
+                    filename = "__periodic-madness__/graphics/entities/buildings/molteninator/molteninator-shadow.png",
+                    priority = "high",
+                    width = 128,
+                    height = 156,
+                    frame_count = 1,
+                    line_length = 1,
+                    --repeat_count = 32,
+                    draw_as_shadow = true,
+                    shift = util.by_pixel(20, -7),
+                    scale = 0.5
+                  }
+                }
+            },
+        }
+    },
+    fluid_boxes =
+    {
+      {
+        production_type = "input",
+        pipe_covers = pipecoverspictures(),
+        priority = "medium",
+        volume = 100,
+        pipe_connections = {{flow_direction = "input", direction = defines.direction.north, position = {-0.5, -0.5}}},
+      },
+      {
+
+        production_type = "output",
+        pipe_covers = pipecoverspictures(),
+        priority = "medium",
+        volume = 100,
+        pipe_connections = {{flow_direction = "output", direction = defines.direction.north, position = {0.5, -0.5}}},
+      },
+    },
+  }--[[@as data.AssemblingMachinePrototype]],
 })
 data:extend({
 fireutil.add_magnesium_fire_graphics_and_effects_definitions

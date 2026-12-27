@@ -291,6 +291,7 @@ data:extend({
     categories = {"pm-advanced-molding"},
     enabled = false,
     allow_decomposition = false,
+    main_product = "pm-fluid-integrated-circuit-mold",
     ingredients =
     {
       PM.ingredient("pm-integrated-circuit-mold", 3),
