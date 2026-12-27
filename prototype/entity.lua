@@ -3066,7 +3066,7 @@ data:extend({
                 layers =
                 {
                   {
-                    filename = "__periodic-madness__/graphics/entities/buildings/molteninator/flipped-north-south-molteninator.png",
+                    filename = "__periodic-madness__/graphics/entities/buildings/coldinator/flipped-north-coldinator.png",
                     priority = "high",
                     width = 128,
                     height = 156,
@@ -3095,7 +3095,7 @@ data:extend({
                 layers =
                 {
                   {
-                    filename = "__periodic-madness__/graphics/entities/buildings/molteninator/flipped-north-south-molteninator.png",
+                    filename = "__periodic-madness__/graphics/entities/buildings/coldinator/flipped-south-coldinator.png",
                     priority = "high",
                     width = 128,
                     height = 156,
@@ -3124,7 +3124,7 @@ data:extend({
                 layers =
                 {
                   {
-                    filename = "__periodic-madness__/graphics/entities/buildings/molteninator/flipped-east-west-molteninator.png",
+                    filename = "__periodic-madness__/graphics/entities/buildings/coldinator/flipped-east-coldinator.png",
                     priority = "high",
                     width = 128,
                     height = 156,
@@ -3153,7 +3153,7 @@ data:extend({
                 layers =
                 {
                   {
-                    filename = "__periodic-madness__/graphics/entities/buildings/molteninator/flipped-east-west-molteninator.png",
+                    filename = "__periodic-madness__/graphics/entities/buildings/coldinator/flipped-west-coldinator.png",
                     priority = "high",
                     width = 128,
                     height = 156,
@@ -3695,7 +3695,7 @@ data:extend({
                 layers =
                 {
                   {
-                    filename = "__periodic-madness__/graphics/entities/buildings/molteninator/flipped-north-south-molteninator.png",
+                    filename = "__periodic-madness__/graphics/entities/buildings/coldinator-2/flipped-north-coldinator-2.png",
                     priority = "high",
                     width = 128,
                     height = 156,
@@ -3724,7 +3724,7 @@ data:extend({
                 layers =
                 {
                   {
-                    filename = "__periodic-madness__/graphics/entities/buildings/molteninator/flipped-north-south-molteninator.png",
+                    filename = "__periodic-madness__/graphics/entities/buildings/coldinator-2/flipped-south-coldinator-2.png",
                     priority = "high",
                     width = 128,
                     height = 156,
@@ -3753,7 +3753,7 @@ data:extend({
                 layers =
                 {
                   {
-                    filename = "__periodic-madness__/graphics/entities/buildings/molteninator/flipped-east-west-molteninator.png",
+                    filename = "__periodic-madness__/graphics/entities/buildings/coldinator-2/flipped-east-coldinator-2.png",
                     priority = "high",
                     width = 128,
                     height = 156,
@@ -3782,7 +3782,7 @@ data:extend({
                 layers =
                 {
                   {
-                    filename = "__periodic-madness__/graphics/entities/buildings/molteninator/flipped-east-west-molteninator.png",
+                    filename = "__periodic-madness__/graphics/entities/buildings/coldinator-2/flipped-west-coldinator-2.png",
                     priority = "high",
                     width = 128,
                     height = 156,
