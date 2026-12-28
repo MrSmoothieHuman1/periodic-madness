@@ -21,6 +21,8 @@
         ["pm-advanced-circuit-molding", "pm-advanced-breadboard-mold"],
         ["pm-advanced-integrated-circuit-pressing", "pm-advanced-integrated-circuit-mold"],
         ["pm-zinc-disk-cathodization", "pm-zinc-cathode"],
-        ["pm-copper-disk-anodization", "pm-copper-anode"]
+        ["pm-copper-disk-anodization", "pm-copper-anode"],
+        ["pm-voltatic-pile-charging", "pm-charged-voltatic-pile"],
+        ["pm-voltatic-pile", "pm-uncharged-voltatic-pile"]
     ]
 }

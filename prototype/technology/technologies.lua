@@ -644,8 +644,8 @@ data:extend({
     {
       PM.unlock_recipe("pm-copper-anode"),
       PM.unlock_recipe("pm-zinc-cathode"),
-      PM.unlock_recipe("pm-voltatic-pile"),
-      PM.unlock_recipe("pm-voltatic-pile-charging"),
+      PM.unlock_recipe("pm-uncharged-voltatic-pile"),
+      PM.unlock_recipe("pm-charged-voltatic-pile"),
       PM.unlock_recipe("pm-voltatic-pile-fixing"),
       PM.unlock_recipe("pm-voltatic-charger"),
       PM.unlock_recipe("pm-voltatic-discharger"),
@@ -1583,31 +1583,6 @@ data:extend({
       },
       time = 45
     },
-  },
-  {
-    type = "technology",
-    name = "pm-basic-battery-charging",
-    icon_size = 256,
-    icon = "__periodic-madness__/graphics/technology/battery-charging.png",
-    effects =
-    {
-      PM.unlock_recipe("pm-battery-charger"),
-      PM.unlock_recipe("pm-battery-discharger"),
-      PM.unlock_recipe("pm-charged-vanadium-redox-battery"),
-      PM.unlock_recipe("pm-vanadium-redox-battery-fixing")
-    },
-    prerequisites = {"pm-voltatic-piles", "advanced-circuit", "pm-vanadium-oxide-redox-batteries"},
-    unit =
-    {
-      count = 150,
-      ingredients =
-      {
-        {"automation-science-pack", 1},
-        {"logistic-science-pack", 1},
-        {"pm-advanced-advanced-transition-metal-science-pack", 1},
-      },
-      time = 30
-    }
   },
   {
     type = "technology",
@@ -4200,31 +4175,6 @@ data:extend({
         {"pm-alkali-metal-science-pack", 1},
       },
       time = 60
-    }
-  },
-  {
-    type = "technology",
-    name = "pm-advanced-battery-charging-1",
-    icon_size = 256,
-    icon = "__periodic-madness__/graphics/technology/advanced-battery-charging.png",
-    effects =
-    {
-      PM.unlock_recipe("pm-charged-lithium-sulfur-battery"),
-      PM.unlock_recipe("pm-lithium-sulfur-battery-fixing")
-    },
-    prerequisites = {"pm-basic-battery-charging", "pm-lithium-sulfur-battery"},
-    unit =
-    {
-      count = 400,
-      ingredients =
-      {
-        {"automation-science-pack", 1},
-        {"logistic-science-pack", 1},
-        {"pm-advanced-advanced-transition-metal-science-pack", 1},
-        {"chemical-science-pack", 1},
-        {"pm-alkali-metal-science-pack", 1},
-      },
-      time = 80
     }
   },
   {

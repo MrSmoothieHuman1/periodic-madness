@@ -910,44 +910,6 @@ data:extend({
   },
   {
     type = "recipe",
-    name = "pm-battery-charger",
-    subgroup = "pm-battery-machine",
-    order = "c",
-    enabled = false,
-    ingredients =
-    {
-      PM.ingredient("copper-cable", 10),
-      PM.ingredient("pm-polyethylene-plastic", 4),
-      PM.ingredient("pm-fluid-circuit", 2),
-      PM.ingredient("advanced-circuit", 4),
-      PM.ingredient("pm-heavyweight-framing", 8)
-    },
-    results =
-    {
-      PM.product("pm-battery-charger"):amount(1):done()
-    }
-  },
-  {
-    type = "recipe",
-    name = "pm-battery-discharger",
-    subgroup = "pm-battery-machine",
-    order = "d",
-    enabled = false,
-    ingredients =
-    {
-      PM.ingredient("copper-cable", 10),
-      PM.ingredient("pm-polyethylene-plastic", 4),
-      PM.ingredient("pm-fluid-circuit", 4),
-      PM.ingredient("advanced-circuit", 2),
-      PM.ingredient("pm-heavyweight-framing", 8)
-    },
-    results =
-    {
-      PM.product("pm-battery-discharger"):amount(1):done()
-    }
-  },
-  {
-    type = "recipe",
     name = "pm-stainless-steel-pump",
     subgroup = "energy-pipe-distribution",
     order = "b[pipe]-d[pump]",

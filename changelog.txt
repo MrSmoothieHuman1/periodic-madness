@@ -85,6 +85,7 @@ Date: 2025-11-05
     - Moved voltatic piles into ATM science.
     - Removed copper/zinc discs, now everything that used to use them now uses the anode/cathode.
     - Changed the cathode/anode recipe from 1 plate > 4 discs, 1 disc > 1 cathode/anode, to 2 plate > 1 cathode/anode.
+    - Removed charged and broken variants of batteries, and removed battery chargers/dischargers. This was to remove bloat, make batteries easier to organise and to incentive using other options (voltatic, strontium).
 
   Fixes:
     - Fixed borosilicate glass not unlocking borosilicate ampules and borosilicate magneto orbital traps.

@@ -4,13 +4,13 @@ data:extend({
 
   {
     type = "recipe",
-    name = "pm-voltatic-pile",
+    name = "pm-uncharged-voltatic-pile",
     energy_required = 4,
     enabled = false,
     ingredients =
     {
-      PM.ingredient("pm-copper-anode", 6),
-      PM.ingredient("pm-zinc-cathode", 6),
+      PM.ingredient("pm-copper-anode", 4),
+      PM.ingredient("pm-zinc-cathode", 4),
     },
     results = {
       PM.product("pm-uncharged-voltatic-pile"):amount(1):done()
@@ -18,14 +18,11 @@ data:extend({
   },
   {
     type = "recipe",
-    name = "pm-voltatic-pile-charging",
-    icon_size = 128,
-    icon = "__periodic-madness__/graphics/icons/charged-voltatic-pile.png",
-    subgroup = "pm-batteries",
-    order = "g",
+    name = "pm-charged-voltatic-pile",
     categories = {"pm-voltatic-charging"},
     enabled = false,
     energy_required = 1,
+    main_product = "pm-charged-voltatic-pile",
     ingredients =
     {
       PM.ingredient("pm-uncharged-voltatic-pile", 1)
@@ -40,14 +37,14 @@ data:extend({
     type = "recipe",
     name = "pm-voltatic-pile-fixing",
     subgroup = "pm-batteries",
-    order = "h",
+    order = "ea",
     enabled = false,
     energy_required = 2,
     ingredients =
     {
       PM.ingredient("pm-broken-voltatic-pile", 1),
-      PM.ingredient("pm-copper-anode", 3),
-      PM.ingredient("pm-zinc-cathode", 3),
+      PM.ingredient("pm-copper-anode", 2),
+      PM.ingredient("pm-zinc-cathode", 2),
     },
     results = {
       PM.product("pm-uncharged-voltatic-pile"):amount(1):done()
@@ -259,75 +256,6 @@ data:extend({
     results =
     {
       PM.product("pm-selenium-sulfur-battery"):amount(1):done()
-    }
-  },
-
-  {
-    type = "recipe",
-    name = "pm-charged-vanadium-redox-battery",
-    categories = {"pm-battery-charging"},
-    energy_required = 5,
-    enabled = false,
-    main_product = "pm-charged-vanadium-redox-battery",
-    ingredients =
-    {
-      PM.ingredient("pm-vanadium-redox-battery", 1)
-    },
-    results =
-    {
-      PM.product("pm-charged-vanadium-redox-battery"):amount(1):chance(0.8):done(),
-      PM.product("pm-broken-vanadium-redox-battery"):amount(1):chance(0.2):done()
-    }
-  },
-  {
-    type = "recipe",
-    name = "pm-charged-lithium-sulfur-battery",
-    categories = {"pm-battery-charging"},
-    energy_required = 2.5,
-    enabled = false,
-    main_product = "pm-charged-lithium-sulfur-battery",
-    ingredients =
-    {
-      PM.ingredient("pm-lithium-sulfur-battery", 1)
-    },
-    results =
-    {
-      PM.product("pm-charged-lithium-sulfur-battery"):amount(1):chance(0.9):done(),
-      PM.product("pm-broken-lithium-sulfur-battery"):amount(1):chance(0.1):done()
-    }
-  },
-  {
-    type = "recipe",
-    name = "pm-vanadium-redox-battery-fixing",
-    categories = {"crafting-with-fluid"},
-    energy_required = 5,
-    enabled = false,
-    ingredients =
-    {
-      PM.ingredient("pm-broken-vanadium-redox-battery", 2),
-      PM.ingredient("pm-zinc-cathode", 3),
-      PM.ingredient("pm-vanadium-oxide-negative-solution", 20, "fluid")
-    },
-    results = 
-    {
-      PM.product("pm-vanadium-redox-battery"):amount(2):done()
-    }
-  },
-  {
-    type = "recipe",
-    name = "pm-lithium-sulfur-battery-fixing",
-    categories = {"crafting-with-fluid"},
-    energy_required = 5,
-    enabled = false,
-    ingredients =
-    {
-      PM.ingredient("pm-broken-lithium-sulfur-battery", 2),
-      PM.ingredient("pm-lithium-ore", 6),
-      PM.ingredient("pm-ethylene-carbonate", 20, "fluid")
-    },
-    results = 
-    {
-      PM.product("pm-lithium-sulfur-battery"):amount(2):done()
     }
   },
 } --[[@as data.RecipePrototype[] ]])

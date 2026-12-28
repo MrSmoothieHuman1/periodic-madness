@@ -2485,10 +2485,6 @@ data:extend({
   },
   {
     type = "fuel-category",
-    name = "pm-charged-batteries"
-  },
-  {
-    type = "fuel-category",
     name = "pm-fuel-rods"
   },
   {
