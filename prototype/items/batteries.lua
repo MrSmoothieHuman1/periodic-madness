@@ -4,29 +4,11 @@ data:extend({
 
   {
     type = "item",
-    name = "pm-copper-disc",
-    icon_size = 64,
-    icon = "__periodic-madness__/graphics/icons/copper-disc.png",
-    subgroup = "pm-batteries",
-    order = "a",
-    stack_size = 400
-  },
-  {
-    type = "item",
-    name = "pm-zinc-disc",
-    icon_size = 64,
-    icon = "__periodic-madness__/graphics/icons/zinc-disc.png",
-    subgroup = "pm-batteries",
-    order = "b",
-    stack_size = 400
-  },
-  {
-    type = "item",
     name = "pm-uncharged-voltatic-pile",
     icon_size = 128,
     icon = "__periodic-madness__/graphics/icons/voltatic-pile.png",
     subgroup = "pm-batteries",
-    order = "f",
+    order = "c",
     stack_size = 50
   },
   {
@@ -35,7 +17,7 @@ data:extend({
     icon_size = 128,
     icon = "__periodic-madness__/graphics/icons/broken-voltatic-pile.png",
     subgroup = "pm-batteries",
-    order = "g",
+    order = "d",
     stack_size = 50
   },
   {
@@ -44,7 +26,7 @@ data:extend({
     icon_size = 128,
     icon = "__periodic-madness__/graphics/icons/charged-voltatic-pile.png",
     subgroup = "pm-batteries",
-    order = "h",
+    order = "e",
     fuel_value = "1MJ",
     fuel_categories = {"pm-voltatic-piles"},
     burnt_result = "pm-uncharged-voltatic-pile",
@@ -56,7 +38,7 @@ data:extend({
     icon_size = 64,
     icon = "__periodic-madness__/graphics/icons/copper-anode.png",
     subgroup = "pm-batteries",
-    order = "c",
+    order = "a",
     stack_size = 400
   },
   {
@@ -65,17 +47,8 @@ data:extend({
     icon_size = 64,
     icon = "__periodic-madness__/graphics/icons/zinc-cathode.png",
     subgroup = "pm-batteries",
-    order = "d",
+    order = "b",
     stack_size = 400
-  },
-  {
-    type = "item",
-    name = "pm-vanadium-oxide",
-    icon_size = 64,
-    icon = "__periodic-madness__/graphics/icons/vanadium-oxide.png",
-    subgroup = "pm-batteries",
-    order = "i",
-    stack_size = 300
   },
   {
     type = "item",
@@ -83,7 +56,7 @@ data:extend({
     icon_size = 64,
     icon = "__periodic-madness__/graphics/icons/vanadium-redox-battery.png",
     subgroup = "pm-batteries",
-    order = "j",
+    order = "g",
     stack_size = 150
   },
   {
@@ -110,7 +83,7 @@ data:extend({
       }
     },
     subgroup = "pm-batteries",
-    order = "ja",
+    order = "g",
     burnt_result = "pm-vanadium-redox-battery",
     fuel_categories = {"pm-charged-batteries"},
     fuel_value = "50MJ",
@@ -122,7 +95,7 @@ data:extend({
     icon_size = 64,
     icon = "__periodic-madness__/graphics/icons/vanadium-redox-battery.png",
     subgroup = "pm-batteries",
-    order = "jb",
+    order = "h",
     stack_size = 30
   },
   {
@@ -131,7 +104,7 @@ data:extend({
     icon_size = 64,
     icon = "__periodic-madness__/graphics/icons/lithium-sulfur-battery.png",
     subgroup = "pm-batteries",
-    order = "l",
+    order = "i",
     stack_size = 250
   },
   {
@@ -158,7 +131,7 @@ data:extend({
       }
     },
     subgroup = "pm-batteries",
-    order = "la",
+    order = "j",
     burnt_result = "pm-lithium-sulfur-battery",
     fuel_categories = {"pm-charged-batteries"},
     fuel_value = "25MJ",
@@ -170,7 +143,7 @@ data:extend({
     icon_size = 64,
     icon = "__periodic-madness__/graphics/icons/lithium-sulfur-battery.png",
     subgroup = "pm-batteries",
-    order = "lb",
+    order = "k",
     stack_size = 50
   },
   {
@@ -179,8 +152,17 @@ data:extend({
     icon_size = 64,
     icon = "__periodic-madness__/graphics/icons/lithium-cobalt-battery.png",
     subgroup = "pm-batteries",
-    order = "k",
+    order = "l",
     stack_size = 200
+  },
+  {
+    type = "item",
+    name = "pm-lead-fluoride",
+    icon_size = 64,
+    icon = "__periodic-madness__/graphics/icons/lead-fluoride.png",
+    subgroup = "pm-batteries",
+    order = "m",
+    stack_size = 50
   },
   {
     type = "item",
@@ -188,7 +170,7 @@ data:extend({
     icon_size = 64,
     icon = "__periodic-madness__/graphics/icons/selenium-sulfur-battery.png",
     subgroup = "pm-batteries",
-    order = "q",
+    order = "n",
     stack_size = 300
   },
   {
@@ -197,7 +179,7 @@ data:extend({
     icon_size = 64,
     icon = "__periodic-madness__/graphics/icons/battery-casing.png",
     subgroup = "pm-batteries",
-    order = "e",
+    order = "f",
     stack_size = 400
   },
 })

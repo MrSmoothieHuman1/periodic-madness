@@ -7,12 +7,10 @@ data:extend({
     name = "pm-voltatic-pile",
     energy_required = 4,
     enabled = false,
-    subgroup = "pm-batteries",
-    order = "f",
     ingredients =
     {
-      PM.ingredient("pm-copper-disc", 8),
-      PM.ingredient("pm-zinc-disc", 8),
+      PM.ingredient("pm-copper-anode", 6),
+      PM.ingredient("pm-zinc-cathode", 6),
     },
     results = {
       PM.product("pm-uncharged-voltatic-pile"):amount(1):done()
@@ -48,8 +46,8 @@ data:extend({
     ingredients =
     {
       PM.ingredient("pm-broken-voltatic-pile", 1),
-      PM.ingredient("pm-copper-disc", 4),
-      PM.ingredient("pm-zinc-disc", 4),
+      PM.ingredient("pm-copper-anode", 3),
+      PM.ingredient("pm-zinc-cathode", 3),
     },
     results = {
       PM.product("pm-uncharged-voltatic-pile"):amount(1):done()
@@ -57,15 +55,13 @@ data:extend({
   },
   {
     type = "recipe",
-    name = "pm-copper-disk-anodization",
+    name = "pm-copper-anode",
     enabled = false,
-    energy_required = 3.2,
+    energy_required = 6.4,
     categories = {"smelting"},
-    subgroup = "pm-batteries",
-    order = "c",
     ingredients =
     {
-      PM.ingredient("pm-copper-disc", 1)
+      PM.ingredient("copper-plate", 2)
     },
     results =
     {
@@ -74,47 +70,13 @@ data:extend({
   },
   {
     type = "recipe",
-    name = "pm-copper-disc",
+    name = "pm-zinc-cathode",
     enabled = false,
-    energy_required = 0.5,
-    subgroup = "pm-batteries",
-    order = "a",
-    ingredients =
-    {
-      PM.ingredient("copper-plate", 1)
-    },
-    results =
-    {
-      PM.product("pm-copper-disc"):amount(4):done()
-    }
-  },
-  {
-    type = "recipe",
-    name = "pm-zinc-disc",
-    energy_required = 0.5,
-    enabled = false,
-    subgroup = "pm-batteries",
-    order = "b",
-    ingredients =
-    {
-      PM.ingredient("pm-zinc-plate", 1)
-    },
-    results =
-    {
-      PM.product("pm-zinc-disc"):amount(4):done()
-    }
-  },
-  {
-    type = "recipe",
-    name = "pm-zinc-disk-cathodization",
-    enabled = false,
-    energy_required = 3.2,
+    energy_required = 6.4,
     categories = {"smelting"},
-    subgroup = "pm-batteries",
-    order = "d",
     ingredients =
     {
-      PM.ingredient("pm-zinc-disc", 1)
+      PM.ingredient("pm-zinc-plate", 2)
     },
     results =
     {
@@ -127,8 +89,6 @@ data:extend({
     enabled = false,
     energy_required = 2,
     categories = {"crafting-with-fluid"},
-    subgroup = "pm-batteries",
-    order = "i",
     allow_productivity = true,
     ingredients =
     {
@@ -146,8 +106,6 @@ data:extend({
     enabled = false,
     energy_required = 2,
     categories = {"chemistry"},
-    subgroup = "pm-batteries",
-    order = "j",
     ingredients =
     {
       PM.ingredient("pm-vanadium-oxide", 2),
@@ -164,8 +122,6 @@ data:extend({
     enabled = false,
     energy_required = 2,
     categories = {"chemistry"},
-    subgroup = "pm-batteries",
-    order = "k",
     ingredients =
     {
       PM.ingredient("pm-vanadium-oxide", 2),
@@ -181,8 +137,6 @@ data:extend({
     name = "pm-battery-casing",
     enabled = false,
     energy_required = 2,
-    subgroup = "pm-batteries",
-    order = "e",
     allow_productivity = true,
     ingredients =
     {
@@ -199,8 +153,6 @@ data:extend({
     type = "recipe",
     name = "pm-vanadium-redox-battery",
     categories = {"chemistry"},
-    subgroup = "pm-batteries",
-    order = "l",
     energy_required = 6,
     enabled = false,
     allow_productivity = true,
@@ -223,8 +175,6 @@ data:extend({
     enabled = false,
     energy_required = 4,
     categories = {"chemistry"},
-    subgroup = "pm-batteries",
-    order = "m",
     allow_productivity = true,
     ingredients =
     {
@@ -240,8 +190,6 @@ data:extend({
     type = "recipe",
     name = "pm-lithium-ion-battery",
     categories = {"chemistry"},
-    subgroup = "pm-batteries",
-    order = "n",
     energy_required = 6,
     enabled = false,
     allow_productivity = true,
@@ -261,8 +209,6 @@ data:extend({
     type = "recipe",
     name = "pm-lithium-sulfur-battery",
     categories = {"chemistry"},
-    subgroup = "pm-batteries",
-    order = "o",
     energy_required = 6,
     enabled = false,
     allow_productivity = true,
@@ -284,8 +230,6 @@ data:extend({
     enabled = false,
     energy_required = 3,
     categories = {"pm-acids"},
-    subgroup = "pm-batteries",
-    order = "p",
     allow_productivity = true,
     ingredients =
     {
@@ -301,8 +245,6 @@ data:extend({
     type = "recipe",
     name = "pm-selenium-sulfur-battery",
     categories = {"chemistry"},
-    subgroup = "pm-batteries",
-    order = "q",
     energy_required = 6,
     enabled = false,
     allow_productivity = true,
@@ -324,8 +266,6 @@ data:extend({
     type = "recipe",
     name = "pm-charged-vanadium-redox-battery",
     categories = {"pm-battery-charging"},
-    subgroup = "pm-batteries",
-    order = "la",
     energy_required = 5,
     enabled = false,
     main_product = "pm-charged-vanadium-redox-battery",
@@ -343,8 +283,6 @@ data:extend({
     type = "recipe",
     name = "pm-charged-lithium-sulfur-battery",
     categories = {"pm-battery-charging"},
-    subgroup = "pm-batteries",
-    order = "oa",
     energy_required = 2.5,
     enabled = false,
     main_product = "pm-charged-lithium-sulfur-battery",
@@ -362,8 +300,6 @@ data:extend({
     type = "recipe",
     name = "pm-vanadium-redox-battery-fixing",
     categories = {"crafting-with-fluid"},
-    subgroup = "pm-batteries",
-    order = "lb",
     energy_required = 5,
     enabled = false,
     ingredients =
@@ -381,8 +317,6 @@ data:extend({
     type = "recipe",
     name = "pm-lithium-sulfur-battery-fixing",
     categories = {"crafting-with-fluid"},
-    subgroup = "pm-batteries",
-    order = "ob",
     energy_required = 5,
     enabled = false,
     ingredients =

@@ -19,6 +19,8 @@
         ["pm-orange-circuit-molding", "pm-fluid-breadboard-mold"],
         ["pm-fluid-integrated-circuit-pressing", "pm-fluid-integrated-circuit-mold"],
         ["pm-advanced-circuit-molding", "pm-advanced-breadboard-mold"],
-        ["pm-advanced-integrated-circuit-pressing", "pm-advanced-integrated-circuit-mold"]
+        ["pm-advanced-integrated-circuit-pressing", "pm-advanced-integrated-circuit-mold"],
+        ["pm-zinc-disk-cathodization", "pm-zinc-cathode"],
+        ["pm-copper-disk-anodization", "pm-copper-anode"]
     ]
 }

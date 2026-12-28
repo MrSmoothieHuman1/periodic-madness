@@ -200,32 +200,6 @@ data:extend({
   },
   {
     type = "technology",
-    name = "pm-voltatic-piles",
-    icon_size = 256,
-    icon = "__periodic-madness__/graphics/technology/voltatic-piles.png",
-    effects =
-    {
-      PM.unlock_recipe("pm-copper-disc"),
-      PM.unlock_recipe("pm-zinc-disc"),
-      PM.unlock_recipe("pm-voltatic-pile"),
-      PM.unlock_recipe("pm-voltatic-pile-charging"),
-      PM.unlock_recipe("pm-voltatic-pile-fixing"),
-      PM.unlock_recipe("pm-voltatic-charger"),
-      PM.unlock_recipe("pm-voltatic-discharger"),
-    },
-    prerequisites = {"electronics"},
-    unit =
-    {
-      count = 50,
-      ingredients =
-      {
-        {"automation-science-pack", 1}
-      },
-      time = 20
-    }
-  },
-  {
-    type = "technology",
     name = "pm-advanced-basic-tubing",
     icon_size = 256,
     icon = "__periodic-madness__/graphics/technology/advanced-basic-multimetal-items.png",
@@ -661,6 +635,33 @@ data:extend({
       time = 30
     }
   },
+  {
+    type = "technology",
+    name = "pm-voltatic-piles",
+    icon_size = 256,
+    icon = "__periodic-madness__/graphics/technology/voltatic-piles.png",
+    effects =
+    {
+      PM.unlock_recipe("pm-copper-anode"),
+      PM.unlock_recipe("pm-zinc-cathode"),
+      PM.unlock_recipe("pm-voltatic-pile"),
+      PM.unlock_recipe("pm-voltatic-pile-charging"),
+      PM.unlock_recipe("pm-voltatic-pile-fixing"),
+      PM.unlock_recipe("pm-voltatic-charger"),
+      PM.unlock_recipe("pm-voltatic-discharger"),
+    },
+    prerequisites = {"logistic-science-pack"},
+    unit =
+    {
+      count = 75,
+      ingredients =
+      {
+        {"automation-science-pack", 1},
+        {"logistic-science-pack", 1},
+      },
+      time = 30
+    }
+  },
 
 --MARK: A-ATM science
   {
@@ -978,13 +979,11 @@ data:extend({
     {
       PM.unlock_recipe("pm-vanadium-oxide"),
       PM.unlock_recipe("pm-battery-casing"),
-      PM.unlock_recipe("pm-copper-disk-anodization"),
-      PM.unlock_recipe("pm-zinc-disk-cathodization"),
       PM.unlock_recipe("pm-vanadium-oxide-positive-solution"),
       PM.unlock_recipe("pm-vanadium-oxide-negative-solution"),
       PM.unlock_recipe("pm-vanadium-redox-battery")
     },
-    prerequisites = {"pm-vanadium-processing"},
+    prerequisites = {"pm-vanadium-processing", "battery"},
     unit =
     {
       count = 100,

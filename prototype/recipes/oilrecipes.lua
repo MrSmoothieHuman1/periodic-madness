@@ -1778,6 +1778,14 @@ data.raw["recipe"]["solid-fuel-from-petroleum-gas"].hidden = true
 data.raw["recipe"]["solid-fuel-from-heavy-oil"].hidden_in_factoriopedia = true
 data.raw["recipe"]["solid-fuel-from-light-oil"].hidden_in_factoriopedia = true
 data.raw["recipe"]["solid-fuel-from-petroleum-gas"].hidden_in_factoriopedia = true
+data.raw["recipe"]["heavy-oil-cracking"].hidden = true
+data.raw["recipe"]["light-oil-cracking"].hidden = true
+data.raw["recipe"]["basic-oil-processing"].hidden = true
+data.raw["recipe"]["advanced-oil-processing"].hidden = true
+data.raw["recipe"]["heavy-oil-cracking"].hidden_in_factoriopedia = true
+data.raw["recipe"]["light-oil-cracking"].hidden_in_factoriopedia = true
+data.raw["recipe"]["basic-oil-processing"].hidden_in_factoriopedia = true
+data.raw["recipe"]["advanced-oil-processing"].hidden_in_factoriopedia = true
 
 data.raw["recipe"]["coal-liquefaction"].subgroup = "pm-oil"
 data.raw["recipe"]["coal-liquefaction"].order = "c"

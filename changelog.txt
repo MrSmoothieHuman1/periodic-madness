@@ -82,10 +82,15 @@ Date: 2025-11-05
     - Changed advanced integrated circuits to take 2 tungsten and 3 gold wire, up from 2 gold wire.
     - Added germanium ore to the processing integrated circuits recipe. These changes are here to make circuit molding more balanceable, give more use to germanium/tungsten and to make IC's have a scaling ingredient count.
     - Moved processing unit molding into its own subgroup, like their normal counterparts.
+    - Moved voltatic piles into ATM science.
+    - Removed copper/zinc discs, now everything that used to use them now uses the anode/cathode.
+    - Changed the cathode/anode recipe from 1 plate > 4 discs, 1 disc > 1 cathode/anode, to 2 plate > 1 cathode/anode.
 
   Fixes:
     - Fixed borosilicate glass not unlocking borosilicate ampules and borosilicate magneto orbital traps.
     - Fixed circuit molding recipe ordering.
+    - Hidden vanilla oil processing from the factoriopedia, and made it so any recipe that uses vanilla oil gets switched to remotely match PM.
+    - Hid the battery technology and made it so any recipe that uses the battery uses the vanadium-oxide battery.
 
 ---------------------------------------------------------------------------------------------------
 Version: 0.9.007

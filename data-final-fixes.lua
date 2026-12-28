@@ -81,10 +81,13 @@ data:extend{
 }
 
 --- MARK: Item removal
---- Replace instances of plastic with pm plastic
 
 local item_replacements = {
-	["plastic-bar"] = "pm-polyethylene-plastic"
+	["plastic-bar"] = "pm-polyethylene-plastic",
+    ["battery"] = "pm-vanadium-redox-battery",
+    ["heavy-oil"] = "pm-oil-residuals",
+    ["light-oil"] = "pm-naptha",
+    ["petroleum-gas"] = "pm-refinery-gases"
 }
 
 local removals = {}
@@ -148,6 +151,34 @@ for _, technology in pairs(data.raw["technology"]) do
 
   for i = bad_count, 1, -1 do
     table.remove(unit.ingredients, bad_indexes[i])
+  end
+
+	::continue::
+end
+
+--#MARK: Prerequisite removal
+local prerequisite_to_remove = {
+	["battery"] = true,
+    ["plastics"] = true,
+	["military-science-pack"] = true,
+	["utility-science-pack"] = true,
+	["production-science-pack"] = true,
+}
+
+for _, technology in pairs(data.raw["technology"]) do
+	local prereqs = technology.prerequisites
+	if not prereqs then goto continue end
+
+	local bad_indexes, bad_count = {}, 0
+	for index, prerequisite in pairs(prereqs) do
+		if prerequisite_to_remove[prerequisite] then
+			bad_count = 1 + bad_count
+			bad_indexes[bad_count] = index
+		end
+	end
+
+  for i = bad_count, 1, -1 do
+    table.remove(prereqs, bad_indexes[i])
   end
 
 	::continue::
@@ -275,22 +306,14 @@ if false then
 		end
 	end
 end
---MARK: Multi-energy source fixes
-data.raw["boiler"]["pm-industrial-nuclear-reactor-energy-source-2"].flags = 
-{		
-    "placeable-player",
-	"player-creation",
-	"not-on-map",
-	"not-deconstructable",
-	"not-blueprintable",
-	"not-in-made-in",
-	"not-in-bonus-gui",
-	"not-in-mined-by",
-}
 
 --MARK: Barrel subgroup moving
 data.raw["item-subgroup"]["fill-barrel"].group = "fluids"
 data.raw["item-subgroup"]["empty-barrel"].group = "fluids"
+
+
+
+
 
 --[[for _, item in pairs(data.raw["item"]) do
     if item.icon ~= nil then

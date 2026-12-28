@@ -62,6 +62,15 @@ data:extend({
     order = "a",
     stack_size = 300
   },
+  {
+    type = "item",
+    name = "pm-vanadium-oxide",
+    icon_size = 64,
+    icon = "__periodic-madness__/graphics/icons/vanadium-oxide.png",
+    subgroup = "pm-vanadium-tm",
+    order = "ba",
+    stack_size = 300
+  },
 
   {
     type = "fluid",

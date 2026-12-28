@@ -1271,7 +1271,7 @@ data:extend({
       PM.ingredient("copper-plate", 2),
       PM.ingredient("pm-zinc-plate", 2),
       PM.ingredient("pm-aluminium-plate", 2),
-      PM.ingredient("pm-catalyst-container", 2)
+      PM.ingredient("pm-catalyst-container", 2),
     },
     results =
     {
