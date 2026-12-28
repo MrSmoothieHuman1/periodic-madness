@@ -577,7 +577,6 @@ data:extend({
   {
     type = "recipe",
     name = "pm-basic-motor",
-    subgroup = "pm-intermediates",
     energy_required = 1,
     ingredients =
     {
@@ -833,7 +832,6 @@ data:extend({
     energy_required = 5,
     enabled = false,
     categories = {"crafting-with-fluid"},
-    subgroup = "pm-intermediates",
     allow_productivity = true,
     ingredients =
     {
@@ -1248,8 +1246,6 @@ data:extend({
     enabled = false,
     energy_required = 2.25,
     categories = {"crafting-with-fluid"},
-    subgroup = "pm-intermediates",
-    order = "b",
     ingredients =
     {
       PM.ingredient("pm-aluminium-plate", 4),
@@ -1762,7 +1758,6 @@ data:extend({
     type = "recipe",
     name = "pm-vacuum-tube",
     enabled = false,
-    subgroup = "pm-intermediates",
     energy_required = 7,
     allow_productivity = true,
     ingredients =
@@ -1782,7 +1777,6 @@ data:extend({
     name = "pm-vacuum-tube-getter",
     enabled = false,
     categories = {"crafting-with-fluid"},
-    subgroup = "pm-intermediates",
     energy_required = 7,
     allow_productivity = true,
     main_product = "pm-vacuum-tube-getter",
@@ -1803,7 +1797,6 @@ data:extend({
     type = "recipe",
     name = "pm-CRT",
     enabled = false,
-    subgroup = "pm-intermediates",
     energy_required = 28,
     allow_productivity = true,
     ingredients =
@@ -1974,7 +1967,6 @@ data:extend({
     type = "recipe",
     name = "pm-travelling-wave-amplifier-tube",
     energy_required = 10,
-    subgroup = "pm-intermediates",
     enabled = false,
     allow_productivity = true,
     ingredients =

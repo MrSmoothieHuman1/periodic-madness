@@ -87,12 +87,21 @@ data:extend({
   },
   {
     type = "item",
+    name = "pm-solder-case",
+    icon_size = 64,
+    icon = "__periodic-madness__/graphics/icons/solder-case.png",
+    subgroup = "pm-circuits",
+    order = "j",
+    stack_size = 100
+  },
+  {
+    type = "item",
     name = "pm-solder",
     icon_size = 64,
     icon = "__periodic-madness__/graphics/icons/solder.png",
     subgroup = "pm-circuits",
-    order = "j",
-    stack_size = 75,
+    order = "ja",
+    stack_size = 50,
   },
   --red circuits are 'k'
 

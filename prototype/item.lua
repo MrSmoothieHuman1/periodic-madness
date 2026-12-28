@@ -34,7 +34,8 @@ data:extend({
     name = "pm-basic-motor",
     icon_size = 64,
     icon = "__periodic-madness__/graphics/icons/basic-motor.png",
-    subgroup = "pm-intermediates",
+    subgroup = "pm-basic-intermediates",
+    order = "b",
     stack_size = 100
   },
   {
@@ -174,7 +175,6 @@ data:extend({
     name = "pm-sea-salt",
     icon_size = 128,
     icon = "__periodic-madness__/graphics/icons/sea-salt.png",
-    subgroup = "pm-intermediates",
     stack_size = 250
   },
   {
@@ -194,14 +194,6 @@ data:extend({
     subgroup = "pm-wires",
     order = "ca",
     stack_size = 250
-  },
-  {
-    type = "item",
-    name = "pm-solder-case",
-    icon_size = 64,
-    icon = "__periodic-madness__/graphics/icons/solder-case.png",
-    subgroup = "pm-intermediates",
-    stack_size = 100
   },
   {
     type = "item",
@@ -360,7 +352,8 @@ data:extend({
     name = "pm-solar-cell",
     icon_size = 128,
     icon = "__periodic-madness__/graphics/icons/solar-cell.png",
-    subgroup = "pm-intermediates",
+    subgroup = "pm-basic-intermediates",
+    order = "c",
     stack_size = 100
   },
   {
@@ -368,7 +361,8 @@ data:extend({
     name = "pm-module-case",
     icon_size = 64,
     icon = "__periodic-madness__/graphics/icons/module-case.png",
-    subgroup = "pm-intermediates",
+    subgroup = "pm-complex-intermediates",
+    order = "a",
     stack_size = 150
   },
   {
@@ -680,7 +674,8 @@ data:extend({
     name = "pm-seed-crystal",
     icon_size = 64,
     icon = "__periodic-madness__/graphics/icons/crystal-seed.png",
-    subgroup = "pm-intermediates",
+    subgroup = "pm-basic-intermediates",
+    order = "d",
     stack_size = 30
   },
   {
@@ -688,7 +683,8 @@ data:extend({
     name = "pm-empty-reactor-cell",
     icon_size = 64,
     icon = "__periodic-madness__/graphics/icons/empty-fuel-cell.png",
-    subgroup = "pm-intermediates",
+    subgroup = "pm-complex-intermediates",
+    order = "b",
     stack_size = 20
   },
   {
@@ -937,7 +933,8 @@ data:extend({
     name = "pm-saw",
     icon_size = 64,
     icon = "__periodic-madness__/graphics/icons/saw.png",
-    subgroup = "pm-intermediates",
+    subgroup = "pm-basic-intermediates",
+    order = "e",
     stack_size = 50
   },
   {
@@ -960,7 +957,8 @@ data:extend({
       {filename = "__periodic-madness__/graphics/icons/CRT-2.png", size = 64, scale = 0.5},
       {filename = "__periodic-madness__/graphics/icons/CRT-3.png", size = 64, scale = 0.5}
     },
-    subgroup = "pm-intermediates",
+    subgroup = "pm-complex-intermediates",
+    order = "c",
     stack_size = 20
   },
   {
@@ -968,7 +966,8 @@ data:extend({
     name = "pm-CRT-framing",
     icon_size = 64,
     icon = "__periodic-madness__/graphics/icons/CRT-framing.png",
-    subgroup = "pm-intermediates",
+    subgroup = "pm-basic-intermediates",
+    order = "f",
     stack_size = 10
   },
   {
@@ -976,7 +975,8 @@ data:extend({
     name = "pm-CRT-screen",
     icon_size = 64,
     icon = "__periodic-madness__/graphics/icons/CRT-screen.png",
-    subgroup = "pm-intermediates",
+    subgroup = "pm-basic-intermediates",
+    order = "g",
     stack_size = 10
   },
   {
@@ -984,7 +984,8 @@ data:extend({
     name = "pm-vacuum-tube",
     icon_size = 64,
     icon = "__periodic-madness__/graphics/icons/vacuum-tube.png",
-    subgroup = "pm-intermediates",
+    subgroup = "pm-basic-intermediates",
+    order = "i",
     stack_size = 75
   },
   {
@@ -992,7 +993,8 @@ data:extend({
     name = "pm-vacuum-tube-getter",
     icon_size = 64,
     icon = "__periodic-madness__/graphics/icons/vacuum-tube-getter.png",
-    subgroup = "pm-intermediates",
+    subgroup = "pm-basic-intermediates",
+    order = "h",
     stack_size = 75
   },
   {
@@ -1189,7 +1191,8 @@ data:extend({
     name = "pm-travelling-wave-amplifier-tube",
     icon_size = 64,
     icon = "__periodic-madness__/graphics/icons/TWAT.png",
-    subgroup = "pm-intermediates",
+    subgroup = "pm-complex-intermediates",
+    order = "d",
     stack_size = 50,
   },
   {
@@ -1314,7 +1317,8 @@ data:extend({
     name = "pm-empty-glass-ampule",
     icon_size = 64,
     icon = "__periodic-madness__/graphics/icons/empty-glass-ampule.png",
-    subgroup = "pm-intermediates",
+    subgroup = "pm-basic-intermediates",
+    order = "i",
     stack_size = 50
   },
   {
@@ -1356,7 +1360,8 @@ data:extend({
     name = "pm-advanced-electric-engine-unit",
     icon_size = 64,
     icon = "__periodic-madness__/graphics/icons/advanced-electric-engine-unit.png",
-    subgroup = "pm-intermediates",
+    subgroup = "pm-complex-intermediates",
+    order = "e",
     stack_size = 50,
   },
   {
@@ -1373,7 +1378,8 @@ data:extend({
     name = "pm-tantalum-contacts",
     icon_size = 64,
     icon = "__periodic-madness__/graphics/icons/tantalum-contacts.png",
-    subgroup = "pm-intermediates",
+    subgroup = "pm-basic-intermediates",
+    order = "j",
     stack_size = 400,
   },
   {
@@ -1381,7 +1387,8 @@ data:extend({
     name = "pm-niobium-contacts",
     icon_size = 64,
     icon = "__periodic-madness__/graphics/icons/niobium-contacts.png",
-    subgroup = "pm-intermediates",
+    subgroup = "pm-basic-intermediates",
+    order = "k",
     stack_size = 400,
   },
   {
@@ -1615,7 +1622,8 @@ data:extend({
     name = "pm-gyroscope",
     icon_size = 64,
     icon = "__periodic-madness__/graphics/icons/sterling-silver-wire.png",
-    subgroup = "pm-intermediates",
+    subgroup = "pm-complex-intermediates",
+    order = "f",
     stack_size = 20
   },
   {
@@ -2150,7 +2158,8 @@ data:extend({
     name = "pm-travelling-wave-erbium-amplifier-tube",
     icon_size = 64,
     icon = "__periodic-madness__/graphics/icons/TWEAT.png",
-    subgroup = "pm-intermediates",
+    subgroup = "pm-complex-intermediates",
+    order = "g",
     stack_size = 25,
   },
   {
@@ -2417,8 +2426,8 @@ data:extend({
     icon = "__periodic-madness__/graphics/icons/particle-accelerator-part.png",
     fuel_categories = {"pm-particle-accelerator-maintenance"},
     fuel_value = "1GJ",
-    subgroup = "pm-intermediates",
-    order = "xx",
+    subgroup = "pm-complex-intermediates",
+    order = "h",
     stack_size = 5
   },
   {
@@ -2611,27 +2620,23 @@ data.raw["item"]["solid-fuel"].icon = "__periodic-madness__/graphics/icons/solid
 
 data.raw["item"]["copper-cable"].subgroup = "pm-wires"
 data.raw["item"]["copper-cable"].order = "a"
-data.raw["recipe"]["copper-cable"].subgroup = "pm-wires"
-data.raw["recipe"]["copper-cable"].order = "aa"
-data.raw["item"]["iron-stick"].subgroup = "pm-intermediates"
-data.raw["item"]["iron-stick"].order = "a"
-data.raw["recipe"]["iron-stick"].subgroup = "pm-intermediates"
-data.raw["recipe"]["iron-stick"].order = "aa"
-data.raw["item"]["electric-engine-unit"].subgroup = "pm-intermediates"
-data.raw["recipe"]["electric-engine-unit"].subgroup = "pm-intermediates"
-data.raw["item"]["engine-unit"].subgroup = "pm-intermediates"
-data.raw["recipe"]["engine-unit"].subgroup = "pm-intermediates"
+data.raw["item"]["iron-stick"].subgroup = "pm-basic-intermediates"
+data.raw["item"]["iron-stick"].order = "b"
+data.raw["item"]["electric-engine-unit"].subgroup = "pm-complex-intermediates"
+data.raw["item"]["electric-engine-unit"].order = "b"
+data.raw["item"]["engine-unit"].subgroup = "pm-complex-intermediates"
+data.raw["item"]["engine-unit"].order = "a"
 data.raw["item"]["low-density-structure"].subgroup = "pm-density-structures"
 data.raw["item"]["low-density-structure"].order = "a"
-data.raw["item"]["flying-robot-frame"].subgroup = "pm-intermediates"
-data.raw["recipe"]["flying-robot-frame"].subgroup = "pm-intermediates"
+data.raw["item"]["flying-robot-frame"].subgroup = "pm-complex-intermediates"
+data.raw["item"]["flying-robot-frame"].order = "c"
 data.raw["item"]["sulfur"].subgroup = "pm-sulfur-rnm"
 data.raw["item"]["explosives"].subgroup = "capsule"
 data.raw["item"]["explosives"].order = "c"
 data.raw["recipe"]["explosives"].subgroup = "capsule"
 data.raw["recipe"]["explosives"].order = "c"
-data.raw["item"]["barrel"].subgroup = "pm-intermediates"
-data.raw["recipe"]["barrel"].subgroup = "pm-intermediates"
+data.raw["item"]["barrel"].subgroup = "pm-basic-intermediates"
+data.raw["recipe"]["barrel"].subgroup = "pm-basic-intermediates"
 data.raw["item"]["fission-reactor-equipment"].subgroup = "pm-modular-power"
 data.raw["item"]["fission-reactor-equipment"].order = "d"
 data.raw["recipe"]["fission-reactor-equipment"].subgroup = "pm-modular-power"

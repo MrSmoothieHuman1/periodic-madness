@@ -420,10 +420,16 @@ data:extend({
   },
   {
     type = "item-subgroup",
-    name = "pm-intermediates",
+    name = "pm-basic-intermediates",
     group = "intermediate-products",
     order = "f",
-  }, 
+  },
+  {
+    type = "item-subgroup",
+    name = "pm-complex-intermediates",
+    group = "intermediate-products",
+    order = "f",
+  },
   {
     type = "item-subgroup",
     name = "pm-batteries",

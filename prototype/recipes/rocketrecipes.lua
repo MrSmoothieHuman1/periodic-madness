@@ -640,8 +640,8 @@ data:extend({
   }
 })
 
-data.raw["recipe"]["rocket-part"].subgroup = "pm-rocket-recipes"
-data.raw["recipe"]["rocket-part"].order = "a"
+data.raw["item"]["rocket-part"].subgroup = "pm-rocket-recipes"
+data.raw["item"]["rocket-part"].order = "a"
 data.raw["recipe"]["rocket-part"].hide_from_player_crafting = false
 data.raw["recipe"]["rocket-part"].ingredients =
 {
