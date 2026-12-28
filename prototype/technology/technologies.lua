@@ -1053,7 +1053,7 @@ data:extend({
     type = "technology",
     name = "pm-tempature-inators",
     icon_size = 256,
-    icon = "__periodic-madness__/graphics/technology/temp-inators.png",
+    icon = "__periodic-madness__/graphics/technology/temperature-inators.png",
     effects =
     {
       PM.unlock_recipe("pm-molten-inator"),
@@ -2033,7 +2033,7 @@ data:extend({
     type = "technology",
     name = "pm-tempature-inators-2",
     icon_size = 256,
-    icon = "__periodic-madness__/graphics/technology/temp-inators-2.png",
+    icon = "__periodic-madness__/graphics/technology/temperature-inators-2.png",
     effects =
     {
       PM.unlock_recipe("pm-molten-inator-2"),
@@ -3715,7 +3715,7 @@ data:extend({
     type = "technology",
     name = "pm-tempature-inators-3",
     icon_size = 256,
-    icon = "__periodic-madness__/graphics/technology/temp-inators-3.png",
+    icon = "__periodic-madness__/graphics/technology/temperature-inators-3.png",
     effects =
     {
       PM.unlock_recipe("pm-polydimethylsiloxane"),
