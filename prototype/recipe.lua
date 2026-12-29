@@ -6923,4 +6923,36 @@ data:extend({
             PM.ingredient("pm-")
         }
     }--]]
+  {
+    type = "recipe",
+    name = "pm-hypercoolant-space-hardened-shielding",
+      icons = 
+      {
+        {
+          icon = "__periodic-madness__/graphics/icons/space-hardened-shielding.png",
+          icon_size = 64,
+        },
+        {
+          icon = "__periodic-madness__/graphics/icons/fluids/hypercoolant.png",
+          icon_size = 64,
+          shift = {8, -8},
+          scale = 0.33
+        },
+      },
+    enabled = false,
+    energy_required = 8,
+    categories = {"crafting-with-fluid"},
+    allow_productivity = true,
+    ingredients =
+    {
+        PM.ingredient("pm-silicon-on-sapphire", 4),
+        PM.ingredient("pm-silicon-carbide", 3),
+        PM.ingredient("pm-radiation-resistant-panelling", 8),
+        PM.ingredient("pm-hypercoolant", 7.5, "fluid"),
+    },
+    results =
+    {
+        PM.product("pm-space-hardened-shielding"):amount(3):done()
+    }
+  },
 } --[[@as data.RecipePrototype[] ]])

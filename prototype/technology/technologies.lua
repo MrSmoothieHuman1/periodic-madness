@@ -9272,6 +9272,8 @@ data:extend({
         PM.unlock_recipe("pm-coolant-nanoparticles"),
         PM.unlock_recipe("pm-nitrogen-hypercoolant"),
         PM.unlock_recipe("pm-hypercoolant-graphene"),
+        PM.unlock_recipe("pm-hypercoolant-space-hardened-shielding"),
+        PM.unlock_recipe("pm-hypercoolant-ammonium-dinitramide-ampule"),
         PM.unlock_recipe("pm-hypercoolant-75-to-pure-praseodymium-deposit"),
         PM.unlock_recipe("pm-hypercoolant-50-to-75-praseodymium-deposit"),
         PM.unlock_recipe("pm-hypercoolant-25-to-50-praseodymium-deposit"),

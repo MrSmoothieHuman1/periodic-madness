@@ -62,6 +62,40 @@ data:extend({
   },
   {
     type = "recipe",
+    name = "pm-hypercoolant-ammonium-dinitramide-ampule",
+    icons = 
+    {
+      {
+        icon = "__periodic-madness__/graphics/icons/ammonium-dinitramide-ampule.png",
+        icon_size = 64,
+      },
+      {
+        icon = "__periodic-madness__/graphics/icons/fluids/hypercoolant.png",
+        icon_size = 64,
+        shift = {8, -8},
+        scale = 0.33
+      },
+    },
+    enabled = false,
+    energy_required = 8,
+    categories = {"pm-crystallisation"},
+    allow_productivity = true,
+    main_product = "pm-ammonium-dinitramide-ampule",
+    ingredients =
+    {
+        PM.ingredient("pm-empty-glass-ampule", 8),
+        PM.ingredient("pm-ammonium-dinitramide-solution", 15, "fluid", 2),
+        PM.ingredient("pm-hypercoolant", 7.5, "fluid", 1),
+        PM.ingredient("pm-lithium-hydroxide", 25, "fluid", 3)
+    },
+    results =
+    {
+        PM.product("pm-hot-light-coolant", "fluid"):amount(10):catalyst(10):index(1):done(),
+        PM.product("pm-ammonium-dinitramide-ampule"):amount(8):catalyst(8):done()
+    }
+  },
+  {
+    type = "recipe",
     name = "pm-hexamethyleneteramine",
     enabled = false,
     energy_required = 6,
