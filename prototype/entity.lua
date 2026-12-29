@@ -14002,10 +14002,10 @@ fluid_boxes =
   {
     type = "assembling-machine",
     name = "pm-pord-inator",
-    icon = "__periodic-madness__/graphics/icons/buildings/molten-inator.png",
+    icon = "__periodic-madness__/graphics/icons/buildings/pord-inator.png",
     icon_size = 64,
-    flags = { "placeable-neutral", "placeable-player", "player-creation" },
-    minable = { mining_time = 0.4, result = "pm-molten-inator" },
+    flags = {"placeable-neutral", "placeable-player", "player-creation", "not-in-made-in"},
+    minable = { mining_time = 0.4 },
     max_health = 300,
     corpse = "steel-furnace-remnants",
     dying_explosion = "steel-furnace-explosion",
@@ -14039,9 +14039,9 @@ fluid_boxes =
     },
     collision_box = { { -0.9, -0.9 }, { 0.9, 0.9 } },
     selection_box = { { -1.1, -1.1 }, { 1.1, 1.1 } },
-    crafting_categories = { "pm-moltening" },
+    crafting_categories = { "pm-moltening", "pm-coldening" },
     energy_usage = "320kW",
-    crafting_speed = 1,
+    crafting_speed = 100,
     energy_source =
     {
       type = "electric",
