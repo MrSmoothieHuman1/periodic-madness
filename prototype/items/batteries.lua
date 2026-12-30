@@ -35,7 +35,7 @@ data:extend({
   {
     type = "item",
     name = "pm-uncharged-voltatic-pile",
-    icon_size = 128,
+    icon_size = 64,
     icon = "__periodic-madness__/graphics/icons/voltatic-pile.png",
     subgroup = "pm-batteries",
     order = "c",
@@ -56,7 +56,7 @@ data:extend({
   {
     type = "item",
     name = "pm-broken-voltatic-pile",
-    icon_size = 128,
+    icon_size = 64,
     icon = "__periodic-madness__/graphics/icons/broken-voltatic-pile.png",
     subgroup = "pm-batteries",
     order = "e",
