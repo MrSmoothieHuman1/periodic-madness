@@ -44,8 +44,26 @@ data:extend({
   {
     type = "item",
     name = "pm-charged-voltatic-pile",
-    icon_size = 128,
+    icon_size = 64,
     icon = "__periodic-madness__/graphics/icons/charged-voltatic-pile.png",
+    pictures =
+    {
+      layers =
+        {
+          {
+            size = 64,
+            filename = "__periodic-madness__/graphics/icons/charged-voltatic-pile.png",
+            scale = 0.5
+          },
+          {
+            draw_as_light = true,
+            flags = {"light"},
+            size = 64,
+            filename = "__periodic-madness__/graphics/light/charged-voltatic-pile-light.png",
+            scale = 0.5
+          }
+        }
+      },
     subgroup = "pm-batteries",
     order = "d",
     fuel_value = "1MJ",
@@ -58,6 +76,13 @@ data:extend({
     name = "pm-broken-voltatic-pile",
     icon_size = 64,
     icon = "__periodic-madness__/graphics/icons/broken-voltatic-pile.png",
+    pictures = 
+    {
+      {filename = "__periodic-madness__/graphics/icons/broken-voltatic-pile.png", size = 64, scale = 0.5},
+      {filename = "__periodic-madness__/graphics/icons/broken-voltatic-pile-2.png", size = 64, scale = 0.5},
+      {filename = "__periodic-madness__/graphics/icons/broken-voltatic-pile-3.png", size = 64, scale = 0.5},
+      {filename = "__periodic-madness__/graphics/icons/broken-voltatic-pile-4.png", size = 64, scale = 0.5},
+    },
     subgroup = "pm-batteries",
     order = "e",
     stack_size = 50
