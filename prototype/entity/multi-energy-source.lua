@@ -1061,15 +1061,54 @@ local industrial_nuclear_reactor =
 		status_colors = pm_diode_status_colors(),
 		animation =
 		{
-			layers =
-			{
-				{
-					filename = "__periodic-madness__/graphics/entities/buildings/30-particle-accelerator/30-particle-accelerator.png",
-					width = 1920,
-					height = 1920,
-					scale = 0.5 / 5
-				},
-			}
+            north = 
+            {
+			    layers =
+			    {
+			    	{
+			    		filename = "__periodic-madness__/graphics/entities/buildings/industrial-nuclear-reactor/industrial-nuclear-reactor-north-south.png",
+			    		width = 320,
+			    		height = 320,
+			    		scale = 0.5
+			    	},
+			    }
+            },
+            south = 
+            {
+			    layers =
+			    {
+			    	{
+			    		filename = "__periodic-madness__/graphics/entities/buildings/industrial-nuclear-reactor/industrial-nuclear-reactor-north-south.png",
+			    		width = 320,
+			    		height = 320,
+			    		scale = 0.5
+			    	},
+			    }
+            },
+            east = 
+            {
+			    layers =
+			    {
+			    	{
+			    		filename = "__periodic-madness__/graphics/entities/buildings/industrial-nuclear-reactor/industrial-nuclear-reactor-north-south.png",
+			    		width = 320,
+			    		height = 320,
+			    		scale = 0.5
+			    	},
+			    }
+            },
+            west = 
+            {
+			    layers =
+			    {
+			    	{
+			    		filename = "__periodic-madness__/graphics/entities/buildings/industrial-nuclear-reactor/industrial-nuclear-reactor-north-south.png",
+			    		width = 320,
+			    		height = 320,
+			    		scale = 0.5
+			    	},
+			    }
+            },
 		},
 	},
     fluid_boxes =
